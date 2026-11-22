@@ -1,0 +1,256 @@
+{
+  "meta": {
+    "attack_id": "ypres15-0508",
+    "crs": "EPSG:4326",
+    "view": {
+      "title": "Frezenberg, 8 May 1915",
+      "page_title": "Frezenberg 8 May Map",
+      "lede": "The attack on Frezenberg ridge. The next line Sketch B gives is 13 May, so the change includes the fighting of 9-12 May.",
+      "basis": "defender",
+      "rows_heading": "Formations, north to south",
+      "keyframes": [
+        {
+          "label": "New line on 4 May",
+          "short": "4 May",
+          "source": "BOH 1915 vol. I, Sketch B"
+        },
+        {
+          "label": "New line on 13 May",
+          "short": "13 May",
+          "source": "BOH 1915 vol. I, Sketch B"
+        }
+      ],
+      "underlay": {
+        "plate": "pilot/scans/boh-1915-1/plates/eB.png",
+        "crop": [
+          280,
+          380,
+          1800,
+          2860
+        ],
+        "control": [
+          [
+            "Poelkapelle",
+            [
+              1245,
+              476
+            ],
+            [
+              2.9572108,
+              50.9179465
+            ]
+          ],
+          [
+            "Langemark",
+            [
+              1000,
+              631
+            ],
+            [
+              2.9183672,
+              50.9135381
+            ]
+          ],
+          [
+            "Passendale",
+            [
+              1707,
+              912
+            ],
+            [
+              3.0203891,
+              50.9003015
+            ]
+          ],
+          [
+            "Pilkem",
+            [
+              767,
+              912
+            ],
+            [
+              2.8887056,
+              50.9003175
+            ]
+          ],
+          [
+            "Boezinge",
+            [
+              524,
+              995
+            ],
+            [
+              2.8556799,
+              50.8961176
+            ]
+          ],
+          [
+            "Sint-Juliaan",
+            [
+              1090,
+              1138
+            ],
+            [
+              2.9372489,
+              50.8901779
+            ]
+          ],
+          [
+            "Zonnebeke",
+            [
+              1481,
+              1571
+            ],
+            [
+              2.9874678,
+              50.8731885
+            ]
+          ],
+          [
+            "Wieltje",
+            [
+              1000,
+              1548
+            ],
+            [
+              2.9175338,
+              50.8706884
+            ]
+          ],
+          [
+            "Vlamertinge",
+            [
+              276,
+              1917
+            ],
+            [
+              2.8218204,
+              50.8553795
+            ]
+          ],
+          [
+            "Zillebeke",
+            [
+              1024,
+              2381
+            ],
+            [
+              2.9224029,
+              50.8346385
+            ]
+          ],
+          [
+            "Geluveld",
+            [
+              1536,
+              2381
+            ],
+            [
+              2.9944002,
+              50.8345167
+            ]
+          ],
+          [
+            "Beselare",
+            [
+              1750,
+              2060
+            ],
+            [
+              3.0244208,
+              50.84815
+            ]
+          ],
+          [
+            "Brielen",
+            [
+              476,
+              1590
+            ],
+            [
+              2.8475388,
+              50.8689046
+            ]
+          ],
+          [
+            "Broodseinde",
+            [
+              1576,
+              1448
+            ],
+            [
+              3.0021847,
+              50.8755899
+            ]
+          ],
+          [
+            "Ieper",
+            [
+              714,
+              2048
+            ],
+            [
+              2.8846047,
+              50.8521947
+            ]
+          ]
+        ],
+        "source": "BOH 1915 vol. I, Sketch B (archive.org scan)"
+      },
+      "interpolated_note": "Only the dated lines on Sketch B are known. Anything between them is a straight blend, drawn so the change is easy to see.",
+      "method": [
+        "Both lines are traced from Sketch B, \"Ypres, 1915: the stages of the battle\", which draws the Allied line on six dates by dash pattern. Which pattern is which line was read from close-ups and checked against the narrative.",
+        "Rows are cut from the earlier line at points given in the sources; the later line is cut to match by nearest points. Depth here is ground lost, measured back toward Ypres."
+      ],
+      "accuracy": [
+        "Sketch B is pinned to 15 villages; the pins miss by 33-354 m.",
+        "The scan squeezed this fold-out map unevenly: one pixel is about 5.4 m north-south and 9.7 m east-west. The fit allows for that. Both lines come from the same plate, so depths do not carry the pinning error.",
+        "Where several dated lines run together the line identity is uncertain; those lines carry confidence 0.5."
+      ]
+    },
+    "georef": {
+      "plate": "eB",
+      "control_points": 15,
+      "residual_m": [
+        176,
+        267,
+        75,
+        51,
+        33,
+        236,
+        266,
+        288,
+        88,
+        120,
+        61,
+        111,
+        150,
+        106,
+        354
+      ],
+      "metres_per_px": 9.73
+    }
+  },
+  "rows": {
+    "ypres15-0508-d28": {
+      "width_km": 5.814,
+      "trace_km": 6.221,
+      "depth_cover": 0.96,
+      "depth_km": 1.028,
+      "depth_min_km": 0.0,
+      "depth_max_km": 3.104,
+      "night_note": "New line on 13 May (Sketch B); depth is measured back toward Ypres to the first crossing of that line.",
+      "bounds_note": "Mouse Trap Farm to Bellewaarde ridge"
+    },
+    "ypres15-0508-d27": {
+      "width_km": 0.967,
+      "trace_km": 1.146,
+      "depth_cover": 0.79,
+      "depth_km": 0.442,
+      "depth_min_km": 0.0,
+      "depth_max_km": 2.681,
+      "night_note": "New line on 13 May (Sketch B); depth is measured back toward Ypres to the first crossing of that line.",
+      "bounds_note": "80th Brigade: 1,200 yards on Bellewaarde ridge and in Hooge woods"
+    }
+  }
+}

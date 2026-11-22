@@ -1,0 +1,465 @@
+{
+  "completed_at": "2026-11-18T07:05:54+00:00",
+  "job": {
+    "instructions": "# Code the pre-attack situation (code_pre, v5)\n\nYou are coding the situation **before** one attack, from the passages given\nfor that item only. Names, places and dates are masked. Unit tokens keep their\nsize: ARMY_1, CORPS_2, DIVISION_3, BRIGADE_1, REGIMENT_2, BATTALION_1. Do not\ntry to identify the battle, and do not use anything you know about how it\nturned out. These passages describe only what was known or true before the\nattack.\n\nFor every field, return `value`, a `quote` copied exactly from one passage,\nthat passage's `source_id`, and a `confidence` from 0 to 1. Never invent a\nquote.\n\n**Null is allowed for numeric fields.** If the passages give no basis for a\nnumber (months_since_first_use, warning, countermeasures, defender_experience,\nforce_ratio, front_width_km, reserves_in_reach, objective_depth_km,\nseries_position), return `null` for that field and add a one-line reason under\n`missing_reasons`, e.g. `\"missing_reasons\": {\"force_ratio\": \"no defending units\nnamed\"}`. Do not fill a field with a placeholder or a guess: a null is a\ncorrect answer. Weak but real evidence is still coded, with a low confidence.\n`method`, `terrain` and `source_quality` always get a value.\n\n## Counting and converting\n\n- 1 mile = 1.61 km. 1,000 yards = 0.91 km.\n- **Force ratio is counted in infantry battalions**, attacker over defender.\n  If the passages give numbers of men for both sides, use those instead.\n  Conventions, when a formation is named but not counted: a British or French\n  division = 12 battalions; a brigade = 4; a German regiment = 3; a German\n  division = 9 if the passage says it has three regiments, otherwise 12.\n  Count every battalion of the defending regiments, whether in the front line,\n  in support or at rest. Quote the sentence that names the formations.\n  If the passages name only a corps (no divisions anywhere in the passages),\n  count it as two divisions (24 battalions, for a German, British or French\n  corps of 1915) at confidence 0.4 or below, and quote the sentence\n  naming the corps. If the divisions are named anywhere, count those instead.\n- **Distances only from the passages.** Use a distance the text states, or\n  convert a named place through a sentence that gives its distance (often in\n  a \"Geography\" passage), and quote that sentence. Never estimate a distance\n  from general knowledge of the period. If no sentence supports a distance,\n  return null with a reason.\n\n## Fields and anchors\n\n**method**: the new method used by the attacker. One of `chemical`, `armor`,\n`barrage` (a new artillery technique), `mine`, `infiltration` (a new infantry\ntactic), `other`, `none` (no new method; ordinary attack).\nA method counts only if the passages present it as a **departure from earlier\npractice**, adopted to gain an advantage. A repeat of such a departure is still\nthat method (a later use, not `none`). Smoke, mines exploded as part of an\nordinary attack, and an ordinary preparatory bombardment are `none` unless the\npassages present them as the new departure.\n\n**months_since_first_use**: months since anyone first used this method in\nthis war. 0 for a first use. For `none`, 0. Dates are masked, so this is\nusually not knowable from the passages: return null with a reason unless the\npassages give it (a person enters the real value from the calendar).\n\n**warning**: how much the defender knew that **this method** would be used here.\nKnowing only that an attack was coming is not warning of the method: a defender\nwho expected an attack but knew nothing of the method scores 0. For `none`, 0.\n- 0: none.\n- 1: vague or general reports, not acted on.\n- 2: specific reports of this attack, partly acted on or disputed.\n- 3: specific warning that was believed and acted on.\n\n**countermeasures**: protection available to the defending troops against\nthis method. For `none`, 0.\n- 0: none.\n- 1: improvised only (wet cloths, ad hoc measures).\n- 2: issued but incomplete, or untrained.\n- 3: issued, adequate and trained.\n\n**defender_experience**: the defending unit's experience of this method\nbeing used **against it**. Having used the method itself does not count.\nFor `none`, 0.\n- 0: had never faced it.\n- 1: had heard of it or seen it once.\n- 2: had faced it a few times.\n- 3: routine.\n\n**force_ratio**: see \"Counting and converting\".\n\n**front_width_km**: width of the attacked front in kilometres.\n\n**terrain**: `open`, `broken` (woods, villages, ridges), `waterlogged`, or\n`fortified`.\n\n**reserves_in_reach**: attacker reserves placed to exploit a breakthrough.\n- 0: none.\n- 1: small or distant (more than about half a day's march).\n- 2: meaningful, but not massed for exploitation.\n- 3: massed and positioned to exploit.\n\n**objective_depth_km**: how far the attacker planned to advance, in\nkilometres. See \"Distances only from the passages\".\n\n**series_position**: how many times **the attacker** has now used this method\nin this campaign: 1 for the attacker's first use, 2 for the second, and so on.\nUses by the other side do not count (they belong to months_since_first_use and\ndefender_experience). A campaign is a named offensive; if none is named, one\ntheatre in one year. Like the months field, a person enters the real value;\nreturn null with a reason unless the passages say.\n\n**source_quality**: the passages as evidence.\n- 1: thin or secondary.\n- 2: adequate.\n- 3: detailed primary or official-history account.\n",
+    "items": [
+      {
+        "item_id": "item-079c90e041",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-ii-p378-381",
+            "tag": "pre",
+            "text": "The preparations for the attacks against PLACE_3 and against the PLACE_1 and PLACE_8 [...] were upset and delayed by the bombardment preceding the German attack on the DATE_1 ; but they were at once resumed. The installation of the gas cylinders was carried out on the three following nights, and the date of the attack fixed for the 13th.\n\n[...] the attack of the ARMY_1 was begun at noon by a bombardment, carried out by fifty-four heavy howitzers, eighty-six field howitzers, 286 field guns and nineteen counter-batteries, and continued for two hours. [...] The CORPS_2 was to recover both PLACE_3 and PLACE_8. Simultaneously the CORPS_1 was to secure and consolidate the line of the PLACE_10 -- PLACE_4 road between PLACE_2 and the PLACE_5 -- PLACE_7 road. It would thereby straighten its front in order to facilitate the preparation of a further offensive against the German second position at and south of PLACE_7. Arrangements had been made both for the discharge of gas and the formation of smoke, commencing at 1 p.m. on three sectors : on the DIVISION_2 front south-west of PLACE_7 ; on the DIVISION_1 front between the PLACE_1 and the PLACE_5 -- PLACE_9 road (through PLACE_6) ; and in the DIVISION_3 area between the road and the canal. The gas was to be stopped at 1.50 p.m., ten minutes before zero hour, and the smoke continued up to that hour.\n\nThe total number of cylinders brought up was 3,170 [...]. There were ten in each emplacement, in most cases a T head in front of the fire trench. The first four cylinders were discharged two at a time in order to catch the Germans with a strong concentration of gas when they were adjusting their respirators, and the last four when their oxygen apparatus was exhausted ; the remaining two cylinders were opened at equal intermediate periods.\n\nIf the weather conditions proved unfavourable, the assault was to be postponed, but [...] there was a south-west wind of about five miles an hour. This was ideal, except in the sector near the canal [...], and orders were given to carry on with the attack."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-ii-p376",
+            "tag": "pre",
+            "text": "[From the end-of-chapter note \"The German Reinforcements and Reliefs, DATE_2-DATE_1\".]\n\nOn the 27th, the German battle line was reorganized. The DIVISION_7, in front of PLACE_10, extended its right, about PLACE_11, to the PLACE_10 -- PLACE_16 road (exclusive). The DIVISION_8 took over from that road to PLACE_12, in the second position, including the advanced trenches on PLACE_15 and at PLACE_13. The DIVISION_5, greatly reduced in numbers as it had borne almost the entire weight of the British assault on the 25th, was now only responsible for the front from PLACE_12 to PLACE_3 (inclusive). From here northwards to the PLACE_4 canal the line continued to be held by the DIVISION_6, supported by the BRIGADE_1 (DIVISION_4) that had come up on the evening of the 25th, the REGIMENT_1 and a battalion of the REGIMENT_3 that arrived from the CORPS_3 reserve on the 28th.\n\nOn the 27th one battalion of the REGIMENT_2 from PLACE_14 was sent forward to PLACE_7 to strengthen the DIVISION_5 [...]. The other two REGIMENT_2 battalions were moved forward to PLACE_17 in support."
+          }
+        ]
+      }
+    ],
+    "job_id": "830a9db3a6890fd31f72095b",
+    "kind": "code_pre",
+    "output_schema": {
+      "$defs": {
+        "Draft_Literal_0__1__2__3__": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "enum": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "title": "Value",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[Literal[0, 1, 2, 3]]",
+          "type": "object"
+        },
+        "Draft_Literal_1__2__3__": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "enum": [
+                1,
+                2,
+                3
+              ],
+              "title": "Value",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[Literal[1, 2, 3]]",
+          "type": "object"
+        },
+        "Draft_Method_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "$ref": "#/$defs/Method"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[Method]",
+          "type": "object"
+        },
+        "Draft_Terrain_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "$ref": "#/$defs/Terrain"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[Terrain]",
+          "type": "object"
+        },
+        "Draft_float_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "number"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[float]",
+          "type": "object"
+        },
+        "Draft_int_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[int]",
+          "type": "object"
+        },
+        "Method": {
+          "enum": [
+            "chemical",
+            "armor",
+            "barrage",
+            "mine",
+            "infiltration",
+            "other",
+            "none"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "Terrain": {
+          "enum": [
+            "open",
+            "broken",
+            "waterlogged",
+            "fortified"
+          ],
+          "title": "Terrain",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "countermeasures": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_Literal_0__1__2__3__"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "defender_experience": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_Literal_0__1__2__3__"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "force_ratio": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_float_"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "front_width_km": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_float_"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "method": {
+          "$ref": "#/$defs/Draft_Method_"
+        },
+        "missing_reasons": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Missing Reasons",
+          "type": "object"
+        },
+        "months_since_first_use": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_float_"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "objective_depth_km": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_float_"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reserves_in_reach": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_Literal_0__1__2__3__"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "series_position": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_int_"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_quality": {
+          "$ref": "#/$defs/Draft_Literal_1__2__3__"
+        },
+        "terrain": {
+          "$ref": "#/$defs/Draft_Terrain_"
+        },
+        "warning": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_Literal_0__1__2__3__"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "method",
+        "months_since_first_use",
+        "warning",
+        "countermeasures",
+        "defender_experience",
+        "force_ratio",
+        "front_width_km",
+        "terrain",
+        "reserves_in_reach",
+        "objective_depth_km",
+        "series_position",
+        "source_quality"
+      ],
+      "title": "PreDraft",
+      "type": "object"
+    },
+    "prompt_version": "v5",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "loos15-1013": {
+      "countermeasures": {
+        "coded_at": "2026-11-18T07:06:11.198399+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.4,
+        "quote": "The first four cylinders were discharged two at a time in order to catch the Germans with a strong concentration of gas when they were adjusting their respirators",
+        "source_id": "boh-ii-p378-381",
+        "value": 2
+      },
+      "defender_experience": null,
+      "force_ratio": {
+        "coded_at": "2026-11-18T07:06:11.198399+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.25,
+        "quote": "From here northwards to the PLACE_4 canal the line continued to be held by the DIVISION_6, supported by the BRIGADE_1 (DIVISION_4) that had come up on the evening of the 25th, the REGIMENT_1 and a battalion of the REGIMENT_3 that arrived from the CORPS_3 reserve on the 28th.",
+        "source_id": "boh-ii-p376",
+        "value": 0.61
+      },
+      "front_width_km": null,
+      "method": {
+        "coded_at": "2026-11-18T07:06:11.198399+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.7,
+        "quote": "Arrangements had been made both for the discharge of gas and the formation of smoke, commencing at 1 p.m. on three sectors",
+        "source_id": "boh-ii-p378-381",
+        "value": "chemical"
+      },
+      "missing_reasons": {
+        "defender_experience": "passages do not say whether the defending divisions had faced gas before",
+        "front_width_km": "no distance or width stated for the attacked front",
+        "months_since_first_use": "dates are masked; passages do not say when gas was first used",
+        "objective_depth_km": "objectives named only by masked places with no stated distances",
+        "reserves_in_reach": "passages name no attacker reserves for exploitation",
+        "series_position": "passages do not say how many times the attacker had used gas in this campaign",
+        "warning": "passages say nothing about what the defender knew of the gas attack beforehand"
+      },
+      "months_since_first_use": null,
+      "objective_depth_km": null,
+      "reserves_in_reach": null,
+      "series_position": null,
+      "source_quality": {
+        "coded_at": "2026-11-18T07:06:11.198399+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.8,
+        "quote": "The total number of cylinders brought up was 3,170",
+        "source_id": "boh-ii-p378-381",
+        "value": 3
+      },
+      "terrain": {
+        "coded_at": "2026-11-18T07:06:11.198399+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.45,
+        "quote": "in the second position, including the advanced trenches on PLACE_15 and at PLACE_13",
+        "source_id": "boh-ii-p376",
+        "value": "fortified"
+      },
+      "warning": null
+    }
+  }
+}

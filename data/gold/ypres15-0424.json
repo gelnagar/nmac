@@ -1,0 +1,26 @@
+{
+  "pre": {
+    "months_since_first_use": {
+      "value": 0.1,
+      "quote": "First cloud gas 22 Apr 1915; this attack 24 Apr: 2 days = 0.07 months.",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline"
+      },
+      "coded_at": "2026-11-16T12:00:00Z"
+    },
+    "series_position": {
+      "value": 2,
+      "quote": "Second German gas attack of the Ypres 1915 battles (P15).",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline"
+      },
+      "coded_at": "2026-11-16T12:00:00Z"
+    }
+  }
+}

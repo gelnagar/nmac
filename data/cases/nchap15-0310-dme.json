@@ -1,0 +1,209 @@
+{
+  "schema_version": "1",
+  "case_id": "nchap15-0310-dme",
+  "name": "Neuve Chapelle, Meerut Division",
+  "date": "1915-03-10",
+  "campaign_id": "neuve-chapelle-1915",
+  "series_id": "barrage-1915",
+  "attack_id": "nchap15-0310",
+  "sector": "dme",
+  "kind": "novel",
+  "matched_to": null,
+  "row_basis": "attacker",
+  "neighbour_of": null,
+  "fame": 3,
+  "pre": {
+    "method": {
+      "value": "barrage",
+      "quote": "This was the first time that an artillery barrier or \"barrage\" had been put down to isolate an enemy force holding the objective of the infantry assault.",
+      "source_id": "boh-i-p91-92",
+      "confidence": 0.85,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v4"
+      },
+      "coded_at": "2026-11-16T21:03:34.724703Z"
+    },
+    "months_since_first_use": {
+      "value": 0.0,
+      "quote": "First use of the short intense bombardment and barrage (P19).",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-16T12:00:00Z"
+    },
+    "warning": {
+      "value": 0,
+      "quote": "the Germans, though realizing the imminence of an offensive, were uncertain as to the point and direction of the assault until it was actually delivered.",
+      "source_id": "boh-i-p77-86",
+      "confidence": 0.7,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v4"
+      },
+      "coded_at": "2026-11-16T21:03:34.724703Z"
+    },
+    "countermeasures": {
+      "value": 0,
+      "quote": "It therefore gave adequate cover for normal purposes, but could not withstand a bombardment by high explosive howitzer shell.",
+      "source_id": "boh-i-p91-92",
+      "confidence": 0.45,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v4"
+      },
+      "coded_at": "2026-11-16T21:03:34.724703Z"
+    },
+    "defender_experience": {
+      "value": 0,
+      "quote": "This was the first time that an artillery barrier or \"barrage\" had been put down to isolate an enemy force holding the objective of the infantry assault.",
+      "source_id": "boh-i-p91-92",
+      "confidence": 0.6,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v4"
+      },
+      "coded_at": "2026-11-16T21:03:34.724703Z"
+    },
+    "force_ratio": {
+      "value": 1.33,
+      "quote": "The brigade was confronted by two companies of the German REGIMENT_1.",
+      "source_id": "boh-i-p89-93",
+      "confidence": 0.4,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v4"
+      },
+      "coded_at": "2026-11-16T21:03:34.749183Z"
+    },
+    "front_width_km": {
+      "value": 0.55,
+      "quote": "The BRIGADE_1 was disposed for the assault with four battalions in the front line on a frontage of 600 yards between the PLACE_1 (inclusive) and PLACE_2.",
+      "source_id": "boh-i-p89-93",
+      "confidence": 0.75,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v4"
+      },
+      "coded_at": "2026-11-16T21:03:34.749183Z"
+    },
+    "terrain": {
+      "value": "broken",
+      "quote": "the whole of their two corps (less the three original assaulting brigades) would advance across the mile of flat broken country that separated them from PLACE_4, and thence on to the ridge itself.",
+      "source_id": "boh-i-p77-79",
+      "confidence": 0.45,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v4"
+      },
+      "coded_at": "2026-11-16T21:03:34.724703Z"
+    },
+    "reserves_in_reach": {
+      "value": 3,
+      "quote": "The second stage of the battle was therefore to consist of an offensive by the remainder of the Indian and CORPS_2 on the whole five-mile frontage held by them.",
+      "source_id": "boh-i-p77-79",
+      "confidence": 0.5,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v4"
+      },
+      "coded_at": "2026-11-16T21:03:34.724703Z"
+    },
+    "objective_depth_km": {
+      "value": 1.61,
+      "quote": "the whole of their two corps (less the three original assaulting brigades) would advance across the mile of flat broken country that separated them from PLACE_4, and thence on to the ridge itself.",
+      "source_id": "boh-i-p77-79",
+      "confidence": 0.3,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v4"
+      },
+      "coded_at": "2026-11-16T21:03:34.724703Z"
+    },
+    "series_position": {
+      "value": 1,
+      "quote": "First British use in the Neuve Chapelle offensive (P15).",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-16T12:00:00Z"
+    },
+    "source_quality": {
+      "value": 3,
+      "quote": "The ninety guns of five 18-pdr. brigades were detailed for the work of cutting broad passages through the German wire, and 50 rounds per gun were allowed.",
+      "source_id": "boh-i-p91-92",
+      "confidence": 0.7,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v4"
+      },
+      "coded_at": "2026-11-16T21:03:34.724703Z"
+    }
+  },
+  "outcomes": {
+    "depth_km": {
+      "value": 0.91,
+      "quote": "At 8.5 a.m. the artillery was to lift to a general line 800 yards further east, including Neuve Chapelle village, whose eastern edge is the line of the Smith-Dorrien trench.",
+      "source_id": "geo",
+      "confidence": 0.45,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T20:23:25.371941Z"
+    },
+    "depth_km_range": [
+      0.73,
+      0.91
+    ],
+    "exploited": {
+      "value": false,
+      "quote": "which still occupied the position taken up during the morning behind the line of the Smith-Dorrien trench and about the southern part of Neuve Chapelle village.",
+      "source_id": "boh-i-p93-113",
+      "confidence": 0.7,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T20:23:25.371941Z"
+    },
+    "broke": {
+      "value": true,
+      "quote": "By 10 a.m., then, the central battalions of the assault had broken through on a front of sixteen hundred yards, had captured Neuve Chapelle village and reached their objective, the Smith-Dorrien trench east of the village.",
+      "source_id": "boh-i-p93-113",
+      "confidence": 0.85,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T20:23:25.371941Z"
+    },
+    "casualty_ratio": null,
+    "casualty_ratio_range": null
+  },
+  "what_is_new": "",
+  "location": null,
+  "front_before": null,
+  "front_after": null
+}

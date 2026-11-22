@@ -1,0 +1,611 @@
+{
+  "measures": {
+    "codability": {
+      "broke": {
+        "low": 0,
+        "n": 26,
+        "share": 0.0
+      },
+      "casualty_ratio": {
+        "low": 25,
+        "n": 26,
+        "share": 0.96
+      },
+      "countermeasures": {
+        "low": 1,
+        "n": 14,
+        "share": 0.07
+      },
+      "defender_experience": {
+        "low": 2,
+        "n": 14,
+        "share": 0.14
+      },
+      "depth_km": {
+        "low": 9,
+        "n": 26,
+        "share": 0.35
+      },
+      "exploited": {
+        "low": 0,
+        "n": 26,
+        "share": 0.0
+      },
+      "force_ratio": {
+        "low": 9,
+        "n": 29,
+        "share": 0.31
+      },
+      "front_width_km": {
+        "low": 5,
+        "n": 28,
+        "share": 0.18
+      },
+      "method": {
+        "low": 0,
+        "n": 12,
+        "share": 0.0
+      },
+      "months_since_first_use": {
+        "low": 7,
+        "n": 12,
+        "share": 0.58
+      },
+      "objective_depth_km": {
+        "low": 13,
+        "n": 23,
+        "share": 0.57
+      },
+      "reserves_in_reach": {
+        "low": 6,
+        "n": 12,
+        "share": 0.5
+      },
+      "series_position": {
+        "low": 8,
+        "n": 12,
+        "share": 0.67
+      },
+      "source_quality": {
+        "low": 0,
+        "n": 12,
+        "share": 0.0
+      },
+      "terrain": {
+        "low": 2,
+        "n": 12,
+        "share": 0.17
+      },
+      "warning": {
+        "low": 3,
+        "n": 15,
+        "share": 0.2
+      }
+    },
+    "rejections": {
+      "accepted_jobs": 25,
+      "rejected_now": 0
+    },
+    "sector_support": {
+      "rows": 25,
+      "with_local_value": 21
+    },
+    "clock": [
+      {
+        "attack": "loos15-0925",
+        "field": "months_since_first_use",
+        "gold": 5.1,
+        "ai": [
+          3.0
+        ]
+      },
+      {
+        "attack": "loos15-0925",
+        "field": "series_position",
+        "gold": 1,
+        "ai": [
+          1
+        ]
+      },
+      {
+        "attack": "artois15-0509",
+        "field": "months_since_first_use",
+        "gold": 2.0,
+        "ai": [
+          1.8
+        ]
+      },
+      {
+        "attack": "artois15-0509",
+        "field": "series_position",
+        "gold": 1,
+        "ai": [
+          2
+        ]
+      },
+      {
+        "attack": "loos15-1013",
+        "field": "months_since_first_use",
+        "gold": 5.7,
+        "ai": [
+          6.0
+        ]
+      },
+      {
+        "attack": "loos15-1013",
+        "field": "series_position",
+        "gold": 2,
+        "ai": [
+          2
+        ]
+      },
+      {
+        "attack": "loos15-1013q",
+        "field": "months_since_first_use",
+        "gold": 0,
+        "ai": [
+          0.0
+        ]
+      },
+      {
+        "attack": "loos15-1013q",
+        "field": "series_position",
+        "gold": 1,
+        "ai": []
+      },
+      {
+        "attack": "nchap15-0310",
+        "field": "months_since_first_use",
+        "gold": 0,
+        "ai": [
+          0.0
+        ]
+      },
+      {
+        "attack": "nchap15-0310",
+        "field": "series_position",
+        "gold": 1,
+        "ai": [
+          1
+        ]
+      },
+      {
+        "attack": "ypres15-0422",
+        "field": "months_since_first_use",
+        "gold": 0,
+        "ai": []
+      },
+      {
+        "attack": "ypres15-0422",
+        "field": "series_position",
+        "gold": 1,
+        "ai": []
+      },
+      {
+        "attack": "ypres15-0424",
+        "field": "months_since_first_use",
+        "gold": 0.1,
+        "ai": [
+          0.07
+        ]
+      },
+      {
+        "attack": "ypres15-0424",
+        "field": "series_position",
+        "gold": 2,
+        "ai": [
+          2
+        ]
+      },
+      {
+        "attack": "hulluch16-0427",
+        "field": "months_since_first_use",
+        "gold": 12.2,
+        "ai": []
+      },
+      {
+        "attack": "ypres15-0501",
+        "field": "months_since_first_use",
+        "gold": 0.3,
+        "ai": [
+          0.3
+        ]
+      },
+      {
+        "attack": "ypres15-0501",
+        "field": "series_position",
+        "gold": 3,
+        "ai": [
+          3
+        ]
+      },
+      {
+        "attack": "ypres15-0508",
+        "field": "months_since_first_use",
+        "gold": 0,
+        "ai": [
+          0.0
+        ]
+      },
+      {
+        "attack": "ypres15-0508",
+        "field": "series_position",
+        "gold": 1,
+        "ai": []
+      },
+      {
+        "attack": "ypres15-0524",
+        "field": "months_since_first_use",
+        "gold": 1.1,
+        "ai": []
+      },
+      {
+        "attack": "ypres15-0524",
+        "field": "series_position",
+        "gold": 8,
+        "ai": []
+      }
+    ],
+    "delivery": {
+      "rows": 20,
+      "failed": 3,
+      "values": [
+        2,
+        2,
+        1,
+        2,
+        3,
+        0,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        2
+      ]
+    },
+    "leakage": {
+      "attacks_named": 11,
+      "attacks": 11
+    },
+    "assembled": {
+      "written": 14,
+      "incomplete": 12
+    }
+  },
+  "primary": {
+    "n": 14,
+    "campaigns": 4,
+    "attacks": 5,
+    "kinds": {
+      "novel": 14
+    },
+    "cv": {
+      "Base rate": {
+        "loss": 0.877,
+        "se": 0.256,
+        "fame": {
+          "2": 1.106,
+          "3": 0.785
+        }
+      },
+      "Force ratio only": {
+        "loss": 0.728,
+        "se": 0.16,
+        "fame": {
+          "2": 0.744,
+          "3": 0.722
+        }
+      },
+      "Logistic": {
+        "loss": 0.758,
+        "se": 0.296,
+        "fame": {
+          "2": 0.299,
+          "3": 0.942
+        }
+      },
+      "Nearest neighbours": {
+        "loss": 0.984,
+        "se": 0.167,
+        "fame": {
+          "2": 1.139,
+          "3": 0.922
+        }
+      },
+      "Sim, erosion fixed 0.5": {
+        "loss": 0.726,
+        "se": 0.205,
+        "fame": {
+          "2": 0.638,
+          "3": 0.762
+        }
+      },
+      "Sim, erosion fitted": {
+        "loss": 0.728,
+        "se": 0.213,
+        "fame": {
+          "2": 0.657,
+          "3": 0.756
+        }
+      }
+    },
+    "window": {
+      "fixed": {
+        "months": 0.11,
+        "censored": false,
+        "excess_at_zero": 0.928
+      },
+      "fitted": {
+        "months": 18.07,
+        "censored": false,
+        "excess_at_zero": 0.938
+      },
+      "bootstrap": {
+        "n": 200,
+        "quantiles": {
+          "0.1": 0.11,
+          "0.9": 7.46
+        },
+        "n_boot": 200,
+        "share_no_effect": 0.045,
+        "share_at_horizon": 0.015706806282722512
+      }
+    },
+    "reference": {
+      "force_ratio": 1.5,
+      "warning": 0.0,
+      "counter": 0.0,
+      "reserves": 0.3333333333333333,
+      "objective_depth_km": 8.0
+    },
+    "observed": {
+      "broke": 9,
+      "exploited": 2,
+      "depth_median": 0.96
+    },
+    "rows": [
+      "artois15-0509-d01",
+      "artois15-0509-d08",
+      "artois15-0509-dme",
+      "loos15-0925-d01",
+      "loos15-0925-d02",
+      "loos15-0925-d07",
+      "loos15-0925-d09",
+      "loos15-0925-d15",
+      "loos15-0925-d47",
+      "loos15-1013-d01",
+      "nchap15-0310-d08",
+      "nchap15-0310-dme",
+      "ypres15-0422-f45",
+      "ypres15-0422-f87"
+    ]
+  },
+  "check": {
+    "n": 21,
+    "campaigns": 4,
+    "attacks": 8,
+    "kinds": {
+      "control": 2,
+      "novel": 19
+    },
+    "cv": {
+      "Base rate": {
+        "loss": 0.694,
+        "se": 0.137,
+        "fame": {
+          "2": 0.555,
+          "3": 0.847
+        }
+      },
+      "Force ratio only": {
+        "loss": 0.654,
+        "se": 0.064,
+        "fame": {
+          "2": 0.562,
+          "3": 0.756
+        }
+      },
+      "Logistic": {
+        "loss": 1.31,
+        "se": 0.105,
+        "fame": {
+          "2": 1.092,
+          "3": 1.55
+        }
+      },
+      "Nearest neighbours": {
+        "loss": 1.04,
+        "se": 0.095,
+        "fame": {
+          "2": 0.991,
+          "3": 1.093
+        }
+      },
+      "Sim, erosion fixed 0.5": {
+        "loss": 0.783,
+        "se": 0.191,
+        "fame": {
+          "2": 0.81,
+          "3": 0.753
+        }
+      },
+      "Sim, erosion fitted": {
+        "loss": 0.787,
+        "se": 0.221,
+        "fame": {
+          "2": 0.837,
+          "3": 0.733
+        }
+      }
+    },
+    "window": {
+      "fixed": {
+        "months": 0.15,
+        "censored": false,
+        "excess_at_zero": 0.86
+      },
+      "fitted": {
+        "months": 12.79,
+        "censored": false,
+        "excess_at_zero": 0.938
+      },
+      "bootstrap": {
+        "n": 200,
+        "quantiles": {
+          "0.1": 0.11,
+          "0.9": 6.65
+        },
+        "n_boot": 200,
+        "share_no_effect": 0.05,
+        "share_at_horizon": 0.031578947368421054
+      }
+    },
+    "reference": {
+      "force_ratio": 1.5,
+      "warning": 0.0,
+      "counter": 0.0,
+      "reserves": 0.3333333333333333,
+      "objective_depth_km": 8.0
+    },
+    "observed": {
+      "broke": 13,
+      "exploited": 2,
+      "depth_median": 0.37
+    },
+    "imputed": {
+      "loos15-1013-d46": {
+        "front_width_km": {
+          "value": 1.27,
+          "from_earlier": true,
+          "n": 13
+        }
+      },
+      "ypres15-0424-c2": {
+        "objective_depth_km": {
+          "value": 1.61,
+          "from_earlier": true,
+          "n": 4
+        }
+      },
+      "ypres15-0508-d27": {
+        "reserves_in_reach": {
+          "value": 2,
+          "from_earlier": true,
+          "n": 4
+        },
+        "objective_depth_km": {
+          "value": 1.61,
+          "from_earlier": true,
+          "n": 4
+        }
+      },
+      "ypres15-0508-d28": {
+        "reserves_in_reach": {
+          "value": 2,
+          "from_earlier": true,
+          "n": 4
+        },
+        "objective_depth_km": {
+          "value": 1.61,
+          "from_earlier": true,
+          "n": 4
+        }
+      },
+      "ypres15-0524-cav1": {
+        "reserves_in_reach": {
+          "value": 3,
+          "from_earlier": true,
+          "n": 7
+        },
+        "objective_depth_km": {
+          "value": 1.61,
+          "from_earlier": true,
+          "n": 7
+        }
+      },
+      "ypres15-0524-d04": {
+        "reserves_in_reach": {
+          "value": 3,
+          "from_earlier": true,
+          "n": 7
+        },
+        "objective_depth_km": {
+          "value": 1.61,
+          "from_earlier": true,
+          "n": 7
+        }
+      },
+      "ypres15-0524-d28": {
+        "reserves_in_reach": {
+          "value": 3,
+          "from_earlier": true,
+          "n": 7
+        },
+        "objective_depth_km": {
+          "value": 1.61,
+          "from_earlier": true,
+          "n": 7
+        }
+      }
+    },
+    "skipped": {
+      "hulluch16-0427-d15": [
+        "pre.front_width_km (attack hulluch16-0427)",
+        "pre.objective_depth_km (attack hulluch16-0427)",
+        "pre.series_position (attack hulluch16-0427)"
+      ],
+      "hulluch16-0427-d16": [
+        "pre.front_width_km (attack hulluch16-0427)",
+        "pre.objective_depth_km (attack hulluch16-0427)",
+        "pre.series_position (attack hulluch16-0427)"
+      ],
+      "loos15-1013q-d12": [
+        "pre.front_width_km (attack loos15-1013q)",
+        "pre.reserves_in_reach (attack loos15-1013q)",
+        "pre.objective_depth_km (attack loos15-1013q)"
+      ],
+      "ypres15-0424-c3": [
+        "pre.objective_depth_km (attack ypres15-0424)",
+        "outcomes.depth_km"
+      ],
+      "ypres15-0501-b15": [
+        "pre.warning (attack ypres15-0501)",
+        "pre.force_ratio (attack ypres15-0501)",
+        "pre.reserves_in_reach (attack ypres15-0501)",
+        "pre.objective_depth_km (attack ypres15-0501)"
+      ]
+    },
+    "rows": [
+      "artois15-0509-d01",
+      "artois15-0509-d08",
+      "artois15-0509-dme",
+      "loos15-0925-d01",
+      "loos15-0925-d02",
+      "loos15-0925-d07",
+      "loos15-0925-d09",
+      "loos15-0925-d15",
+      "loos15-0925-d47",
+      "loos15-1013-d01",
+      "loos15-1013-d46",
+      "nchap15-0310-d08",
+      "nchap15-0310-dme",
+      "ypres15-0422-f45",
+      "ypres15-0422-f87",
+      "ypres15-0424-c2",
+      "ypres15-0508-d27",
+      "ypres15-0508-d28",
+      "ypres15-0524-cav1",
+      "ypres15-0524-d04",
+      "ypres15-0524-d28"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+    "pre":  {
+                "months_since_first_use":  {
+                                               "value":  5.1,
+                                               "quote":  "First cloud-gas attack 22 Apr 1915; this attack 25 Sep 1915: 156 days = 5.1 months.",
+                                               "source_id":  "timeline",
+                                               "confidence":  0.95,
+                                               "coder":  {
+                                                             "kind":  "human",
+                                                             "name":  "pilot-timeline"
+                                                         },
+                                               "coded_at":  "2026-11-16T06:24:12.4700666Z"
+                                           },
+                "series_position":  {
+                                        "value":  1,
+                                        "quote":  "First gas attack of the Loos campaign (rule P1).",
+                                        "source_id":  "timeline",
+                                        "confidence":  0.95,
+                                        "coder":  {
+                                                      "kind":  "human",
+                                                      "name":  "pilot-timeline"
+                                                  },
+                                        "coded_at":  "2026-11-16T06:24:12.4700666Z"
+                                    }
+            }
+}

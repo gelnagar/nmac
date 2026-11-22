@@ -1,0 +1,76 @@
+PLACE: Ypres
+PLACE: Hill 60
+PLACE: Turco Farm
+PLACE: Hooge woods | Hooge
+PLACE: Menin Road | Menin road
+PLACE: Bellewaarde Lake | Bellewaarde
+PLACE: Zonnebeke road | Zonnebeke
+PLACE: Wieltje
+PLACE: Mouse Trap Farm
+PLACE: Verlorenhoek ridge | Verlorenhoek
+PLACE: Railway Wood
+PLACE: Zouave Wood
+PLACE: Sanctuary Wood
+PLACE: St. Julien road
+PLACE: Vlamertinghe
+PLACE: Nieuport
+ARMY: Fourth Army
+CORPS: V. Corps
+CORPS: XV. Corps
+CORPS: XXVI. Reserve Corps
+CORPS: XXVII. Reserve Corps
+DIVISION: 1st Cavalry Division
+DIVISION: 2nd Cavalry Division
+DIVISION: 3rd Cavalry Division
+DIVISION: 4th Division
+DIVISION: 27th Division
+DIVISION: 28th Division
+DIVISION: 50th (Northumbrian) Division
+DIVISION: 39th Division
+DIVISION: 53rd Reserve
+DIVISION: 54th Reserve Divisions | 54th Reserve Division
+DIVISION: 51st Reserve Division
+DIVISION: 152nd | 153rd | 46th and 87th Territorial Divisions
+BRIGADE: 1st Cavalry Brigade
+BRIGADE: 2nd Cavalry Brigade
+BRIGADE: 9th Cavalry Brigade
+BRIGADE: 83rd Brigade
+BRIGADE: 84th Brigade
+BRIGADE: 85th Brigade
+BRIGADE: 80th Brigade
+BRIGADE: 10th Brigade
+BRIGADE: 11th Brigade
+BRIGADE: 12th Brigade
+BRIGADE: 13th Brigade
+BRIGADE: 149th (Northumberland) Brigade | 149th Brigade
+BATTALION: 8/Middlesex
+BATTALION: 3/Middlesex
+BATTALION: 2/East Surrey | East Surrey
+BATTALION: 9/Durham L.I. | 8/Durham L.I. | 7/Durham L.I. | 5/Durham L.I.
+BATTALION: 3/Royal Fusiliers | Royal Fusiliers
+BATTALION: 2/Buffs | Buffs
+BATTALION: 18th Hussars
+BATTALION: 9th Lancers
+BATTALION: 4th Dragoon Guards
+BATTALION: 15th Hussars
+BATTALION: 1/York and Lancaster | York and Lancaster
+BATTALION: 4/East Yorkshire
+BATTALION: 4/Green Howards
+BATTALION: 1/Royal Irish Fusiliers | Royal Irish Fusiliers
+BATTALION: 7/Argyll and Sutherland Highlanders | 7/Argyll
+BATTALION: 9/Argyll
+BATTALION: 2/Royal Dublin Fusiliers | 2/Dublin Fusiliers | R. Dublin Fusiliers | Dublin Fusiliers | Dublins
+BATTALION: 2/Royal Irish | Royal Irish
+BATTALION: 1/King's Own
+BATTALION: 2/Essex
+BATTALION: 5/Border Regiment
+BATTALION: 1/R. Warwickshire | Royal Warwickshire | Warwickshire
+BATTALION: 2/Lancashire Fusiliers | Lancashire Fusiliers
+BATTALION: 2/Seaforth Highlanders
+NATION: French
+BATTALION: Queen's Bays
+BATTALION: 5th Dragoon Guards
+BATTALION: 11th Hussars
+BATTALION: 4th Green Howards
+CORPS: XV.
+PLACE: G.H.Q. Line | G.H.Q. line

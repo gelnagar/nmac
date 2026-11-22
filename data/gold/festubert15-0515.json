@@ -1,0 +1,70 @@
+{
+  "pre": {
+    "months_since_first_use": {
+      "value": 0,
+      "quote": "Control: no new method (P26); 0 by rule.",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline"
+      },
+      "coded_at": "2026-11-18T12:00:00Z"
+    },
+    "series_position": {
+      "value": 1,
+      "quote": "Control: no new method; ordinary attack (P26).",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline"
+      },
+      "coded_at": "2026-11-18T12:00:00Z"
+    },
+    "method": {
+      "value": "none",
+      "quote": "P26 control: a night assault with the same bombardment-then-assault plan as 9 May; night attack was not new to the defender. Coder's 'infiltration' @0.45 overruled by the user.",
+      "source_id": "timeline",
+      "confidence": 0.9,
+      "coder": {
+        "kind": "human",
+        "name": "user decision 2026-11-19"
+      },
+      "coded_at": "2026-11-19T12:00:00Z"
+    },
+    "countermeasures": {
+      "value": 0,
+      "quote": "Method none (user decision 2026-11-19): 0 by rule (code_pre v4+).",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "user decision 2026-11-19"
+      },
+      "coded_at": "2026-11-19T12:00:00Z"
+    },
+    "defender_experience": {
+      "value": 0,
+      "quote": "Method none (user decision 2026-11-19): 0 by rule (code_pre v4+).",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "user decision 2026-11-19"
+      },
+      "coded_at": "2026-11-19T12:00:00Z"
+    },
+    "reserves_in_reach": {
+      "value": 1,
+      "quote": "Each of these infantry regiments held its sector of front and support trenches with two battalions, the remaining battalion being in rest billets, two to three miles behind. The only other troops in this area were those in VII. Corps reserve. [...] The German Sixth Army had now no reserves opposite the British front.",
+      "source_id": "boh-ii-p49-56",
+      "confidence": 0.6,
+      "coder": {
+        "kind": "human",
+        "name": "user decision 2026-11-19 (read by Claude from the passage)"
+      },
+      "coded_at": "2026-11-19T12:00:00Z"
+    }
+  }
+}

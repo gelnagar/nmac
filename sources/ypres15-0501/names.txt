@@ -1,0 +1,19 @@
+PLACE: Hill 60
+PLACE: Vanheule Farm
+PLACE: Fortuin
+ARMY: Fourth Army
+CORPS: XV. Corps
+CORPS: XXVI. Reserve Corps
+CORPS: XXVII. Reserve Corps
+DIVISION: 4th Division
+DIVISION: 5th Division
+DIVISION: 51st Reserve Division
+DIVISION: 52nd Reserve Division
+BRIGADE: 15th Brigade
+BRIGADE: 14th Brigade
+BATTALION: 1/Dorsetshire | Dorsetshire | Dorsets
+BATTALION: 1/Devonshire | Devons
+BATTALION: 1/Bedfordshire
+NATION: French
+NATION: Canadian
+PLACE: G.H.Q. Line | G.H.Q. line

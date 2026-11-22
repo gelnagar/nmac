@@ -1,0 +1,15 @@
+{
+  "pre": {
+    "objective_depth_km": {
+      "value": 2.16,
+      "quote": "Start line to the 2nd Division objective (5th Bde: Canteleux and Chapelle St Roch; 6th and 19th Bdes: the railway between Haisnes and the canal), measured on BOH 1915 vol. II Sketch 19 (geo/work/loos15-0925.py): 2.16 km. Replaces the coded 12.88, which quoted the breadth of a plain. PILOT.md P22, user decision 2026-11-19.",
+      "source_id": "boh-ii sketch 19",
+      "confidence": 0.6,
+      "coder": {
+        "kind": "human",
+        "name": "map-p22 (traced by Claude, checked by eye; applied on the user's decision)"
+      },
+      "coded_at": "2026-11-19T12:00:00Z"
+    }
+  }
+}

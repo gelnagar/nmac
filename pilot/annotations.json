@@ -1,0 +1,152 @@
+{
+  "_doc": "PILOT.md P12 and P14. delivery: 0 not delivered .. 3 as intended. attack_warning: warning of the attack as such (not of the method), 0-3 on the warning anchors. Entered by a person; not used by any model.",
+  "loos15-0925-d47": {
+    "delivery": 2,
+    "note": "Cloud reached the 22nd Reserve Regiment and caused panic, but moved too slowly; at the southern end still short of the parapet after 35 min (p172-173).",
+    "attack_warning": 2,
+    "attack_warning_note": "Specific deserter reports (attack on 15 Sep; on the 24th, an attack at 4 a.m. next day) but the German command expected only 'partial attacks or diversions' here; a neighbouring regiment stood to at 3.30 and stood down at 5.15 (p172-178). Specific, partly acted on: 2."
+  },
+  "loos15-0925-d15": {
+    "delivery": 2,
+    "note": "Carried fairly well in front of Loos, too slow and too little (p172).",
+    "attack_warning": 2,
+    "attack_warning_note": "Specific deserter reports (attack on 15 Sep; on the 24th, an attack at 4 a.m. next day) but the German command expected only 'partial attacks or diversions' here; a neighbouring regiment stood to at 3.30 and stood down at 5.15 (p172-178). Specific, partly acted on: 2."
+  },
+  "loos15-0925-d01": {
+    "delivery": 1,
+    "note": "Astride the Vermelles-Hulluch road it drifted back towards the British trenches late in the discharge (p173).",
+    "attack_warning": 2,
+    "attack_warning_note": "Specific deserter reports (attack on 15 Sep; on the 24th, an attack at 4 a.m. next day) but the German command expected only 'partial attacks or diversions' here; a neighbouring regiment stood to at 3.30 and stood down at 5.15 (p172-178). Specific, partly acted on: 2."
+  },
+  "loos15-0925-d07": {
+    "delivery": 2,
+    "note": "Not turned on in some places; as a whole reported working well (p227).",
+    "attack_warning": 2,
+    "attack_warning_note": "Specific deserter reports (attack on 15 Sep; on the 24th, an attack at 4 a.m. next day) but the German command expected only 'partial attacks or diversions' here; a neighbouring regiment stood to at 3.30 and stood down at 5.15 (p172-178). Specific, partly acted on: 2."
+  },
+  "loos15-0925-d09": {
+    "delivery": 3,
+    "note": "Great effect on the Hohenzollern Redoubt; garrison abandoned it (p179).",
+    "attack_warning": 2,
+    "attack_warning_note": "Specific deserter reports (attack on 15 Sep; on the 24th, an attack at 4 a.m. next day) but the German command expected only 'partial attacks or diversions' here; a neighbouring regiment stood to at 3.30 and stood down at 5.15 (p172-178). Specific, partly acted on: 2."
+  },
+  "loos15-0925-d02": {
+    "delivery": 0,
+    "note": "Discharge discontinued at once, no gas reached the German trenches (p173).",
+    "attack_warning": 3,
+    "attack_warning_note": "Same reports, and opposite this division the Germans had evacuated and levelled their front trench to gain time and field of fire, and were 'prepared to meet a gas attack' (p251-253). Acted on: 3."
+  },
+  "artois15-0509-d01": {
+    "attack_warning": 1,
+    "attack_warning_note": "Preparations 'seem to have escaped enemy notice until the 8th May' (p12); on the day the Germans watched the assembly over the parapet (p20). Vague, not acted on: 1."
+  },
+  "artois15-0509-dme": {
+    "attack_warning": 1,
+    "attack_warning_note": "Preparations 'seem to have escaped enemy notice until the 8th May' (p12); on the day the Germans watched the assembly over the parapet (p20). Vague, not acted on: 1."
+  },
+  "artois15-0509-d08": {
+    "attack_warning": 0,
+    "attack_warning_note": "Bavarian account: 'the British offensive came as a surprise on our front. No special preparations had been noticed' (p31).",
+    "method_note": "Mines under this front are part of an ordinary attack, not the method (P19). Method is the short bombardment, shared by the attack."
+  },
+  "loos15-1013-d01": {
+    "delivery": 2,
+    "note": "310 cylinders; enemy fire died down under the gas; smoke cleared 50 yards out (p381).",
+    "attack_warning": 2,
+    "attack_warning_note": "Two-hour bombardment from noon; the gas itself warned of an imminent assault (p380-381)."
+  },
+  "loos15-1013-d46": {
+    "delivery": 1,
+    "note": "Settled in shell holes, 'very little of it reached the enemy' (p384).",
+    "attack_warning": 2,
+    "attack_warning_note": "As d01; the gas 'merely gave them warning that an attack was about to be launched' (p384)."
+  },
+  "loos15-1013q-d12": {
+    "attack_warning": 2,
+    "attack_warning_note": "Same two-hour bombardment from noon as loos15-1013; gas released on the neighbouring fronts at 1 p.m. (p380-381).",
+    "method_note": "Smoke candles and grenades only, no gas (p382). Neighbour control (P17)."
+  },
+  "nchap15-0310-dme": {
+    "attack_warning": 1,
+    "attack_warning_note": "Germans realized an offensive was imminent but not its point or direction (p86).",
+    "delivery": 2,
+    "note": "Right battalion lost direction onto unbombarded front (p93-94)."
+  },
+  "nchap15-0310-d08": {
+    "attack_warning": 1,
+    "attack_warning_note": "Germans realized an offensive was imminent but not its point or direction (p86).",
+    "delivery": 2,
+    "note": "Bombardment failed on 200-400 yards opposite the 23rd Brigade's left (late siege batteries, p92)."
+  },
+  "ypres15-0422-f45": {
+    "delivery": 3,
+    "note": "Clouds either side of Langemarck joined up; flight general (p177-178).",
+    "attack_warning": 2,
+    "attack_warning_note": "Agent and prisoner reports of an attack for 15/16 Apr; disbelieved after none came (p163-165)."
+  },
+  "ypres15-0422-f87": {
+    "delivery": 2,
+    "note": "Some cylinders not discharged at Steenstraat; held there until late evening (p189).",
+    "attack_warning": 2,
+    "attack_warning_note": "As f45."
+  },
+  "ypres15-0424-c2": {
+    "delivery": 3,
+    "note": "Ten-minute flow, cloud 15 feet high (p217).",
+    "attack_warning": 1,
+    "attack_warning_note": "Air reconnaissance found nothing; attack expected rather on the south-eastern face (p214)."
+  },
+  "ypres15-0424-c3": {
+    "delivery": 3,
+    "note": "Ten-minute flow, cloud 15 feet high (p217).",
+    "attack_warning": 1,
+    "attack_warning_note": "Air reconnaissance found nothing; attack expected rather on the south-eastern face (p214)."
+  },
+  "ypres15-0501-b15": {
+    "delivery": 3,
+    "note": "Thick volumes from under 100 yards; few had time to adjust respirators (p288).",
+    "attack_warning": 1,
+    "attack_warning_note": "Severe bombardment preceded the gas; no earlier warning stated."
+  },
+  "ypres15-0508-d27": {
+    "attack_warning": 2,
+    "attack_warning_note": "Patrols and a Marine Division assault in the night of 7/8 May; bombardment from 5.30 a.m. (p314).",
+    "method_note": "No cloud gas on 8 May; ordinary bombardment and assault (P19)."
+  },
+  "ypres15-0508-d28": {
+    "attack_warning": 2,
+    "attack_warning_note": "Patrols and a Marine Division assault in the night of 7/8 May; bombardment from 5.30 a.m. (p314).",
+    "method_note": "No cloud gas on 8 May; ordinary bombardment and assault (P19)."
+  },
+  "ypres15-0524-cav1": {
+    "delivery": 2,
+    "note": "Passed clear of the 1st Cavalry Brigade; hung in Hooge woods on the 2nd (p344).",
+    "attack_warning": 2,
+    "attack_warning_note": "No surprise: garrisons alert, officers expected an attack with the favourable wind (p342)."
+  },
+  "ypres15-0524-d28": {
+    "delivery": 3,
+    "note": "Fiercest attack on the 85th Brigade's left companies (p343).",
+    "attack_warning": 2,
+    "attack_warning_note": "No surprise: garrisons alert, officers expected an attack with the favourable wind (p342)."
+  },
+  "ypres15-0524-d04": {
+    "delivery": 3,
+    "note": "Full force on the 2nd Royal Irish at the angle (p346).",
+    "attack_warning": 2,
+    "attack_warning_note": "No surprise: garrisons alert, officers expected an attack with the favourable wind (p342)."
+  },
+  "hulluch16-0427-d16": {
+    "delivery": 3,
+    "note": "Thick cloud from 200 yards; helmets needed 3 1/2 miles back (p195).",
+    "attack_warning": 3,
+    "attack_warning_note": "Deserter predicted a gas raid; corps warning; daily gas alerts (p193).",
+    "followup": "29 Apr: second release, blew back on the attackers; no assault (p196)."
+  },
+  "hulluch16-0427-d15": {
+    "delivery": 2,
+    "note": "Drift reached the Black Watch; support line worse hit than front (p194).",
+    "attack_warning": 3,
+    "attack_warning_note": "Same corps warning (p193)."
+  }
+}

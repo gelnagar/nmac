@@ -1,0 +1,11 @@
+{
+  "name": "Hulluch 27 Apr 1916, 16th Division",
+  "date": "1916-04-27",
+  "campaign_id": "trench-1916",
+  "series_id": "hulluch-1916-gas",
+  "attack_id": "hulluch16-0427",
+  "sector": "d16",
+  "kind": "novel",
+  "row_basis": "defender",
+  "fame": 1
+}

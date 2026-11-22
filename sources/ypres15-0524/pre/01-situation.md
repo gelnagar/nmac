@@ -1,0 +1,14 @@
+source_id: boh-i-p339-342
+Advantage was taken of the pause to improve the trenches and construct additional back lines [...]. Defensive measures against gas were improved by the issue of vermoral sprayers -- to neutralize any gas left hanging about the trenches -- and of the first batch of helmets (flannel bags with eye-pieces), enough to provide each battalion with 16, which were distributed to the machine gunners. The heavy artillery of the V. Corps, now slightly augmented [...] consisting of one 15-inch howitzer, three 9.2-inch howitzers, four old 5-inch howitzers, eight 60-pdrs. and twenty 4.7-inch guns [...].
+
+On the morning of the 24th May [...] the V. Corps front, some 5 1/4 miles, after various reliefs had taken place, was held from right to left, that is from near Hill 60 to the flank of the French at Turco Farm, by the 83rd Brigade (28th Division) ; the 1st Cavalry Division, with the 1st and 2nd Cavalry Brigades astride the Menin Road, just east of Hooge ; the 85th Brigade (28th Division) across the railway and Zonnebeke road ; and the 10th Brigade (4th Division), covering Wieltje and up to Mouse Trap Farm (inclusive), with the 12th Brigade (4th Division) beyond it. In reserve were the 84th Brigade (28th Division) behind Ypres, the 2nd Cavalry Division and the 11th and 13th Brigades near Vlamertinghe, and further west the 27th Division and 3rd Cavalry Division.
+
+Nothing special was noticed during the night of the 23rd-24th except the rumbling of transport going south ; but it would be light about 2.30 a.m. and the troops on duty stood to arms, as usual, some fifteen minutes earlier.
+
+At 2.45 a.m. the enemy sent up four red lights [...], whereupon heavy fire was opened by guns, machine guns and rifles, and cloud gas on the largest scale yet experienced was released on nearly the whole length of the V. Corps front, from just south of Hooge to just short of Turco Farm, a front of 4 1/2 miles. So close were the German trenches, except on the 85th Brigade front, where there was a wide No Man's Land, that the hissing of the gas as it emerged from the cylinders was plainly heard.
+
+There was no surprise, for the trench garrisons were on the alert, and many officers expected an attack as the wind seemed favourable for one ; but, the gas cylinders being in most cases so close, there was little time to put on respirators.
+
+[Footnote] According to [a German account], the 39th Division (XV. Corps) attacked opposite Hooge, the 53rd Reserve and 54th Reserve Divisions (XXVII. Reserve Corps) from Bellewaarde to Wieltje and the 51st Reserve Division (XXVI. Reserve Corps) north-west of Ypres. If this is correct four enemy divisions attacked four brigades.
+
+[Earlier, in the six weeks before this attack, the defenders of this salient had met cloud gas on several occasions and improvised respirators were in general issue.]

@@ -1,0 +1,763 @@
+{
+  "completed_at": "2026-11-16T22:29:26+00:00",
+  "job": {
+    "instructions": "# Code what happened (code_outcome, v3)\n\nYou are coding the **outcome** of one attack, or of one division's sector of\nan attack (an attacking division's sector, or a defending formation's\nsector), from the passages given for that item only. Use only the passages,\nnot anything you know about the battle.\n\nFor every field, return `value`, a `quote` copied exactly from one passage,\nthat passage's `source_id`, and a `confidence` from 0 to 1. Weak but real\nevidence: quote it and set a low confidence. Never invent a quote.\nIf the passages give no basis for `depth_km`, return `null` and a one-line\nreason under `missing_reasons`, e.g. `{\"depth_km\": \"position given only by\ntrench names\"}`. Do not fill it with a placeholder.\n\n## When to measure\n\nCode the position at **nightfall on the day the assault began**. Ground taken\nand lost again before nightfall does not count. Ground lost later (that night\nor on following days) still counts. If the passages give only a result over\nseveral days, code it and set confidence at or below 0.3.\n\n## Distances\n\n- 1 mile = 1.61 km. 1,000 yards = 0.91 km.\n- Use a distance the text states, or convert a named place through a sentence\n  that gives its distance from the starting line (often in a \"Geography\"\n  passage), and quote that sentence.\n- Positions given only by trench or feature names with no distance (\"held\n  Brown Trench\") cannot be converted: return null with that reason. A person\n  will measure those rows on a map.\n\n## Fields and anchors\n\n**depth_km**: the deepest advance held at nightfall, in kilometres from the\nattacker's starting line. 0 if the attackers ended in their own trenches.\nFor a defending formation's sector, the attacker's deepest advance into it.\n\n**depth_km_range**: optional, a pair [low, high] when the passages leave a\nrange. Give it as a plain list, not as a coded field.\n\n**broke**: true if the defender's line (in this sector) broke (a gap opened that the defender\ncould not immediately close, or the defenders abandoned the position), false\notherwise.\n\n**exploited**: true if the attacker advanced through the whole defended zone\ninto open country behind it **and held on there at nightfall**, false\notherwise. A break that was sealed, or a penetration of the second position\nthat was thrown back before nightfall, is broke = true, exploited = false.\n\n**casualty_ratio**: optional, attacker casualties divided by defender\ncasualties for this attack or sector. Omit (null) if the passages give no\nfigures for both sides.\n\n**casualty_ratio_range**: optional, a pair [low, high] when sources disagree.\n",
+    "items": [
+      {
+        "item_id": "item-acfcadff24",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-iii-p194-195",
+            "tag": "outcome",
+            "text": "With a south-east wind the clouds drifted northward across the British front as far as the 9/Black Watch, whose support line and headquarters were more affected than the front trenches. [...]\n\n[After the second cloud:] A company of the Black Watch was caught by this, having taken off helmets after the first cloud, by order of its commander (who was gassed and died) in the belief that, having once been exposed to gas, they were of no further use. Behind the cloud advanced several parties, each about two hundred strong. [...] the third entered a part of the 9/Black Watch trenches held only by patrols, whence it was bombed out in three minutes. [...] By 7.30 a.m. all was quiet again.\n\n[Casualties, 15th Division, including gas: 107, mostly in the 9/Black Watch.]"
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): The opposing lines were 120-300 yards apart; opposite the 16th Division the German trenches were two hundred yards away. Brigade headquarters were 3 1/2 miles behind the front."
+          }
+        ]
+      },
+      {
+        "item_id": "item-ae9eb642fa",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-iii-p194-196",
+            "tag": "outcome",
+            "text": "About 5.10 A.M. chlorine gas clouds [...] were seen issuing from the German trenches, two hundred yards away, opposite the front of the 16th Division from its right to the centre of the 8/R. Irish Fusiliers. [...] The gas alert, for which everyone was ready, was given, and the guns [...] at once established barrages in rear of the German lines from which the gas was launched. At the outset the cloud was so thick that nothing two or three yards away was visible ; gas helmets had to be worn as far back as brigade headquarters, 3 1/2 miles behind the front [...]. Then, after the flow had lasted about half an hour, small parties of Germans approached the British trenches, making for gaps in the wire. Each party consisted of from twenty to thirty men armed with pistols and grenades but without rifles. All were driven off by fire.\n\nAt 5.55 A.M. the Germans exploded three small mines [...] then, after further intense bombardment, released another gas cloud. [...] Behind the cloud advanced several parties, each about two hundred strong. Three of them succeeded in getting into the British trenches : one about Chalk Pit Wood, the right of the 8/R. Dublin Fusiliers, whence they were driven out, after about a quarter of an hour's fighting ; the second in the centre of the sector of the 7/R. Inniskilling Fusiliers, which was immediately expelled and then suffered severely from Lewis-gun fire [...]. Eighty dead bodies were counted in and about the British trenches. By 7.30 a.m. all was quiet again.\n\n[Casualties, 16th Division, including gas: 442.]"
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): The opposing lines were 120-300 yards apart; opposite the 16th Division the German trenches were two hundred yards away. Brigade headquarters were 3 1/2 miles behind the front."
+          }
+        ]
+      },
+      {
+        "item_id": "item-30d30e01dc",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-i-p176-190",
+            "tag": "outcome",
+            "text": "[...] those who were on points of vantage saw two curious greenish-yellow clouds on the ground on either side of Langemarck in front of the German line. These clouds spread laterally, joined up, and, moving before a light wind, became a bluish-white mist [...]. Behind the mist the enemy, by the sound of his rifle fire, was advancing. [...] almost simultaneously French coloured troops, without officers, began drifting down the roads through the back areas of the V. Corps. [...]\n\nAlmost all of the Algerians and Territorials were in flight, but the right of the 1/1st Tirailleurs on the immediate left of the Canadian Division, unaffected by the gas, remained in position -- as did the 1/2nd bis Zouaves, who were in support. The Germans, however, pressed on fast through the gap, and some appeared within 300 or 400 yards of the Poelcappelle -- St. Julien road and Mouse Trap Farm. [...]\n\nBy 8.45 p.m. reports had come in to the V. Corps that the French had no flank at Pilckem, that both their first line and second line and the guns had been abandoned, and that there were no formed bodies of French troops east of the canal, except at Steenstraat. [Footnote: This, except for four companies of Zouaves and the 1/1st Tirailleurs, was true.]\n\n[German account:] \"The attack of the XXVI. Corps succeeded best. In particular, the 52nd Reserve Division as early as 5.30 p.m. reached Pilckem [...]. The progress of the 51st Reserve Division was a little more difficult, the gas cloud had not its full effect in the ruins of Langemarck [...]. Towards 6 p.m., however, Langemarck was traversed [...]. At the conclusion of the fighting on the 22nd April the 52nd Reserve Division of the XXVI. Reserve Corps had reached the line : Ypres -- Staden railway near the canal bridge -- point 550 yards north of Zwaanhof -- point 29 [500 yards north of Turco Farm] -- south edge of the wood 880 yards west of St. Julien [Kitchener's Wood]. The 51st Reserve Division had reached the two passages over the Haanebeek [Steenbeek] 1,300 yards south-west of Poelcappelle.\""
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): The French front was 5 miles from the Poelcappelle road to the canal at Steenstraat; the 45th Division held about one-third of it, on the right next to the Canadians, about Langemarck. Pilckem is 3 1/2 miles north of Ypres; Langemarck 4 1/2 miles north-north-east of Ypres. A second French position lay about a mile in rear of the front."
+          }
+        ]
+      },
+      {
+        "item_id": "item-94e0196f49",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-i-p176-190",
+            "tag": "outcome",
+            "text": "[...] Soon afterwards French Territorial troops were seen hurriedly crossing the bridges over the canal north of Ypres. [...] Teams and wagons of the French field artillery next appeared retiring, and the throng of fugitives soon became thicker and more disordered [...]. [...] about 7 p.m., the French guns suddenly ceased fire.\n\nBy 8.45 p.m. reports had come in to the V. Corps that the French had no flank at Pilckem, that both their first line and second line and the guns had been abandoned, and that there were no formed bodies of French troops east of the canal, except at Steenstraat. [Footnote:] [...] The Germans claim that the XXIII. Reserve Corps was actually on the west bank at Steenstraat and Het Sas. [A German regimental history] states that by 8 p.m. the French \"had been driven over the canal as far as Boesinghe, and our infantry held the passages at Steenstraat and Het Sas, and had reached a line 200 yards south of the Boesinghe -- Langemarck road, that is beyond Pilckem\".\n\n[German account:] \"The attack on the 22nd encountered considerable difficulties at Steenstraat ; here, for some unexplained reason, [some] of the gas cylinders were not discharged ; the 45th Reserve Division had to fight hard for possession of Steenstraat, and the village was taken only late in the evening. The attack failed to go beyond the western exit of the village. The advance of the 46th Reserve Division against the Ypres canal was likewise difficult ; but late in the evening it reached the canal everywhere, and at Het Sas, passed across it. The left flank got only as far as the steam mill east of Boesinghe.\""
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): The French front was 5 miles from the Poelcappelle road to the canal at Steenstraat; the 87th Division held about two-thirds of it, on the left, reaching the canal at Steenstraat. Pilckem is 3 1/2 miles north of Ypres. A second French position lay about a mile in rear of the front, covering Pilckem and Het Sas; a third line on the east bank of the canal defended Boesinghe."
+          }
+        ]
+      },
+      {
+        "item_id": "item-fc8529d866",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-i-p217-237",
+            "tag": "outcome",
+            "text": "Many men were overcome by the fumes, and collapsed, but the majority of those affected, the left (two-thirds) of the 8th Battalion, and three-quarters of the 15th, succeeded in manning the parapet and beating off the enemy. [...] The 8th Battalion, too, on the right, stuck to its position with the greatest gallantry, in spite of the effects of the gas and of the German attempts to bomb up its trenches from those captured from the 15th Battalion. It even drove back the bombers and recovered for a time part of the lost ground.\n\n[...] The Canadian salient, Locality C, and St. Julien had been lost [...].\n\n[...] The 5th and 8th Battalions of the 2nd Canadian Brigade, with a flank thrown back, were still holding on [at midnight], their trenches and shelters crowded with gassed and wounded men."
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): The gas was released on a front of about a thousand yards. The German trenches were 100 to 200 yards from the 15th Battalion and 200 to 300 yards from the 8th Battalion. Boetleer's Farm is one thousand yards west of Gravenstafel. The 3rd Canadian Brigade's inner flank in the G.H.Q. Line north-east of Wieltje was 2 1/2 miles from the 2nd Canadian Brigade's position at midnight."
+          }
+        ]
+      },
+      {
+        "item_id": "item-9cae29a2c6",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-i-p217-237",
+            "tag": "outcome",
+            "text": "Many men were overcome by the fumes, and collapsed, but the majority of those affected, the left (two-thirds) of the 8th Battalion, and three-quarters of the 15th, succeeded in manning the parapet and beating off the enemy. In spite of the complete surprise, only on the front of two platoons of the 15th did he eventually succeed in penetrating. This battalion, after close fighting and having all its eleven officers in the front line killed or taken prisoner, fell back to its second line, the old French trenches westward of Locality C. The two platoons of the 15th on the left alongside the company of the Buffs at the apex remained holding out.\n\n[...] Thus the day that had begun with the situation more or less in hand ended in hurry and turmoil and the shadow of defeat. The Canadian salient, Locality C, and St. Julien had been lost [...].\n\n[At midnight] The 3rd Canadian Brigade and troops that had reinforced it -- survivors of the 2nd, 3rd, 14th and 16th Battalions, eleven hundred in all -- were in G.H.Q. Line north of Wieltje [...]. [...] the German line five hundred yards north of St. Julien, was not continuous [...].\n\n[German account:] \"When darkness fell the division stood on the line Kitchener's Wood -- Height 15 north of St. Julien -- Height 30 east of St. Julien.\""
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): The gas was released on a front of about a thousand yards. The German trenches were 100 to 200 yards from the 15th Battalion and 200 to 300 yards from the 8th Battalion. Boetleer's Farm is one thousand yards west of Gravenstafel. The 3rd Canadian Brigade's inner flank in the G.H.Q. Line north-east of Wieltje was 2 1/2 miles from the 2nd Canadian Brigade's position at midnight."
+          }
+        ]
+      },
+      {
+        "item_id": "item-fd744b85e1",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-i-p288-289",
+            "tag": "outcome",
+            "text": "It shot over in thick volumes so quickly that very few men had time to adjust their extemporized respirators, and one company that was in the act of practising putting them on was caught with them dry. As soon as the cloud reached the Dorsetshire trenches the enemy opened rifle fire, attacked both flanks of the battalion with bombing parties, and concentrated the guns to form a barrage on the approaches to the hill. A few of the Dorsets, all suffering from gas, jumped on to the firestep, and [...] opened rapid fire. This for the moment saved the situation and just gave time for the supports of the Dorsets, which were close at hand, the 1/Devonshire (14th Brigade) [...] and reinforcements of the 1/Bedfordshire (15th Brigade), to charge through the gas cloud and reach the front before the Germans gained a footing, when bombers of the Devons and Dorsets drove them back. The forbidden weapon had been faced and defeated for the first time. But the Dorsets by sticking to their posts had suffered heavily : 90 men died from gas poisoning in the trenches or before they could be got to a dressing station [...].\n\n[German account:] \"On the [1st] May the XV. Corps attacked Hill 60 with gas without effect.\""
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): The German trenches were less than a hundred yards from the 1/Dorsetshire. The gas was released on a front of a quarter of a mile."
+          }
+        ]
+      },
+      {
+        "item_id": "item-b9387f0322",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-i-p317-325",
+            "tag": "outcome",
+            "text": "[The two battalions of the 80th Brigade] had suffered equally from the bombardment, the woods being described as a \"perfect inferno\" from shell bursting in them. But, fed by reinforcements [...], they managed to check any break-in, defending sometimes the front trenches, sometimes the support trenches. Unsuccessful attacks continued until 4 p.m., but one party of Germans crept up and took possession of the top of an exposed summit left unoccupied in front of the junction of the two battalions [...]. When their left was forced back to the support line Patricia's, after thrice re-establishing it, lost touch with [the 83rd Brigade] [...]. [...] the 80th Brigade line [was ordered] to be extended north-westwards towards the railway behind Bellewaarde ridge [...] and a flank was formed [...]. Finally, the battalions of the 80th Brigade [...] were able to clear their front of all Germans except a few snipers lying out in the long grass and ruins of buildings.\n\nNo infantry attack took place on the rest of the 27th Division south of the Menin road [...].\n\nThe 80th Brigade, on the right of the 28th Division, in order to regain touch with and conform to the retirement of the 83rd Brigade, had to swing back the left of its line."
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): The 80th Brigade's two battalions held a front of 1,200 yards in Hooge woods and on Bellewaarde ridge."
+          }
+        ]
+      },
+      {
+        "item_id": "item-2cf21d496c",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-i-p315-325",
+            "tag": "outcome",
+            "text": "By 7 a.m. the German bombardment was intense on the whole front of the 80th, 83rd and 84th Brigades [...]. Between 7.10 and 9.10 a.m. the bombardment was terrific, and soon the greater part of the parapets were flattened out and the trenches destroyed. Nevertheless, when at 8.30 a.m. the enemy guns lifted [...] and the German infantry rose and assaulted the exposed front of Frezenberg ridge [...] the attack was driven off. After another half-hour's bombardment, a second attempt failed in like manner ; but by this time practically all the men in the front trenches had been killed, wounded or buried. [...] a third assault at the same place -- on either side of Frezenberg village -- about 10 a.m., succeeded, for just at this moment brigade orders for the evacuation of the front line reached battalions. The remnants of the 3/Monmouthshire [...] retired to its support trenches on the reverse slope 400 yards behind. [...] The Germans after this success at once tried to press forward on the whole front from the Menin road to Mouse Trap Farm ; but, held in front by shrapnel and rifle fire whenever they topped the ridge, they soon desisted and began to pursue their well-known practice of widening the gap.\n\n[...] [The] enemy, instead of pushing on, had entrenched in the gap [...].\n\n[...] towards 1 a.m. [...] the 83rd and 85th Brigades, and the 4th Division battalions with them, were directed to organize a retrenchment across the gap [...]. The new front was formed in the back line behind Verlorenhoek ridge, that had been begun on the 27th April by the 27th Division. This was some three-quarters of a mile behind that held in the morning. The line was continued northwards by the 84th Brigade front round Wieltje, and joined up with the 12th Brigade at Mouse Trap Farm [...]. Company A of the 2/Northumberland Fusiliers remained unconquered in its original position near the farm.\n\nExcept in loss of life the day was far from being as disastrous as at first appeared. In the end, the 28th Division lost only a small amount of ground, and that much too exposed to artillery fire to be held permanently. [...] The Germans claimed 800 prisoners in their communique."
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): The reverse slopes of Verlorenhoek, Mouse Trap Farm and Mauser ridges lay roughly half a mile behind the front. The 3/Monmouthshire's support trenches were on the reverse slope 400 yards behind its front line. The back line behind Verlorenhoek ridge was some three-quarters of a mile behind the front held on the morning of 8th May."
+          }
+        ]
+      },
+      {
+        "item_id": "item-9f1cf5a8b8",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-i-p342-349",
+            "tag": "outcome",
+            "text": "Further to the right near Hooge in the 1st Cavalry Division sector, the gas clouds had passed a few yards north and clear of the 1st Cavalry Brigade, and that formation had no great difficulty in holding its own [...]. Here the 2nd Cavalry Brigade held the Menin road, Hooge, and as far as Bellewaarde Lake, and except on the extreme right the whole of its front was badly affected by gas, which hung about the Hooge woods. But the line still held, any gaps being immediately filled by the supports, and the enemy's efforts to advance were stoutly resisted. [...]\n\nUntil about 10 a.m. the cavalry line held good, and then the German 39th Division aided by units of the XXVII. Reserve Corps, which came down through the gap on the left where the 3/Royal Fusiliers had stood, broke through the 18th Hussars' front between Hooge and Bellewaarde. The 9th Lancers and infantry with them, were not, however, to be moved, and organizing a flank in a communication trench south of and parallel to the Menin road, kept the enemy off. [...] The enemy, whether he had intended to come further or not, did not advance from the trenches of the 18th Hussars and Royal Fusiliers that he had occupied.\n\n[In the evening a company] drove the Germans out of the houses [on the Menin road] [...]. The situation then became so quiet that the relief of the 1st Cavalry Division by the 2nd [...] was carried out."
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): The gas was released on a front of 4 1/2 miles, from just south of Hooge to just short of Turco Farm. At Mouse Trap Farm the opposing trenches were thirty yards apart; the 85th Brigade faced a wide No Man's Land. The 10th Brigade's support trench was about fifty yards behind its front."
+          }
+        ]
+      }
+    ],
+    "job_id": "4f2c475a171ed62510726978",
+    "kind": "code_outcome",
+    "output_schema": {
+      "$defs": {
+        "Draft_bool_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[bool]",
+          "type": "object"
+        },
+        "Draft_float_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "number"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[float]",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "broke": {
+          "$ref": "#/$defs/Draft_bool_"
+        },
+        "casualty_ratio": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_float_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "casualty_ratio_range": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Casualty Ratio Range"
+        },
+        "depth_km": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_float_"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "depth_km_range": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Depth Km Range"
+        },
+        "exploited": {
+          "$ref": "#/$defs/Draft_bool_"
+        },
+        "missing_reasons": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Missing Reasons",
+          "type": "object"
+        }
+      },
+      "required": [
+        "depth_km",
+        "exploited",
+        "broke"
+      ],
+      "title": "OutcomeDraft",
+      "type": "object"
+    },
+    "prompt_version": "v3",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "hulluch16-0427-d15": {
+      "broke": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.85,
+        "quote": "whence it was bombed out in three minutes",
+        "source_id": "boh-iii-p194-195",
+        "value": false
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.85,
+        "quote": "the third entered a part of the 9/Black Watch trenches held only by patrols, whence it was bombed out in three minutes",
+        "source_id": "boh-iii-p194-195",
+        "value": 0.0
+      },
+      "depth_km_range": null,
+      "exploited": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.9,
+        "quote": "By 7.30 a.m. all was quiet again.",
+        "source_id": "boh-iii-p194-195",
+        "value": false
+      },
+      "missing_reasons": {
+        "casualty_ratio": "only defender casualties (107) given; no attacker figures"
+      }
+    },
+    "hulluch16-0427-d16": {
+      "broke": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.8,
+        "quote": "which was immediately expelled and then suffered severely from Lewis-gun fire",
+        "source_id": "boh-iii-p194-196",
+        "value": false
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.75,
+        "quote": "By 7.30 a.m. all was quiet again.",
+        "source_id": "boh-iii-p194-196",
+        "value": 0.0
+      },
+      "depth_km_range": null,
+      "exploited": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.9,
+        "quote": "All were driven off by fire.",
+        "source_id": "boh-iii-p194-196",
+        "value": false
+      },
+      "missing_reasons": {
+        "casualty_ratio": "defender casualties 442 given; attacker only 'eighty dead bodies counted', not a casualty total"
+      }
+    },
+    "ypres15-0422-f45": {
+      "broke": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.95,
+        "quote": "Almost all of the Algerians and Territorials were in flight",
+        "source_id": "boh-i-p176-190",
+        "value": true
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.35,
+        "quote": "A second French position lay about a mile in rear of the front.",
+        "source_id": "geo",
+        "value": 1.61
+      },
+      "depth_km_range": null,
+      "exploited": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.65,
+        "quote": "that both their first line and second line and the guns had been abandoned, and that there were no formed bodies of French troops east of the canal, except at Steenstraat",
+        "source_id": "boh-i-p176-190",
+        "value": true
+      },
+      "missing_reasons": {
+        "casualty_ratio": "no casualty figures for both sides"
+      }
+    },
+    "ypres15-0422-f87": {
+      "broke": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.9,
+        "quote": "both their first line and second line and the guns had been abandoned",
+        "source_id": "boh-i-p176-190",
+        "value": true
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.35,
+        "quote": "A second French position lay about a mile in rear of the front, covering Pilckem and Het Sas",
+        "source_id": "geo",
+        "value": 1.61
+      },
+      "depth_km_range": null,
+      "exploited": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.5,
+        "quote": "but late in the evening it reached the canal everywhere, and at Het Sas, passed across it",
+        "source_id": "boh-i-p176-190",
+        "value": true
+      },
+      "missing_reasons": {
+        "casualty_ratio": "no casualty figures for both sides"
+      }
+    },
+    "ypres15-0424-c2": {
+      "broke": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.7,
+        "quote": "with a flank thrown back, were still holding on [at midnight]",
+        "source_id": "boh-i-p217-237",
+        "value": false
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.6,
+        "quote": "The 8th Battalion, too, on the right, stuck to its position with the greatest gallantry",
+        "source_id": "boh-i-p217-237",
+        "value": 0.0
+      },
+      "depth_km_range": null,
+      "exploited": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.85,
+        "quote": "succeeded in manning the parapet and beating off the enemy",
+        "source_id": "boh-i-p217-237",
+        "value": false
+      },
+      "missing_reasons": {
+        "casualty_ratio": "no casualty figures for both sides"
+      }
+    },
+    "ypres15-0424-c3": {
+      "broke": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.85,
+        "quote": "fell back to its second line, the old French trenches westward of Locality C",
+        "source_id": "boh-i-p217-237",
+        "value": true
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": null,
+      "depth_km_range": null,
+      "exploited": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.55,
+        "quote": "eleven hundred in all -- were in G.H.Q. Line north of Wieltje",
+        "source_id": "boh-i-p217-237",
+        "value": false
+      },
+      "missing_reasons": {
+        "casualty_ratio": "no casualty figures for both sides",
+        "depth_km": "German nightfall line given only by feature names (Kitchener's Wood, Height 15/Height 30 by St. Julien); the only distance (2 1/2 miles) is between two British positions, not from the start line"
+      }
+    },
+    "ypres15-0501-b15": {
+      "broke": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.85,
+        "quote": "bombers of the Devons and Dorsets drove them back",
+        "source_id": "boh-i-p288-289",
+        "value": false
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.9,
+        "quote": "reach the front before the Germans gained a footing",
+        "source_id": "boh-i-p288-289",
+        "value": 0.0
+      },
+      "depth_km_range": null,
+      "exploited": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.95,
+        "quote": "On the [1st] May the XV. Corps attacked Hill 60 with gas without effect.",
+        "source_id": "boh-i-p288-289",
+        "value": false
+      },
+      "missing_reasons": {
+        "casualty_ratio": "only defender gas deaths (90) given; no attacker figures"
+      }
+    },
+    "ypres15-0508-d27": {
+      "broke": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.7,
+        "quote": "were able to clear their front of all Germans except a few snipers",
+        "source_id": "boh-i-p317-325",
+        "value": false
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.4,
+        "quote": "they managed to check any break-in, defending sometimes the front trenches, sometimes the support trenches",
+        "source_id": "boh-i-p317-325",
+        "value": 0.0
+      },
+      "depth_km_range": null,
+      "exploited": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.9,
+        "quote": "Unsuccessful attacks continued until 4 p.m.",
+        "source_id": "boh-i-p317-325",
+        "value": false
+      },
+      "missing_reasons": {
+        "casualty_ratio": "no casualty figures for both sides"
+      }
+    },
+    "ypres15-0508-d28": {
+      "broke": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.9,
+        "quote": "were directed to organize a retrenchment across the gap",
+        "source_id": "boh-i-p315-325",
+        "value": true
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.25,
+        "quote": "The 3/Monmouthshire's support trenches were on the reverse slope 400 yards behind its front line.",
+        "source_id": "geo",
+        "value": 0.37
+      },
+      "depth_km_range": null,
+      "exploited": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.8,
+        "quote": "held in front by shrapnel and rifle fire whenever they topped the ridge, they soon desisted",
+        "source_id": "boh-i-p315-325",
+        "value": false
+      },
+      "missing_reasons": {
+        "casualty_ratio": "only a German claim of 800 prisoners; no casualty totals for both sides"
+      }
+    },
+    "ypres15-0524-cav1": {
+      "broke": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.75,
+        "quote": "broke through the 18th Hussars' front between Hooge and Bellewaarde",
+        "source_id": "boh-i-p342-349",
+        "value": true
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": null,
+      "depth_km_range": null,
+      "exploited": {
+        "coded_at": "2026-11-16T22:30:02.322377+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.85,
+        "quote": "did not advance from the trenches of the 18th Hussars and Royal Fusiliers that he had occupied",
+        "source_id": "boh-i-p342-349",
+        "value": false
+      },
+      "missing_reasons": {
+        "casualty_ratio": "no casualty figures for both sides",
+        "depth_km": "attacker held only the named front trenches of the 18th Hussars/Royal Fusiliers; No Man's Land width in this sector not given"
+      }
+    }
+  }
+}

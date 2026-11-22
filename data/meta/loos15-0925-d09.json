@@ -1,0 +1,11 @@
+{
+  "name": "Loos, 9th Division",
+  "date": "1915-09-25",
+  "campaign_id": "loos-1915",
+  "series_id": "loos-1915-gas",
+  "attack_id": "loos15-0925",
+  "sector": "d09",
+  "kind": "novel",
+  "fame": 3,
+  "row_basis": "attacker"
+}

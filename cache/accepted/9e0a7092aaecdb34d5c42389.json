@@ -1,0 +1,467 @@
+{
+  "completed_at": "2026-11-16T21:00:23+00:00",
+  "job": {
+    "instructions": "# Code one division's sector of a split attack (code_sector, v4)\n\nThis attack has been split into rows, one per stretch of front. A row is\neither **one attacking division's sector** or, where the passages describe the\nattack from the defender's side, **one defending formation's sector** (the\nitem's first passage says which). The whole attack's situation is coded\nseparately. Here you code, for **this sector only**, the six things that can\ndiffer between sectors, from the passages given for this item only.\n\nNames, places and dates are masked. Unit tokens keep their size (DIVISION_3,\nREGIMENT_2). Do not try to identify the battle, and do not use anything you\nknow about how it turned out.\n\n**Every field may be null.** Return a field only when the passages say\nsomething specific to this sector. If they say nothing, or only repeat what\nholds for the whole attack, return `null` for that field: the row then takes\nthe whole attack's value. Null is a correct answer, not a failure.\n\nFor a field you return, give `value`, a `quote` copied exactly from one\npassage, that passage's `source_id`, and a `confidence` from 0 to 1. Never\ninvent a quote.\n\n## Counting and converting\n\n- 1 mile = 1.61 km. 1,000 yards = 0.91 km.\n- **Force ratio is counted in infantry battalions**, attacker over defender.\n  For an attacking division's sector: the battalions it put into the assault,\n  over every battalion of the defending regiments named as holding its front\n  (front line, support and rest). For a defending formation's sector: the\n  attacking battalions the passages place opposite it, over that formation's\n  battalions (front line, support and rest). If the\n  passages give numbers of men for both sides, use those instead. Conventions:\n  a brigade = 4 battalions; a British or French division = 12; a German\n  regiment = 3. The passages name every attacking division a defending\n  regiment faced: split the regiment evenly between them (one regiment facing\n  two divisions counts 1.5 battalions for each). If the passages name no other\n  division, count the regiment whole at confidence 0.5 or below. Quote the\n  sentence that names the defenders.\n- **Distances only from the passages**: a stated distance, or a named place\n  converted through a sentence that gives its distance (often a \"Geography\"\n  passage). Quote that sentence. Never estimate a distance from general\n  knowledge. If no sentence supports it, return null.\n\n## Fields (all optional)\n\n**force_ratio**: see above.\n\n**front_width_km**: width of this sector's front, in kilometres.\n\n**objective_depth_km**: how far the attacker was ordered to advance in this\nsector, in kilometres. A limited objective (\"form a defensive flank\", \"advance 1,100\nyards\") is this sector's objective, not the whole attack's.\n\n**warning**, **countermeasures**, **defender_experience**: only if the\npassages describe the defenders **of this sector** specifically. Same anchors\nas the attack-level coding:\n- warning (of **this method**, not of an attack as such; a defender who\n  expected an attack but knew nothing of the method scores 0): 0 none;\n  1 vague, not acted on; 2 specific, partly acted on; 3 specific, believed\n  and acted on.\n- countermeasures 0 none; 1 improvised; 2 issued but incomplete or untrained;\n  3 issued, adequate, trained.\n- defender_experience 0 never faced it; 1 heard of it or seen it once;\n  2 faced it a few times; 3 routine. Having used the method itself does not\n  count.\n",
+    "items": [
+      {
+        "item_id": "item-0fb361b7db",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-i-p90-97",
+            "tag": "pre",
+            "text": "At the same time, the 25th and BRIGADE_2, the two assaulting brigades of the CORPS_2, marched [...] to the trenches and breastworks along the PLACE_4 [...] between a point four hundred yards north of PLACE_6 and the PLACE_5.\n\n[The BRIGADE_1] was to assault the German defences on a frontage of four hundred yards between the PLACE_2 road (inclusive) and PLACE_3 (exclusive). Starting some seven hundred yards to the left of the CORPS_1 and converging towards it, the brigade was to carry forward the advance to the eastern edge of PLACE_2 village. [Two leading battalions were to assault, with two supporting battalions to pass through them to the village.]\n\n[Footnote] It was opposed by the two right companies of the German REGIMENT_1.\n\nThe BRIGADE_2 was to assault with its two leading battalions on a front of four hundred yards [...]. [A third battalion,] following in support behind the inner flanks of the two leading battalions, was to strengthen the new front along the PLACE_1 [...]. [The fourth battalion] was in brigade reserve.\n\n[Footnote] They were faced by two companies of the BATTALION_1."
+          },
+          {
+            "masked": true,
+            "source_id": "geo",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): No Man's Land was two hundred yards wide. The German support trench lay some two hundred yards beyond the front trench. At 8.5 a.m. the artillery was to lift to a general line 800 yards further east, including PLACE_2 village, whose eastern edge is the line of the PLACE_7."
+          }
+        ]
+      },
+      {
+        "item_id": "item-e38eb83fb3",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-i-p89-93",
+            "tag": "pre",
+            "text": "Between 11.30 p.m. and 1.30 a.m. the BRIGADE_1, assaulting brigade of the CORPS_1, marched [...] to the breastworks along the PLACE_3 -- PLACE_4 road from PLACE_1 (inclusive) to about four hundred yards south of PLACE_2 [...].\n\nThe BRIGADE_1 was disposed for the assault with four battalions in the front line on a frontage of 600 yards between the PLACE_1 (inclusive) and PLACE_2. The extra, fifth, battalion, the BATTALION_1, was in brigade reserve.\n\n[Footnote] The brigade was confronted by two companies of the German REGIMENT_1."
+          },
+          {
+            "masked": true,
+            "source_id": "geo",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): No Man's Land was two hundred yards wide. The German support trench lay some two hundred yards beyond the front trench. At 8.5 a.m. the artillery was to lift to a general line 800 yards further east, including PLACE_6 village, whose eastern edge is the line of the PLACE_5."
+          }
+        ]
+      },
+      {
+        "item_id": "item-30d30e01dc",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-i-p165-174",
+            "tag": "pre",
+            "text": "This row is a defending formation's sector: the DIVISION_1.\n\n[...] the DIVISION_3, being replaced between the 16th and DATE_1 by the DIVISION_1, which contained a large percentage of coloured troops.\n\nOf the French front, the DIVISION_1, on the DIVISION_2 left, held about one-third with three native battalions in the line [...].\n\n[Footnote] In the front line were the 1st and 2nd Battalions of the REGIMENT_1, a battalion of NATION_1 L.I. [...]. In the second line of the DIVISION_1 was the 1st Battalion of the REGIMENT_2 [...]. Behind it was the \"BATTALION_1\" of the REGIMENT_3.\n\n[Attackers:] The CORPS_1 were ordered to attack PLACE_1 with one division, whilst the other took the rest of the front, some three thousand yards, to PLACE_2 (inclusive)."
+          },
+          {
+            "masked": true,
+            "source_id": "geo",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The French front was 5 miles from the PLACE_3 road to the canal at PLACE_4; the DIVISION_1 held about one-third of it, on the right next to the DIVISION_2, about PLACE_1. PLACE_2 is 3 1/2 miles north of PLACE_5; PLACE_1 4 1/2 miles north-north-east of PLACE_5. A second French position lay about a mile in rear of the front."
+          }
+        ]
+      },
+      {
+        "item_id": "item-94e0196f49",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-i-p173-192",
+            "tag": "pre",
+            "text": "This row is a defending formation's sector: the DIVISION_1.\n\nOf the French front, [...] the DIVISION_1, two-thirds, with 4 1/2 battalions (18 companies).\n\n[Footnote] In the front line were [...] 9 companies of the REGIMENT_2, and 9 companies of the REGIMENT_1. [...] In second line of the DIVISION_1 were one and a half Territorial battalions.\n\n[Attackers:] The first objectives were : -- DIVISION_2, PLACE_1 -- PLACE_5. DIVISION_3, PLACE_5 -- PLACE_6 -- PLACE_4 (exclusive). [...] The CORPS_1 were ordered to attack PLACE_2 with one division, whilst the other took the rest of the front, some three thousand yards, to PLACE_4 (inclusive) ; the CORPS_2, on its right, had as objective, the railway line PLACE_4 -- PLACE_3."
+          },
+          {
+            "masked": true,
+            "source_id": "geo",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The French front was 5 miles from the PLACE_7 road to the canal at PLACE_1; the DIVISION_1 held about two-thirds of it, on the left, reaching the canal at PLACE_1. PLACE_4 is 3 1/2 miles north of PLACE_8. A second French position lay about a mile in rear of the front, covering PLACE_4 and PLACE_6; a third line on the east bank of the canal defended PLACE_3."
+          }
+        ]
+      },
+      {
+        "item_id": "item-fc8529d866",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-i-p215-217",
+            "tag": "pre",
+            "text": "This row is a defending formation's sector: the BRIGADE_1.\n\nAt 4 a.m. [...] cloud gas was released on a front of about a thousand yards against the centre of the original NATION_1 front : -- the BATTALION_2 and the BATTALION_1, of the 2nd and BRIGADE_2, respectively. [The BATTALION_2 was the BRIGADE_1's battalion under the gas, on the right of the gassed front.]\n\n[Footnote] It will be recalled that only two battalions of the 2nd and one of the BRIGADE_2 were in the original front line and apex : the others were on the new north-west front.\n\n[The gas came] from trenches [...] 200 to 300 yards away and on a slightly higher level in the case of the BATTALION_2."
+          },
+          {
+            "masked": true,
+            "source_id": "geo",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The gas was released on a front of about a thousand yards. The German trenches were 100 to 200 yards from the BATTALION_1 and 200 to 300 yards from the BATTALION_2. PLACE_1 is one thousand yards west of PLACE_2."
+          }
+        ]
+      },
+      {
+        "item_id": "item-9cae29a2c6",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-i-p215-217",
+            "tag": "pre",
+            "text": "This row is a defending formation's sector: the BRIGADE_1.\n\nAt 4 a.m. [...] cloud gas was released on a front of about a thousand yards against the centre of the original NATION_1 front : -- the BATTALION_7 and the BATTALION_5, of the 2nd and BRIGADE_1, respectively. [The BATTALION_5 was the BRIGADE_1's battalion under the gas, on the left of the gassed front, next to the apex.] [...] the gas drifted over the north-eastern face of the salient of the NATION_1 front, but behind and nearly parallel to the new north-western face, now held from the apex down to PLACE_2 by BATTALION_4, the BATTALION_2, the BATTALION_1 and the BATTALION_3.\n\n[Footnote] It will be recalled that only two battalions of the 2nd and one of the BRIGADE_1 were in the original front line and apex : the others were on the new north-west front.\n\n[The gas came] from trenches on the same level only 100 to 200 yards off in the case of the BATTALION_5.\n\n[...] PERSON_1 (BRIGADE_1), having no reserves, recalled the BATTALION_8 and BATTALION_6 (each only about two hundred men strong [...]) from PLACE_1 [...]."
+          },
+          {
+            "masked": true,
+            "source_id": "geo",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The gas was released on a front of about a thousand yards. The German trenches were 100 to 200 yards from the BATTALION_5 and 200 to 300 yards from the BATTALION_7. PLACE_3 is one thousand yards west of PLACE_4."
+          }
+        ]
+      }
+    ],
+    "job_id": "9e0a7092aaecdb34d5c42389",
+    "kind": "code_sector",
+    "output_schema": {
+      "$defs": {
+        "Draft_Literal_0__1__2__3__": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "enum": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "title": "Value",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[Literal[0, 1, 2, 3]]",
+          "type": "object"
+        },
+        "Draft_float_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "number"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[float]",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "countermeasures": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_Literal_0__1__2__3__"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "defender_experience": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_Literal_0__1__2__3__"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "force_ratio": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_float_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "front_width_km": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_float_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "missing_reasons": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Missing Reasons",
+          "type": "object"
+        },
+        "objective_depth_km": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_float_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "warning": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_Literal_0__1__2__3__"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "SectorDraft",
+      "type": "object"
+    },
+    "prompt_version": "v4",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "nchap15-0310-d08": {
+      "countermeasures": null,
+      "defender_experience": null,
+      "force_ratio": {
+        "coded_at": "2026-11-16T21:03:34.749183+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.4,
+        "quote": "It was opposed by the two right companies of the German REGIMENT_1.",
+        "source_id": "boh-i-p90-97",
+        "value": 1.75
+      },
+      "front_width_km": {
+        "coded_at": "2026-11-16T21:03:34.749183+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.6,
+        "quote": "The BRIGADE_2 was to assault with its two leading battalions on a front of four hundred yards [...].",
+        "source_id": "boh-i-p90-97",
+        "value": 0.73
+      },
+      "missing_reasons": {
+        "countermeasures": "nothing specific to this sector's defenders",
+        "defender_experience": "nothing specific to this sector's defenders",
+        "warning": "nothing specific to this sector's defenders"
+      },
+      "objective_depth_km": {
+        "coded_at": "2026-11-16T21:03:34.749183+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.35,
+        "quote": "At 8.5 a.m. the artillery was to lift to a general line 800 yards further east, including PLACE_2 village, whose eastern edge is the line of the PLACE_7.",
+        "source_id": "geo",
+        "value": 0.91
+      },
+      "warning": null
+    },
+    "nchap15-0310-dme": {
+      "countermeasures": null,
+      "defender_experience": null,
+      "force_ratio": {
+        "coded_at": "2026-11-16T21:03:34.749183+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.4,
+        "quote": "The brigade was confronted by two companies of the German REGIMENT_1.",
+        "source_id": "boh-i-p89-93",
+        "value": 1.33
+      },
+      "front_width_km": {
+        "coded_at": "2026-11-16T21:03:34.749183+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.75,
+        "quote": "The BRIGADE_1 was disposed for the assault with four battalions in the front line on a frontage of 600 yards between the PLACE_1 (inclusive) and PLACE_2.",
+        "source_id": "boh-i-p89-93",
+        "value": 0.55
+      },
+      "missing_reasons": {
+        "countermeasures": "nothing specific to this sector's defenders",
+        "defender_experience": "nothing specific to this sector's defenders",
+        "objective_depth_km": "this sector's objective is not stated; the geography line gives the artillery lift, not this brigade's ordered advance",
+        "warning": "nothing specific to this sector's defenders"
+      },
+      "objective_depth_km": null,
+      "warning": null
+    },
+    "ypres15-0422-f45": {
+      "countermeasures": null,
+      "defender_experience": null,
+      "force_ratio": {
+        "coded_at": "2026-11-16T21:03:34.749183+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.35,
+        "quote": "In the front line were the 1st and 2nd Battalions of the REGIMENT_1, a battalion of NATION_1 L.I. [...].",
+        "source_id": "boh-i-p165-174",
+        "value": 2.4
+      },
+      "front_width_km": {
+        "coded_at": "2026-11-16T21:03:34.749183+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.6,
+        "quote": "The French front was 5 miles from the PLACE_3 road to the canal at PLACE_4; the DIVISION_1 held about one-third of it, on the right next to the DIVISION_2, about PLACE_1.",
+        "source_id": "geo",
+        "value": 2.68
+      },
+      "missing_reasons": {
+        "countermeasures": "nothing specific to this sector's defenders",
+        "defender_experience": "nothing specific to this sector's defenders",
+        "objective_depth_km": "the attacking division's objective (PLACE_1) is the defenders' own area; no ordered advance distance is stated",
+        "warning": "nothing specific to this sector's defenders about the method"
+      },
+      "objective_depth_km": null,
+      "warning": null
+    },
+    "ypres15-0422-f87": {
+      "countermeasures": null,
+      "defender_experience": null,
+      "force_ratio": {
+        "coded_at": "2026-11-16T21:03:34.749183+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.35,
+        "quote": "Of the French front, [...] the DIVISION_1, two-thirds, with 4 1/2 battalions (18 companies).",
+        "source_id": "boh-i-p173-192",
+        "value": 4.0
+      },
+      "front_width_km": {
+        "coded_at": "2026-11-16T21:03:34.749183+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.6,
+        "quote": "The French front was 5 miles from the PLACE_7 road to the canal at PLACE_1; the DIVISION_1 held about two-thirds of it, on the left, reaching the canal at PLACE_1.",
+        "source_id": "geo",
+        "value": 5.37
+      },
+      "missing_reasons": {
+        "countermeasures": "nothing specific to this sector's defenders",
+        "defender_experience": "nothing specific to this sector's defenders",
+        "warning": "nothing specific to this sector's defenders"
+      },
+      "objective_depth_km": {
+        "coded_at": "2026-11-16T21:03:34.749183+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.35,
+        "quote": "A second French position lay about a mile in rear of the front, covering PLACE_4 and PLACE_6; a third line on the east bank of the canal defended PLACE_3.",
+        "source_id": "geo",
+        "value": 1.61
+      },
+      "warning": null
+    },
+    "ypres15-0424-c2": {
+      "countermeasures": null,
+      "defender_experience": null,
+      "force_ratio": null,
+      "front_width_km": null,
+      "missing_reasons": {
+        "countermeasures": "nothing specific to this sector's defenders",
+        "defender_experience": "nothing specific to this sector's defenders",
+        "force_ratio": "no attacking units are placed opposite this brigade's sector",
+        "front_width_km": "only the whole gassed front (about 1,000 yards, shared with another brigade's battalion) is stated",
+        "objective_depth_km": "no attacker objective stated for this sector",
+        "warning": "nothing specific to this sector's defenders"
+      },
+      "objective_depth_km": null,
+      "warning": null
+    },
+    "ypres15-0424-c3": {
+      "countermeasures": null,
+      "defender_experience": null,
+      "force_ratio": null,
+      "front_width_km": null,
+      "missing_reasons": {
+        "countermeasures": "nothing specific to this sector's defenders",
+        "defender_experience": "nothing specific to this sector's defenders",
+        "force_ratio": "no attacking units are placed opposite this brigade's sector",
+        "front_width_km": "only the whole gassed front (about 1,000 yards, shared with another brigade's battalion) is stated",
+        "objective_depth_km": "no attacker objective stated for this sector",
+        "warning": "nothing specific to this sector's defenders"
+      },
+      "objective_depth_km": null,
+      "warning": null
+    }
+  }
+}

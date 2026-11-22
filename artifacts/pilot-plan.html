@@ -1,0 +1,186 @@
+<title>NMAC Pilot Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one planning-document column; a timeline of the ten attacks leads, then the case table, rules and measures. */
+:root {
+  --bg: #f3f4f0; --surface: #ffffff; --ink: #1d2320; --muted: #5d6660; --rule: #d8dcd4;
+  --olive: #56662a; --slate: #3d6a8a; --warn: #8a5a12; --soft: #e9ece3;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #151917; --surface: #1d2220; --ink: #e6e9e3; --muted: #9ba49d; --rule: #323a35;
+  --olive: #a3b866; --slate: #7fb0d4; --warn: #e0b060; --soft: #252b28; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #151917; --surface: #1d2220; --ink: #e6e9e3; --muted: #9ba49d; --rule: #323a35;
+  --olive: #a3b866; --slate: #7fb0d4; --warn: #e0b060; --soft: #252b28; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--body); }
+.wrap { max-width: 900px; margin: 0 auto; padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 36px; }
+header, section { display: grid; gap: 14px; }
+.eyebrow { font: 500 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 700 clamp(26px, 4.5vw, 36px)/1.15 var(--display); margin: 0; text-wrap: balance; }
+h2 { font: 700 20px/1.25 var(--display); margin: 0; text-wrap: balance; }
+p { margin: 0; max-width: 68ch; }
+.lede, .note { color: var(--muted); }
+.note { font-size: 13px; }
+.sec-head { display: grid; gap: 4px; border-top: 2px solid var(--ink); padding-top: 12px; }
+.sec-head .eyebrow { color: var(--olive); }
+.callout { background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--warn); padding: 14px 18px; display: grid; gap: 6px; }
+
+.box { background: var(--surface); border: 1px solid var(--rule); }
+.chart { padding: 14px 10px 8px; overflow-x: auto; }
+.chart svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.chart text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted); padding: 6px 6px 0; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+.dot.ring { background: var(--surface); border: 2px solid var(--c); box-sizing: border-box; }
+
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 680px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); font-size: 14px; vertical-align: top; }
+th { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--soft); }
+tr:last-child td { border-bottom: 0; }
+tr.grp td { background: var(--soft); font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-block: 6px; }
+td.nw { white-space: nowrap; }
+.pill { display: inline-block; font: 500 12px var(--mono); padding: 2px 8px; border-radius: 3px; white-space: nowrap; }
+.gas { background: color-mix(in srgb, var(--olive) 18%, transparent); color: var(--olive); }
+.ctl { background: color-mix(in srgb, var(--slate) 18%, transparent); color: var(--slate); }
+.flag { color: var(--warn); font-weight: 500; }
+
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.rule { padding: 14px 16px; display: grid; gap: 6px; min-width: 0; align-content: start; }
+.rule h3 { font: 600 15px/1.3 var(--body); margin: 0; }
+.rule p { font-size: 14px; color: var(--muted); }
+.steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; max-width: 68ch; }
+footer { border-top: 2px solid var(--ink); padding-top: 14px; }
+</style>
+
+<main class="wrap">
+  <header>
+    <div class="eyebrow">NMAC · pilot on real attacks · plan</div>
+    <h1>Ten real attacks to test the pipeline</h1>
+    <p class="lede">The prototype has only seen made-up data. Before collecting hundreds of real cases, we run ten through it to learn what breaks on real historical text and how much work one case takes.</p>
+  </header>
+
+  <div class="callout">
+    <strong>What the pilot will and won't tell you</strong>
+    <p>It will tell you whether the method is practical: how long a case takes, which questions the sources can't answer, and whether the AI can be kept from recognising famous battles. It will <strong>not</strong> produce a result about gas warfare. Ten attacks are far too few, so no "window" number will come out of it.</p>
+    <p class="note">The descriptions below are my notes for choosing the set, written from memory. The actual data will come only from the sources.</p>
+  </div>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">1 · The set</div><h2>Seven gas attacks and three ordinary ones, March 1915 to April 1916</h2></div>
+    <div class="box chart">
+      <svg id="tl" viewBox="0 0 760 250" role="img" aria-label="Timeline of the ten pilot attacks"></svg>
+      <div class="legend">
+        <span><i class="dot" style="--c:var(--olive)"></i>Gas attack</span>
+        <span><i class="dot ring" style="--c:var(--slate)"></i>Ordinary attack (comparison)</span>
+        <span>Top row: German attacks · Bottom row: British attacks</span>
+      </div>
+    </div>
+    <p class="note">The set is spread out on purpose: the very first use, uses a few days and a month later, and one a full year on, when defenders had proper masks and training. That spread is what lets the model see an advantage fade.</p>
+
+    <div class="box tbl"><table>
+      <thead><tr><th>Attack</th><th>Date</th><th>Type</th><th>Split into</th><th>Why it's included</th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="5">Ypres, spring 1915 · German attacks</td></tr>
+        <tr><td>Gravenstafel Ridge</td><td class="nw">22 Apr 1915</td><td><span class="pill gas">gas</span></td><td>French front, Canadian flank</td><td>The first use. The line broke, but the attackers didn't push through.</td></tr>
+        <tr><td>St Julien</td><td class="nw">24 Apr 1915</td><td><span class="pill gas">gas</span></td><td>Two Canadian brigade fronts</td><td>Two days later, against troops with improvised protection.</td></tr>
+        <tr><td>Hill 60</td><td class="nw">1 May 1915</td><td><span class="pill gas">gas</span></td><td>One row</td><td>A gas attack the defenders held.</td></tr>
+        <tr><td>Frezenberg Ridge</td><td class="nw">8 May 1915</td><td><span class="pill ctl">ordinary</span></td><td>Two, if the source allows</td><td>Same attacker, defender and ground, without gas. <span class="flag">Confirmed: no gas cloud that day. One account mentions some gas shells; to check per sector.</span></td></tr>
+        <tr><td>Bellewaarde Ridge</td><td class="nw">24 May 1915</td><td><span class="pill gas">gas</span></td><td>North, south</td><td>A month in, with respirators issued. Small gain.</td></tr>
+        <tr class="grp"><td colspan="5">British attacks, 1915</td></tr>
+        <tr><td>Neuve Chapelle</td><td class="nw">10 Mar 1915</td><td><span class="pill ctl">ordinary</span></td><td>One row</td><td>Baseline from before gas existed. <span class="flag">Its surprise bombardment may itself count as a new method.</span></td></tr>
+        <tr><td>Aubers Ridge</td><td class="nw">9 May 1915</td><td><span class="pill ctl">ordinary</span></td><td>North, south</td><td>An ordinary attack that failed outright.</td></tr>
+        <tr><td>Loos</td><td class="nw">25 Sep 1915</td><td><span class="pill gas">gas</span></td><td>South, centre, north</td><td>First British use. The gas worked in the south and blew back in the north, so one attack gives both a success and a failure.</td></tr>
+        <tr><td>Hohenzollern Redoubt</td><td class="nw">13 Oct 1915</td><td><span class="pill gas">gas</span></td><td>One row</td><td>A repeat three weeks later that failed.</td></tr>
+        <tr class="grp"><td colspan="5">A year on · German attack</td></tr>
+        <tr><td>Hulluch</td><td class="nw">27 Apr 1916</td><td><span class="pill gas">gas</span></td><td>One or two rows</td><td>Defenders now equipped and trained.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">About 18 rows in all once split into sectors. Left out for now: Bolimów (January 1915), because I only found secondhand accounts that disagree with each other.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">2 · Rules</div><h2>How real sources get handled</h2></div>
+    <div class="rules">
+      <div class="box rule"><h3>A person enters anything that depends on the date</h3><p>Dates are hidden from the AI so it can't recognise the battle. That means it can't know "months since first use" either, so a person fills that in from the calendar.</p></div>
+      <div class="box rule"><h3>"The result" means nightfall on day one</h3><p>Ground won and lost again the same day doesn't count. This keeps a five-hour attack and a three-week battle comparable.</p></div>
+      <div class="box rule"><h3>Hindsight is cut from the "before" text</h3><p>Official histories are written knowing the ending. Any clause that gives away the result is removed before the AI reads it.</p></div>
+      <div class="box rule"><h3>Sectors only where the source has them</h3><p>An attack is split only when the source names separate formations and says what happened to each.</p></div>
+      <div class="box rule"><h3>Two accounts are coded separately</h3><p>The first Ypres attacks have a British and a Canadian account. Each is coded on its own, and we compare the answers.</p></div>
+      <div class="box rule"><h3>Scanning errors are fixed first</h3><p>The system checks every quote letter for letter, so typos from scanning are corrected against the page before a passage is saved.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">3 · Measures</div><h2>What we find out, and what would worry us</h2></div>
+    <div class="box tbl"><table>
+      <thead><tr><th>Question</th><th>How we check</th><th>A bad sign</th></tr></thead>
+      <tbody>
+        <tr><td>How much work is one case?</td><td>Minutes spent finding, trimming and fixing text per row</td><td>Over about 45 minutes: hundreds of cases by hand isn't realistic</td></tr>
+        <tr><td>Can the sources answer our questions?</td><td>Share of answers the AI marks as weakly supported</td><td>Any question weak more than 40% of the time</td></tr>
+        <tr><td>Does the AI quote accurately?</td><td>Answers rejected by the quote check</td><td>More than 1 in 10</td></tr>
+        <tr><td>Is the coding repeatable?</td><td>Same case coded twice, and British vs Canadian account</td><td>Low agreement on any question</td></tr>
+        <tr><td>Can the AI tell which battle it is?</td><td>Ask a fresh AI to name the battle from the hidden-name text</td><td>It names more than a third of them</td></tr>
+        <tr><td>Do sources support sector splits?</td><td>Planned splits that the text actually allows</td><td>Fewer than half</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">4 · Order of work</div><h2>What happens next</h2></div>
+    <ol class="steps">
+      <li><strong>Get the texts.</strong> Three volumes of the British official history and the Canadian one, all free. I'll ask before downloading anything.</li>
+      <li><strong>Run Loos alone, start to finish.</strong> It has the clearest three-sector split, so it tests the most at once. I report back to you before going further.</li>
+      <li><strong>Run the other nine</strong>, then the "can the AI name the battle" check.</li>
+      <li><strong>Pilot report</strong>, as an artifact, ending with a recommendation: scale up, change something first, or stop.</li>
+    </ol>
+  </section>
+
+  <footer><p class="note">Sources: British official history, <i>Military Operations France and Belgium</i>, 1915 vols I–II and 1916 vol I; Canadian official history (Nicholson). Availability checked from catalogue listings; not yet read.</p></footer>
+</main>
+
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg", svg = document.getElementById("tl");
+  var L = 70, R = 740, t0 = Date.UTC(1915, 1, 1), t1 = Date.UTC(1916, 5, 1);
+  function x(y, m, d) { return L + (Date.UTC(y, m - 1, d) - t0) / (t1 - t0) * (R - L); }
+  function el(n, a, txt) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+  var rows = { g: 78, b: 158 };
+  el("text", { x: 8, y: rows.g + 4 }, "German");
+  el("text", { x: 8, y: rows.b + 4 }, "British");
+  [rows.g, rows.b].forEach(function (y) { el("line", { x1: L, x2: R, y1: y, y2: y, stroke: "var(--rule)", "stroke-width": 1 }); });
+  var names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  for (var i = 1; i <= 16; i++) {
+    var yr = 1915 + Math.floor(i / 12), mo = i % 12, px = x(yr, mo + 1, 1);
+    el("line", { x1: px, x2: px, y1: 212, y2: 218, stroke: "var(--muted)", "stroke-width": 1 });
+    if (i % 2 === 0) el("text", { x: px, y: 232, "text-anchor": "middle" }, names[mo] + (mo === 0 || i === 2 ? " " + yr : ""));
+  }
+  el("line", { x1: L, x2: R, y1: 212, y2: 212, stroke: "var(--muted)", "stroke-width": 1 });
+  // [row, y, m, d, gas, label, label dy, anchor, dx]
+  var pts = [
+    ["g", 1915, 4, 22, 1, "Gravenstafel", -44, "end", 4],
+    ["g", 1915, 4, 24, 1, "St Julien", -30, "end", 6],
+    ["g", 1915, 5, 1, 1, "Hill 60", -16, "end", 2],
+    ["g", 1915, 5, 8, 0, "Frezenberg", -16, "start", 2],
+    ["g", 1915, 5, 24, 1, "Bellewaarde", -30, "start", -4],
+    ["g", 1916, 4, 27, 1, "Hulluch", -16, "middle", 0],
+    ["b", 1915, 3, 10, 0, "Neuve Chapelle", 26, "middle", 0],
+    ["b", 1915, 5, 9, 0, "Aubers Ridge", 26, "middle", 14],
+    ["b", 1915, 9, 25, 1, "Loos", 26, "end", 6],
+    ["b", 1915, 10, 13, 1, "Hohenzollern", 26, "start", -2]
+  ];
+  pts.forEach(function (p) {
+    var px = x(p[1], p[2], p[3]), py = rows[p[0]], c = p[4] ? "var(--olive)" : "var(--slate)";
+    el("line", { x1: px, x2: px, y1: py, y2: py + p[6] + (p[6] < 0 ? 4 : -12), stroke: "var(--rule)", "stroke-width": 1 });
+    el("circle", { cx: px, cy: py, r: 6, fill: p[4] ? c : "var(--surface)", stroke: c, "stroke-width": 2 });
+    el("text", { x: px + p[8], y: py + p[6], "text-anchor": p[7], style: "fill:var(--ink)" }, p[5]);
+  });
+})();
+</script>

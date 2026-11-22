@@ -1,0 +1,6 @@
+source_id: boh-ii-p376
+[From the end-of-chapter note "The German Reinforcements and Reliefs, 26th September-8th October".]
+
+On the 27th, the German battle line was reorganized. The 7th Division, in front of Lens, extended its right, about Cite St. Pierre, to the Lens -- Bethune road (exclusive). The 8th Division took over from that road to Stutzpunkt IV, in the second position, including the advanced trenches on Hill 70 and at Bois Hugo. The 117th Division, greatly reduced in numbers as it had borne almost the entire weight of the British assault on the 25th, was now only responsible for the front from Stutzpunkt IV. to the Quarries (inclusive). From here northwards to the La Bassee canal the line continued to be held by the 14th Division, supported by the 26th Reserve Brigade (2nd Guard Reserve Division) that had come up on the evening of the 25th, the Composite Bavarian Regiment (Staubwasser) and a battalion of the 104th Regiment that arrived from the XIX. Corps reserve on the 28th.
+
+On the 27th one battalion of the 3rd Guard Grenadier Regiment from Meurchin was sent forward to Hulluch to strengthen the 117th Division [...]. The other two 3rd Guard Grenadier battalions were moved forward to Wingles in support.

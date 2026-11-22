@@ -1,0 +1,2 @@
+source_id: boh-ii-p376n
+On the 27th, the German battle line was reorganized. The 7th Division in front of Lens, extended its right [...]. The 8th Division took over from that road to Stutzpunkt IV, in the second position [...]. The 117th Division, greatly reduced in numbers as it had borne almost the entire weight of the British assault on the 25th, was now only responsible for the front from Stutzpunkt IV. to the Quarries (inclusive). From here northwards to the La Bassee canal the line continued to be held by the 14th Division [...].

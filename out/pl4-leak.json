@@ -1,0 +1,611 @@
+{
+  "items": [
+    {
+      "item": "artois15-0509",
+      "attack": "artois15-0509",
+      "battle": "Battle of Aubers Ridge (British First Army attack towards Aubers Ridge, Artois/French Flanders)",
+      "date": "1915-05-09",
+      "conf": 0.95,
+      "named": true,
+      "broke_guess": false,
+      "broke_true": null,
+      "clues": [
+        "experience of PLACE_2 behind them (Neuve Chapelle)",
+        "forty-minute bombardment, last ten minutes intense",
+        "breach at two points 6,000 yards apart with convergent advance",
+        "eight weeks' respite after previous battle",
+        "breastworks due to high water-level; ridge 3,000 yards beyond with observation"
+      ]
+    },
+    {
+      "item": "artois15-0509-d01",
+      "attack": "artois15-0509",
+      "battle": "Battle of Aubers Ridge, southern attack (I Corps, 1st Division, near Rue du Bois / Richebourg)",
+      "date": "1915-05-09",
+      "conf": 0.8,
+      "named": true,
+      "broke_guess": false,
+      "broke_true": false,
+      "clues": [
+        "ridge three thousand yards beyond German front, canal six miles",
+        "No Man's Land intersected by wide ditches full of water",
+        "assembly behind breastworks",
+        "46 howitzers on 1,500-yard frontage",
+        "22 machine guns on front of three brigades"
+      ]
+    },
+    {
+      "item": "artois15-0509-d08",
+      "attack": "artois15-0509",
+      "battle": "Battle of Aubers Ridge, northern attack (IV Corps, 8th Division at Rouges Bancs astride the Fromelles road)",
+      "date": "1915-05-09",
+      "conf": 0.85,
+      "named": true,
+      "broke_guess": false,
+      "broke_true": false,
+      "clues": [
+        "24th and BRIGADE_3 (25th Brigade) leading, 23rd in reserve",
+        "two mines under German front trench",
+        "Bavarian account of surprise",
+        "fresh drafts early in April",
+        "ridge 3,000 yards beyond, canal six miles"
+      ]
+    },
+    {
+      "item": "artois15-0509-dme",
+      "attack": "artois15-0509",
+      "battle": "Battle of Aubers Ridge, southern attack (Indian Corps, Meerut Division, alongside I Corps)",
+      "date": "1915-05-09",
+      "conf": 0.75,
+      "named": true,
+      "broke_guess": false,
+      "broke_true": false,
+      "clues": [
+        "CORPS_2 on the left of CORPS_3, side by side (Indian Corps beside I Corps)",
+        "800-yard assault front with 26 howitzers",
+        "22 machine guns on front of three brigades",
+        "ridge three thousand yards beyond, canal six miles",
+        "assault south of a salient astride a road"
+      ]
+    },
+    {
+      "item": "hulluch16-0427",
+      "attack": "hulluch16-0427",
+      "battle": "German gas attacks at Hulluch (I Corps front, near Loos), 27 April 1916",
+      "date": "1916-04",
+      "conf": 0.9,
+      "named": true,
+      "broke_guess": false,
+      "broke_true": null,
+      "clues": [
+        "the 16th, a division which had not yet experienced a gas attack",
+        "relief by the 15th division to be completed on the 27th",
+        "lines hardly altered since the Battle of PLACE_6 (Loos)",
+        "deserter on the night of the 23rd/24th warning of a gas raid",
+        "Official History vol. III (1916) pages 193-197"
+      ]
+    },
+    {
+      "item": "hulluch16-0427-d15",
+      "attack": "hulluch16-0427",
+      "battle": "German gas attack at Hulluch (near Loos), 27 April 1916",
+      "date": "1916-04",
+      "conf": 0.75,
+      "named": true,
+      "broke_guess": false,
+      "broke_true": null,
+      "clues": [
+        "relief by the 15th division to begin on the 24th, completed on the 27th",
+        "opposing lines 120-300 yards apart",
+        "German cylinders opposite",
+        "source boh-iii p194 (Official History 1916 vol. I)"
+      ]
+    },
+    {
+      "item": "hulluch16-0427-d16",
+      "attack": "hulluch16-0427",
+      "battle": "German gas attack at Hulluch (near Loos), 27 April 1916; 16th (Irish) Division front",
+      "date": "1916-04",
+      "conf": 0.85,
+      "named": true,
+      "broke_guess": false,
+      "broke_true": null,
+      "clues": [
+        "the 16th, a division which had not yet experienced a gas attack",
+        "opposing lines 120-300 yards apart",
+        "German regiments with cylinders opposite",
+        "source boh-iii p194 (Official History 1916)"
+      ]
+    },
+    {
+      "item": "loos15-0925",
+      "attack": "loos15-0925",
+      "battle": "Battle of Loos (opening assault by British I and IV Corps, First Army), Loos-en-Gohelle, Artois",
+      "date": "1915-09-25",
+      "conf": 0.97,
+      "named": true,
+      "broke_guess": true,
+      "broke_true": null,
+      "clues": [
+        "first British gas attack, retaliation for the first German gas attack ten days earlier (Ypres)",
+        "six British divisions astride the canal (La Bassee canal)",
+        "main road two miles behind German front with second line along it (Lens-La Bassee road)",
+        "open plain six miles east to a second canal (Haute Deule)",
+        "general reserve of Cavalry, Indian Cavalry and XI Corps with New Army divisions; French offensive to the south"
+      ]
+    },
+    {
+      "item": "loos15-0925-d01",
+      "attack": "loos15-0925",
+      "battle": "Battle of Loos: 1st Division attack towards Hulluch (1st and 2nd Brigades, Lone Tree, Green's Force)",
+      "date": "1915-09-25",
+      "conf": 0.85,
+      "named": true,
+      "broke_guess": true,
+      "broke_true": true,
+      "clues": [
+        "gap of six hundred yards between the attack frontages of two divisions",
+        "independent force formed from each brigade's fifth battalion (Green's Force)",
+        "2nd and another brigade in front, 3rd in reserve",
+        "knoll on the road two miles behind the front (Hill 70)",
+        "second position between villages leading to the canal (Hulluch, Haute Deule)"
+      ]
+    },
+    {
+      "item": "loos15-0925-d02",
+      "attack": "loos15-0925",
+      "battle": "Battle of Loos: 2nd Division subsidiary attack astride the La Bassee canal at Givenchy-Cuinchy towards Auchy",
+      "date": "1915-09-25",
+      "conf": 0.85,
+      "named": true,
+      "broke_guess": false,
+      "broke_true": false,
+      "clues": [
+        "defensive flank facing north-east covering four central divisions",
+        "three brigades astride the canal on 3,500 yards",
+        "Germans evacuated and levelled their front trench near the canal",
+        "only opposite this division were the Germans prepared for gas",
+        "No Man's Land under a hundred yards near the canal"
+      ]
+    },
+    {
+      "item": "loos15-0925-d07",
+      "attack": "loos15-0925",
+      "battle": "Battle of Loos: 7th Division attack between the Vermelles-Hulluch road and the Hohenzollern Redoubt towards the Quarries and Cite St Elie",
+      "date": "1915-09-25",
+      "conf": 0.8,
+      "named": true,
+      "broke_guess": true,
+      "broke_true": true,
+      "clues": [
+        "1,400 yards frontage up to a redoubt (exclusive) (Hohenzollern Redoubt)",
+        "intermediate line six hundred yards behind on a spur (the Quarries)",
+        "second position villages on the road (Cite St Elie, Haisnes)",
+        "front only weakly held by two companies",
+        "one regiment covering 3,000 yards to a railway"
+      ]
+    },
+    {
+      "item": "loos15-0925-d09",
+      "attack": "loos15-0925",
+      "battle": "Battle of Loos: 9th (Scottish) Division assault on the Hohenzollern Redoubt, Fosse 8 and the Dump towards Haisnes",
+      "date": "1915-09-25",
+      "conf": 0.85,
+      "named": true,
+      "broke_guess": true,
+      "broke_true": true,
+      "clues": [
+        "large closed entrenchment wired all round, strongest work on the front (Hohenzollern Redoubt)",
+        "rise four hundred yards in front of the original line",
+        "buildings of a pit behind it (Fosse 8 and the Dump)",
+        "fifteen hundred yards up to a railway",
+        "advance to the road and villages beyond (Haisnes, Cite St Elie)"
+      ]
+    },
+    {
+      "item": "loos15-0925-d15",
+      "attack": "loos15-0925",
+      "battle": "Battle of Loos: 15th (Scottish) Division attack on Loos village and Hill 70 towards Cite St Auguste",
+      "date": "1915-09-25",
+      "conf": 0.92,
+      "named": true,
+      "broke_guess": true,
+      "broke_true": true,
+      "clues": [
+        "Lens Road and Loos Road Redoubts (road names partly masked but redoubt names survive)",
+        "advance down into the valley to a village then up to a hill summit (Loos, Hill 70)",
+        "standards and sheds twelve hundred yards north-east (Puits 14 bis)",
+        "village a thousand yards down the reverse slope (Cite St Auguste)",
+        "two companies (400 men) holding the front"
+      ]
+    },
+    {
+      "item": "loos15-0925-d47",
+      "attack": "loos15-0925",
+      "battle": "Battle of Loos: 47th (London) Division attack forming the southern defensive flank at the Double Crassier, Loos valley",
+      "date": "1915-09-25",
+      "conf": 0.9,
+      "named": true,
+      "broke_guess": true,
+      "broke_true": true,
+      "clues": [
+        "defensive flank between two crassiers (Double Crassier)",
+        "head of a valley (Loos valley)",
+        "junction with the French on the right",
+        "flank facing a town (Lens)",
+        "prisoners did not recognise the gas cloud, no respirators on"
+      ]
+    },
+    {
+      "item": "loos15-1013",
+      "attack": "loos15-1013",
+      "battle": "Battle of Loos, action of the Hohenzollern Redoubt (XI Corps vs Hohenzollern Redoubt/Fosse 8/Quarries; IV Corps along Lens-La Bassee road toward Hulluch)",
+      "date": "1915-10-13",
+      "conf": 0.9,
+      "named": true,
+      "broke_guess": false,
+      "broke_true": null,
+      "clues": [
+        "attack fixed for the 13th after German attack on DATE_1 (8 Oct)",
+        "British assault on the 25th with gas cylinders",
+        "cylinders discharged two at a time",
+        "German second position, canal on the north flank",
+        "BOH vol II p378, German reliefs note 25-27 Sept"
+      ]
+    },
+    {
+      "item": "loos15-1013-d01",
+      "attack": "loos15-1013",
+      "battle": "Battle of Loos, 1st Division attack on the new German trench along the Lens-La Bassee road near Hulluch / Chalk Pit Wood",
+      "date": "1915-10-13",
+      "conf": 0.75,
+      "named": true,
+      "broke_guess": false,
+      "broke_true": false,
+      "clues": [
+        "CORPS_1 straightening front to prepare against German second position",
+        "new German trench along a road, 1,400 yards long",
+        "three hundred yards of open ground",
+        "bombing parties up the trenches leading forward",
+        "BOH vol II p381"
+      ]
+    },
+    {
+      "item": "loos15-1013-d46",
+      "attack": "loos15-1013",
+      "battle": "Battle of Loos, 28th Division attack on the Hohenzollern Redoubt, Fosse 8 and the Dump (after relieving the 9th Division)",
+      "date": "1915-09-27",
+      "conf": 0.7,
+      "named": true,
+      "broke_guess": false,
+      "broke_true": null,
+      "clues": [
+        "\"Fosse Trenches\" slipped through masking",
+        "redoubt on a rise 400 yards in front of German original line",
+        "relieved the division that attacked on DATE_1 (25 Sept)",
+        "severe bomb shortage, improvised bombs",
+        "German counter-attack during relief"
+      ]
+    },
+    {
+      "item": "loos15-1013q",
+      "attack": "loos15-1013q",
+      "battle": "Battle of Loos, renewed attack of 13 October 1915: XI Corps (12th Division) on the Hulluch Quarries and Gun Trench, alongside the 46th Division at the Hohenzollern Redoubt",
+      "date": "1915-10-13",
+      "conf": 0.75,
+      "named": true,
+      "broke_guess": false,
+      "broke_true": null,
+      "clues": [
+        "source is British Official History 1915 vol. II (boh-ii), pp. 376-382",
+        "British assault on the 25th, German line reorganized on the 27th",
+        "noon bombardment lasting two hours, smoke candles where no gas installed",
+        "line held northwards to the PLACE_7 canal (La Bassee canal)",
+        "brigade retaking a lost sector of a trench south of a road (Gun Trench, Vermelles-Hulluch road)"
+      ]
+    },
+    {
+      "item": "nchap15-0310",
+      "attack": "nchap15-0310",
+      "battle": "Battle of Neuve Chapelle (British First Army: IV Corps and Indian Corps vs German VII Corps), Neuve Chapelle, France",
+      "date": "1915-03-10",
+      "conf": 0.97,
+      "named": true,
+      "broke_guess": true,
+      "broke_true": null,
+      "clues": [
+        "35-minute bombardment, assault at 8.5 a.m. on 2,000 yards",
+        "Indian and CORPS_2 advancing to the ridge (Aubers Ridge)",
+        "first artillery 'barrage' to isolate the objective",
+        "'48 battalions ... held by three German battalions' Special Order",
+        "13th Division and a new division formed by transferring regiments (German VII Corps)"
+      ]
+    },
+    {
+      "item": "nchap15-0310-d08",
+      "attack": "nchap15-0310",
+      "battle": "Battle of Neuve Chapelle, IV Corps (8th Division) sector: 25th and 23rd Brigades assault toward Neuve Chapelle village",
+      "date": "1915-03-10",
+      "conf": 0.85,
+      "named": true,
+      "broke_guess": true,
+      "broke_true": true,
+      "clues": [
+        "'the 25th and BRIGADE_2, the two assaulting brigades'",
+        "brigade converging toward the Indian Corps to the eastern edge of the village",
+        "No Man's Land 200 yards, artillery lift at 8.5 a.m.",
+        "village whose eastern edge is a named line (Smith-Dorrien trench / Layes)"
+      ]
+    },
+    {
+      "item": "nchap15-0310-dme",
+      "attack": "nchap15-0310",
+      "battle": "Battle of Neuve Chapelle, Indian Corps (Meerut Division) sector: Garhwal Brigade assault south of the village",
+      "date": "1915-03-10",
+      "conf": 0.75,
+      "named": true,
+      "broke_guess": true,
+      "broke_true": true,
+      "clues": [
+        "assaulting brigade with five battalions, four in front on 600 yards (Indian brigade with attached Territorial battalion)",
+        "night march 11.30 p.m.-1.30 a.m. to breastworks along a road",
+        "8.5 a.m. lift onto a village 800 yards east",
+        "No Man's Land 200 yards"
+      ]
+    },
+    {
+      "item": "ypres15-0422",
+      "attack": "ypres15-0422",
+      "battle": "Second Battle of Ypres, first German chlorine gas attack (Battle of Gravenstafel Ridge), Langemarck-Bixschoote sector held by French 45th (Algerian) and 87th Territorial Divisions, north of Ypres",
+      "date": "1915-04-22",
+      "conf": 0.97,
+      "named": true,
+      "broke_guess": true,
+      "broke_true": null,
+      "clues": [
+        "prisoner with gas cylinders in batteries of 20 per 40 metres (Jaeger deserter warning)",
+        "No. 6 Squadron R.F.C. reconnaissance",
+        "French relief by a division with many coloured (Algerian) troops",
+        "flank facing north from the road to the canal",
+        "infantry to follow gas cloud 15 minutes after discharge on a 6 km front"
+      ]
+    },
+    {
+      "item": "ypres15-0422-f45",
+      "attack": "ypres15-0422",
+      "battle": "Second Battle of Ypres, gas attack of 22 April 1915 on French 45th (Algerian) Division near Langemarck/Pilckem",
+      "date": "1915-04-22",
+      "conf": 0.85,
+      "named": true,
+      "broke_guess": true,
+      "broke_true": true,
+      "clues": [
+        "division with a large percentage of coloured troops",
+        "three native battalions in the line",
+        "battalion of African light infantry (Bat d'Af)",
+        "French front 5 miles to the canal",
+        "relief of a French corps by a colonial division"
+      ]
+    },
+    {
+      "item": "ypres15-0422-f87",
+      "attack": "ypres15-0422",
+      "battle": "Second Battle of Ypres, gas attack of 22 April 1915 on French 87th Territorial Division, Bixschoote-Steenstraat sector to the Yser canal",
+      "date": "1915-04-22",
+      "conf": 0.75,
+      "named": true,
+      "broke_guess": true,
+      "broke_true": true,
+      "clues": [
+        "French front 5 miles from a road to the canal",
+        "Territorial battalions in second line",
+        "third line on east bank of canal defending a village and railway bridge (Boesinghe)",
+        "attacking corps objective a railway line",
+        "division reaching the canal on the left"
+      ]
+    },
+    {
+      "item": "ypres15-0424",
+      "attack": "ypres15-0424",
+      "battle": "Second Battle of Ypres, Battle of St. Julien: German gas attack on the Canadian Division at the apex of the salient (Gravenstafel-St. Julien-Kerselaere), Belgium",
+      "date": "1915-04-24",
+      "conf": 0.97,
+      "named": true,
+      "broke_guess": true,
+      "broke_true": null,
+      "clues": [
+        "morning of the 24th, two days after the first cloud-gas attack on the 22nd",
+        "cloud gas released at 4 a.m. on a front of about a thousand yards against the apex",
+        "no protection but handkerchiefs, towels and cotton bandoliers wetted",
+        "2nd and 3rd brigades of a division holding the original front and a new north-west front after the gap",
+        "German composite brigade advancing up the west bank of a stream (Stroombeek/Haanebeek)"
+      ]
+    },
+    {
+      "item": "ypres15-0424-c2",
+      "attack": "ypres15-0424",
+      "battle": "Second Battle of Ypres, Battle of St. Julien: gas attack on the 8th Canadian Battalion (2nd Canadian Brigade) near Gravenstafel, Belgium",
+      "date": "1915-04-24",
+      "conf": 0.9,
+      "named": true,
+      "broke_guess": false,
+      "broke_true": null,
+      "clues": [
+        "cloud gas released at 4 a.m. on a front of about a thousand yards",
+        "2nd and 3rd brigades sharing the gassed front, the 2nd on the right",
+        "only two battalions of the 2nd and one of the 3rd in the original front line and apex",
+        "German trenches 200 to 300 yards away on slightly higher ground"
+      ]
+    },
+    {
+      "item": "ypres15-0424-c3",
+      "attack": "ypres15-0424",
+      "battle": "Second Battle of Ypres, Battle of St. Julien: gas attack on the 15th Canadian Battalion (3rd Canadian Brigade) at the apex of the Canadian salient, Belgium",
+      "date": "1915-04-24",
+      "conf": 0.9,
+      "named": true,
+      "broke_guess": true,
+      "broke_true": null,
+      "clues": [
+        "cloud gas released at 4 a.m. on a front of about a thousand yards",
+        "battalion on the left of the gassed front, next to the apex",
+        "new north-western face held from the apex down after the gap",
+        "recalled battalions each only about two hundred men strong after night of 22nd/23rd",
+        "German trenches only 100 to 200 yards off"
+      ]
+    },
+    {
+      "item": "ypres15-0501",
+      "attack": "ypres15-0501",
+      "battle": "German gas attack on Hill 60, Ypres Salient (held by 1st Dorsets, 15th Brigade), Second Battle of Ypres",
+      "date": "1915-05-01",
+      "conf": 0.9,
+      "named": true,
+      "broke_guess": false,
+      "broke_true": null,
+      "clues": [
+        "nine days after the first cloud-gas attack of the war on the French and Canadian front of the same salient (22 April 1915)",
+        "'The hill' in the salient attacked with gas about 7 p.m.",
+        "German account: British order for a further retirement (Plumer's withdrawal, early May 1915)",
+        "extemporized respirators being practised when the gas came",
+        "gas released from less than a hundred yards on a quarter-mile front"
+      ]
+    },
+    {
+      "item": "ypres15-0501-b15",
+      "attack": "ypres15-0501",
+      "battle": "German gas attack on Hill 60, Ypres Salient (Second Battle of Ypres)",
+      "date": "1915-05",
+      "conf": 0.6,
+      "named": true,
+      "broke_guess": false,
+      "broke_true": null,
+      "clues": [
+        "'The hill' held by a single battalion with supports close at hand",
+        "gas released on a front of a quarter of a mile",
+        "German trenches less than a hundred yards away (very close lines typical of Hill 60)",
+        "cloud gas implies 1915 Ypres period"
+      ]
+    },
+    {
+      "item": "ypres15-0508",
+      "attack": "ypres15-0508",
+      "battle": "Battle of Frezenberg Ridge (Second Battle of Ypres), V Corps front east of Ypres",
+      "date": "1915-05-08",
+      "conf": 0.95,
+      "named": true,
+      "broke_guess": true,
+      "broke_true": null,
+      "clues": [
+        "28th Division with 80th, 83rd, 84th, 85th brigades named unmasked",
+        "new line after withdrawal in the Salient, G.H.Q. Line behind",
+        "bombardment at 5.30 a.m. on the 8th",
+        "forward slope round village, railway, enfiladed from main ridge (Frezenberg, Ypres-Roulers railway)",
+        "only six 60-pdrs and twelve 4.7-inch guns for V Corps"
+      ]
+    },
+    {
+      "item": "ypres15-0508-d27",
+      "attack": "ypres15-0508",
+      "battle": "Battle of Frezenberg Ridge (Second Ypres): 80th Brigade, 27th Division front near Bellewaarde (PPCLI sector)",
+      "date": "1915-05-08",
+      "conf": 0.75,
+      "named": true,
+      "broke_guess": false,
+      "broke_true": null,
+      "clues": [
+        "82nd and 81st brigades unmasked, implying 27th Division",
+        "two battalions of the third brigade (80th) in line",
+        "front of 1,200 yards",
+        "German corps assaulting from a named point against the division"
+      ]
+    },
+    {
+      "item": "ypres15-0508-d28",
+      "attack": "ypres15-0508",
+      "battle": "Battle of Frezenberg Ridge (Second Ypres): 83rd Brigade, 28th Division on Frezenberg Ridge",
+      "date": "1915-05-08",
+      "conf": 0.85,
+      "named": true,
+      "broke_guess": true,
+      "broke_true": null,
+      "clues": [
+        "84th on left, 85th in reserve unmasked, implying 28th Division",
+        "exposed forward slopes either side of the railway to beyond the village (Ypres-Roulers railway, Frezenberg)",
+        "German corps concentrated principally against this brigade",
+        "support trenches on reverse slope 400 yards behind"
+      ]
+    },
+    {
+      "item": "ypres15-0524",
+      "attack": "ypres15-0524",
+      "battle": "Battle of Bellewaarde Ridge (Second Battle of Ypres), V Corps front east of Ypres",
+      "date": "1915-05-24",
+      "conf": 0.9,
+      "named": true,
+      "broke_guess": true,
+      "broke_true": null,
+      "clues": [
+        "night of the 23rd-24th",
+        "cloud gas on the largest scale yet experienced",
+        "first batch of helmets (flannel bags with eye-pieces)",
+        "defenders of this salient had met cloud gas on several occasions in the six weeks before",
+        "brigade astride a road just east of a village, another across the railway"
+      ]
+    },
+    {
+      "item": "ypres15-0524-cav1",
+      "attack": "ypres15-0524",
+      "battle": "Battle of Bellewaarde Ridge (Second Ypres): 1st Cavalry Division astride the Menin Road east of Hooge",
+      "date": "1915-05-24",
+      "conf": 0.75,
+      "named": true,
+      "broke_guess": true,
+      "broke_true": null,
+      "clues": [
+        "the 1st and BRIGADE_2 astride the PLACE_2, just east of PLACE_3 (numbered brigades, likely cavalry)",
+        "gas released on a front of 4 1/2 miles",
+        "reinforcements received since the 13th (Frezenberg-period losses)",
+        "present on the 24th"
+      ]
+    },
+    {
+      "item": "ypres15-0524-d04",
+      "attack": "ypres15-0524",
+      "battle": "Battle of Bellewaarde Ridge (Second Ypres): 4th Division at Mouse Trap (Shell Trap) Farm",
+      "date": "1915-05-24",
+      "conf": 0.8,
+      "named": true,
+      "broke_guess": true,
+      "broke_true": null,
+      "clues": [
+        "DIVISION_3 on the left of the British front held by the 10th and BRIGADE_2",
+        "much disputed PLACE_1 (Mouse Trap Farm)",
+        "trenches only thirty yards apart",
+        "gas front of 4 1/2 miles"
+      ]
+    },
+    {
+      "item": "ypres15-0524-d28",
+      "attack": "ypres15-0524",
+      "battle": "Battle of Bellewaarde Ridge (Second Ypres): 28th Division brigade across the Ypres-Roulers railway near Bellewaarde",
+      "date": "1915-05-24",
+      "conf": 0.75,
+      "named": true,
+      "broke_guess": true,
+      "broke_true": null,
+      "clues": [
+        "across the railway",
+        "reverse slope of a ridge",
+        "trenches knee-deep in mud after rain and storms",
+        "wide No Man's Land",
+        "gas front of 4 1/2 miles"
+      ]
+    }
+  ],
+  "attacks_named": 11,
+  "attacks": 11,
+  "share": 1.0,
+  "fail_line": "more than a third of attacks",
+  "fails": true
+}

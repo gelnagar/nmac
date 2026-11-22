@@ -1,0 +1,69 @@
+# Loos, 25 Sep 1915. Names masked in all "pre" passages of this attack and its sectors.
+PLACE: Loos
+PLACE: Grenay
+PLACE: Haisnes
+PLACE: Hulluch
+PLACE: Lens
+PLACE: La Bassee
+PLACE: Haute Deule
+PLACE: Pont a Vendin
+PLACE: Vermelles
+PLACE: Hill 70
+PLACE: Hohenzollern Redoubt
+PLACE: Fosse 8
+PLACE: Double Crassier
+PLACE: Cite St. Auguste
+PLACE: Northern Sap
+PLACE: Auchy
+PLACE: Railway Triangle
+PLACE: Canteleux
+PLACE: Chapelle St. Roch
+PLACE: Lillers
+PLACE: Bethune
+PLACE: Therouanne
+PLACE: Ypres
+PLACE: Artois
+PLACE: Champagne
+PLACE: Notre Dame de Lorette
+PLACE: Scarpe
+PLACE: Arras
+UNIT: First Army
+UNIT: Sixth Army
+UNIT: Second Army
+UNIT: I. and IV. Corps
+UNIT: IV. Corps
+UNIT: I. Corps
+UNIT: XI. Corps
+UNIT: Cavalry Corps
+UNIT: Indian Cavalry Corps
+UNIT: 3rd Cavalry Division
+UNIT: 47th Division | the 47th
+UNIT: 15th Division | 15th
+UNIT: 1st Division
+UNIT: 7th Division
+UNIT: 9th Division
+UNIT: 2nd Division
+UNIT: 14th Division
+UNIT: 117th Division
+UNIT: 21st and 24th
+UNIT: 140th Brigade
+UNIT: 140th and 141st
+UNIT: 19th Brigade
+UNIT: 6th Brigade
+UNIT: 22nd Reserve Regiment
+UNIT: 22nd Reserve
+UNIT: 157th Regiment
+UNIT: 157th
+UNIT: 11th Reserve Regiment
+UNIT: 11th Reserve
+UNIT: 26th Regiment
+PLACE: Cuinchy
+UNIT: Indian Corps
+UNIT: 117th and 14th Divisions
+UNIT: 56th and 57th Regiments
+UNIT: 11th Jager Battalion
+UNIT: 16th
+PERSON: Sir John French
+PERSON: General Haig
+PERSON: Lord Kitchener
+PERSON: C. H. Foulkes

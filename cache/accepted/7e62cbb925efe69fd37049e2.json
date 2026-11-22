@@ -1,0 +1,631 @@
+{
+  "completed_at": "2026-11-16T14:37:33+00:00",
+  "job": {
+    "instructions": "# Code the pre-attack situation (code_pre, v3)\n\nYou are coding the situation **before** one attack, from the passages given\nfor that item only. Names, places and dates are masked. Unit tokens keep their\nsize: ARMY_1, CORPS_2, DIVISION_3, BRIGADE_1, REGIMENT_2, BATTALION_1. Do not\ntry to identify the battle, and do not use anything you know about how it\nturned out. These passages describe only what was known or true before the\nattack.\n\nFor every field, return `value`, a `quote` copied exactly from one passage,\nthat passage's `source_id`, and a `confidence` from 0 to 1. If the passages do\nnot support a value, give your best reading of the nearest evidence, quote it,\nand set confidence at or below 0.3. Never invent a quote.\n\n## Counting and converting\n\n- 1 mile = 1.61 km. 1,000 yards = 0.91 km.\n- **Force ratio is counted in infantry battalions**, attacker over defender.\n  If the passages give numbers of men for both sides, use those instead.\n  Conventions, when a formation is named but not counted: a British or French\n  division = 12 battalions; a brigade = 4; a German regiment = 3; a German\n  division = 9 if the passage says it has three regiments, otherwise 12.\n  Count every battalion of the defending regiments, whether in the front line,\n  in support or at rest. Quote the sentence that names the formations.\n- **Distances only from the passages.** Use a distance the text states, or\n  convert a named place through a sentence that gives its distance (often in\n  a \"Geography\" passage), and quote that sentence. Never estimate a distance\n  from general knowledge of the period. If no sentence supports a distance,\n  give your nearest reading and confidence at or below 0.3.\n\n## Fields and anchors\n\n**method**: the new method used by the attacker. One of `chemical`, `armor`,\n`barrage` (a new artillery technique), `mine`, `infiltration` (a new infantry\ntactic), `other`, `none` (no new method; ordinary attack).\n\n**months_since_first_use**: months since anyone first used this method in\nthis war. 0 for a first use. For `none`, 0. Dates are masked, so this is\nusually not knowable from the passages: give your best reading at confidence\nat or below 0.3 (a person enters the real value from the calendar).\n\n**warning**: how much the defender knew that **this method** would be used here.\nKnowing only that an attack was coming is not warning of the method: a defender\nwho expected an attack but knew nothing of the method scores 0. For `none`, 0.\n- 0: none.\n- 1: vague or general reports, not acted on.\n- 2: specific reports of this attack, partly acted on or disputed.\n- 3: specific warning that was believed and acted on.\n\n**countermeasures**: protection available to the defending troops against\nthis method.\n- 0: none.\n- 1: improvised only (wet cloths, ad hoc measures).\n- 2: issued but incomplete, or untrained.\n- 3: issued, adequate and trained.\n\n**defender_experience**: the defending unit's experience of this method\nbeing used **against it**. Having used the method itself does not count.\n- 0: had never faced it.\n- 1: had heard of it or seen it once.\n- 2: had faced it a few times.\n- 3: routine.\n\n**force_ratio**: see \"Counting and converting\".\n\n**front_width_km**: width of the attacked front in kilometres.\n\n**terrain**: `open`, `broken` (woods, villages, ridges), `waterlogged`, or\n`fortified`.\n\n**reserves_in_reach**: attacker reserves placed to exploit a breakthrough.\n- 0: none.\n- 1: small or distant (more than about half a day's march).\n- 2: meaningful, but not massed for exploitation.\n- 3: massed and positioned to exploit.\n\n**objective_depth_km**: how far the attacker planned to advance, in\nkilometres. See \"Distances only from the passages\".\n\n**series_position**: how many times **the attacker** has now used this method\nin this campaign: 1 for the attacker's first use, 2 for the second, and so on.\nUses by the other side do not count (they belong to months_since_first_use and\ndefender_experience). A campaign is a named offensive; if none is named, one\ntheatre in one year. Like the months field, a person enters the real value;\ngive your best reading.\n\n**source_quality**: the passages as evidence.\n- 1: thin or secondary.\n- 2: adequate.\n- 3: detailed primary or official-history account.\n",
+    "items": [
+      {
+        "item_id": "item-f4e6778ac8",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-ii-p7-8",
+            "tag": "pre",
+            "text": "The first phase of the offensive was to consist of a simultaneous assault against the German front defences by the CORPS_1, to be followed at once by a rapid advance in order to gain a footing on PLACE_3, three thousand yards beyond, before the Germans could re-establish their line. The CORPS_2 were to attack south of PLACE_2 side by side on a front of 2,400 yards between PLACE_1 and PLACE_2 (exclusive) [...]. The CORPS_3 was to attack north of PLACE_2 on a frontage of 1,600 yards astride the PLACE_9 -- PLACE_6 road towards PLACE_4 [...].\n\nThus the general idea for the first movement [...] was the forcing of a breach in the German defences at two points, 6,000 yards apart, followed by a convergent advance [...].\n\nThe second phase of the offensive was to be the continuation of the advance eastwards from PLACE_3 towards PLACE_8 and PLACE_11 and across the PLACE_7 -- PLACE_12 road, to the line PLACE_10 -- PLACE_13 in the valley of the PLACE_5.\n\nThe success of the offensive depended first and foremost on the capacity of the British artillery to break down the German front position and demoralize the defence, so as to prepare the way for the assaulting troops. The preliminary bombardment was to last forty minutes, of which the final ten minutes was to be intense."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-ii-p11-14",
+            "tag": "pre",
+            "text": "The British commanders, on the other hand, with the experience of PLACE_2 behind them, decided to repeat the procedure adopted for the early stages of that battle. Partly by deliberate choice, and partly by force of circumstances owing to the shortage of heavy artillery and ammunition, they again arranged for a short and intense bombardment of only forty minutes, thereby hoping to retain for the infantry assault all the advantages of surprise.\n\nFor the subsequent advance no definite objective for each day was given [...]. The attacking divisions were ordered to press forward as rapidly as possible from objective to objective to the line of the PLACE_5 canal, beyond PLACE_3, a distance of six miles.\n\nThe duration and general procedure of the bombardment were little different to the arrangements made at PLACE_2. In spite of the doubled or trebled strength of the German defences, the weight of metal per yard of front to be used to demolish them was little, if any, greater."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-ii-p4-5",
+            "tag": "pre",
+            "text": "[PERSON_1] informed PERSON_2 that he was prepared to employ ten divisions and about one hundred heavy and five hundred field guns in the operation, and that he would have in reserve five cavalry divisions.\n\n\"The CORPS_5, CORPS_4, DIVISION_3, DIVISION_2 (less one brigade R.F.A.) and DIVISION_1 will be in general reserve at the disposal of the Field-Marshal, Commanding-in-Chief, and will be ready to move at two hours' notice.\""
+          },
+          {
+            "masked": true,
+            "source_id": "boh-ii-p12-15",
+            "tag": "pre",
+            "text": "In spite of excellent ground observation over the British area from PLACE_3, the preparations and preliminaries seem to have escaped enemy notice until the DATE_1.\n\nBut the Germans had also learnt their lesson [...]. They began by increasing their trench garrison opposite the ARMY_1 front from two to three divisions ; and, according to their own account, during the eight weeks' respite given to them they devoted a prodigious amount of energy to strengthening their positions in every possible way.\n\nInstead of light field defences, there were now fortifications of a semi-permanent character which required heavy high-explosive shell to breach them. But the altered conditions, although suspected, were not fully known, despite incessant efforts to get full information of the enemy's defences by uninterrupted watching and great activity in scouting.\n\nBy this re-grouping, each regiment now held approximately 2,000 yards of front instead of 3,000 yards as prior to the battle of PLACE_2.\n\nThe only reserves of the German ARMY_2 behind the battle sector were two divisions, neither of which could be expected to reach PLACE_3 within twenty-four hours.\n\nAs regards the improvement of the defences, owing to the high water-level, which was only two to three feet below the surface, the front trenches themselves were necessarily shallow, and the chief protection therefore was given by the breastwork parapet and the breastwork parados. [...] The width of the parapet was doubled or trebled to measure fifteen to twenty feet across and heightened to six or seven feet. [...] The wire entanglement which in combination with the machine guns made the position so formidable, had been increased in breadth, and in many places remade with stouter wire."
+          }
+        ]
+      },
+      {
+        "item_id": "item-079c90e041",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-ii-p378-381",
+            "tag": "pre",
+            "text": "The preparations for the attacks against PLACE_3 and against the PLACE_1 and PLACE_8 [...] were upset and delayed by the bombardment preceding the German attack on the DATE_1 ; but they were at once resumed. The installation of the gas cylinders was carried out on the three following nights, and the date of the attack fixed for the 13th.\n\n[...] the attack of the ARMY_1 was begun at noon by a bombardment, carried out by fifty-four heavy howitzers, eighty-six field howitzers, 286 field guns and nineteen counter-batteries, and continued for two hours. [...] The CORPS_2 was to recover both PLACE_3 and PLACE_8. Simultaneously the CORPS_1 was to secure and consolidate the line of the PLACE_10 -- PLACE_4 road between PLACE_2 and the PLACE_5 -- PLACE_7 road. It would thereby straighten its front in order to facilitate the preparation of a further offensive against the German second position at and south of PLACE_7. Arrangements had been made both for the discharge of gas and the formation of smoke, commencing at 1 p.m. on three sectors : on the DIVISION_2 front south-west of PLACE_7 ; on the DIVISION_1 front between the PLACE_1 and the PLACE_5 -- PLACE_9 road (through PLACE_6) ; and in the DIVISION_3 area between the road and the canal. The gas was to be stopped at 1.50 p.m., ten minutes before zero hour, and the smoke continued up to that hour.\n\nThe total number of cylinders brought up was 3,170 [...]. There were ten in each emplacement, in most cases a T head in front of the fire trench. The first four cylinders were discharged two at a time in order to catch the Germans with a strong concentration of gas when they were adjusting their respirators, and the last four when their oxygen apparatus was exhausted ; the remaining two cylinders were opened at equal intermediate periods.\n\nIf the weather conditions proved unfavourable, the assault was to be postponed, but [...] there was a south-west wind of about five miles an hour. This was ideal, except in the sector near the canal [...], and orders were given to carry on with the attack."
+          }
+        ]
+      }
+    ],
+    "job_id": "7e62cbb925efe69fd37049e2",
+    "kind": "code_pre",
+    "output_schema": {
+      "$defs": {
+        "Draft_Literal_0__1__2__3__": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "enum": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "title": "Value",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[Literal[0, 1, 2, 3]]",
+          "type": "object"
+        },
+        "Draft_Literal_1__2__3__": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "enum": [
+                1,
+                2,
+                3
+              ],
+              "title": "Value",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[Literal[1, 2, 3]]",
+          "type": "object"
+        },
+        "Draft_Method_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "$ref": "#/$defs/Method"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[Method]",
+          "type": "object"
+        },
+        "Draft_Terrain_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "$ref": "#/$defs/Terrain"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[Terrain]",
+          "type": "object"
+        },
+        "Draft_float_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "number"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[float]",
+          "type": "object"
+        },
+        "Draft_int_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[int]",
+          "type": "object"
+        },
+        "Method": {
+          "enum": [
+            "chemical",
+            "armor",
+            "barrage",
+            "mine",
+            "infiltration",
+            "other",
+            "none"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "Terrain": {
+          "enum": [
+            "open",
+            "broken",
+            "waterlogged",
+            "fortified"
+          ],
+          "title": "Terrain",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "countermeasures": {
+          "$ref": "#/$defs/Draft_Literal_0__1__2__3__"
+        },
+        "defender_experience": {
+          "$ref": "#/$defs/Draft_Literal_0__1__2__3__"
+        },
+        "force_ratio": {
+          "$ref": "#/$defs/Draft_float_"
+        },
+        "front_width_km": {
+          "$ref": "#/$defs/Draft_float_"
+        },
+        "method": {
+          "$ref": "#/$defs/Draft_Method_"
+        },
+        "months_since_first_use": {
+          "$ref": "#/$defs/Draft_float_"
+        },
+        "objective_depth_km": {
+          "$ref": "#/$defs/Draft_float_"
+        },
+        "reserves_in_reach": {
+          "$ref": "#/$defs/Draft_Literal_0__1__2__3__"
+        },
+        "series_position": {
+          "$ref": "#/$defs/Draft_int_"
+        },
+        "source_quality": {
+          "$ref": "#/$defs/Draft_Literal_1__2__3__"
+        },
+        "terrain": {
+          "$ref": "#/$defs/Draft_Terrain_"
+        },
+        "warning": {
+          "$ref": "#/$defs/Draft_Literal_0__1__2__3__"
+        }
+      },
+      "required": [
+        "method",
+        "months_since_first_use",
+        "warning",
+        "countermeasures",
+        "defender_experience",
+        "force_ratio",
+        "front_width_km",
+        "terrain",
+        "reserves_in_reach",
+        "objective_depth_km",
+        "series_position",
+        "source_quality"
+      ],
+      "title": "PreDraft",
+      "type": "object"
+    },
+    "prompt_version": "v3",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "artois15-0509": {
+      "countermeasures": {
+        "coded_at": "2026-11-16T14:38:11.639571+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.5,
+        "quote": "Instead of light field defences, there were now fortifications of a semi-permanent character which required heavy high-explosive shell to breach them.",
+        "source_id": "boh-ii-p12-15",
+        "value": 3
+      },
+      "defender_experience": {
+        "coded_at": "2026-11-16T14:38:11.639571+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.5,
+        "quote": "But the Germans had also learnt their lesson",
+        "source_id": "boh-ii-p12-15",
+        "value": 1
+      },
+      "force_ratio": {
+        "coded_at": "2026-11-16T14:38:11.639571+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.3,
+        "quote": "They began by increasing their trench garrison opposite the ARMY_1 front from two to three divisions",
+        "source_id": "boh-ii-p12-15",
+        "value": 3.33
+      },
+      "front_width_km": {
+        "coded_at": "2026-11-16T14:38:11.639571+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.7,
+        "quote": "The CORPS_2 were to attack south of PLACE_2 side by side on a front of 2,400 yards between PLACE_1 and PLACE_2 (exclusive) [...]. The CORPS_3 was to attack north of PLACE_2 on a frontage of 1,600 yards",
+        "source_id": "boh-ii-p7-8",
+        "value": 3.64
+      },
+      "method": {
+        "coded_at": "2026-11-16T14:38:11.639571+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.5,
+        "quote": "they again arranged for a short and intense bombardment of only forty minutes, thereby hoping to retain for the infantry assault all the advantages of surprise",
+        "source_id": "boh-ii-p11-14",
+        "value": "barrage"
+      },
+      "months_since_first_use": {
+        "coded_at": "2026-11-16T14:38:11.639571+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.2,
+        "quote": "during the eight weeks' respite given to them they devoted a prodigious amount of energy to strengthening their positions in every possible way",
+        "source_id": "boh-ii-p12-15",
+        "value": 1.8
+      },
+      "objective_depth_km": {
+        "coded_at": "2026-11-16T14:38:11.639571+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.8,
+        "quote": "The attacking divisions were ordered to press forward as rapidly as possible from objective to objective to the line of the PLACE_5 canal, beyond PLACE_3, a distance of six miles.",
+        "source_id": "boh-ii-p11-14",
+        "value": 9.66
+      },
+      "reserves_in_reach": {
+        "coded_at": "2026-11-16T14:38:11.639571+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.5,
+        "quote": "he was prepared to employ ten divisions and about one hundred heavy and five hundred field guns in the operation, and that he would have in reserve five cavalry divisions",
+        "source_id": "boh-ii-p4-5",
+        "value": 3
+      },
+      "series_position": {
+        "coded_at": "2026-11-16T14:38:11.639571+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.4,
+        "quote": "The British commanders, on the other hand, with the experience of PLACE_2 behind them, decided to repeat the procedure adopted for the early stages of that battle.",
+        "source_id": "boh-ii-p11-14",
+        "value": 2
+      },
+      "source_quality": {
+        "coded_at": "2026-11-16T14:38:11.639571+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.7,
+        "quote": "The preliminary bombardment was to last forty minutes, of which the final ten minutes was to be intense.",
+        "source_id": "boh-ii-p7-8",
+        "value": 3
+      },
+      "terrain": {
+        "coded_at": "2026-11-16T14:38:11.639571+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.5,
+        "quote": "Instead of light field defences, there were now fortifications of a semi-permanent character which required heavy high-explosive shell to breach them.",
+        "source_id": "boh-ii-p12-15",
+        "value": "fortified"
+      },
+      "warning": {
+        "coded_at": "2026-11-16T14:38:11.639571+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.5,
+        "quote": "the preparations and preliminaries seem to have escaped enemy notice until the DATE_1",
+        "source_id": "boh-ii-p12-15",
+        "value": 0
+      }
+    },
+    "loos15-1013": {
+      "countermeasures": {
+        "coded_at": "2026-11-16T14:38:11.639571+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.5,
+        "quote": "The first four cylinders were discharged two at a time in order to catch the Germans with a strong concentration of gas when they were adjusting their respirators, and the last four when their oxygen apparatus was exhausted",
+        "source_id": "boh-ii-p378-381",
+        "value": 3
+      },
+      "defender_experience": {
+        "coded_at": "2026-11-16T14:38:11.639571+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.25,
+        "quote": "catch the Germans with a strong concentration of gas when they were adjusting their respirators",
+        "source_id": "boh-ii-p378-381",
+        "value": 1
+      },
+      "force_ratio": {
+        "coded_at": "2026-11-16T14:38:11.639571+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.05,
+        "quote": "on the DIVISION_2 front south-west of PLACE_7 ; on the DIVISION_1 front between the PLACE_1 and the PLACE_5 -- PLACE_9 road (through PLACE_6) ; and in the DIVISION_3 area between the road and the canal.",
+        "source_id": "boh-ii-p378-381",
+        "value": 1.0
+      },
+      "front_width_km": {
+        "coded_at": "2026-11-16T14:38:11.639571+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.1,
+        "quote": "Arrangements had been made both for the discharge of gas and the formation of smoke, commencing at 1 p.m. on three sectors",
+        "source_id": "boh-ii-p378-381",
+        "value": 3.0
+      },
+      "method": {
+        "coded_at": "2026-11-16T14:38:11.639571+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.9,
+        "quote": "The installation of the gas cylinders was carried out on the three following nights, and the date of the attack fixed for the 13th.",
+        "source_id": "boh-ii-p378-381",
+        "value": "chemical"
+      },
+      "months_since_first_use": {
+        "coded_at": "2026-11-16T14:38:11.639571+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.1,
+        "quote": "catch the Germans with a strong concentration of gas when they were adjusting their respirators",
+        "source_id": "boh-ii-p378-381",
+        "value": 6.0
+      },
+      "objective_depth_km": {
+        "coded_at": "2026-11-16T14:38:11.639571+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.1,
+        "quote": "Simultaneously the CORPS_1 was to secure and consolidate the line of the PLACE_10 -- PLACE_4 road between PLACE_2 and the PLACE_5 -- PLACE_7 road.",
+        "source_id": "boh-ii-p378-381",
+        "value": 0.5
+      },
+      "reserves_in_reach": {
+        "coded_at": "2026-11-16T14:38:11.639571+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.3,
+        "quote": "It would thereby straighten its front in order to facilitate the preparation of a further offensive against the German second position at and south of PLACE_7.",
+        "source_id": "boh-ii-p378-381",
+        "value": 0
+      },
+      "series_position": {
+        "coded_at": "2026-11-16T14:38:11.639571+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.2,
+        "quote": "The first four cylinders were discharged two at a time in order to catch the Germans with a strong concentration of gas when they were adjusting their respirators",
+        "source_id": "boh-ii-p378-381",
+        "value": 2
+      },
+      "source_quality": {
+        "coded_at": "2026-11-16T14:38:11.639571+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.7,
+        "quote": "The total number of cylinders brought up was 3,170",
+        "source_id": "boh-ii-p378-381",
+        "value": 3
+      },
+      "terrain": {
+        "coded_at": "2026-11-16T14:38:11.639571+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.25,
+        "quote": "in the DIVISION_3 area between the road and the canal",
+        "source_id": "boh-ii-p378-381",
+        "value": "broken"
+      },
+      "warning": {
+        "coded_at": "2026-11-16T14:38:11.639571+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.3,
+        "quote": "The installation of the gas cylinders was carried out on the three following nights",
+        "source_id": "boh-ii-p378-381",
+        "value": 0
+      }
+    }
+  }
+}

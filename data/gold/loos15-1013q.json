@@ -1,0 +1,26 @@
+{
+  "pre": {
+    "months_since_first_use": {
+      "value": 0,
+      "quote": "Control: no new method (P19; smoke is not a method); 0 by rule.",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline"
+      },
+      "coded_at": "2026-11-16T12:00:00Z"
+    },
+    "series_position": {
+      "value": 1,
+      "quote": "Control: no new method; ordinary attack (P15).",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline"
+      },
+      "coded_at": "2026-11-16T12:00:00Z"
+    }
+  }
+}

@@ -1,0 +1,989 @@
+{
+  "completed_at": "2026-11-16T21:00:23+00:00",
+  "job": {
+    "instructions": "# Code the pre-attack situation (code_pre, v4)\n\nYou are coding the situation **before** one attack, from the passages given\nfor that item only. Names, places and dates are masked. Unit tokens keep their\nsize: ARMY_1, CORPS_2, DIVISION_3, BRIGADE_1, REGIMENT_2, BATTALION_1. Do not\ntry to identify the battle, and do not use anything you know about how it\nturned out. These passages describe only what was known or true before the\nattack.\n\nFor every field, return `value`, a `quote` copied exactly from one passage,\nthat passage's `source_id`, and a `confidence` from 0 to 1. Never invent a\nquote.\n\n**Null is allowed for numeric fields.** If the passages give no basis for a\nnumber (months_since_first_use, warning, countermeasures, defender_experience,\nforce_ratio, front_width_km, reserves_in_reach, objective_depth_km,\nseries_position), return `null` for that field and add a one-line reason under\n`missing_reasons`, e.g. `\"missing_reasons\": {\"force_ratio\": \"no defending units\nnamed\"}`. Do not fill a field with a placeholder or a guess: a null is a\ncorrect answer. Weak but real evidence is still coded, with a low confidence.\n`method`, `terrain` and `source_quality` always get a value.\n\n## Counting and converting\n\n- 1 mile = 1.61 km. 1,000 yards = 0.91 km.\n- **Force ratio is counted in infantry battalions**, attacker over defender.\n  If the passages give numbers of men for both sides, use those instead.\n  Conventions, when a formation is named but not counted: a British or French\n  division = 12 battalions; a brigade = 4; a German regiment = 3; a German\n  division = 9 if the passage says it has three regiments, otherwise 12.\n  Count every battalion of the defending regiments, whether in the front line,\n  in support or at rest. Quote the sentence that names the formations.\n- **Distances only from the passages.** Use a distance the text states, or\n  convert a named place through a sentence that gives its distance (often in\n  a \"Geography\" passage), and quote that sentence. Never estimate a distance\n  from general knowledge of the period. If no sentence supports a distance,\n  return null with a reason.\n\n## Fields and anchors\n\n**method**: the new method used by the attacker. One of `chemical`, `armor`,\n`barrage` (a new artillery technique), `mine`, `infiltration` (a new infantry\ntactic), `other`, `none` (no new method; ordinary attack).\nA method counts only if the passages present it as a **departure from earlier\npractice**, adopted to gain an advantage. A repeat of such a departure is still\nthat method (a later use, not `none`). Smoke, mines exploded as part of an\nordinary attack, and an ordinary preparatory bombardment are `none` unless the\npassages present them as the new departure.\n\n**months_since_first_use**: months since anyone first used this method in\nthis war. 0 for a first use. For `none`, 0. Dates are masked, so this is\nusually not knowable from the passages: return null with a reason unless the\npassages give it (a person enters the real value from the calendar).\n\n**warning**: how much the defender knew that **this method** would be used here.\nKnowing only that an attack was coming is not warning of the method: a defender\nwho expected an attack but knew nothing of the method scores 0. For `none`, 0.\n- 0: none.\n- 1: vague or general reports, not acted on.\n- 2: specific reports of this attack, partly acted on or disputed.\n- 3: specific warning that was believed and acted on.\n\n**countermeasures**: protection available to the defending troops against\nthis method. For `none`, 0.\n- 0: none.\n- 1: improvised only (wet cloths, ad hoc measures).\n- 2: issued but incomplete, or untrained.\n- 3: issued, adequate and trained.\n\n**defender_experience**: the defending unit's experience of this method\nbeing used **against it**. Having used the method itself does not count.\nFor `none`, 0.\n- 0: had never faced it.\n- 1: had heard of it or seen it once.\n- 2: had faced it a few times.\n- 3: routine.\n\n**force_ratio**: see \"Counting and converting\".\n\n**front_width_km**: width of the attacked front in kilometres.\n\n**terrain**: `open`, `broken` (woods, villages, ridges), `waterlogged`, or\n`fortified`.\n\n**reserves_in_reach**: attacker reserves placed to exploit a breakthrough.\n- 0: none.\n- 1: small or distant (more than about half a day's march).\n- 2: meaningful, but not massed for exploitation.\n- 3: massed and positioned to exploit.\n\n**objective_depth_km**: how far the attacker planned to advance, in\nkilometres. See \"Distances only from the passages\".\n\n**series_position**: how many times **the attacker** has now used this method\nin this campaign: 1 for the attacker's first use, 2 for the second, and so on.\nUses by the other side do not count (they belong to months_since_first_use and\ndefender_experience). A campaign is a named offensive; if none is named, one\ntheatre in one year. Like the months field, a person enters the real value;\nreturn null with a reason unless the passages say.\n\n**source_quality**: the passages as evidence.\n- 1: thin or secondary.\n- 2: adequate.\n- 3: detailed primary or official-history account.\n",
+    "items": [
+      {
+        "item_id": "item-f537294a63",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-ii-p380-382",
+            "tag": "pre",
+            "text": "[...] the attack of the ARMY_1 was begun at noon by a bombardment, carried out by fifty-four heavy howitzers, eighty-six field howitzers, 286 field guns and nineteen counter-batteries, and continued for two hours. [...] The CORPS_1 was to recover both PLACE_1 and PLACE_4.\n\nOn the front of the CORPS_1, the attack on PLACE_1 was delivered by two brigades of the DIVISION_1. On the right, the BRIGADE_1 -- leaving the BATTALION_1, its right battalion, in the line in PLACE_3 south of the PLACE_5 road -- was to make another effort to retake the lost sector of PLACE_3 north of the road, and also to establish itself in the easternmost corner of PLACE_1. On the left the BRIGADE_2 was to overrun PLACE_1, and consolidate a front from their eastern corner northwards to PLACE_2, gaining touch there with the DIVISION_2, attacking on its left. Here no gas had been installed, but smoke candles and smoke grenades were available and were used."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-ii-p376n",
+            "tag": "pre",
+            "text": "On the 27th, the German battle line was reorganized. The DIVISION_6 in front of PLACE_8, extended its right [...]. The DIVISION_5 took over from that road to PLACE_6, in the second position [...]. The DIVISION_3, greatly reduced in numbers as it had borne almost the entire weight of the British assault on the 25th, was now only responsible for the front from PLACE_6. to PLACE_1 (inclusive). From here northwards to the PLACE_7 canal the line continued to be held by the DIVISION_4 [...]."
+          },
+          {
+            "masked": true,
+            "source_id": "geo",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): On the right of the BRIGADE_1 there were one hundred and fifty yards of No Man's Land to cross, to a sector of PLACE_3 two hundred and fifty yards long. The left of the BRIGADE_1 had further to go, across the open south of PLACE_1. The BRIGADE_2 attacked PLACE_1 across open ground; no distance is stated."
+          }
+        ]
+      },
+      {
+        "item_id": "item-fe21bb71af",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-i-p77-79",
+            "tag": "pre",
+            "text": "As a general principle, PERSON_1 laid down that the infantry was to advance as rapidly as possible in order to take full advantage of the sudden and heavy preliminary bombardment which he hoped would surprise and temporarily demoralize the Germans holding the front defences. [...] The intention, therefore, was \"to surprise the Germans, carry them right off their legs, and push forward at once to the PLACE_2 -- PLACE_4\".\n\n[...] Thirty-five minutes were to be allotted for the first phase of the bombardment. During this period passages were to be cut through the German wire entanglement by 18-pdr. batteries firing shrapnel ; other field gun batteries were to fire on the trenches right and left of the actual front of attack and on certain selected areas ; whilst the howitzer batteries demolished the German front and support trenches. At 8.5 a.m. the artillery would lift to its next objective, PLACE_3 village [...]. This second phase of the bombardment was to last thirty minutes.\n\n[Footnote] At first, it was suggested that the bombardment would have to last 2 1/2 hours to complete its work, but on the DATE_1, at a meeting of all the C.R.A.'s concerned and some battery commanders, the duration of the bombardment, both for cutting the wire and destroying the German trenches, was fixed at 35 minutes.\n\nAt 8.5 a.m. also, immediately the artillery had lifted from the German front defences, the infantry was to move forward from the breastworks and trenches and, crossing the two hundred yards of No Man's Land, carry out the assault before the Germans could recover from the effects of the bombardment. Three infantry brigades (one of the CORPS_1 and two of the CORPS_2) were detailed for this first assault on a frontage of 2,000 yards. On reaching the line of the German support trenches, some two hundred yards beyond the front trench, the leading troops of these three brigades were to wait till the end of the 30-minute bombardment of the village. At 8.35 a.m. the attack against the village was to be launched and the advance continued through it to the line of the PLACE_1.\n\n[...] The second stage of the battle was therefore to consist of an offensive by the remainder of the Indian and CORPS_2 on the whole five-mile frontage held by them. [...] the whole of their two corps (less the three original assaulting brigades) would advance across the mile of flat broken country that separated them from PLACE_4, and thence on to the ridge itself."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-i-p91-92",
+            "tag": "pre",
+            "text": "The ninety guns of five 18-pdr. brigades were detailed for the work of cutting broad passages through the German wire, and 50 rounds per gun were allowed. The entanglement varied from six to fifteen yards in depth [...]. Time-shrapnel with a long corrector was used [...] although it was the first time such an operation had been carried out [...].\n\nThe German fire trench itself was two to three feet deep, with a fire-step, and was only kept habitable by constantly pumping out the water. The parapet, in reality a breastwork, was the chief protection and this, composed almost entirely of sandbags, was about four feet high and five to six feet across. It therefore gave adequate cover for normal purposes, but could not withstand a bombardment by high explosive howitzer shell. There was also a support trench, a hundred yards in rear of the front trench, but this was so waterlogged that it was not tenable [...].\n\nAt 7.40 a.m. the whole of the ten (18-pdr.) brigades, R.F.A., together with ten (13-pdr.) batteries R.H.A., formed a belt of fire 400 yards in depth east of the village in order to prevent the escape of the Germans from the front defences and the arrival of reinforcements to their support. This was the first time that an artillery barrier or \"barrage\" had been put down to isolate an enemy force holding the objective of the infantry assault."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-i-p87-88",
+            "tag": "pre",
+            "text": "The CORPS_3 that faced the three corps of the ARMY_1, consisted of the 13th and DIVISION_1. [...] on the DATE_2 each had been ordered to transfer one regiment (3 battalions) to a new division, the DIVISION_2 [...]. They were thus reduced to 9-battalion divisions [...].\n\n[Footnote] In a Special Order of the Day to the ARMY_1 issued on the DATE_3, it was correctly stated : -- \"We are now about to attack with 48 battalions a locality held by three German battalions\".\n\nIn front of the CORPS_1, the REGIMENT_1 (DIVISION_1) held the line with all its three battalions. The two battalions on the left [...] were not attacked. The battalion on the right continued the line from the PLACE_5 to PLACE_6, a frontage of sixteen hundred yards. Its two left companies faced the four assaulting battalions of the BRIGADE_1 between the salient and PLACE_9, whilst its two right companies faced the BRIGADE_2 of the CORPS_2. The sector of 700 yards between PLACE_6 and the PLACE_7 (exclusive) to be assaulted by the BRIGADE_3, was defended by two companies of the BATTALION_1, the other two companies of which were in reserve about PLACE_8.\n\nActually to oppose the assault of the fifteen British battalions (three infantry brigades) on the front between the PLACE_5 (inclusive) and the PLACE_7 (exclusive) there were therefore approximately [one and a half] German battalions (six infantry companies) with two companies in reserve about PLACE_8."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-i-p77-86",
+            "tag": "pre",
+            "text": "[The British staff] calculated that by this means not more than about 4,000 additional rifles might be expected [by the Germans] within twelve hours, that is by the evening of the first day of the battle, and a further 16,000 by the evening of the second day.\n\n[Footnote] The only reserve of the German ARMY_2 was a brigade of the DIVISION_3 in rear of the left flank opposite PLACE_11, and the newly constituted DIVISION_4, formed on the DATE_4 at PLACE_10 [...].\n\nThe thorough manner in which the secrecy of the preparations was maintained is shown by the fact that [...] the Germans, though realizing the imminence of an offensive, were uncertain as to the point and direction of the assault until it was actually delivered."
+          }
+        ]
+      },
+      {
+        "item_id": "item-042bbfbe9f",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-i-p163-166",
+            "tag": "pre",
+            "text": "Next day, however, the ARMY_3 forwarded to G.H.Q. the following report, brought by its liaison officer with PERSON_1 : --\n\n\"A reliable agent of the ARMY_1 reports that an attack on the PLACE_1 has been arranged for night 15th/DATE_1. A prisoner of the REGIMENT_1, CORPS_1, taken on DATE_2 near PLACE_2 reports that an attack had been prepared for noon 13th. [...] The Germans intend making use of tubes with asphyxiating gas, placed in batteries of 20 tubes for every 40 metres along the front of the CORPS_1 [then, as far as was known, in the line on either side of PLACE_2, wholly opposite the French]. This prisoner had in his possession a small sack filled with a kind of gauze or cotton waste which would be dipped in some solution to counteract the effect of this gas. [...] It is possible that the attack may be postponed, if the wind is not favourable, so as to ensure that the gases blow over our trenches.\"\n\nIn sending this very circumstantial information to the ARMY_3, PERSON_1 told the liaison officer that he did not believe it; for the prisoner, on further examination, had exhibited such great knowledge of the German position and defence arrangements, that he had come to the conclusion that the man had been primed and sent over with the intention to deceive. On the following day No. 6 Squadron of the R.F.C. was ordered to observe the German lines for the express purpose of verifying the presence of any special apparatus. Its reconnaissance failed to discover anything unusual ; nor did flights on the following days reveal any sign of special concentration of troops [...]. On the DATE_1 further information came from NATION_1 sources that \"the Germans have manufactured in PLACE_4 20,000 mouth protectors of tulle, which the men will carry in a waterproof bag [...]. These mouth protectors, when soaked with a suitable liquid, serve to protect the men against the effects of asphyxiating gas\".\n\n[Footnote] [...] the prisoner's story was not the first warning. The following was found in the Bulletin of the ARMY_2 [...] of the DATE_3 : \"Employment of Asphyxiating Gases by the Germans. According to prisoners of the CORPS_3 there is a large supply along the whole front in the neighbourhood of PLACE_3 [...] of iron cylinders, 1.4 metres long [...]. They contain a gas which is intended to render the enemy unconscious or to asphyxiate him. It has not yet been made use of [...].\" No action seems to have been taken with regard to this warning.\n\n[...] heavy artillery ammunition was so scarce that a thorough bombardment to prepare for a raid of investigation, or to damage and destroy any gas cylinders there might be, was deemed impracticable. As no German reinforcements seemed to have been brought up, and as no attack took place on the night of the 15th/16th, the headquarters of the Allied Armies paid no further attention to the warnings. They were regarded by the French as a ruse to prevent troops being withdrawn from PLACE_1 for the offensive in preparation near PLACE_5, or an attempt to inspire terror by the mere threat of some new form of \"frightfulness\". The relief of the French CORPS_2 was [...] proceeded with, the remainder of its last division, the DIVISION_2, being replaced between the 16th and DATE_4 by the DIVISION_1, which contained a large percentage of coloured troops.\n\nMeasures to meet the contingency of an attack on the French were considered by the ARMY_3, but they were of a tactical nature only. [...] As the area threatened was clear of the British front, and as the particular gas that might be employed could not be guessed, no gas precautions were suggested or ordered."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-i-p189-192",
+            "tag": "pre",
+            "text": "\"The attack [...] took place in the sector PLACE_7 -- PLACE_8, and, according to the order of the ARMY_4 issued on DATE_5, had as its objective the capture of PLACE_6 and the ground adjoining it on the east. [...]\n\n\"No allotment of reserves was made to the ARMY_4 by the Supreme Command either before the attack or during the fighting [...]. The ARMY_4, on its own initiative, had taken a division (DIVISION_4) from the sector of the CORPS_5 (PLACE_14 sector), and this on the DATE_6 was stationed with three of its infantry regiments and a field artillery brigade in the area [...] PLACE_12 [...]. [An area the centre of which is 15 miles north-east of PLACE_1.] [...] As further reserve there was the DIVISION_3 in the area [south of PLACE_13] [...].\n\n\"In accordance with the arrangements for the attack, the infantry was to advance 15 minutes after the discharge of the gas. The first objectives were : -- DIVISION_5, PLACE_8 -- PLACE_10. DIVISION_6, PLACE_10 -- PLACE_11 -- PLACE_6 (exclusive). CORPS_1, Line of high ground on the road PLACE_9 -- PLACE_6 -- PLACE_2 -- PLACE_7.\"\n\n[...] the operation orders of the CORPS_1 ran : \"Objective : the seizure of the ridge marked by the road, PLACE_9 -- PLACE_6 -- PLACE_2 -- PLACE_7. After the objective is reached the troops are at once to dig in, arranging for mutual flanking by means of supporting points\". Further, the only additional reserves brought up to support the attack of the CORPS_1 and CORPS_4 was the BRIGADE_1. [...] no special tactics for the new weapon seem to have been thought out ; at any rate, no tactical instructions were issued. As far as it went, the effect of the gas was expected to be overwhelming ; the infantry, according to the orders were to follow behind the gas cloud with bayonets fixed, but rifles unloaded.\n\nThe front of 6 km. (3 3/4 miles) was organized with gas cylinders, 20 to a battery.\n\nThe CORPS_1 were ordered to attack PLACE_2 with one division, whilst the other took the rest of the front, some three thousand yards, to PLACE_6 (inclusive) ; the CORPS_4, on its right, had as objective, the railway line PLACE_6 -- PLACE_9."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-i-p173-174",
+            "tag": "pre",
+            "text": "The French on the left of the CORPS_6 had a 5-mile front from the PLACE_7 road to the canal at PLACE_8 -- actually a flank facing north at right angles to the general direction of the Allied line in PLACE_15. [...] Of the French front, the DIVISION_1, on the DIVISION_8 left, held about one-third with three native battalions in the line, and the DIVISION_7, two-thirds, with 4 1/2 battalions (18 companies). Including troops in second line, there was a total of 12 French battalions and 10 batteries east of the canal. About a mile in rear of their front was a second position [...] not continuous, which covered PLACE_6 and PLACE_11 (on the canal) ; and a third line, also on the east bank of the canal, defended PLACE_9 village and railway bridge.\n\n[Footnote] In the front line were the 1st and 2nd Battalions of the REGIMENT_4, a battalion of NATION_2 L.I., 9 companies of the REGIMENT_3, and 9 companies of the REGIMENT_2. In the second line of the DIVISION_1 was the 1st Battalion of the REGIMENT_5 [...]. Behind it was the \"BATTALION_1\" of the REGIMENT_6. In second line of the DIVISION_7 were one and a half Territorial battalions.\n\nThe ground north-east and east of PLACE_1, very open and passable for all arms, was [...] still under cultivation. [...] The area at first sight seems to be a rolling plain, dotted with small houses and cottages, and without any outstanding feature, for the extreme difference in level never amounts to a hundred feet [...]."
+          }
+        ]
+      },
+      {
+        "item_id": "item-cd120216df",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-i-p214-217",
+            "tag": "pre",
+            "text": "Aeroplane reconnaissances made from 4.30 a.m. onwards on the DATE_1 did not discover any German movements of importance. The only indication of the possible arrival of enemy reinforcements in the PLACE_3 district during the night was the presence of thirty trains at PLACE_10 and seven at PLACE_9 [...] ; but, as these trains consisted of covered coaches, they could have brought up little except infantry, and might be empties intended for the evacuation of wounded. [...] It was quite possible that the enemy was meditating a blow against the south-eastern face of the PLACE_3 [...].\n\nThe enemy also began operations early against the apex of the front of the DIVISION_3, using gas [...]. At 4 a.m., after an hour's heavy bombardment with guns and trench mortars, cloud gas was released on a front of about a thousand yards against the centre of the original NATION_1 front : -- the BATTALION_2 and the BATTALION_1, of the 2nd and BRIGADE_1, respectively. [...] Behind the gas followed the attacking waves of the REGIMENT_1, which was supported by the rest of its brigade and a composite brigade of the DIVISION_2 (CORPS_1). A brigade of the DIVISION_1 and the BRIGADE_2 menaced the north-western face of the apex, the right of the attack extending across the PLACE_8, west of which a brigade of the CORPS_2 later advanced. Thus at least four six-battalion brigades enveloped both sides of the apex, held, from the right near PLACE_4 round by PLACE_5 to PLACE_1, by the equivalent of eight battalions, with no more reserves than a company at PLACE_2, two companies at PLACE_7, and two half-companies behind the PLACE_6 front.\n\n[Footnote] It will be recalled that only two battalions of the 2nd and one of the BRIGADE_1 were in the original front line and apex : the others were on the new north-west front.\n\nAgainst the gas cloud [...] the NATION_1 had no protection but handkerchiefs, towels and cotton bandoliers wetted with water or any liquid available in the trenches.\n\n[Footnote] Respirators had been recommended, but as none could be expected from home for several days, divisions had set about making them for themselves. [...] Some of these went up with the rations, but only on the evening of the 24th."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-i-p237-238",
+            "tag": "pre",
+            "text": "[German account:] \"The attack of the DIVISION_1 was continued on the morning of the 24th ; it was begun by the release of gas at a few places. To support the DIVISION_1, the corps reserve of the CORPS_2 (a composite infantry brigade) was directed to advance up the west bank of the PLACE_8.\"\n\n[...] his intention to press forward via PLACE_5 and PLACE_12 to PLACE_11 [...]."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-i-p217-218",
+            "tag": "pre",
+            "text": "[...] PERSON_1 (BRIGADE_1), having no reserves, recalled the BATTALION_4 and BATTALION_3 (each only about two hundred men strong after their losses on the night of the 22nd/23rd) from PLACE_1 [...].\n\n[On the 22nd, two days earlier, the first cloud-gas attack had fallen on the troops on the immediate left of the DIVISION_3, whose left was thrown back to cover the gap.]"
+          }
+        ]
+      }
+    ],
+    "job_id": "8a1d5613760157c220897c8b",
+    "kind": "code_pre",
+    "output_schema": {
+      "$defs": {
+        "Draft_Literal_0__1__2__3__": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "enum": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "title": "Value",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[Literal[0, 1, 2, 3]]",
+          "type": "object"
+        },
+        "Draft_Literal_1__2__3__": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "enum": [
+                1,
+                2,
+                3
+              ],
+              "title": "Value",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[Literal[1, 2, 3]]",
+          "type": "object"
+        },
+        "Draft_Method_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "$ref": "#/$defs/Method"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[Method]",
+          "type": "object"
+        },
+        "Draft_Terrain_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "$ref": "#/$defs/Terrain"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[Terrain]",
+          "type": "object"
+        },
+        "Draft_float_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "number"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[float]",
+          "type": "object"
+        },
+        "Draft_int_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[int]",
+          "type": "object"
+        },
+        "Method": {
+          "enum": [
+            "chemical",
+            "armor",
+            "barrage",
+            "mine",
+            "infiltration",
+            "other",
+            "none"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "Terrain": {
+          "enum": [
+            "open",
+            "broken",
+            "waterlogged",
+            "fortified"
+          ],
+          "title": "Terrain",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "countermeasures": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_Literal_0__1__2__3__"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "defender_experience": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_Literal_0__1__2__3__"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "force_ratio": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_float_"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "front_width_km": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_float_"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "method": {
+          "$ref": "#/$defs/Draft_Method_"
+        },
+        "missing_reasons": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Missing Reasons",
+          "type": "object"
+        },
+        "months_since_first_use": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_float_"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "objective_depth_km": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_float_"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reserves_in_reach": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_Literal_0__1__2__3__"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "series_position": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_int_"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_quality": {
+          "$ref": "#/$defs/Draft_Literal_1__2__3__"
+        },
+        "terrain": {
+          "$ref": "#/$defs/Draft_Terrain_"
+        },
+        "warning": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_Literal_0__1__2__3__"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "method",
+        "months_since_first_use",
+        "warning",
+        "countermeasures",
+        "defender_experience",
+        "force_ratio",
+        "front_width_km",
+        "terrain",
+        "reserves_in_reach",
+        "objective_depth_km",
+        "series_position",
+        "source_quality"
+      ],
+      "title": "PreDraft",
+      "type": "object"
+    },
+    "prompt_version": "v4",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "loos15-1013q": {
+      "countermeasures": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.6,
+        "quote": "Here no gas had been installed, but smoke candles and smoke grenades were available and were used.",
+        "source_id": "boh-ii-p380-382",
+        "value": 0
+      },
+      "defender_experience": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.6,
+        "quote": "Here no gas had been installed, but smoke candles and smoke grenades were available and were used.",
+        "source_id": "boh-ii-p380-382",
+        "value": 0
+      },
+      "force_ratio": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.3,
+        "quote": "The DIVISION_3, greatly reduced in numbers as it had borne almost the entire weight of the British assault on the 25th, was now only responsible for the front from PLACE_6. to PLACE_1 (inclusive).",
+        "source_id": "boh-ii-p376n",
+        "value": 0.58
+      },
+      "front_width_km": null,
+      "method": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.65,
+        "quote": "Here no gas had been installed, but smoke candles and smoke grenades were available and were used.",
+        "source_id": "boh-ii-p380-382",
+        "value": "none"
+      },
+      "missing_reasons": {
+        "front_width_km": "only a 250-yard sector of PLACE_3 is given for one brigade; no total frontage of the attack is stated",
+        "objective_depth_km": "objectives (PLACE_1, PLACE_2, PLACE_4) are named but no distance to them is stated",
+        "reserves_in_reach": "passages say nothing about attacker reserves",
+        "series_position": "method coded none; passages give no count of uses"
+      },
+      "months_since_first_use": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.6,
+        "quote": "Here no gas had been installed, but smoke candles and smoke grenades were available and were used.",
+        "source_id": "boh-ii-p380-382",
+        "value": 0.0
+      },
+      "objective_depth_km": null,
+      "reserves_in_reach": null,
+      "series_position": null,
+      "source_quality": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.5,
+        "quote": "On the front of the CORPS_1, the attack on PLACE_1 was delivered by two brigades of the DIVISION_1.",
+        "source_id": "boh-ii-p380-382",
+        "value": 2
+      },
+      "terrain": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.55,
+        "quote": "The BRIGADE_2 attacked PLACE_1 across open ground; no distance is stated.",
+        "source_id": "geo",
+        "value": "open"
+      },
+      "warning": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.6,
+        "quote": "Here no gas had been installed, but smoke candles and smoke grenades were available and were used.",
+        "source_id": "boh-ii-p380-382",
+        "value": 0
+      }
+    },
+    "nchap15-0310": {
+      "countermeasures": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.45,
+        "quote": "It therefore gave adequate cover for normal purposes, but could not withstand a bombardment by high explosive howitzer shell.",
+        "source_id": "boh-i-p91-92",
+        "value": 0
+      },
+      "defender_experience": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.6,
+        "quote": "This was the first time that an artillery barrier or \"barrage\" had been put down to isolate an enemy force holding the objective of the infantry assault.",
+        "source_id": "boh-i-p91-92",
+        "value": 0
+      },
+      "force_ratio": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.55,
+        "quote": "Actually to oppose the assault of the fifteen British battalions (three infantry brigades) on the front between the PLACE_5 (inclusive) and the PLACE_7 (exclusive) there were therefore approximately [one and a half] German battalions (six infantry companies) with two companies in reserve about PLACE_8.",
+        "source_id": "boh-i-p87-88",
+        "value": 7.5
+      },
+      "front_width_km": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.8,
+        "quote": "Three infantry brigades (one of the CORPS_1 and two of the CORPS_2) were detailed for this first assault on a frontage of 2,000 yards.",
+        "source_id": "boh-i-p77-79",
+        "value": 1.82
+      },
+      "method": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.85,
+        "quote": "This was the first time that an artillery barrier or \"barrage\" had been put down to isolate an enemy force holding the objective of the infantry assault.",
+        "source_id": "boh-i-p91-92",
+        "value": "barrage"
+      },
+      "missing_reasons": {},
+      "months_since_first_use": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.55,
+        "quote": "This was the first time that an artillery barrier or \"barrage\" had been put down to isolate an enemy force holding the objective of the infantry assault.",
+        "source_id": "boh-i-p91-92",
+        "value": 0.0
+      },
+      "objective_depth_km": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.3,
+        "quote": "the whole of their two corps (less the three original assaulting brigades) would advance across the mile of flat broken country that separated them from PLACE_4, and thence on to the ridge itself.",
+        "source_id": "boh-i-p77-79",
+        "value": 1.61
+      },
+      "reserves_in_reach": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.5,
+        "quote": "The second stage of the battle was therefore to consist of an offensive by the remainder of the Indian and CORPS_2 on the whole five-mile frontage held by them.",
+        "source_id": "boh-i-p77-79",
+        "value": 3
+      },
+      "series_position": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.5,
+        "quote": "This was the first time that an artillery barrier or \"barrage\" had been put down to isolate an enemy force holding the objective of the infantry assault.",
+        "source_id": "boh-i-p91-92",
+        "value": 1
+      },
+      "source_quality": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.7,
+        "quote": "The ninety guns of five 18-pdr. brigades were detailed for the work of cutting broad passages through the German wire, and 50 rounds per gun were allowed.",
+        "source_id": "boh-i-p91-92",
+        "value": 3
+      },
+      "terrain": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.45,
+        "quote": "the whole of their two corps (less the three original assaulting brigades) would advance across the mile of flat broken country that separated them from PLACE_4, and thence on to the ridge itself.",
+        "source_id": "boh-i-p77-79",
+        "value": "broken"
+      },
+      "warning": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.7,
+        "quote": "the Germans, though realizing the imminence of an offensive, were uncertain as to the point and direction of the assault until it was actually delivered.",
+        "source_id": "boh-i-p77-86",
+        "value": 0
+      }
+    },
+    "ypres15-0422": {
+      "countermeasures": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.5,
+        "quote": "As the area threatened was clear of the British front, and as the particular gas that might be employed could not be guessed, no gas precautions were suggested or ordered.",
+        "source_id": "boh-i-p163-166",
+        "value": 0
+      },
+      "defender_experience": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.6,
+        "quote": "It has not yet been made use of [...].",
+        "source_id": "boh-i-p163-166",
+        "value": 0
+      },
+      "force_ratio": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.35,
+        "quote": "Including troops in second line, there was a total of 12 French battalions and 10 batteries east of the canal.",
+        "source_id": "boh-i-p173-174",
+        "value": 4.0
+      },
+      "front_width_km": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.75,
+        "quote": "The front of 6 km. (3 3/4 miles) was organized with gas cylinders, 20 to a battery.",
+        "source_id": "boh-i-p189-192",
+        "value": 6.0
+      },
+      "method": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.9,
+        "quote": "no special tactics for the new weapon seem to have been thought out",
+        "source_id": "boh-i-p189-192",
+        "value": "chemical"
+      },
+      "missing_reasons": {
+        "months_since_first_use": "dates masked; passages call gas the new weapon but do not establish when it was first used in the war",
+        "series_position": "passages do not say how many times the attacker had used gas in this campaign"
+      },
+      "months_since_first_use": null,
+      "objective_depth_km": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.4,
+        "quote": "About a mile in rear of their front was a second position [...] not continuous, which covered PLACE_6 and PLACE_11 (on the canal)",
+        "source_id": "boh-i-p173-174",
+        "value": 1.61
+      },
+      "reserves_in_reach": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.65,
+        "quote": "Further, the only additional reserves brought up to support the attack of the CORPS_1 and CORPS_4 was the BRIGADE_1.",
+        "source_id": "boh-i-p189-192",
+        "value": 1
+      },
+      "series_position": null,
+      "source_quality": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.7,
+        "quote": "No allotment of reserves was made to the ARMY_4 by the Supreme Command either before the attack or during the fighting [...].",
+        "source_id": "boh-i-p189-192",
+        "value": 3
+      },
+      "terrain": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.75,
+        "quote": "The ground north-east and east of PLACE_1, very open and passable for all arms, was [...] still under cultivation.",
+        "source_id": "boh-i-p173-174",
+        "value": "open"
+      },
+      "warning": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.75,
+        "quote": "In sending this very circumstantial information to the ARMY_3, PERSON_1 told the liaison officer that he did not believe it",
+        "source_id": "boh-i-p163-166",
+        "value": 2
+      }
+    },
+    "ypres15-0424": {
+      "countermeasures": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.85,
+        "quote": "Against the gas cloud [...] the NATION_1 had no protection but handkerchiefs, towels and cotton bandoliers wetted with water or any liquid available in the trenches.",
+        "source_id": "boh-i-p214-217",
+        "value": 1
+      },
+      "defender_experience": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.6,
+        "quote": "[On the 22nd, two days earlier, the first cloud-gas attack had fallen on the troops on the immediate left of the DIVISION_3, whose left was thrown back to cover the gap.]",
+        "source_id": "boh-i-p217-218",
+        "value": 1
+      },
+      "force_ratio": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.7,
+        "quote": "Thus at least four six-battalion brigades enveloped both sides of the apex, held, from the right near PLACE_4 round by PLACE_5 to PLACE_1, by the equivalent of eight battalions, with no more reserves than a company at PLACE_2, two companies at PLACE_7, and two half-companies behind the PLACE_6 front.",
+        "source_id": "boh-i-p214-217",
+        "value": 3.0
+      },
+      "front_width_km": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.45,
+        "quote": "At 4 a.m., after an hour's heavy bombardment with guns and trench mortars, cloud gas was released on a front of about a thousand yards against the centre of the original NATION_1 front",
+        "source_id": "boh-i-p214-217",
+        "value": 0.91
+      },
+      "method": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.85,
+        "quote": "cloud gas was released on a front of about a thousand yards against the centre of the original NATION_1 front",
+        "source_id": "boh-i-p214-217",
+        "value": "chemical"
+      },
+      "missing_reasons": {
+        "objective_depth_km": "objective given only as places (via PLACE_5 and PLACE_12 to PLACE_11) with no distance stated"
+      },
+      "months_since_first_use": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.45,
+        "quote": "[On the 22nd, two days earlier, the first cloud-gas attack had fallen on the troops on the immediate left of the DIVISION_3, whose left was thrown back to cover the gap.]",
+        "source_id": "boh-i-p217-218",
+        "value": 0.07
+      },
+      "objective_depth_km": null,
+      "reserves_in_reach": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.5,
+        "quote": "To support the DIVISION_1, the corps reserve of the CORPS_2 (a composite infantry brigade) was directed to advance up the west bank of the PLACE_8.",
+        "source_id": "boh-i-p237-238",
+        "value": 2
+      },
+      "series_position": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.4,
+        "quote": "[On the 22nd, two days earlier, the first cloud-gas attack had fallen on the troops on the immediate left of the DIVISION_3, whose left was thrown back to cover the gap.]",
+        "source_id": "boh-i-p217-218",
+        "value": 2
+      },
+      "source_quality": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.65,
+        "quote": "Behind the gas followed the attacking waves of the REGIMENT_1, which was supported by the rest of its brigade and a composite brigade of the DIVISION_2 (CORPS_1).",
+        "source_id": "boh-i-p214-217",
+        "value": 3
+      },
+      "terrain": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.2,
+        "quote": "A brigade of the DIVISION_1 and the BRIGADE_2 menaced the north-western face of the apex, the right of the attack extending across the PLACE_8, west of which a brigade of the CORPS_2 later advanced.",
+        "source_id": "boh-i-p214-217",
+        "value": "broken"
+      },
+      "warning": {
+        "coded_at": "2026-11-16T21:03:34.724703+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v4"
+        },
+        "confidence": 0.35,
+        "quote": "[On the 22nd, two days earlier, the first cloud-gas attack had fallen on the troops on the immediate left of the DIVISION_3, whose left was thrown back to cover the gap.]",
+        "source_id": "boh-i-p217-218",
+        "value": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Bellewaarde 24 May, 4th Division",
+  "date": "1915-05-24",
+  "campaign_id": "ypres-1915",
+  "series_id": "ypres-1915-gas",
+  "attack_id": "ypres15-0524",
+  "sector": "d04",
+  "kind": "novel",
+  "row_basis": "defender",
+  "fame": 2
+}

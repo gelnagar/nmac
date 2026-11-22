@@ -1,0 +1,26 @@
+{
+  "source": "archive.org in.ernet.dli.2015.210675, 2015.210675.Military-Operations.pdf (49,503,460 bytes)",
+  "render": "pdftoppm -r 400 -gray, lossless PNG, 2147x3079",
+  "note": "Sketch 19 (Bellewaarde Ridge, 24 May) is not in this scan. Several plates are printed sideways on the page.",
+  "plates": {
+    "eA":  {"pdf_page": 1,   "caption": "Sketch A. Ypres 1915, the chief ridges (end paper)"},
+    "eB":  {"pdf_page": 522, "caption": "Sketch B. Ypres 1915, the stages of the battle: lines on 22 Apr, 23 Apr, 30 Apr, 4 May, 13 May, final (end paper)"},
+    "s02": {"pdf_page": 123, "caption": "Sketch 2. Neuve Chapelle, 10 Mar: the objectives"},
+    "s03": {"pdf_page": 139, "caption": "Sketch 3. Neuve Chapelle: the assault, and 10 a.m. 10 Mar"},
+    "s04": {"pdf_page": 161, "caption": "Sketch 4. Neuve Chapelle: situation at nightfall 10 Mar"},
+    "s05": {"pdf_page": 173, "caption": "Sketch 5. Neuve Chapelle: situation 11 Mar"},
+    "s06": {"pdf_page": 187, "caption": "Sketch 6. Neuve Chapelle: German counter-attack 12 Mar"},
+    "s07": {"pdf_page": 205, "caption": "Sketch 7. Neuve Chapelle: opposing lines at the close"},
+    "s08": {"pdf_page": 219, "caption": "Sketch 8. Ypres 1915: situation before the battle"},
+    "s09": {"pdf_page": 239, "caption": "Sketch 9. Gravenstafel Ridge: the first gas attack, 22 Apr"},
+    "s10": {"pdf_page": 259, "caption": "Sketch 10. Gravenstafel Ridge: dawn 23 Apr"},
+    "s11": {"pdf_page": 269, "caption": "Sketch 11. Gravenstafel Ridge: night 23 Apr"},
+    "s12": {"pdf_page": 283, "caption": "Sketch 12. St. Julien, 24 Apr"},
+    "s13": {"pdf_page": 311, "caption": "Sketch 13. St. Julien, 25 Apr (caption to confirm)"},
+    "s14": {"pdf_page": 329, "caption": "Sketch 14. St. Julien, 26 Apr"},
+    "s15": {"pdf_page": 351, "caption": "Sketch 15. Old salient, 30 Apr (caption to confirm)"},
+    "s16": {"pdf_page": 363, "caption": "Sketch 16. New salient, 4 May (caption to confirm)"},
+    "s17": {"pdf_page": 389, "caption": "Sketch 17. Frezenberg Ridge, 8 May"},
+    "s18": {"pdf_page": 411, "caption": "Sketch 18. Frezenberg Ridge, 13 May"}
+  }
+}

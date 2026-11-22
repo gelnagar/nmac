@@ -1,0 +1,12 @@
+{
+  "series_id": null,
+  "fame": 1,
+  "name": "Bellewaarde 16 June, 3rd Division",
+  "date": "1915-06-16",
+  "campaign_id": "bellewaarde-1915",
+  "attack_id": "bellewaarde15-0616",
+  "sector": "d03",
+  "kind": "control",
+  "matched_to": "ypres15-0524-d28",
+  "row_basis": "attacker"
+}

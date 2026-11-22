@@ -1,0 +1,26 @@
+{
+  "pre": {
+    "months_since_first_use": {
+      "value": 1.1,
+      "quote": "First cloud gas 22 Apr 1915; this attack 24 May: 32 days = 1.05 months.",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline"
+      },
+      "coded_at": "2026-11-16T12:00:00Z"
+    },
+    "series_position": {
+      "value": 8,
+      "quote": "German gas uses in the Ypres 1915 battles per BOH 1915 vol I: 22 Apr, 24 Apr, 1 May, 2 May, 5 May, two in the 27th Division sector (about 10-11 May; dates to confirm), then 24 May (P15).",
+      "source_id": "timeline",
+      "confidence": 0.8,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline"
+      },
+      "coded_at": "2026-11-16T12:00:00Z"
+    }
+  }
+}

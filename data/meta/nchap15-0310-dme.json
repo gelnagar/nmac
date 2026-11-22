@@ -1,0 +1,11 @@
+{
+  "name": "Neuve Chapelle, Meerut Division",
+  "date": "1915-03-10",
+  "campaign_id": "neuve-chapelle-1915",
+  "series_id": "barrage-1915",
+  "attack_id": "nchap15-0310",
+  "sector": "dme",
+  "kind": "novel",
+  "row_basis": "attacker",
+  "fame": 3
+}

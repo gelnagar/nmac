@@ -1,0 +1,64 @@
+PLACE: Ypres Salient | Ypres
+PLACE: Langemarck
+PLACE: Poelcappelle
+PLACE: Pilckem ridge | Pilckem
+PLACE: Steenstraat
+PLACE: Lizerne
+PLACE: Het Sas
+PLACE: Boesinghe
+PLACE: St. Eloi
+PLACE: Zillebeke
+PLACE: Wervicq
+PLACE: Ghent
+PLACE: Arras
+PLACE: Yser canal | Yser
+PLACE: Roulers
+PLACE: Bruges
+PLACE: St. Julien
+PLACE: Keerselare
+PLACE: Mouse Trap Farm
+PLACE: Hampshire Farm
+PLACE: Turco Farm
+PLACE: Zwaanhof
+PLACE: Kitchener's Wood
+PLACE: Steenbeek | Haanebeek
+PLACE: Vlamertinghe
+PLACE: Brielen
+PLACE: Flanders
+PLACE: Belgium
+ARMY: Second Army
+ARMY: Fourth Army
+ARMY: French Tenth Army | Tenth Army
+ARMY: Detachement of the French Army in Belgium
+CORPS: V. Corps
+CORPS: II. Corps
+CORPS: XX. Corps
+CORPS: XXVI. Reserve Corps | XXVI. Corps | XXVI.
+CORPS: XXIII. Reserve Corps | XXIII.
+CORPS: XV. Corps
+CORPS: XXII. Reserve Corps
+DIVISION: 45th (Algerian) Division | 45th (Algerian) | 45th Division
+DIVISION: 87th Territorial Division | 87th Division
+DIVISION: 11th
+DIVISION: Canadian Division | Canadian
+DIVISION: 43rd Reserve Division
+DIVISION: 45th Reserve Division
+DIVISION: 46th Reserve Division
+DIVISION: 51st Reserve Division
+DIVISION: 52nd Reserve Division
+DIVISION: Guard Cavalry Division
+BRIGADE: 4th Marine Brigade
+REGIMENT: 234th Regiment
+REGIMENT: 1st Tirailleurs
+REGIMENT: 2nd bis Zouaves
+REGIMENT: 7th Zouaves
+REGIMENT: 73rd Territorials
+REGIMENT: 74th Territorials
+BATTALION: Bataillon Cail
+PERSON: General Putz | Putz
+PERSON: General Plumer | Plumer
+NATION: Belgian
+NATION: African
+NATION: Algerian
+NATION: Canadian
+PLACE: G.H.Q. Line | G.H.Q. line

@@ -1,0 +1,105 @@
+<title>NMAC Pilot Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column; measures table, two fit panels, then the decision. Same palette as the PL4 page. */
+:root{--bg:#eceee9;--panel:#f7f8f5;--ink:#1c2320;--muted:#5a645d;--rule:#c6ccc4;--bad:#b0261d;--warn:#9a6a00;--ok:#2e6a3a;--bar:#7d8a80;--sim:#2f5d7c;
+--display:"Arial Narrow","Roboto Condensed",sans-serif;--body:system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141916;--panel:#1b211d;--ink:#e2e7e1;--muted:#98a39b;--rule:#313b34;--bad:#f07064;--warn:#e0b44a;--ok:#74c283;--bar:#6c786f;--sim:#79acd0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141916;--panel:#1b211d;--ink:#e2e7e1;--muted:#98a39b;--rule:#313b34;--bad:#f07064;--warn:#e0b44a;--ok:#74c283;--bar:#6c786f;--sim:#79acd0;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:14px/1.55 var(--body)}
+.w{max-width:980px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+h1{margin:0;font:700 34px/1.05 var(--display);text-wrap:balance} h2{margin:0 0 6px;font:700 20px/1.2 var(--display)}
+.lede{color:var(--muted);margin:0;max-width:72ch} p{margin:0;max-width:72ch}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:13px} th,td{text-align:left;padding:7px 10px;border-top:1px solid var(--rule);vertical-align:top} th{font-weight:500;color:var(--muted);border-top:0}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:3px;border:1px solid currentColor;white-space:nowrap}
+.bad{color:var(--bad)} .warn{color:var(--warn)} .ok{color:var(--ok)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.cols>div{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:12px 14px;min-width:0;display:grid;gap:8px;align-content:start}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;font-size:12.5px}
+.bars .t{height:10px;background:var(--rule);border-radius:2px;position:relative}
+.bars .t i{position:absolute;inset:0 auto 0 0;background:var(--bar);border-radius:2px}
+.bars .t i.s{background:var(--sim)} .bars .t u{position:absolute;top:-3px;bottom:-3px;border-left:1px solid var(--ink);border-right:1px solid var(--ink);opacity:.45}
+.sm{font-size:12px;color:var(--muted)}
+.win{display:flex;flex-wrap:wrap;gap:10px} .win div{border:1px solid var(--rule);border-radius:4px;padding:8px 12px;min-width:120px}
+.win b{display:block;font:700 24px/1 var(--display)} .win span{font-size:12px;color:var(--muted)}
+ul{margin:0;padding-left:18px;display:grid;gap:4px} li{max-width:72ch}
+.dec{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--warn);border-radius:4px;padding:14px 16px;display:grid;gap:10px}
+</style>
+<div class="w">
+<div style="display:grid;gap:8px"><h1>NMAC pilot: the pipeline works, the data cannot yet answer the question</h1>
+<p class="lede">Pilot of 1915–16 gas and novel-method attacks on the Western Front: 11 attacks split into 26 sector rows, coded by blind Opus workers from masked passages, then fitted (PL5, 18 Nov 2026). Rules P20–P25 apply. Every model number below comes from leave-campaigns-out cross-validation.</p></div>
+
+<h2>Measures against the pilot's worry lines</h2>
+<div class="tw"><table>
+<tr><th>Measure</th><th>Result</th><th>Worry if</th><th>Verdict</th></tr>
+<tr><td>Effort</td><td>About 1–1.5 h of human work per row (finding, trimming, OCR fixes, map tracing)</td><td>over ~45 min</td><td><span class="pill bad">fails</span></td></tr>
+<tr><td>Codability</td><td>Over 40% low-confidence or missing: casualty ratio 96%, series position 67%, months since first use 58%, objective depth 57%, reserves in reach 50%. Others 0–35%.</td><td>any field over 40%</td><td><span class="pill bad">5 fields fail</span></td></tr>
+<tr><td>Rejections</td><td>0 of 25 accepted jobs fail the quote check at ingest</td><td>over 10%</td><td><span class="pill ok">passes</span></td></tr>
+<tr><td>Agreement</td><td>Not measured. No second (v1b) coding was run.</td><td>kappa under 0.6</td><td><span class="pill warn">not run</span></td></tr>
+<tr><td>Leakage</td><td>11 of 11 attacks named from masked passages (PL4). Masking is now tightened; the features themselves still identify the battles.</td><td>over a third</td><td><span class="pill bad">fails</span></td></tr>
+<tr><td>Sector support</td><td>21 of 25 sector rows have a local value in their sources (84%)</td><td>under half</td><td><span class="pill ok">passes</span></td></tr>
+<tr><td>Clock fields</td><td>Where the AI gave a value it matched gold in 12 of 14 cases; it left 8 blank. Wrong: Loos 25 Sep months 3.0 vs 5.1; Aubers series 2 vs 1.</td><td>expected to fail; confirms P1</td><td><span class="pill ok">P1 confirmed</span></td></tr>
+<tr><td>Delivery</td><td>Gas or method failed to arrive (score 0–1) in 3 of 20 annotated rows. Kept out of the model.</td><td>none set</td><td><span class="pill warn">note</span></td></tr>
+<tr><td>Assembly</td><td>14 of 26 rows complete; 12 incomplete (missing a pre field or an outcome)</td><td>none set</td><td><span class="pill warn">thin</span></td></tr>
+</table></div>
+
+<h2>Model comparison</h2>
+<p class="sm">Log loss on held-out campaigns, lower is better. The thin bracket marks ± one standard error. The sim is the model the tool is built around.</p>
+<div class="cols">
+<div><h2>Primary fit</h2><p class="sm">14 complete rows, 4 campaigns, all novel-method attacks. Line broke in 9 rows.</p><div class="bars" id="b1"></div></div>
+<div><h2>Check fit (P21)</h2><p class="sm">21 rows (19 novel, 2 controls). 7 rows had 1–2 pre fields imputed in the model input only; 5 rows skipped.</p><div class="bars" id="b2"></div></div>
+</div>
+<p>The sim is no better than force ratio alone in either fit, and in the check fit it loses to the base rate. Every gap between models is smaller than its standard error. With four campaigns, the cross-validation cannot tell these models apart.</p>
+
+<h2>Effective window</h2>
+<p class="sm">Months after first use at which the method's added chance of breaking the line has halved. Reference attack: force ratio 1.5, no warning, no countermeasures, a third of reserves in reach, objective 8 km deep.</p>
+<div class="cols">
+<div><h2>Primary fit</h2><div class="win"><div><b>0.11</b><span>months, erosion fixed 0.5</span></div><div><b>18.1</b><span>months, erosion fitted</span></div><div><b>0.11–7.5</b><span>10th–90th pct, 200 campaign bootstraps</span></div></div></div>
+<div><h2>Check fit</h2><div class="win"><div><b>0.15</b><span>months, erosion fixed 0.5</span></div><div><b>12.8</b><span>months, erosion fitted</span></div><div><b>0.11–6.7</b><span>10th–90th pct, 200 campaign bootstraps</span></div></div></div>
+</div>
+<p>Do not use these as an estimate. The window moves from days to more than a year depending on one assumption about how fast countermeasures erode, so the assumption sets the answer, not the data. The primary fit has no control attacks, so it cannot separate a method effect from the base rate of breaking in.</p>
+<ul class="sm">
+<li>Tiny sample: 14 rows from 4 campaigns. Ypres 1915 dominates.</li>
+<li>Coders recognised every battle (PL4), so recognition may tilt their confidence. Quotes are still required for every value, so it cannot invent evidence.</li>
+<li>Depth was coded as deepest advance before prompt v4 (mean over the frontage), so observed depths read high.</li>
+<li>Loos d02's objective (12.9 km) quotes the breadth of a plain. It is flagged and awaits your call.</li>
+</ul>
+
+<div class="dec"><h2>Recommendation: change, then re-run the pilot</h2>
+<p>Do not scale to 100+ rows on this design. The coding pipeline holds up: quotes check, sector splits are supported, and the clock rule P1 is right. What fails is the data's power to answer the question. Proposed changes, each needing your approval:</p>
+<ul>
+<li><b>Add control attacks</b> (conventional attacks in the same sectors and months) so the method effect can be measured at all.</li>
+<li><b>Widen campaigns</b> beyond 1915 British gas: tanks 1916–18, infiltration 1917–18, French and German sources. More campaigns is what shrinks the cross-validation error.</li>
+<li><b>Drop casualty ratio</b> as a field and route objective depth and reserves through maps or gold (P22), since the text rarely states them.</li>
+<li><b>Cut effort</b>: tooling to find and trim passages, so a row costs under 45 minutes.</li>
+<li><b>Run the second coding</b> (v1b) to measure agreement before any scale-up.</li>
+<li><b>Accept the leakage limit</b> and document it, or test on lesser-known actions where recognition is weaker.</li>
+</ul>
+<p class="sm"><b>Decided 18 Nov 2026: change, as drafted.</b></p></div>
+
+<h2>Pilot 2 plan: draft rules P26–P31</h2>
+<p class="lede">Drafted on Opus and provisional until you approve them. Everything below uses the three official-history volumes already on disk, so it needs no downloads.</p>
+<div class="tw"><table>
+<tr><th>Rule</th><th>What changes</th><th>Why</th></tr>
+<tr><td>P26 Controls</td><td>Code ordinary attacks (no new method), each matched to the nearest new-method attack by the same army within 90 days. Candidates: Festubert 15 May 1915, Givenchy 15 Jun, Bellewaarde 16 Jun, Hooge 9 Aug 1915, and the 1 July 1916 sectors beside the Carnoy flame projector.</td><td>Without controls the fit cannot separate the method's effect from the base rate of breaking in.</td></tr>
+<tr><td>P27 Flame campaign</td><td>Add flamethrowers as a new campaign: Hooge 30 Jul 1915 (first use against the British) and the 1916 uses in the volume on disk. Mines are left out, since mining was not new in 1915.</td><td>More campaigns is what shrinks the cross-validation error.</td></tr>
+<tr><td>P28 Casualty ratio</td><td>No longer coded. Existing codings stay in the cache and are ignored.</td><td>96% low confidence, and the model never used it.</td></tr>
+<tr><td>P29 Depth and reserves</td><td>Coders return blank with a reason when the text doesn't state these. The value comes from a map plate (P22) or a hand-checked value instead.</td><td>The text rarely states them.</td></tr>
+<tr><td>P30 Passage finder</td><td>A tool searches the on-disk text by date window and place names and drafts the passage files for trimming. Effort is timed per row.</td><td>Target 45 minutes per row, down from 1–1.5 h.</td></tr>
+<tr><td>P31 Second coding</td><td>A fresh worker codes every row again; agreement (weighted kappa) is measured per field. Runs only when you say so.</td><td>Agreement is the one measure not yet run.</td></tr>
+</table></div>
+<div class="dec" style="border-left-color:var(--sim)"><h2>Set before any fit</h2>
+<p>Pilot 2 passes only if both hold: the sim beats force ratio alone by more than one standard error, and the two erosion assumptions give windows within a factor of 2 of each other. If either fails, the recommendation is to stop pursuing the window question.</p>
+<p class="sm">Not included: tanks (official history 1916 vol. II) and infiltration tactics (1917–18) need new sources. They are added only if you say so, as OCR text with no PDF kept.</p></div>
+<p class="sm">Raw numbers: out/pl5.json. Leak check: out/pl4-leak.json.</p>
+</div>
+<script>
+const D={b1:[["Base rate",.877,.256],["Force ratio only",.728,.16],["Logistic",.758,.296],["Nearest neighbours",.984,.167],["Sim, erosion fixed",.726,.205,1],["Sim, erosion fitted",.728,.213,1]],
+b2:[["Base rate",.694,.137],["Force ratio only",.654,.064],["Logistic",1.31,.105],["Nearest neighbours",1.04,.095],["Sim, erosion fixed",.783,.191,1],["Sim, erosion fitted",.787,.221,1]]};
+const MAX=1.6;
+for(const id in D){const el=document.getElementById(id);for(const [n,l,s,sim] of D[id]){
+const p=v=>Math.max(0,Math.min(100,v/MAX*100));
+el.insertAdjacentHTML("beforeend",`<span>${n}</span><span class="t"><i class="${sim?"s":""}" style="width:${p(l)}%"></i><u style="left:${p(l-s)}%;width:${p(l+s)-p(l-s)}%"></u></span><span class="n">${l.toFixed(3)}</span>`);}}
+</script>

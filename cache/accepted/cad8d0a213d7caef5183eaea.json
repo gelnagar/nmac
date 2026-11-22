@@ -1,0 +1,459 @@
+{
+  "completed_at": "2026-11-16T14:37:33+00:00",
+  "job": {
+    "instructions": "# Code what happened (code_outcome, v2)\n\nYou are coding the **outcome** of one attack, or of one division's sector of\nan attack, from the passages given for that item only. Use only the passages,\nnot anything you know about the battle.\n\nFor every field, return `value`, a `quote` copied exactly from one passage,\nthat passage's `source_id`, and a `confidence` from 0 to 1. Weak evidence:\nquote the nearest evidence and set confidence at or below 0.3. Never invent a\nquote.\n\n## When to measure\n\nCode the position at **nightfall on the day the assault began**. Ground taken\nand lost again before nightfall does not count. Ground lost later (that night\nor on following days) still counts. If the passages give only a result over\nseveral days, code it and set confidence at or below 0.3.\n\n## Distances\n\n- 1 mile = 1.61 km. 1,000 yards = 0.91 km.\n- Use a distance the text states, or convert a named place through a sentence\n  that gives its distance from the starting line (often in a \"Geography\"\n  passage), and quote that sentence.\n- Positions given only by trench or feature names with no distance (\"held\n  Brown Trench\") cannot be converted: give your nearest reading at confidence\n  0.3 or below. A person will measure those rows on a map.\n\n## Fields and anchors\n\n**depth_km**: the deepest advance held at nightfall, in kilometres from the\nattacker's starting line. 0 if the attackers ended in their own trenches.\n\n**depth_km_range**: optional, a pair [low, high] when the passages leave a\nrange. Give it as a plain list, not as a coded field.\n\n**broke**: true if the defender's line broke (a gap opened that the defender\ncould not immediately close, or the defenders abandoned the position), false\notherwise.\n\n**exploited**: true if the attacker advanced through the whole defended zone\ninto open country behind it **and held on there at nightfall**, false\notherwise. A break that was sealed, or a penetration of the second position\nthat was thrown back before nightfall, is broke = true, exploited = false.\n\n**casualty_ratio**: optional, attacker casualties divided by defender\ncasualties for this attack or sector. Omit (null) if the passages give no\nfigures for both sides.\n\n**casualty_ratio_range**: optional, a pair [low, high] when sources disagree.\n",
+    "items": [
+      {
+        "item_id": "item-c246d59dff",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-ii-p22-28",
+            "tag": "outcome",
+            "text": "In the 1st Division they reached the edge of the wire before they were checked. The few gaps in it were raked with fire, but through them a party of about twenty of the Northamptonshire and the right company, about a hundred strong, of the Munsters penetrated to the parapet. [...] Of the Munsters, fifty crossed the parapet, on which one stood and waved a green flag ; then they, too, disappeared, never to return.\n\nDuring the short period that the two brigades of the 1st Division had been engaged, the six battalions which crossed the British parapet had lost 85 officers and 2,185 men, about sixty per cent. of their strength [...].\n\n[In the second assault at 4 p.m.] Only on the right where the bombardment had been more effective, did some fifty men press on towards the German support trench. [...] But they were too few in numbers to exploit this success ; and the enemy, working round by other communication trenches, surrounded them and [...] destroyed nearly the whole party.\n\n[...] the divisional commander directed that the assaulting battalions, under cover of a further bombardment, should be withdrawn to the British front breastwork. A number of the men lying out in No Man's Land were, however, unable to get back until after dark.\n\nThe German 55th Regiment on this day lost 12 officers and 590 other ranks killed and wounded, and 9 missing, out of a total strength of approximately 2,500 all ranks.\n\nThus all progress both in the I. Corps and Indian Corps came to an end."
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): Aubers ridge lies three thousand yards beyond the German front defences. The line of the Haute Deule canal, beyond Aubers ridge, is a distance of six miles from the start."
+          }
+        ]
+      },
+      {
+        "item_id": "item-6f000b9e72",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-ii-p35-39",
+            "tag": "outcome",
+            "text": "In front of the right column composed of the 2/Rifle Brigade [...] and 1/Royal Irish Rifles [...] the wire had been well cut, and the hundred yards of No Man's Land was covered at a rapid pace [...]. In spite of heavy losses, the leading companies stormed the German breastwork, though it was practically undamaged, and, after capturing a number of the 16th Bavarian Reserve Regiment, pressed on to their first objective, the bend of the Fromelles road, two hundred yards beyond.\n\n[...] On the explosion of the two mines at 5.40 a.m., the leading companies [of the 1/13th London] occupied the craters, and on the arrival of the supporting troops [...] they went on beyond Delangre Farm, passing the German third trench.\n\nThe situation as reported at 8.30 a.m. showed that, although there were still three lodgments in the German position, [...] the offensive had come to a standstill. [...] It was clear that the men who had formed the lodgments were cut off.\n\nYet on the right, the party of the Northamptonshire held on until nightfall, when sixteen men returned, bringing ten wounded with them. Every effort was made to reinforce the 2/Rifle Brigade and 1/R. Irish Rifles [...]. This assistance was inadequate and, after a strong German attack about 2.30 a.m. on the 10th, the survivors, some two hundred in all, were withdrawn. [...] So in the night the survivors of the 1/13th London and the men who had reinforced them were forced to return to the British lines. By 3 a.m. on the 10th all the British troops were back in their own lines, and the enemy had regained his front position."
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): Aubers ridge lies three thousand yards beyond the German front defences. The line of the Haute Deule canal, beyond Aubers ridge, is a distance of six miles from the start."
+          }
+        ]
+      },
+      {
+        "item_id": "item-3916b008b1",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-ii-p22-29",
+            "tag": "outcome",
+            "text": "In the Meerut Division, directly the Highlanders and Gurkhas tried to advance, whole lines were seen to fall as the machine guns traversed the front, and the battalions could do no more than establish a line about half-way across No Man's Land.\n\n[...] the Dehra Dun Brigade [lost] 37 officers and 856 men.\n\nOnly a few men of the Bareilly Brigade succeeded in crossing the dyke twenty yards ahead, the majority being killed or wounded before reaching it.\n\nThe Bareilly Brigade had lost over a thousand men in a few minutes.\n\nThus all progress both in the I. Corps and Indian Corps came to an end."
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): Aubers ridge lies three thousand yards beyond the German front defences. The line of the Haute Deule canal, beyond Aubers ridge, is a distance of six miles from the start."
+          }
+        ]
+      },
+      {
+        "item_id": "item-472099986f",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-ii-p381-388",
+            "tag": "outcome",
+            "text": "The discharge of the gas, from only 310 cylinders, promised to be most successful ; for, although its appearance was greeted by heavy enemy fire, this gradually died down. Moving under cover of the smoke, until within fifty yards of the German line, when the smoke began to clear, the 1st Brigade at first encountered little resistance ; then fire was opened on its front and both its flanks, and became more and more intense as the German wire was approached.\n\nEven so, it was not enough to stop the battalions, but unfortunately the attempt of the artillery to cut passages through the entanglement had been successful only in a few places [...]. Although gallant efforts were made to force a way through with wire-cutters it was found impracticable in face of the heavy fire. [...] Thus, both above ground and in the trenches the attacks came to an end. [...] The troops of the 1st Brigade, who had taken cover in the long rank grass of No Man's Land after their failure, were withdrawn to their starting trenches under cover of darkness. [...] The day's fighting cost the 1st Division twelve hundred casualties.\n\nThe British IV. Corps, in touch with the French left, had gained no ground and continued to hold the line of trenches west of the Lens road by Chalk Pit Wood to the Vermelles -- Hulluch road."
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): The German position along the Lens road lay three hundred yards of open ground in front of the 1st Brigade. The new German trench to be captured ran a length of fourteen hundred yards."
+          }
+        ]
+      },
+      {
+        "item_id": "item-f655e731f0",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-ii-p381-388",
+            "tag": "outcome",
+            "text": "But the gas did not provide even the limited assistance which it had given on the 25th September ; in fact it chiefly served to give the enemy warning that an infantry assault was imminent.\n\nOn the 46th Division front the gas, though the wind was favourable, did not have the expected effect on the resistance -- it settled down into the shell holes and the remains of trenches in the open, and very little of it reached the enemy. In fact, it merely gave them warning that an attack was about to be launched, and drew down an artillery barrage before the 46th Division could leave the trenches.\n\n[...] Attempts were made by bombing westward along Big Willie to gain touch with the 138th Brigade, and a few yards of trench were secured ; but otherwise the advance of the 137th Brigade ended where it had begun.\n\n[The 138th Brigade] reached the Hohenzollern with less loss. But in passing towards Fosse Trench, heavy toll was taken of it by the machine guns in the Corons and Mad Point ; nevertheless, Fosse Trench was reached and small detachments are reported to have gone beyond it and entered the buildings of the Corons. This success, however, could not be maintained [...].\n\nAny position beyond the Hohenzollern was clearly untenable, as both flanks were exposed, and the attack [...] came to a stop. Fighting and bombing continued, and isolated parties remained in Fosse Trench and shell holes until dark, but gradually the units [...] drifted back to the Hohenzollern Redoubt, which had meantime been taken over by the 1/1st Monmouthshire.\n\nAfter darkness had set in, it was decided to evacuate the eastern face of the Hohenzollern Redoubt and dig a trench behind it, subsequently known as \"The Chord\" [...].\n\nThe losses of the 46th Division amounted to no less than 180 officers and 3,583 other ranks, mostly incurred in the first ten minutes of the attacks [...].\n\nWith the exception of the small gains about Gun Trench, the footing on the edge of the Quarries and the recapture of the western portion of the Hohenzollern Redoubt, the battle front of the XI. Corps remained unchanged."
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): The Hohenzollern Redoubt stands on a rise of ground four hundred yards in front of the German original line (Dump and Fosse Trenches). No distance is stated for Fosse Alley or the line beyond the Corons."
+          }
+        ]
+      }
+    ],
+    "job_id": "cad8d0a213d7caef5183eaea",
+    "kind": "code_outcome",
+    "output_schema": {
+      "$defs": {
+        "Draft_bool_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[bool]",
+          "type": "object"
+        },
+        "Draft_float_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "number"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[float]",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "broke": {
+          "$ref": "#/$defs/Draft_bool_"
+        },
+        "casualty_ratio": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_float_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "casualty_ratio_range": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Casualty Ratio Range"
+        },
+        "depth_km": {
+          "$ref": "#/$defs/Draft_float_"
+        },
+        "depth_km_range": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Depth Km Range"
+        },
+        "exploited": {
+          "$ref": "#/$defs/Draft_bool_"
+        }
+      },
+      "required": [
+        "depth_km",
+        "exploited",
+        "broke"
+      ],
+      "title": "OutcomeDraft",
+      "type": "object"
+    },
+    "prompt_version": "v2",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "artois15-0509-d01": {
+      "broke": {
+        "coded_at": "2026-11-16T14:38:11.664503+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.8,
+        "quote": "But they were too few in numbers to exploit this success ; and the enemy, working round by other communication trenches, surrounded them",
+        "source_id": "boh-ii-p22-28",
+        "value": false
+      },
+      "casualty_ratio": {
+        "coded_at": "2026-11-16T14:38:11.664503+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.35,
+        "quote": "The German 55th Regiment on this day lost 12 officers and 590 other ranks killed and wounded, and 9 missing",
+        "source_id": "boh-ii-p22-28",
+        "value": 3.72
+      },
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T14:38:11.664503+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.8,
+        "quote": "the divisional commander directed that the assaulting battalions, under cover of a further bombardment, should be withdrawn to the British front breastwork.",
+        "source_id": "boh-ii-p22-28",
+        "value": 0.0
+      },
+      "depth_km_range": null,
+      "exploited": {
+        "coded_at": "2026-11-16T14:38:11.664503+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.9,
+        "quote": "Thus all progress both in the I. Corps and Indian Corps came to an end.",
+        "source_id": "boh-ii-p22-28",
+        "value": false
+      }
+    },
+    "artois15-0509-d08": {
+      "broke": {
+        "coded_at": "2026-11-16T14:38:11.664503+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.7,
+        "quote": "It was clear that the men who had formed the lodgments were cut off.",
+        "source_id": "boh-ii-p35-39",
+        "value": false
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T14:38:11.664503+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.3,
+        "quote": "pressed on to their first objective, the bend of the Fromelles road, two hundred yards beyond.",
+        "source_id": "boh-ii-p35-39",
+        "value": 0.27
+      },
+      "depth_km_range": null,
+      "exploited": {
+        "coded_at": "2026-11-16T14:38:11.664503+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.9,
+        "quote": "the offensive had come to a standstill",
+        "source_id": "boh-ii-p35-39",
+        "value": false
+      }
+    },
+    "artois15-0509-dme": {
+      "broke": {
+        "coded_at": "2026-11-16T14:38:11.664503+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.85,
+        "quote": "Thus all progress both in the I. Corps and Indian Corps came to an end.",
+        "source_id": "boh-ii-p22-29",
+        "value": false
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T14:38:11.664503+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.3,
+        "quote": "the battalions could do no more than establish a line about half-way across No Man's Land.",
+        "source_id": "boh-ii-p22-29",
+        "value": 0.0
+      },
+      "depth_km_range": null,
+      "exploited": {
+        "coded_at": "2026-11-16T14:38:11.664503+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.9,
+        "quote": "Thus all progress both in the I. Corps and Indian Corps came to an end.",
+        "source_id": "boh-ii-p22-29",
+        "value": false
+      }
+    },
+    "loos15-1013-d01": {
+      "broke": {
+        "coded_at": "2026-11-16T14:38:11.664503+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.85,
+        "quote": "Thus, both above ground and in the trenches the attacks came to an end.",
+        "source_id": "boh-ii-p381-388",
+        "value": false
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T14:38:11.664503+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.85,
+        "quote": "were withdrawn to their starting trenches under cover of darkness",
+        "source_id": "boh-ii-p381-388",
+        "value": 0.0
+      },
+      "depth_km_range": null,
+      "exploited": {
+        "coded_at": "2026-11-16T14:38:11.664503+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.95,
+        "quote": "The British IV. Corps, in touch with the French left, had gained no ground",
+        "source_id": "boh-ii-p381-388",
+        "value": false
+      }
+    },
+    "loos15-1013-d46": {
+      "broke": {
+        "coded_at": "2026-11-16T14:38:11.664503+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.75,
+        "quote": "Any position beyond the Hohenzollern was clearly untenable, as both flanks were exposed",
+        "source_id": "boh-ii-p381-388",
+        "value": false
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T14:38:11.664503+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.2,
+        "quote": "isolated parties remained in Fosse Trench and shell holes until dark",
+        "source_id": "boh-ii-p381-388",
+        "value": 0.36
+      },
+      "depth_km_range": null,
+      "exploited": {
+        "coded_at": "2026-11-16T14:38:11.664503+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.9,
+        "quote": "With the exception of the small gains about Gun Trench, the footing on the edge of the Quarries and the recapture of the western portion of the Hohenzollern Redoubt, the battle front of the XI. Corps remained unchanged.",
+        "source_id": "boh-ii-p381-388",
+        "value": false
+      }
+    }
+  }
+}

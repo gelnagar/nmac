@@ -1,0 +1,206 @@
+{
+  "schema_version": "1",
+  "case_id": "festubert15-0515-dme",
+  "name": "Festubert 15 May, Meerut Division",
+  "date": "1915-05-15",
+  "campaign_id": "festubert-1915",
+  "series_id": null,
+  "attack_id": "festubert15-0515",
+  "sector": "dme",
+  "kind": "control",
+  "matched_to": "artois15-0509-dme",
+  "row_basis": "attacker",
+  "neighbour_of": null,
+  "fame": 1,
+  "pre": {
+    "method": {
+      "value": "none",
+      "quote": "P26 control: a night assault with the same bombardment-then-assault plan as 9 May; night attack was not new to the defender. Coder's 'infiltration' @0.45 overruled by the user.",
+      "source_id": "timeline",
+      "confidence": 0.9,
+      "coder": {
+        "kind": "human",
+        "name": "user decision 2026-11-19",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-19T12:00:00Z"
+    },
+    "months_since_first_use": {
+      "value": 0.0,
+      "quote": "Control: no new method (P26); 0 by rule.",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-18T12:00:00Z"
+    },
+    "warning": {
+      "value": 0,
+      "quote": "Nevertheless, it was hoped to obtain some of the advantages of an unexpected attack by misleading the enemy as to the hour of the assault.",
+      "source_id": "src-dd08ea02",
+      "confidence": 0.4,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v6"
+      },
+      "coded_at": "2026-11-19T03:11:52.674564Z"
+    },
+    "countermeasures": {
+      "value": 0,
+      "quote": "Method none (user decision 2026-11-19): 0 by rule (code_pre v4+).",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "user decision 2026-11-19",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-19T12:00:00Z"
+    },
+    "defender_experience": {
+      "value": 0,
+      "quote": "Method none (user decision 2026-11-19): 0 by rule (code_pre v4+).",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "user decision 2026-11-19",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-19T12:00:00Z"
+    },
+    "force_ratio": {
+      "value": 4.55,
+      "quote": "They were faced by the UNIT_1 which had two battalions in the front and support trenches, and the remaining battalion in reserve, making 2,200 men in all, with a large number of machine guns.",
+      "source_id": "src-0cd5fadc",
+      "confidence": 0.6,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v6"
+      },
+      "coded_at": "2026-11-19T03:11:52.674564Z"
+    },
+    "front_width_km": {
+      "value": 0.36,
+      "quote": "The DIVISION_1 (Lieut.-General Sir C. A. PERSON_2) was to assist by a simultaneous attack on a frontage of 400 yards on the immediate left of the BRIGADE_4",
+      "source_id": "src-f169ea9d",
+      "confidence": 0.8,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v6"
+      },
+      "coded_at": "2026-11-19T03:11:52.697898Z"
+    },
+    "terrain": {
+      "value": "fortified",
+      "quote": "with the object of carrying the German front and support trenches",
+      "source_id": "src-7d5f50ef",
+      "confidence": 0.35,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v6"
+      },
+      "coded_at": "2026-11-19T03:11:52.674564Z"
+    },
+    "reserves_in_reach": {
+      "value": 1,
+      "quote": "Each of these infantry regiments held its sector of front and support trenches with two battalions, the remaining battalion being in rest billets, two to three miles behind. The only other troops in this area were those in VII. Corps reserve. [...] The German Sixth Army had now no reserves opposite the British front.",
+      "source_id": "boh-ii-p49-56",
+      "confidence": 0.6,
+      "coder": {
+        "kind": "human",
+        "name": "user decision 2026-11-19 (read by Claude from the passage)",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-19T12:00:00Z"
+    },
+    "objective_depth_km": {
+      "value": 0.91,
+      "quote": "it was now to be the line of PLACE_2, the road from PLACE_6 to PLACE_4, roughly 1,000 yards ahead.",
+      "source_id": "src-7d5f50ef",
+      "confidence": 0.7,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v6"
+      },
+      "coded_at": "2026-11-19T03:11:52.674564Z"
+    },
+    "series_position": {
+      "value": 1,
+      "quote": "Control: no new method; ordinary attack (P26).",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-18T12:00:00Z"
+    },
+    "source_quality": {
+      "value": 3,
+      "quote": "For the first time wire-cutting may be described as deliberate : every round fired on the first two days was observed, and the wire on the CORPS_1 front was effectively cut.",
+      "source_id": "src-dd08ea02",
+      "confidence": 0.7,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v6"
+      },
+      "coded_at": "2026-11-19T03:11:52.674564Z"
+    }
+  },
+  "outcomes": {
+    "depth_km": {
+      "value": 0.0,
+      "quote": "In the Garhwal Brigade, which was back at its starting point, two fresh battalions [...] were put in, but the leading lines at once lost so heavily that the remainder were held back.",
+      "source_id": "boh-ii-p57",
+      "confidence": 0.7,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v5"
+      },
+      "coded_at": "2026-11-19T03:15:10.641744Z"
+    },
+    "depth_km_range": null,
+    "exploited": {
+      "value": false,
+      "quote": "the situation of the two divisions remained unchanged.",
+      "source_id": "boh-ii-p57",
+      "confidence": 0.9,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v5"
+      },
+      "coded_at": "2026-11-19T03:15:10.641744Z"
+    },
+    "broke": {
+      "value": false,
+      "quote": "the situation of the two divisions remained unchanged.",
+      "source_id": "boh-ii-p57",
+      "confidence": 0.85,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v5"
+      },
+      "coded_at": "2026-11-19T03:15:10.641744Z"
+    },
+    "casualty_ratio": null,
+    "casualty_ratio_range": null
+  },
+  "what_is_new": "",
+  "location": null,
+  "front_before": null,
+  "front_after": null
+}

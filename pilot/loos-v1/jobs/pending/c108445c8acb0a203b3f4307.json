@@ -1,0 +1,97 @@
+{
+  "instructions": "# Code one sector of a split attack (code_sector, v1)\n\nThis attack has been split into sectors. The shared situation (method,\nwarning, countermeasures, experience, terrain, reserves, timing) is coded\nseparately, once for the whole attack. Here you code only the three things\nthat differ between sectors, for **this sector**, from the passages given for\nthis item only.\n\nNames, places and dates are masked. Do not try to identify the battle, and do\nnot use anything you know about how it turned out.\n\nFor every field, return `value`, a `quote` copied exactly from one passage,\nthat passage's `source_id`, and a `confidence` from 0 to 1. Weak evidence:\nquote the nearest evidence and set confidence at or below 0.3. Never invent a\nquote.\n\n## Fields\n\n**force_ratio**: attacker strength divided by defender strength in this\nsector, as a number. If the passages give only the whole attack's ratio, use\nit and set confidence at or below 0.4.\n\n**front_width_km**: width of this sector's front in kilometres.\n\n**objective_depth_km**: how far the attacker planned to advance in this\nsector, in kilometres.\n",
+  "items": [
+    {
+      "item_id": "loos15-0925-centre",
+      "passages": [
+        {
+          "masked": true,
+          "source_id": "boh-1915-2-p183-226",
+          "tag": "pre",
+          "text": "The UNIT_3 and 1st Divisions were to press on over PLACE_8 and the PLACE_10 road, through the German second position between PLACE_2 and PLACE_7, and thence to the line of the PLACE_4 canal. [...] The UNIT_2 [faced] the UNIT_3 and 1st Divisions.\n\nThe UNIT_4, early in September, took over the fourteen hundred yards of front on the left of the UNIT_3, from opposite PLACE_3 to the PLACE_6 -- PLACE_7 road, where its left was in touch with the UNIT_5, the right division of the UNIT_7.\n\nThe UNIT_5 was allotted the frontage of 1,400 yards between the PLACE_6 -- PLACE_7 road and the PLACE_1 (exclusive).\n\nBy corps instructions, the two assaulting brigades of the UNIT_6, after capturing the front and support trenches for a width of fifteen hundred yards between the left of the UNIT_5 and the PLACE_6 -- PLACE_5 railway, and overrunning the PLACE_1, the Dump and buildings of PLACE_9, were to press on eastwards to the PLACE_10 -- PLACE_5 road. [...] The front attacked by the UNIT_6 was held by part of the UNIT_1."
+        }
+      ]
+    },
+    {
+      "item_id": "loos15-0925-north",
+      "passages": [
+        {
+          "masked": true,
+          "source_id": "boh-1915-2-p155-259",
+          "tag": "pre",
+          "text": "On the northern flank, two brigades of the UNIT_6 were to reach and hold the line of the PLACE_6 -- PLACE_7 railway between PLACE_6 and the canal, whilst its third brigade -- the 5th -- north of the canal, was to capture the villages of PLACE_5 and PLACE_1, and join up the new front with the line of the UNIT_10 north of the latter place.\n\n[...] Its first task was to form a defensive flank facing north-east, to cover the left of the great assault of the four central divisions. To execute this task its three brigades, all assembled in the front line astride the PLACE_3 canal, on a frontage of 3,500 yards, were to attack with limited objectives. The UNIT_7 and the UNIT_11 between the PLACE_4 -- PLACE_3 railway and the south bank of the canal, were to advance through PLACE_8 village and the PLACE_2 to the railway line between PLACE_6 and the canal.\n\nThe German infantry holding the line opposite the six divisions of the UNIT_12 on the front of attack were four regiments of the UNIT_1. From south to north, the UNIT_8, UNIT_13 and UNIT_9 Regiments of the UNIT_4, and the UNIT_14 (with which was incorporated the UNIT_3) of the UNIT_5. North of the canal the remainder of the UNIT_5 (the UNIT_2) carried on the line."
+        }
+      ]
+    },
+    {
+      "item_id": "loos15-0925-south",
+      "passages": [
+        {
+          "masked": true,
+          "source_id": "boh-1915-2-p182-191",
+          "tag": "pre",
+          "text": "The UNIT_7 had as its first task the capture of the German front defences along the PLACE_8 spur between the PLACE_2 and the PLACE_4 -- PLACE_5 road. This accomplished, the advance was to be continued by the UNIT_5 and 1st Divisions; but the right division, UNIT_4, was to halt astride the PLACE_9 valley [...] and form a defensive flank facing PLACE_10. The UNIT_5 and 1st Divisions were to press on over PLACE_6 and the PLACE_10 road, through the German second position between PLACE_1 and PLACE_5, and thence to the line of the PLACE_3 canal.\n\nThe force of German infantry available to oppose the assault of the UNIT_7 was small: in all, two regiments (six battalions). The UNIT_1 faced the UNIT_4, the UNIT_3, the UNIT_5 and 1st Divisions.\n\nThe UNIT_4 held a front of 2,500 yards along the western edge of the head of the PLACE_9 valley. [...] Two brigades of the UNIT_4, the UNIT_2, were to move forward and form the defensive flank [...]. The UNIT_6, on the right, had as its final objective the eight hundred yards of the German support trench from about the centre of the PLACE_2 northwards to the PLACE_7 -- PLACE_10 road, entailing an advance of over eleven hundred yards.\n\nThe UNIT_5 was to assault on a frontage of some fifteen hundred yards [...]."
+        }
+      ]
+    }
+  ],
+  "job_id": "c108445c8acb0a203b3f4307",
+  "kind": "code_sector",
+  "output_schema": {
+    "$defs": {
+      "Draft_float_": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "quote": {
+            "minLength": 1,
+            "title": "Quote",
+            "type": "string"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value",
+          "quote",
+          "source_id",
+          "confidence"
+        ],
+        "title": "Draft[float]",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "force_ratio": {
+        "$ref": "#/$defs/Draft_float_"
+      },
+      "front_width_km": {
+        "$ref": "#/$defs/Draft_float_"
+      },
+      "objective_depth_km": {
+        "$ref": "#/$defs/Draft_float_"
+      }
+    },
+    "required": [
+      "force_ratio",
+      "front_width_km",
+      "objective_depth_km"
+    ],
+    "title": "SectorDraft",
+    "type": "object"
+  },
+  "prompt_version": "v1",
+  "schema_version": "1"
+}

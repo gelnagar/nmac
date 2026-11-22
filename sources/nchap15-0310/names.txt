@@ -1,0 +1,62 @@
+PLACE: Neuve Chapelle
+PLACE: Port Arthur salient | Port Arthur
+PLACE: Pont Logy
+PLACE: Signpost Lane
+PLACE: Moated Grange
+PLACE: Smith-Dorrien trench
+PLACE: Aubers ridge | Aubers
+PLACE: Haute Pommereau | Pommereau
+PLACE: Le Plouich
+PLACE: La Cliqueterie Farm
+PLACE: Le Hue
+PLACE: Rouges Bancs
+PLACE: Herlies
+PLACE: Illies
+PLACE: La Bassee
+PLACE: Lille
+PLACE: Bois du Biez
+PLACE: Mauquissart
+PLACE: Road Triangle
+PLACE: Armentieres road
+PLACE: Layes bridge | Layes
+PLACE: Halpegarbe
+PLACE: Richebourg l'Avoue
+PLACE: Rue du Bois
+PLACE: Rue Tilleloy
+PLACE: Fauquissart
+PLACE: Bois Grenier
+PLACE: Pietre
+PLACE: Hirson
+PLACE: Cambrai
+PLACE: Arras
+PLACE: Champagne
+PLACE: the Orchard
+PLACE: Sunken Road
+ARMY: First Army
+ARMY: Sixth Army
+CORPS: IV. Corps
+CORPS: Indian Corps
+CORPS: VII. Corps
+DIVISION: 7th Division
+DIVISION: 8th Division
+DIVISION: Meerut Division
+DIVISION: Lahore Division
+DIVISION: 13th Division
+DIVISION: 14th Division
+DIVISION: 50th
+DIVISION: 58th Division
+DIVISION: 2nd Guard Division
+BRIGADE: Garhwal Brigade
+BRIGADE: 25th Brigade
+BRIGADE: 23rd Brigade
+BRIGADE: 24th Brigade
+BRIGADE: Dehra Dun Brigade
+BRIGADE: Bareilly Brigade
+REGIMENT: 16th Infantry Regiment | 16th Regiment
+REGIMENT: 13th Infantry Regiment
+REGIMENT: 53rd Infantry Regiment
+REGIMENT: 158th Infantry Regiment
+BATTALION: 11th Jager Battalion
+BATTALION: 3/London
+PERSON: General Haig | Haig
+PLACE: Estaires

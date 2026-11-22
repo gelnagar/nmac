@@ -1,0 +1,33 @@
+PLACE: Givenchy
+PLACE: Violaines
+PLACE: Chapelle St. Roch
+PLACE: Rue d'Ouvert
+PLACE: Duck's Bill
+PLACE: Haisnes
+PLACE: La Bassee | La Bassée
+ARMY: First Army
+CORPS: IV. Corps
+DIVISION: 7th Division
+DIVISION: 51st Division
+DIVISION: Canadian Division
+BRIGADE: 20th Brigade
+BRIGADE: 21st Brigade
+BRIGADE: 152nd Brigade
+BRIGADE: 154th Brigade
+BRIGADE: 1st Canadian Brigade
+BRIGADE: 2nd Canadian Brigade
+BRIGADE: 3rd Canadian Brigade
+UNIT: 2/Green Howards
+UNIT: 2/Wiltshire
+UNIT: 1/6th Scottish Rifles | Scottish Rifles
+UNIT: 1/4th Loyal North Lancashire
+UNIT: 1/Grenadier Guards
+UNIT: 1st Canadian Battalion (Western Ontario Regiment) | 1st Canadian Battalion
+UNIT: 1/5th Seaforth Highlanders
+UNIT: 176th Tunnelling Company R.E.
+UNIT: Regt. No. 134 | Regiment No. 134
+PERSON: Rawlinson
+PERSON: Watts
+PERSON: Hibbert
+PERSON: Birch
+UNIT: 1/6th Seaforth Highlanders

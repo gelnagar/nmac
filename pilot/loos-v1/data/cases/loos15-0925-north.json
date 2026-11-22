@@ -1,0 +1,204 @@
+{
+  "schema_version": "1",
+  "case_id": "loos15-0925-north",
+  "name": "Loos, north (2nd Division)",
+  "date": "1915-09-25",
+  "campaign_id": "loos-1915",
+  "series_id": "loos-1915-gas",
+  "attack_id": "loos15-0925",
+  "sector": "north",
+  "kind": "novel",
+  "matched_to": null,
+  "fame": 3,
+  "pre": {
+    "method": {
+      "value": "chemical",
+      "quote": "a discharge of gas and smoke lasting forty minutes",
+      "source_id": "boh-1915-2-p151-159",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v1"
+      },
+      "coded_at": "2026-11-16T06:25:26.337479Z"
+    },
+    "months_since_first_use": {
+      "value": 5.1,
+      "quote": "First cloud-gas attack 22 Apr 1915; this attack 25 Sep 1915: 156 days = 5.1 months.",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-16T06:24:12.470066Z"
+    },
+    "warning": {
+      "value": 1,
+      "quote": "Nothing was noticed of preparations for a gas attack",
+      "source_id": "boh-1915-2-p172-178",
+      "confidence": 0.7,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v1"
+      },
+      "coded_at": "2026-11-16T06:25:26.337479Z"
+    },
+    "countermeasures": {
+      "value": 2,
+      "quote": "respirators of the PLACE_5 type, and for the most part in poor condition",
+      "source_id": "boh-1915-2-p151-159",
+      "confidence": 0.75,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v1"
+      },
+      "coded_at": "2026-11-16T06:25:26.337479Z"
+    },
+    "defender_experience": {
+      "value": 1,
+      "quote": "The short surprise discharges used by the enemy at Second PLACE_5 were of course effective only against unprotected troops.",
+      "source_id": "boh-1915-2-p151-159",
+      "confidence": 0.3,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v1"
+      },
+      "coded_at": "2026-11-16T06:25:26.337479Z"
+    },
+    "force_ratio": {
+      "value": 3.5,
+      "quote": "From south to north, the UNIT_8, UNIT_13 and UNIT_9 Regiments of the UNIT_4, and the UNIT_14",
+      "source_id": "boh-1915-2-p155-259",
+      "confidence": 0.2,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v1"
+      },
+      "coded_at": "2026-11-16T06:25:26.347306Z"
+    },
+    "front_width_km": {
+      "value": 3.2,
+      "quote": "on a frontage of 3,500 yards",
+      "source_id": "boh-1915-2-p155-259",
+      "confidence": 0.8,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v1"
+      },
+      "coded_at": "2026-11-16T06:25:26.347306Z"
+    },
+    "terrain": {
+      "value": "open",
+      "quote": "a comparatively open stretch of undulating plain",
+      "source_id": "boh-1915-2-p145-148",
+      "confidence": 0.8,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v1"
+      },
+      "coded_at": "2026-11-16T06:25:26.337479Z"
+    },
+    "reserves_in_reach": {
+      "value": 1,
+      "quote": "the UNIT_7 in an area north and south of PLACE_3 (7 miles west by north of PLACE_4)",
+      "source_id": "boh-1915-2-p139-183",
+      "confidence": 0.65,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v1"
+      },
+      "coded_at": "2026-11-16T06:25:26.337479Z"
+    },
+    "objective_depth_km": {
+      "value": 1.0,
+      "quote": "were to attack with limited objectives",
+      "source_id": "boh-1915-2-p155-259",
+      "confidence": 0.2,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v1"
+      },
+      "coded_at": "2026-11-16T06:25:26.347306Z"
+    },
+    "series_position": {
+      "value": 1,
+      "quote": "First gas attack of the Loos campaign (rule P1).",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-16T06:24:12.470066Z"
+    },
+    "source_quality": {
+      "value": 3,
+      "quote": "estimated by British G.H.Q. Intelligence at 750 to 800 men",
+      "source_id": "boh-1915-2-p149-177",
+      "confidence": 0.8,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v1"
+      },
+      "coded_at": "2026-11-16T06:25:26.337479Z"
+    }
+  },
+  "outcomes": {
+    "depth_km": {
+      "value": 0.0,
+      "quote": "had been obliged to return to their original trenches",
+      "source_id": "boh-1915-2-p173-265",
+      "confidence": 0.9,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v1"
+      },
+      "coded_at": "2026-11-16T06:25:26.361678Z"
+    },
+    "depth_km_range": null,
+    "exploited": {
+      "value": false,
+      "quote": "unmitigated by any gleam of success",
+      "source_id": "boh-1915-2-p173-265",
+      "confidence": 0.9,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v1"
+      },
+      "coded_at": "2026-11-16T06:25:26.361678Z"
+    },
+    "broke": {
+      "value": false,
+      "quote": "had failed in their operation and had been obliged to return to their original trenches",
+      "source_id": "boh-1915-2-p173-265",
+      "confidence": 0.9,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v1"
+      },
+      "coded_at": "2026-11-16T06:25:26.361678Z"
+    },
+    "casualty_ratio": null,
+    "casualty_ratio_range": null
+  },
+  "what_is_new": "",
+  "location": null,
+  "front_before": null,
+  "front_after": null
+}

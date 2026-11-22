@@ -1,0 +1,69 @@
+# Aubers Ridge. Echelon kinds (P9). Variants share a token: a | b.
+PLACE: Aubers ridge | Aubers
+PLACE: Neuve Chapelle
+PLACE: Fromelles
+PLACE: Rouges Bancs
+PLACE: Sailly
+PLACE: Chocolat Menier Corner
+PLACE: Rue du Marais
+PLACE: Rue du Bois
+PLACE: Lorgies
+PLACE: Ligny le Grand
+PLACE: La Cliqueterie Farm
+PLACE: La Bassee
+PLACE: Lille
+PLACE: Fournes
+PLACE: Bauvin
+PLACE: Don
+PLACE: Haute Deule
+PLACE: Herlies
+PLACE: Illies
+PLACE: Port Arthur
+PLACE: La Cordonnerie Farm
+PLACE: Delangre Farm
+PLACE: Bois Grenier
+PLACE: Fauquissart
+PLACE: Cuinchy
+PLACE: Festubert
+PLACE: Leclercq Farm
+PLACE: Douai
+PLACE: Vimy
+ARMY: First Army
+ARMY: Sixth Army
+CORPS: I. and Indian Corps
+CORPS: I., Indian and IV. Corps
+CORPS: I. Corps
+CORPS: IV. Corps
+CORPS: Indian Corps
+CORPS: Cavalry Corps
+CORPS: Indian Cavalry Corps
+DIVISION: 1st Division
+DIVISION: 2nd Division
+DIVISION: 7th Division
+DIVISION: 8th Division
+DIVISION: Meerut Division
+DIVISION: Lahore Division
+DIVISION: Canadian Division
+DIVISION: Highland [51st] Division
+DIVISION: Northumbrian [50th] Division
+DIVISION: 6th Bavarian Reserve Division
+DIVISION: 13th and 14th Divisions
+BRIGADE: 1st (Guards) Brigade
+BRIGADE: 2nd and 3rd Brigades
+BRIGADE: 2nd Brigade
+BRIGADE: 3rd Brigade
+BRIGADE: Dehra Dun Brigade
+BRIGADE: Garhwal Brigade
+BRIGADE: 23rd Brigade
+BRIGADE: 24th Brigade
+BRIGADE: 25th Brigade
+REGIMENT: 55th Regiment | the 55th | 55th
+REGIMENT: 57th Regiment
+REGIMENT: 15th
+REGIMENT: 16th Reserve Regiment
+REGIMENT: 21st Reserve Regiment
+PERSON: General Haig
+PERSON: Sir John French
+PERSON: General Haking
+PERSON: General Rawlinson
+PERSON: General Foch

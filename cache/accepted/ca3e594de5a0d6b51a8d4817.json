@@ -1,0 +1,356 @@
+{
+  "completed_at": "2026-11-16T12:10:00+00:00",
+  "job": {
+    "instructions": "# Code what happened (code_outcome, v3)\n\nYou are coding the **outcome** of one attack, or of one division's sector of\nan attack (an attacking division's sector, or a defending formation's\nsector), from the passages given for that item only. Use only the passages,\nnot anything you know about the battle.\n\nFor every field, return `value`, a `quote` copied exactly from one passage,\nthat passage's `source_id`, and a `confidence` from 0 to 1. Weak but real\nevidence: quote it and set a low confidence. Never invent a quote.\nIf the passages give no basis for `depth_km`, return `null` and a one-line\nreason under `missing_reasons`, e.g. `{\"depth_km\": \"position given only by\ntrench names\"}`. Do not fill it with a placeholder.\n\n## When to measure\n\nCode the position at **nightfall on the day the assault began**. Ground taken\nand lost again before nightfall does not count. Ground lost later (that night\nor on following days) still counts. If the passages give only a result over\nseveral days, code it and set confidence at or below 0.3.\n\n## Distances\n\n- 1 mile = 1.61 km. 1,000 yards = 0.91 km.\n- Use a distance the text states, or convert a named place through a sentence\n  that gives its distance from the starting line (often in a \"Geography\"\n  passage), and quote that sentence.\n- Positions given only by trench or feature names with no distance (\"held\n  Brown Trench\") cannot be converted: return null with that reason. A person\n  will measure those rows on a map.\n\n## Fields and anchors\n\n**depth_km**: the deepest advance held at nightfall, in kilometres from the\nattacker's starting line. 0 if the attackers ended in their own trenches.\nFor a defending formation's sector, the attacker's deepest advance into it.\n\n**depth_km_range**: optional, a pair [low, high] when the passages leave a\nrange. Give it as a plain list, not as a coded field.\n\n**broke**: true if the defender's line (in this sector) broke (a gap opened that the defender\ncould not immediately close, or the defenders abandoned the position), false\notherwise.\n\n**exploited**: true if the attacker advanced through the whole defended zone\ninto open country behind it **and held on there at nightfall**, false\notherwise. A break that was sealed, or a penetration of the second position\nthat was thrown back before nightfall, is broke = true, exploited = false.\n\n**casualty_ratio**: optional, attacker casualties divided by defender\ncasualties for this attack or sector. Omit (null) if the passages give no\nfigures for both sides.\n\n**casualty_ratio_range**: optional, a pair [low, high] when sources disagree.\n",
+    "items": [
+      {
+        "item_id": "item-10dde15570",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-ii-p382-383",
+            "tag": "outcome",
+            "text": "With this assistance, which was more effective on the 37th than on the 35th Brigade front, the right of the 37th Brigade -- the 7/East Surrey, supported by the 6/Royal West Kent -- with only one hundred and fifty yards of No Man's Land to cross, was able to rush the two hundred and fifty yards of Gun Trench that had given so much trouble, capturing sixteen prisoners. The East Surreys, though heavily counter-attacked with bombs, managed to fill in fifty yards of the communication trench leading to Cite St. Elie so as to block it. The left of the 37th Brigade, the 6/Buffs had further to go, and, moving across the open south of the Quarries, came under violent machine-gun fire from the Gun Trench extension to the Quarries. [...]\n\nThe Buffs in a few minutes lost nine officers and four hundred other ranks, and were forced to stop when hardly more than a hundred yards from their starting trenches.\n\nThe attack by the 35th Brigade against the Quarries, also across open ground, was made with the 7/Norfolk on the right and 7/Suffolk on the left leading, followed by the 5/Royal Berkshire and 9/Essex. The volume of smoke proved inadequate to screen the operations from the Dump, as planned, and, in addition to receiving heavy frontal fire, the brigade was enfiladed from Slag Alley and from a number of machine guns at the foot of the Dump [...]. The Norfolk and R. Berkshire gained, mainly by bombing [...] about 300 yards of trench at the south-western end of the Quarries ; and the Suffolk secured, partly by bombing and partly by an attack of one company over the open, about two hundred and fifty yards of trenches, later known as The Hairpin at right angles to the British line along the north-west side of the Quarries. [...] But into the Quarries the attack failed to penetrate, and the Germans still maintained possession of them. Thus by nightfall the 37th Brigade was holding Gun Trench and the southern part of Stone Alley, whilst the 35th Brigade had secured part of the south-western edge of the Quarries and the Hairpin."
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): On the right of the 37th Brigade there were one hundred and fifty yards of No Man's Land to cross, to a sector of Gun Trench two hundred and fifty yards long. The left of the 37th Brigade had further to go, across the open south of the Quarries. The 35th Brigade attacked the Quarries across open ground; no distance is stated."
+          }
+        ]
+      },
+      {
+        "item_id": "item-0fb361b7db",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-i-p96-114",
+            "tag": "outcome",
+            "text": "At 8.5 a.m. the two leading battalions [of the 25th Brigade] moved forward to the assault, and were able to cross No Man's Land with little loss. Here, too, the wire entanglement had been completely shattered, and the Germans, demoralized by the suddenness and intensity of the bombardment, were unable to man the battered remnants of the front trench before the assault reached them. [...] the leading troops crossed the German front trench and continued without delay to the support trench, two hundred yards beyond. [...] At 8.35 a.m. [...] The two [supporting] battalions [...] advanced over the German support trench [...]. Little opposition was encountered [...] and the 2/Rifle Brigade entered Neuve Chapelle about 8.50 a.m., its front lines pressing on through the ruined cottages and across the main street out into the open fields beyond. [...] by 9.40 a.m. the Irish Rifles had occupied the Road Triangle [...]. The 25th Brigade had now reached the objectives assigned to it.\n\nOn the left, the bombardment of the two hundred yards of front opposite the Middlesex had been a failure [...]. The occupants of the German front trench, the greater part of a company of the 11th Jager Battalion, were scarcely affected ; and immediately the Middlesex left their trenches they were met by heavy machine-gun and rifle fire at point-blank range both from their front and left flank. The three leading waves were completely annihilated [...]. But by 10 a.m. further rushes had carried the line of Scottish Rifles and Devonshire forward another two hundred yards when, completely enfiladed from the left flank, the leading troops were barely able to hold on to the ground gained.\n\n[In the late afternoon the 24th Brigade, the division's supporting brigade,] finally moved forward from the Armentieres road. [...] After an advance of five hundred yards, during which units in crossing several dykes became hopelessly intermingled, fire was opened on the brigade [...]. It was not considered advisable to attack in the existing confusion of companies and the line was therefore halted and reorganized. [...]\n\nThe position of the remainder of the division did not alter during the evening. The 25th Brigade continued to strengthen its position in front of Neuve Chapelle village and along the eastern side of the Road Triangle. Its casualties during the day's fighting had been 35 officers and 746 other ranks. The 23rd Brigade, which had had a total of 1,241 casualties, all ranks, during the day [...], occupied a line beyond the Armentieres road, between the Road Triangle and the Orchard, in rear of the 24th Brigade.\n\nAs the result of the day's fighting, the Indian and IV. Corps had together captured the German defences on a front of four thousand yards [...] and had advanced to a maximum depth of twelve hundred yards."
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): No Man's Land was two hundred yards wide. The German support trench lay some two hundred yards beyond the front trench. At 8.5 a.m. the artillery was to lift to a general line 800 yards further east, including Neuve Chapelle village, whose eastern edge is the line of the Smith-Dorrien trench."
+          }
+        ]
+      },
+      {
+        "item_id": "item-e38eb83fb3",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-i-p93-113",
+            "tag": "outcome",
+            "text": "The assault of the 1/39th Garhwal Rifles, the right battalion of the brigade, met with misfortune almost immediately. [...] the attack of the Garhwalis was delivered southward of the intended flank of the offensive and therefore against a part of the German defences unprepared for assault by artillery bombardment. [...] After a sharp fight, the trench was entered on a front of two hundred yards and its occupants captured or killed. The Garhwali casualties were very heavy [...]\n\nThe attack of the three remaining front battalions of the Garhwal Brigade [...] was more easily successful. Advancing in lines of platoons at fifty paces distance they crossed rapidly and with little loss the 200 yards of No Man's Land. The remains of the German wire entanglement formed no obstacle and the front trench was entered before the survivors of its garrison could organize any resistance. The assaulting lines then pressed on without delay to the support trench, the whole movement having taken less than fifteen minutes. [...] the leading companies went on across the Port Arthur -- Neuve Chapelle road, the two left battalions passing through the southern houses of the village.\n\n[...] By 10 a.m., then, the central battalions of the assault had broken through on a front of sixteen hundred yards, had captured Neuve Chapelle village and reached their objective, the Smith-Dorrien trench east of the village. On both flanks, however, the Germans continued to hold portions of their front trench : on the right a sector of two hundred and fifty yards in front of the Port Arthur salient, and on the left a sector of two hundred yards in front of the 2/Middlesex.\n\nAt nightfall the Garhwal Brigade had therefore two battalions [...] in front of and about the Port Arthur salient [...]. North of the latter, in second line behind the Gurkhas of the Dehra Dun Brigade, were the Leicestershire, the 2/3rd Gurkhas and the 2/39th Garhwal Rifles, which still occupied the position taken up during the morning behind the line of the Smith-Dorrien trench and about the southern part of Neuve Chapelle village. [...] The casualties of the division [...] were approximately one thousand all ranks [...]."
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): No Man's Land was two hundred yards wide. The German support trench lay some two hundred yards beyond the front trench. At 8.5 a.m. the artillery was to lift to a general line 800 yards further east, including Neuve Chapelle village, whose eastern edge is the line of the Smith-Dorrien trench."
+          }
+        ]
+      }
+    ],
+    "job_id": "ca3e594de5a0d6b51a8d4817",
+    "kind": "code_outcome",
+    "output_schema": {
+      "$defs": {
+        "Draft_bool_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[bool]",
+          "type": "object"
+        },
+        "Draft_float_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "number"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[float]",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "broke": {
+          "$ref": "#/$defs/Draft_bool_"
+        },
+        "casualty_ratio": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_float_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "casualty_ratio_range": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Casualty Ratio Range"
+        },
+        "depth_km": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_float_"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "depth_km_range": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Depth Km Range"
+        },
+        "exploited": {
+          "$ref": "#/$defs/Draft_bool_"
+        },
+        "missing_reasons": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Missing Reasons",
+          "type": "object"
+        }
+      },
+      "required": [
+        "depth_km",
+        "exploited",
+        "broke"
+      ],
+      "title": "OutcomeDraft",
+      "type": "object"
+    },
+    "prompt_version": "v3",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "loos15-1013q-d12": {
+      "broke": {
+        "coded_at": "2026-11-16T20:23:25.371941+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.6,
+        "quote": "But into the Quarries the attack failed to penetrate, and the Germans still maintained possession of them.",
+        "source_id": "boh-ii-p382-383",
+        "value": false
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T20:23:25.371941+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.5,
+        "quote": "On the right of the 37th Brigade there were one hundred and fifty yards of No Man's Land to cross, to a sector of Gun Trench two hundred and fifty yards long.",
+        "source_id": "geo",
+        "value": 0.14
+      },
+      "depth_km_range": null,
+      "exploited": {
+        "coded_at": "2026-11-16T20:23:25.371941+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.85,
+        "quote": "Thus by nightfall the 37th Brigade was holding Gun Trench and the southern part of Stone Alley, whilst the 35th Brigade had secured part of the south-western edge of the Quarries and the Hairpin.",
+        "source_id": "boh-ii-p382-383",
+        "value": false
+      },
+      "missing_reasons": {}
+    },
+    "nchap15-0310-d08": {
+      "broke": {
+        "coded_at": "2026-11-16T20:23:25.371941+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.75,
+        "quote": "The 25th Brigade had now reached the objectives assigned to it.",
+        "source_id": "boh-i-p96-114",
+        "value": true
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T20:23:25.371941+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.45,
+        "quote": "At 8.5 a.m. the artillery was to lift to a general line 800 yards further east, including Neuve Chapelle village, whose eastern edge is the line of the Smith-Dorrien trench.",
+        "source_id": "geo",
+        "value": 0.91
+      },
+      "depth_km_range": [
+        0.73,
+        1.1
+      ],
+      "exploited": {
+        "coded_at": "2026-11-16T20:23:25.371941+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.7,
+        "quote": "It was not considered advisable to attack in the existing confusion of companies and the line was therefore halted and reorganized.",
+        "source_id": "boh-i-p96-114",
+        "value": false
+      },
+      "missing_reasons": {}
+    },
+    "nchap15-0310-dme": {
+      "broke": {
+        "coded_at": "2026-11-16T20:23:25.371941+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.85,
+        "quote": "By 10 a.m., then, the central battalions of the assault had broken through on a front of sixteen hundred yards, had captured Neuve Chapelle village and reached their objective, the Smith-Dorrien trench east of the village.",
+        "source_id": "boh-i-p93-113",
+        "value": true
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T20:23:25.371941+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.45,
+        "quote": "At 8.5 a.m. the artillery was to lift to a general line 800 yards further east, including Neuve Chapelle village, whose eastern edge is the line of the Smith-Dorrien trench.",
+        "source_id": "geo",
+        "value": 0.91
+      },
+      "depth_km_range": [
+        0.73,
+        0.91
+      ],
+      "exploited": {
+        "coded_at": "2026-11-16T20:23:25.371941+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.7,
+        "quote": "which still occupied the position taken up during the morning behind the line of the Smith-Dorrien trench and about the southern part of Neuve Chapelle village.",
+        "source_id": "boh-i-p93-113",
+        "value": false
+      },
+      "missing_reasons": {}
+    }
+  }
+}

@@ -1,0 +1,185 @@
+<title>NMAC Front Map Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, plan steps as a typed sequence, one schematic figure. */
+:root {
+  --bg: #f3f4f1; --surface: #ffffff; --fg: #1d2420; --muted: #5d665f; --line: #d5d9d3;
+  --brit: #8a7a3d; --brit-fill: rgba(138,122,61,.28); --ger: #6b7380; --fr: #3d5f8a;
+  --fable: #6a4c93; --opus: #2f6b52; --warn: #a3542a;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #161a17; --surface: #1f2420; --fg: #e4e8e3; --muted: #9aa39b; --line: #343b35;
+  --brit: #c9b56a; --brit-fill: rgba(201,181,106,.25); --ger: #9aa3b0; --fr: #7fa3d1;
+  --fable: #b49ad9; --opus: #6fbf98; --warn: #e08c5c; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #161a17; --surface: #1f2420; --fg: #e4e8e3; --muted: #9aa39b; --line: #343b35;
+  --brit: #c9b56a; --brit-fill: rgba(201,181,106,.25); --ger: #9aa3b0; --fr: #7fa3d1;
+  --fable: #b49ad9; --opus: #6fbf98; --warn: #e08c5c; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--body); }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: 2.1rem; }
+h2 { font-size: 1.35rem; margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); }
+h3 { font-size: 1.05rem; margin-top: 22px; }
+p, ul, ol { margin: 10px 0 0; }
+li + li { margin-top: 6px; }
+.eyebrow { font: 500 .75rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.1rem; margin-top: 14px; }
+code { font: .88em var(--mono); background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; }
+figure { margin: 24px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px; }
+figcaption { font-size: .85rem; color: var(--muted); margin-top: 8px; }
+.fig-scroll { overflow-x: auto; }
+svg text { font-family: var(--mono); fill: var(--fg); }
+.tag { display: inline-block; font: 500 .72rem var(--mono); letter-spacing: .04em; padding: 1px 7px; border-radius: 10px; color: var(--surface); vertical-align: 2px; }
+.tag.opus { background: var(--opus); } .tag.fable { background: var(--fable); } .tag.you { background: var(--warn); }
+.steps { list-style: none; padding: 0; counter-reset: s; }
+.steps > li { counter-increment: s; display: grid; grid-template-columns: 2.2rem 1fr; gap: 0 10px; margin-top: 20px; }
+.steps > li::before { content: counter(s); font: 700 1.1rem var(--display); color: var(--muted); }
+.steps > li > div { min-width: 0; }
+.steps h3 { margin-top: 0; }
+.done-when { font-size: .9rem; color: var(--muted); }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; margin-top: 12px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 .75rem var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.tbl { overflow-x: auto; }
+.mark { margin-top: 44px; padding: 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">NMAC · presentation plan · draft for approval</div>
+  <h1>NMAC Front Map Plan</h1>
+  <p class="lede">Yes, an animated front-line map in the style of the popular day-by-day war maps is feasible. It is also the right centrepiece. Drawing the lines measures the distances the pilot is missing, so the same work fills in many of the 13 incomplete rows before the Fable decisions.</p>
+
+  <h2>What the general sees</h2>
+  <p>Three layers, from the answer down to the evidence:</p>
+  <ol>
+    <li><strong>The series view (the thesis).</strong> The eight German gas attacks at Ypres in 1915 play one after another on the same ground. The ground gained per attack shrinks as protection and experience grow, and a counter shows how many uses the method has had and how many months since its first use. This shows "how fast a new method wears off" without needing the fitted model.</li>
+    <li><strong>The attack view.</strong> One attack, from zero hour to nightfall. The front line moves, ground gained is shaded, and each sector is labelled with its formation. Clicking a sector opens its coded values with the source quotes, and flags anything missing or low-confidence.</li>
+    <li><strong>The staff brief.</strong> The existing one-page brief (analogues, novelty, expected outcome, effective window), with a still of the map. The effective-window number appears only after the PL5 model fit. Until then the page says so instead of showing a figure.</li>
+  </ol>
+
+  <figure>
+    <div class="fig-scroll">
+    <svg viewBox="0 0 690 220" width="690" height="220" role="img" aria-label="Schematic of three animation frames: zero hour, mid-morning and nightfall, with the front line moving forward in two of three sectors">
+      <g font-size="11">
+        <g transform="translate(10,10)">
+          <rect width="210" height="170" fill="var(--bg)" stroke="var(--line)"/>
+          <text x="8" y="16">25 SEP 06:30 · zero hour</text>
+          <path d="M20 120 C70 116 140 124 190 118" fill="none" stroke="var(--brit)" stroke-width="3"/>
+          <path d="M20 104 C70 100 140 108 190 102" fill="none" stroke="var(--ger)" stroke-width="3"/>
+          <path d="M20 70 C70 68 140 72 190 66" fill="none" stroke="var(--ger)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="8" y="160" fill="var(--muted)">objective line dashed</text>
+        </g>
+        <g transform="translate(240,10)">
+          <rect width="210" height="170" fill="var(--bg)" stroke="var(--line)"/>
+          <text x="8" y="16">25 SEP 10:00 · from text</text>
+          <path d="M20 120 C70 116 140 124 190 118 L190 102 C160 104 150 108 130 106 L120 80 C90 78 60 80 20 82 Z" fill="var(--brit-fill)"/>
+          <path d="M20 82 C60 80 90 78 120 80 L130 106 C150 108 160 104 190 102" fill="none" stroke="var(--brit)" stroke-width="3"/>
+          <path d="M20 70 C70 68 140 72 190 66" fill="none" stroke="var(--ger)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        </g>
+        <g transform="translate(470,10)">
+          <rect width="210" height="170" fill="var(--bg)" stroke="var(--line)"/>
+          <text x="8" y="16">25 SEP 18:00 · nightfall</text>
+          <path d="M20 120 C70 116 140 124 190 118 L190 102 C160 104 150 108 130 106 L120 92 C90 90 60 88 20 90 Z" fill="var(--brit-fill)"/>
+          <path d="M20 90 C60 88 90 90 120 92 L130 106 C150 108 160 104 190 102" fill="none" stroke="var(--brit)" stroke-width="3"/>
+          <path d="M20 70 C70 68 140 72 190 66" fill="none" stroke="var(--ger)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="8" y="160" fill="var(--muted)">gain held at night = depth_km</text>
+        </g>
+      </g>
+      <text x="10" y="206" font-size="11" fill="var(--muted)">Schematic only. Real frames come from the source's stated times; motion between them is drawn as interpolated.</text>
+    </svg>
+    </div>
+    <figcaption>Attack view, schematic. Khaki: British line and ground gained. Grey: German line. Frames sit at the times the source states, and the animation between them is marked as interpolated.</figcaption>
+  </figure>
+
+  <h2>What it should and should not claim</h2>
+  <ul>
+    <li><strong>Scale.</strong> The day-by-day war maps cover countries over years. These attacks move 0 to 4 km over hours on fronts of 1 to 7 km, so each view is a 15 km window with a kilometre scale bar.</li>
+    <li><strong>Honest motion.</strong> Keyframes appear only at times the source gives (zero hour, a stated time, nightfall). The movement between them is visibly interpolated, and the tick marks under the time slider show where the evidence is.</li>
+    <li><strong>Line accuracy.</strong> Each drawn line records its source and method: traced from a sketch map, placed from the text, or interpolated. Lines placed from the text are drawn lighter.</li>
+    <li><strong>No model numbers yet.</strong> The map shows coded outcomes only. The effective window waits for PL5.</li>
+  </ul>
+
+  <h2>How it fits what we have</h2>
+  <ul>
+    <li><strong>Existing slots.</strong> The data contract already has map fields on every row (<code>location</code>, <code>front_before</code>, <code>front_after</code>), in GeoJSON with WGS84 coordinates and timestamps, as ARCHITECTURE.md specifies. Nothing new needs to be decided to start.</li>
+    <li><strong>New files.</strong> Each attack gets a file <code>geo/&lt;attack_id&gt;.geojson</code> holding the front lines with times, the objective line, sector boundaries and named places. Assemble copies the right pieces into each row.</li>
+    <li><strong>Measurements.</strong> A small <code>geo.py</code> measures front width, ground gained and objective depth from the lines. Those are the fields behind most incomplete rows: objective depth on 9 rows, depth gained on 4, front width on 5.
+      <ul>
+        <li>The measurements go into a <em>candidates</em> file and are not applied yet. Whether a map value is used, or overrides a coded value, is a Fable rule decision.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2>Sources for the lines</h2>
+  <ul>
+    <li><strong>Sketch maps.</strong> Our copies of the official histories are text only, and the sketch maps that give front lines are plates in the scanned volumes.
+      <ul><li>Getting them means downloading the scans from the same archive. I'll ask before each download, with file names and sizes.</li></ul>
+    </li>
+    <li><strong>Place coordinates.</strong> About 120 named places (villages, woods, farms, redoubts). I take them from my own knowledge and check each one against a modern map in the browser.</li>
+    <li><strong>Fallback.</strong> If a plate is unreadable, I place the line from the text ("400 yards beyond the Lens road") and mark it as such.</li>
+  </ul>
+
+  <h2>Steps</h2>
+  <ol class="steps">
+    <li><div>
+      <h3>Loos, end to end <span class="tag opus">Opus</span> <span class="tag you">asks you</span></h3>
+      <p>Download the Loos sketch map (with your OK). Place the gazetteer points for Loos, draw the 25 September lines for 6 sectors, and write <code>geo.py</code> with tests.</p>
+      <p class="done-when">Done when: Loos depths measured from the map sit beside the coded depths and the five map-gold items, with differences listed.</p>
+    </div></li>
+    <li><div>
+      <h3>Map prototype on Loos <span class="tag opus">Opus</span> <span class="tag you">you review</span></h3>
+      <p>A published page with the attack view only: an animated front, a time slider, a sector card with quotes and flags, and a light/dark theme.</p>
+      <ul>
+        <li>The base map is drawn from our own data (roads, railway, canal, villages), because the artifact viewer blocks map tile servers.</li>
+        <li>Built with D3, with the data embedded in the page.</li>
+      </ul>
+      <p class="done-when">Done when: you approve the look and controls. This is the one design review before the remaining attacks are drawn.</p>
+    </div></li>
+    <li><div>
+      <h3>The other nine attacks <span class="tag opus">Opus</span> <span class="tag you">asks you</span></h3>
+      <p>Draw the Ypres gas series first (22 April to 24 May), then Neuve Chapelle, Aubers, 13 October and Quarries, and Hulluch. The same download question comes up per volume.</p>
+      <p class="done-when">Done when: all 26 rows have lines, and a measurement candidates table covers every row.</p>
+    </div></li>
+    <li><div>
+      <h3>Series view and handoff <span class="tag opus">Opus</span></h3>
+      <p>Add the series view to the page. Write a "For Fable" section in HANDOFF.md listing each open decision with its evidence (map candidates, assemble report, coder notes) and the files involved.</p>
+      <p class="done-when">Done when: one page shows both views, and the handoff section is complete. Then I tell you: <strong>switch to Fable now</strong>.</p>
+    </div></li>
+    <li><div>
+      <h3>Rule decisions and go/no-go <span class="tag fable">Fable</span></h3>
+      <ul>
+        <li><strong>Incompleteness:</strong> whether a missing whole-attack value should keep every row of that attack out.</li>
+        <li><strong>Map values:</strong> how map measurements rank against coded values.</li>
+        <li><strong>Minimum depths:</strong> how to treat a depth the source gives only as a minimum.</li>
+        <li><strong>Corps count:</strong> a convention for force ratio when only a corps is named.</li>
+        <li><strong>13 October:</strong> whether to re-code it with the German division list.</li>
+        <li><strong>Then:</strong> PL4 leak check and the PL5 go/no-go.</li>
+      </ul>
+      <p class="done-when">After this, implementation goes back to Opus. Once the model is fitted, the brief and the map page gain the effective-window chart.</p>
+    </div></li>
+  </ol>
+
+  <h2>Why this order</h2>
+  <p>The map can be built on Opus now without pre-empting any Fable decision: it only adds geometry and a candidates file. It also gives Fable better evidence, because a decision about missing distances is easier with measured distances in hand. Starting with one attack keeps the look-and-feel review cheap before the lines for the other nine are drawn.</p>
+
+  <div class="tbl">
+  <table>
+    <thead><tr><th>Stays the same</th><th>Changes</th></tr></thead>
+    <tbody>
+      <tr><td>Blind coding, ingest checks, the masked-first rule</td><td>New <code>geo/</code> folder and <code>geo.py</code></td></tr>
+      <tr><td>Assembled rows (until Fable rules)</td><td>Assemble fills the map fields; measurements go to a candidates file only</td></tr>
+      <tr><td>Asking before every download and coding run</td><td>One published map page, updated at the same link</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="mark">
+    <strong>On your mark</strong>, I start step 1 by asking to download the Loos sketch map.
+  </div>
+</div>

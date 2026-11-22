@@ -1,0 +1,43 @@
+PLACE: Hooge | Hooge chateau | Hooge village
+PLACE: Ypres-Menin road | Menin road
+PLACE: Ypres
+PLACE: Sanctuary Wood | Sanctuary
+PLACE: Zouave Wood | Zouave
+PLACE: Railway Wood
+PLACE: Vlamertinghe
+PLACE: St. Jean
+PLACE: Hill 60
+PLACE: Pilckem ridge
+PLACE: Boesinghe
+ARMY: Second Army
+CORPS: VI. Corps
+CORPS: XXXVI. Corps
+BRIGADE: 41st Brigade
+BRIGADE: 42nd Brigade
+BRIGADE: 43rd Brigade
+BRIGADE: 8th Brigade
+BRIGADE: 9th Brigade
+BRIGADE: 16th Brigade
+BRIGADE: 18th Brigade
+DIVISION: 14th Division
+DIVISION: 46th Division
+DIVISION: 6th Division
+DIVISION: 3rd Division
+DIVISION: 17th Division
+DIVISION: 28th Division
+DIVISION: 49th Division
+UNIT: 126th Regiment
+UNIT: 132nd Regiment
+UNIT: No. 2 Group H.A.R.
+
+UNIT: 2/Durham L.I.
+UNIT: 2/Sherwood Foresters
+UNIT: 1/East Yorkshire
+UNIT: 1/16th London | Queen's Westminster Rifles
+UNIT: 1/West Yorkshire
+UNIT: 1/King's Shropshire L.I.
+UNIT: 2/York and Lancaster
+UNIT: 1/Buffs
+UNIT: 1/Leicestershire
+UNIT: 12th and 1/1st London Field Companies R.E.
+PERSON: Congreve

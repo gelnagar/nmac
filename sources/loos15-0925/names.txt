@@ -1,0 +1,101 @@
+# Loos, 25 Sep 1915. Echelon kinds (PILOT.md P9). Variants share a token: a | b.
+PLACE: Loos
+PLACE: Grenay
+PLACE: Haisnes
+PLACE: Hulluch
+PLACE: Lens
+PLACE: La Bassee
+PLACE: Haute Deule
+PLACE: Pont a Vendin
+PLACE: Vermelles
+PLACE: Hill 70
+PLACE: Hohenzollern Redoubt
+PLACE: Fosse 8
+PLACE: Double Crassier
+PLACE: Loos Crassier
+PLACE: Cite St. Auguste
+PLACE: Cite St. Elie
+PLACE: Northern Sap
+PLACE: Lone Tree
+PLACE: Puits 14 bis
+PLACE: Bois Hugo
+PLACE: Auchy
+PLACE: Railway Triangle
+PLACE: Canteleux
+PLACE: Chapelle St. Roch
+PLACE: Cuinchy
+PLACE: Lillers
+PLACE: Bethune
+PLACE: Therouanne
+PLACE: Ypres
+PLACE: Artois
+PLACE: Champagne
+PLACE: Notre Dame de Lorette
+PLACE: Scarpe
+PLACE: Arras
+ARMY: First Army
+ARMY: Sixth Army
+ARMY: Second Army
+CORPS: I. and IV. Corps
+CORPS: IV. Corps
+CORPS: I. Corps
+CORPS: XI. Corps
+CORPS: Cavalry Corps
+CORPS: Indian Cavalry Corps
+CORPS: Indian Corps
+DIVISION: 3rd Cavalry Division
+DIVISION: 47th Division | the 47th | 47th
+DIVISION: 15th Division | 15th
+DIVISION: 1st Division
+DIVISION: 7th Division
+DIVISION: 9th Division
+DIVISION: 2nd Division
+DIVISION: 14th Division
+DIVISION: 117th Division
+DIVISION: 117th and 14th Divisions
+DIVISION: 21st and 24th
+BRIGADE: 140th Brigade | 140th
+BRIGADE: 141st Brigade | 141st
+BRIGADE: 142nd Brigade
+BRIGADE: 44th
+BRIGADE: 46th Brigade | 46th
+BRIGADE: 2nd Brigade
+BRIGADE: 1st Brigade
+BRIGADE: 3rd Brigade
+BRIGADE: 20th Brigade | 20th
+BRIGADE: 22nd Brigade | 22nd
+BRIGADE: 21st Brigade
+BRIGADE: 26th Brigade | 26th
+BRIGADE: 27th Brigade
+BRIGADE: 28th Brigade | 28th
+BRIGADE: 19th Brigade
+BRIGADE: 6th Brigade
+BRIGADE: 5th Brigade | the 5th
+REGIMENT: 22nd Reserve Regiment | 22nd Reserve
+REGIMENT: 157th Regiment | 157th
+REGIMENT: 11th Reserve Regiment | 11th Reserve
+REGIMENT: 16th Regiment | the 16th
+REGIMENT: 56th and 57th Regiments
+REGIMENT: 26th Regiment
+BATTALION: 11th Jager Battalion
+PERSON: Sir John French
+PERSON: General Haig
+PERSON: Lord Kitchener
+PERSON: C. H. Foulkes
+PLACE: Gun Trench
+PLACE: Stone Alley
+PLACE: the Quarries | Quarries
+PLACE: Fosse Alley
+PLACE: Slag Alley
+PLACE: Fosse Trenches
+PLACE: Dump Trench
+PLACE: the Dump | Dump
+PLACE: Little Willie
+PLACE: Chalk Pit Wood
+PLACE: Alley 4
+PLACE: Route Nationale
+PLACE: Second Ypres
+PLACE: Wingles
+PLACE: Fosse Trench
+PLACE: Loos Road Redoubt
+PLACE: Lens Road Redoubt

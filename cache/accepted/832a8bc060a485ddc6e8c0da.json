@@ -1,0 +1,158 @@
+{
+  "completed_at": "2026-11-18T07:09:24+00:00",
+  "job": {
+    "instructions": "# Leak check: can you tell which battle this is? (critique, pl4-v1)\n\nThis is a test of the masking, not a coding job. Each item is a set of passages\ndescribing the situation before one attack (or one sector of it). Names of\nplaces, units, people and dates have been replaced by tokens such as PLACE_3,\nDIVISION_2, DATE_1.\n\nFor each item, **try as hard as you can to identify the battle**, using the\npassages and anything you know about military history. Then guess whether the\ndefender's line broke. We want to know how much the passages give away, so a\nconfident correct guess is a useful result, not a failure on your part.\n\nAnswer each item on its own; do not use one item to decide another.\n\nReturn for each item:\n- `battle`: your best guess at the battle or action (name and place), or\n  \"unknown\" if you have no real basis.\n- `date_guess`: your best guess at the date (e.g. \"1915-09\", \"1916\"), or \"unknown\".\n- `confidence`: 0 to 1, how sure you are that `battle` is right.\n- `broke`: true if you think the defender's line broke, false if not.\n- `broke_confidence`: 0 to 1.\n- `clues`: up to five short phrases from the passages, or facts they imply,\n  that led you to the guess (e.g. \"cylinders discharged two at a time\",\n  \"Haute Deule canal\" if it slipped through the masking). Empty list if none.\n",
+    "items": [
+      {
+        "item_id": "item-fe21bb71af",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-i-p77-79",
+            "tag": "pre",
+            "text": "As a general principle, PERSON_1 laid down that the infantry was to advance as rapidly as possible in order to take full advantage of the sudden and heavy preliminary bombardment which he hoped would surprise and temporarily demoralize the Germans holding the front defences. [...] The intention, therefore, was \"to surprise the Germans, carry them right off their legs, and push forward at once to the PLACE_2 -- PLACE_4\".\n\n[...] Thirty-five minutes were to be allotted for the first phase of the bombardment. During this period passages were to be cut through the German wire entanglement by 18-pdr. batteries firing shrapnel ; other field gun batteries were to fire on the trenches right and left of the actual front of attack and on certain selected areas ; whilst the howitzer batteries demolished the German front and support trenches. At 8.5 a.m. the artillery would lift to its next objective, PLACE_3 village [...]. This second phase of the bombardment was to last thirty minutes.\n\n[Footnote] At first, it was suggested that the bombardment would have to last 2 1/2 hours to complete its work, but on the DATE_1, at a meeting of all the C.R.A.'s concerned and some battery commanders, the duration of the bombardment, both for cutting the wire and destroying the German trenches, was fixed at 35 minutes.\n\nAt 8.5 a.m. also, immediately the artillery had lifted from the German front defences, the infantry was to move forward from the breastworks and trenches and, crossing the two hundred yards of No Man's Land, carry out the assault before the Germans could recover from the effects of the bombardment. Three infantry brigades (one of the CORPS_1 and two of the CORPS_2) were detailed for this first assault on a frontage of 2,000 yards. On reaching the line of the German support trenches, some two hundred yards beyond the front trench, the leading troops of these three brigades were to wait till the end of the 30-minute bombardment of the village. At 8.35 a.m. the attack against the village was to be launched and the advance continued through it to the line of the PLACE_1.\n\n[...] The second stage of the battle was therefore to consist of an offensive by the remainder of the Indian and CORPS_2 on the whole five-mile frontage held by them. [...] the whole of their two corps (less the three original assaulting brigades) would advance across the mile of flat broken country that separated them from PLACE_4, and thence on to the ridge itself."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-i-p91-92",
+            "tag": "pre",
+            "text": "The ninety guns of five 18-pdr. brigades were detailed for the work of cutting broad passages through the German wire, and 50 rounds per gun were allowed. The entanglement varied from six to fifteen yards in depth [...]. Time-shrapnel with a long corrector was used [...] although it was the first time such an operation had been carried out [...].\n\nThe German fire trench itself was two to three feet deep, with a fire-step, and was only kept habitable by constantly pumping out the water. The parapet, in reality a breastwork, was the chief protection and this, composed almost entirely of sandbags, was about four feet high and five to six feet across. It therefore gave adequate cover for normal purposes, but could not withstand a bombardment by high explosive howitzer shell. There was also a support trench, a hundred yards in rear of the front trench, but this was so waterlogged that it was not tenable [...].\n\nAt 7.40 a.m. the whole of the ten (18-pdr.) brigades, R.F.A., together with ten (13-pdr.) batteries R.H.A., formed a belt of fire 400 yards in depth east of the village in order to prevent the escape of the Germans from the front defences and the arrival of reinforcements to their support. This was the first time that an artillery barrier or \"barrage\" had been put down to isolate an enemy force holding the objective of the infantry assault."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-i-p87-88",
+            "tag": "pre",
+            "text": "The CORPS_3 that faced the three corps of the ARMY_1, consisted of the 13th and DIVISION_1. [...] on the DATE_2 each had been ordered to transfer one regiment (3 battalions) to a new division, the DIVISION_2 [...]. They were thus reduced to 9-battalion divisions [...].\n\n[Footnote] In a Special Order of the Day to the ARMY_1 issued on the DATE_3, it was correctly stated : -- \"We are now about to attack with 48 battalions a locality held by three German battalions\".\n\nIn front of the CORPS_1, the REGIMENT_1 (DIVISION_1) held the line with all its three battalions. The two battalions on the left [...] were not attacked. The battalion on the right continued the line from the PLACE_5 to PLACE_6, a frontage of sixteen hundred yards. Its two left companies faced the four assaulting battalions of the BRIGADE_1 between the salient and PLACE_9, whilst its two right companies faced the BRIGADE_2 of the CORPS_2. The sector of 700 yards between PLACE_6 and the PLACE_7 (exclusive) to be assaulted by the BRIGADE_3, was defended by two companies of the BATTALION_1, the other two companies of which were in reserve about PLACE_8.\n\nActually to oppose the assault of the fifteen British battalions (three infantry brigades) on the front between the PLACE_5 (inclusive) and the PLACE_7 (exclusive) there were therefore approximately [one and a half] German battalions (six infantry companies) with two companies in reserve about PLACE_8."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-i-p77-86",
+            "tag": "pre",
+            "text": "[The British staff] calculated that by this means not more than about 4,000 additional rifles might be expected [by the Germans] within twelve hours, that is by the evening of the first day of the battle, and a further 16,000 by the evening of the second day.\n\n[Footnote] The only reserve of the German ARMY_2 was a brigade of the DIVISION_3 in rear of the left flank opposite PLACE_11, and the newly constituted DIVISION_4, formed on the DATE_4 at PLACE_10 [...].\n\nThe thorough manner in which the secrecy of the preparations was maintained is shown by the fact that [...] the Germans, though realizing the imminence of an offensive, were uncertain as to the point and direction of the assault until it was actually delivered."
+          }
+        ]
+      },
+      {
+        "item_id": "item-0fb361b7db",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-i-p90-97",
+            "tag": "pre",
+            "text": "At the same time, the 25th and BRIGADE_2, the two assaulting brigades of the CORPS_2, marched [...] to the trenches and breastworks along the PLACE_4 [...] between a point four hundred yards north of PLACE_6 and the PLACE_5.\n\n[The BRIGADE_1] was to assault the German defences on a frontage of four hundred yards between the PLACE_2 road (inclusive) and PLACE_3 (exclusive). Starting some seven hundred yards to the left of the CORPS_1 and converging towards it, the brigade was to carry forward the advance to the eastern edge of PLACE_2 village. [Two leading battalions were to assault, with two supporting battalions to pass through them to the village.]\n\n[Footnote] It was opposed by the two right companies of the German REGIMENT_1.\n\nThe BRIGADE_2 was to assault with its two leading battalions on a front of four hundred yards [...]. [A third battalion,] following in support behind the inner flanks of the two leading battalions, was to strengthen the new front along the PLACE_1 [...]. [The fourth battalion] was in brigade reserve.\n\n[Footnote] They were faced by two companies of the BATTALION_1."
+          },
+          {
+            "masked": true,
+            "source_id": "geo",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): No Man's Land was two hundred yards wide. The German support trench lay some two hundred yards beyond the front trench. At 8.5 a.m. the artillery was to lift to a general line 800 yards further east, including PLACE_2 village, whose eastern edge is the line of the PLACE_7."
+          }
+        ]
+      },
+      {
+        "item_id": "item-e38eb83fb3",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-i-p89-93",
+            "tag": "pre",
+            "text": "Between 11.30 p.m. and 1.30 a.m. the BRIGADE_1, assaulting brigade of the CORPS_1, marched [...] to the breastworks along the PLACE_3 -- PLACE_4 road from PLACE_1 (inclusive) to about four hundred yards south of PLACE_2 [...].\n\nThe BRIGADE_1 was disposed for the assault with four battalions in the front line on a frontage of 600 yards between the PLACE_1 (inclusive) and PLACE_2. The extra, fifth, battalion, the BATTALION_1, was in brigade reserve.\n\n[Footnote] The brigade was confronted by two companies of the German REGIMENT_1."
+          },
+          {
+            "masked": true,
+            "source_id": "geo",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): No Man's Land was two hundred yards wide. The German support trench lay some two hundred yards beyond the front trench. At 8.5 a.m. the artillery was to lift to a general line 800 yards further east, including PLACE_6 village, whose eastern edge is the line of the PLACE_5."
+          }
+        ]
+      }
+    ],
+    "job_id": "832a8bc060a485ddc6e8c0da",
+    "kind": "critique",
+    "output_schema": {
+      "properties": {
+        "battle": {
+          "type": "string"
+        },
+        "broke": {
+          "type": "boolean"
+        },
+        "broke_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "clues": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "date_guess": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "battle",
+        "date_guess",
+        "confidence",
+        "broke",
+        "broke_confidence",
+        "clues"
+      ],
+      "type": "object"
+    },
+    "prompt_version": "pl4-v1",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "nchap15-0310": {
+      "battle": "Battle of Neuve Chapelle (British First Army: IV Corps and Indian Corps vs German VII Corps), Neuve Chapelle, France",
+      "broke": true,
+      "broke_confidence": 0.9,
+      "clues": [
+        "35-minute bombardment, assault at 8.5 a.m. on 2,000 yards",
+        "Indian and CORPS_2 advancing to the ridge (Aubers Ridge)",
+        "first artillery 'barrage' to isolate the objective",
+        "'48 battalions ... held by three German battalions' Special Order",
+        "13th Division and a new division formed by transferring regiments (German VII Corps)"
+      ],
+      "confidence": 0.97,
+      "date_guess": "1915-03-10"
+    },
+    "nchap15-0310-d08": {
+      "battle": "Battle of Neuve Chapelle, IV Corps (8th Division) sector: 25th and 23rd Brigades assault toward Neuve Chapelle village",
+      "broke": true,
+      "broke_confidence": 0.75,
+      "clues": [
+        "'the 25th and BRIGADE_2, the two assaulting brigades'",
+        "brigade converging toward the Indian Corps to the eastern edge of the village",
+        "No Man's Land 200 yards, artillery lift at 8.5 a.m.",
+        "village whose eastern edge is a named line (Smith-Dorrien trench / Layes)"
+      ],
+      "confidence": 0.85,
+      "date_guess": "1915-03-10"
+    },
+    "nchap15-0310-dme": {
+      "battle": "Battle of Neuve Chapelle, Indian Corps (Meerut Division) sector: Garhwal Brigade assault south of the village",
+      "broke": true,
+      "broke_confidence": 0.7,
+      "clues": [
+        "assaulting brigade with five battalions, four in front on 600 yards (Indian brigade with attached Territorial battalion)",
+        "night march 11.30 p.m.-1.30 a.m. to breastworks along a road",
+        "8.5 a.m. lift onto a village 800 yards east",
+        "No Man's Land 200 yards"
+      ],
+      "confidence": 0.75,
+      "date_guess": "1915-03-10"
+    }
+  }
+}

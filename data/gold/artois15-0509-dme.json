@@ -1,0 +1,15 @@
+{
+  "pre": {
+    "objective_depth_km": {
+      "value": 2.74,
+      "quote": "Aubers ridge lies three thousand yards beyond the German front defences.",
+      "source_id": "geo",
+      "confidence": 0.7,
+      "coder": {
+        "kind": "human",
+        "name": "text-p22d (read by Claude from the row's geography passage)"
+      },
+      "coded_at": "2026-11-18T12:00:00Z"
+    }
+  }
+}

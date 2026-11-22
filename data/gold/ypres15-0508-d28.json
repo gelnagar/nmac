@@ -1,0 +1,15 @@
+{
+  "pre": {
+    "front_width_km": {
+      "value": 5.81,
+      "quote": "Frontage, Mouse Trap Farm to Bellewaarde ridge, measured on BOH 1915 vol. I Sketch B (geo/work/ypres15-series.py): 5.81 km. PILOT.md P22.",
+      "source_id": "boh-i sketch B",
+      "confidence": 0.5,
+      "coder": {
+        "kind": "human",
+        "name": "map-p22 (traced by Claude, checked by eye)"
+      },
+      "coded_at": "2026-11-18T12:00:00Z"
+    }
+  }
+}

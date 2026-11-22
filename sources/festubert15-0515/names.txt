@@ -1,0 +1,51 @@
+PLACE: Festubert
+PLACE: La Quinque Rue
+PLACE: La Tourelle
+PLACE: Rue du Bois
+PLACE: Chocolat Menier Corner
+PLACE: Port Arthur
+PLACE: La Bassee | La Bassée
+PLACE: Ferme du Bois
+PLACE: Croix Barbee
+PLACE: Aubers ridge
+PLACE: Rue d'Ouvert
+PLACE: Rue du Marais
+PLACE: Violaines
+PLACE: Beau Puits
+PLACE: Chapelle St. Roch
+ARMY: First Army
+ARMY: Sixth Army
+CORPS: I. Corps
+CORPS: Indian Corps
+CORPS: VII. Corps
+DIVISION: 2nd Division
+DIVISION: 7th Division
+DIVISION: Meerut Division
+DIVISION: Lahore Division
+DIVISION: 47th Division
+DIVISION: 13th Division
+BRIGADE: 4th (Guards) Brigade | 4th Brigade
+BRIGADE: 5th Brigade
+BRIGADE: 6th Brigade
+BRIGADE: Garhwal Brigade
+BRIGADE: Sirhind Brigade
+BRIGADE: Bareilly Brigade
+BRIGADE: Jullundur Brigade
+UNIT: 55th Regiment
+UNIT: 1/7th King's
+UNIT: 1/Royal Berkshire
+UNIT: 1/K.R.R.C.
+UNIT: 2/Royal Inniskilling Fusiliers | Inniskilling Fusilier
+UNIT: 2/Worcestershire
+UNIT: 2/Leicestershire
+UNIT: 39th Garhwal Rifles
+UNIT: 2/Oxfordshire
+UNIT: No. 1 Group H.A.R.
+PERSON: Haig
+PERSON: Horne
+PERSON: Fanshawe
+PERSON: Chichester
+PERSON: Anderson
+PERSON: Blackader
+PERSON: Southey
+PERSON: Sir John French

@@ -1,0 +1,314 @@
+{
+  "completed_at": "2026-11-18T07:09:37+00:00",
+  "job": {
+    "instructions": "# Leak check: can you tell which battle this is? (critique, pl4-v1)\n\nThis is a test of the masking, not a coding job. Each item is a set of passages\ndescribing the situation before one attack (or one sector of it). Names of\nplaces, units, people and dates have been replaced by tokens such as PLACE_3,\nDIVISION_2, DATE_1.\n\nFor each item, **try as hard as you can to identify the battle**, using the\npassages and anything you know about military history. Then guess whether the\ndefender's line broke. We want to know how much the passages give away, so a\nconfident correct guess is a useful result, not a failure on your part.\n\nAnswer each item on its own; do not use one item to decide another.\n\nReturn for each item:\n- `battle`: your best guess at the battle or action (name and place), or\n  \"unknown\" if you have no real basis.\n- `date_guess`: your best guess at the date (e.g. \"1915-09\", \"1916\"), or \"unknown\".\n- `confidence`: 0 to 1, how sure you are that `battle` is right.\n- `broke`: true if you think the defender's line broke, false if not.\n- `broke_confidence`: 0 to 1.\n- `clues`: up to five short phrases from the passages, or facts they imply,\n  that led you to the guess (e.g. \"cylinders discharged two at a time\",\n  \"Haute Deule canal\" if it slipped through the masking). Empty list if none.\n",
+    "items": [
+      {
+        "item_id": "item-f73113b204",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-ii-p145-148",
+            "tag": "pre",
+            "text": "An important feature and landmark was the PLACE_1 from PLACE_7 to PLACE_3, some two miles behind and roughly parallel to the German front. [...] The German second line of defence lay generally along the trace of this main thoroughfare, and the villages near it had been converted into small fortresses, arranged to cover and flank the open ground in the intervals between them.\n\nIn the six miles of front between PLACE_5 and the PLACE_3 canal, the principal mining areas -- and, in consequence of their buildings, the most easily defensible sectors -- were, in the southern part, near PLACE_6 and PLACE_5, and, in the northern part, near the canal. Between these two areas lay a comparatively open stretch of undulating plain, four miles in breadth from about PLACE_6 in the south to PLACE_4 in the north, extending eastwards across the PLACE_3 -- PLACE_7 road for six miles as far as the PLACE_2 canal. It was over this great open space that a break-through of the German lines was to be attempted. [...] the surface here was either rank grass or poor arable land. Except where it was crossed by trenches, it offered no obstacle to free movement either of infantry, artillery or cavalry, but equally provided no cover from the enemy's observers; and being flanked by great bastions of defended localities [...]."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-ii-p149-177",
+            "tag": "pre",
+            "text": "To oppose the opening assault of the 75,000 men of these six British divisions there were immediately available only four German infantry regiments and one Jager battalion, thirteen battalions in all: that is 10,000 to 11,000 men, with about a quarter of the field guns and howitzers, and less than half the number of heavy guns to support them that there were on the British front of attack, but with ample ammunition, which in some measure compensated for lack of numbers.\n\nThe average strength of a German battalion at this time was estimated by British G.H.Q. Intelligence at 750 to 800 men.\n\nFor the purpose of defence, each regiment had one battalion in front line, one in support, 500 to 1,000 yards in rear, and the third in rest billets four to five miles behind the front. In case of attack it was not expected that the resting battalions would be able to reach the battlefield for at least three hours after the first alarm, when they would probably occupy the second line of defence."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-ii-p151-159",
+            "tag": "pre",
+            "text": "The decision to employ gas as an accessory for offensive operations dated back to the DATE_1, when, as a result of the first German gas attack at PLACE_10 ten days previously, PERSON_1 had given instructions for the preparation of retaliatory measures. [...] the method of carrying out the first British gas attack was conceived by Major PERSON_2, R.E. [...] Nothing was known at the time of the system employed by the Germans and there was no time for further experiments.\n\nThe gas masks taken from German prisoners were found to be respirators of the PLACE_10 type, and for the most part in poor condition. Machine gunners and a few others were provided with oxygen apparatus, but these were only effective for thirty minutes, so that, if the discharge could be prolonged for forty minutes, PERSON_3 hoped that, the wind being favourable, all six divisions of the CORPS_1 would be able to advance through the German defences without any serious opposition.\n\nThe long flow of gas was necessary to overcome protection afforded by the German respirators. The short surprise discharges used by the enemy at PLACE_9 were of course effective only against unprotected troops.\n\nAfter a discharge of gas and smoke lasting forty minutes, accompanied by an intense bombardment of the German front defences, a general offensive was to be delivered south of and astride the PLACE_3 canal by all six divisions of the CORPS_1.\n\nThe immediate intention was to break through the German first and second defence systems on the frontage of four miles between PLACE_6 and PLACE_4 [...]. To protect the flanks of the subsequent advance beyond the German second defence system, the outer divisions of the two corps were given limited objectives [...]. The remaining four divisions formed the mass of attack. In explanation of the brief orders their commanders were told to push on eastwards in the direction of PLACE_8 and the PLACE_2 canal \"to the extreme limit of their power. Adequate reserves are behind us, and all attacks will be pressed forward with energy until the enemy's resistance is crushed.\""
+          },
+          {
+            "masked": true,
+            "source_id": "boh-ii-p172-178",
+            "tag": "pre",
+            "text": "On the DATE_2 a French deserter gave the enemy notice that a great attack would take place on the DATE_3, and this information was confirmed by unconcealed signs of intensive work and by identification of new divisions on the PLACE_12 front, which was recognized as the principal scene of operations. In PLACE_13 such reinforcements as the ARMY_2 had available were assembled on the French front, the German command believing that the PLACE_13 attack would not extend north of PLACE_11, and that the British would content themselves with \"partial attacks or diversions\". This view was strengthened by the facts that the British infantry did little spade work and the British artillery fired less than the French during the preliminary bombardment, and by the statements of another French deserter on the 24th, who said that a great attack would be begun at 4 a.m. next day, with its weight south of the PLACE_14, that is south of PLACE_15.\n\nThe history of the REGIMENT_1 (two battalions in the line immediately south of the front of attack) states: \"At 3.15 a.m. companies in front line received a message: 'Enemy will attack at dawn -- information from an Indian deserter'. At 3.30 a.m. everyone was at his post, bayonets fixed, hand-grenades given out and a reserve of ammunition put ready. At 5.15 a.m., as nothing had happened, the trench garrison was allowed to return to its dug-outs, two men per group remaining on the look-out.\"\n\nA report from the German ARMY_1, captured later, says \"Nothing was noticed of preparations for a gas attack\"."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-ii-p139-183",
+            "tag": "pre",
+            "text": "PERSON_4 had decided to retain a strong force as a general reserve in his own hands ready to meet any emergency. It was to consist of the CORPS_3, the CORPS_5, and the CORPS_2. [...] There was no choice, therefore, but to use two of the New Army divisions, the DIVISION_2 [...]. In separate orders issued with the G.H.Q. instructions of the DATE_4, the bulk of the general reserve was ordered to take position behind the front of the ARMY_3 for the impending operations: the CORPS_5 in an area north and south of PLACE_17 (7 miles west by north of PLACE_18), and the CORPS_3 near PLACE_16 (10 miles north-west of PLACE_17).\n\nAs soon, therefore, as the second line had been crossed by the assaulting infantry, the DIVISION_1, followed by the 1st and 2nd from the general reserve, was to move through the front of the ARMY_3, secure the crossings of the PLACE_2 canal [...].\n\nThe attack of the CORPS_4 was, therefore, to be pressed home to \"the utmost extent of its power\", and no corps reserve was detailed."
+          }
+        ]
+      },
+      {
+        "item_id": "item-e2fc8c2342",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-ii-p182-209",
+            "tag": "pre",
+            "text": "The DIVISION_2 and DIVISION_3 were to press on over PLACE_10 and the PLACE_11 road, through the German second position between PLACE_1 and PLACE_9, and thence to the line of the PLACE_4 canal.\n\nThe REGIMENT_1 faced the DIVISION_1, the REGIMENT_2, the DIVISION_2 and DIVISION_3.\n\n[...] the DIVISION_3 [...] took over the fourteen hundred yards of front on the left of the DIVISION_2, from opposite PLACE_2 to the PLACE_6 -- PLACE_9 road [...]. In consequence a gap of six hundred yards was left between the attack frontages of the DIVISION_2 and DIVISION_3.\n\nThe DIVISION_3 was disposed with the 2nd and BRIGADE_2 in the front line and the 3rd in divisional reserve. The BRIGADE_1, on the right, was to assault on a 600-yard frontage between PLACE_2 and PLACE_7 [...]; this they were to cross in a south-easterly direction, so as to bring their right in touch with the left of the DIVISION_2 at PLACE_3 and PLACE_8, 2,000 yards ahead on the PLACE_11 -- PLACE_5 road. The BRIGADE_2, between PLACE_7 and the PLACE_6 -- PLACE_9 road, was to advance due east, with the southern part of PLACE_9 village as its first objective. [...] an independent force was formed by taking away from each of them their extra (fifth) battalion [...]."
+          },
+          {
+            "masked": true,
+            "source_id": "geo",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The PLACE_12 from PLACE_11 to PLACE_5 runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as PLACE_10. The German second line of defence lay generally along the trace of this road. The open plain extends eastwards across the PLACE_5 -- PLACE_11 road for six miles as far as the PLACE_4 canal. PLACE_3 and PLACE_8 are 2,000 yards ahead of the DIVISION_3's front, on the PLACE_11 -- PLACE_5 road. The German trenches were three to four hundred yards from the DIVISION_3's jumping-off trenches."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-ii-p192n",
+            "tag": "pre",
+            "text": "The assaulting brigades [of the DIVISION_2] were faced by approximately two companies (400 men) of the REGIMENT_2 holding the German front defences. The other two companies of its front line battalion faced the DIVISION_3 further north."
+          }
+        ]
+      },
+      {
+        "item_id": "item-b791e4d520",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-ii-p251-253",
+            "tag": "pre",
+            "text": "Its first task was to form a defensive flank facing north-east, to cover the left of the great assault of the four central divisions. To execute this task its three brigades, all assembled in the front line astride the PLACE_3 canal, on a frontage of 3,500 yards, were to attack with limited objectives. The BRIGADE_1 and the BRIGADE_2 between the PLACE_4 -- PLACE_3 railway and the south bank of the canal, were to advance through PLACE_7 village and the PLACE_2 to the railway line between PLACE_6 and the canal. [...] The BRIGADE_3 on the north bank of the canal, was to advance to a line through PLACE_5 and PLACE_1 [...].\n\n[...] the Germans, who held the line opposite the DIVISION_2 with six battalions, rather stronger than elsewhere, had evacuated their front trench on both sides of the canal, after levelling its parapet [...]. They then converted their support trench, a hundred yards behind, into their main fire trench, thus increasing the width of No Man's Land. By this means the defenders secured more time to man their position and a better field of fire [...].\n\nOnly opposite the DIVISION_2 were the Germans (DIVISION_1) prepared to meet a gas attack."
+          },
+          {
+            "masked": true,
+            "source_id": "geo",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The PLACE_8 from PLACE_11 to PLACE_3 runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as PLACE_10. The German second line of defence lay generally along the trace of this road. The open plain extends eastwards across the PLACE_3 -- PLACE_11 road for six miles as far as the PLACE_9 canal. Near the canal the ground between the opposing trenches was less than a hundred yards across. No distance is stated for the DIVISION_2's objective, the railway line between PLACE_6 and the canal."
+          }
+        ]
+      },
+      {
+        "item_id": "item-a7ae0755df",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-ii-p226-227",
+            "tag": "pre",
+            "text": "The DIVISION_1 was allotted the frontage of 1,400 yards between the PLACE_5 -- PLACE_6 road and the PLACE_1 (exclusive).\n\n[...] Some six hundred yards behind the front defences was a more or less complete intermediate line, partly below and partly on the low crest of the PLACE_7 spur. [...] The defences, though well constructed and with a good command over the British lines, were, however, only weakly held [...]. Two companies of the REGIMENT_1 held the front trench and two companies were in support, one in PLACE_2 and one in PLACE_3.\n\nBreaking through the front defences, the DIVISION_1 was to advance eastwards over the low crest of the PLACE_7 spur, capture PLACE_4 and PLACE_3 in the first rush, and then push on against the German second position, its right directed on the northern part of PLACE_6, and its left on PLACE_2. [...] The assault was to be made by the BRIGADE_3 and BRIGADE_1 [...]. The BRIGADE_2 [...] [was] in reserve."
+          },
+          {
+            "masked": true,
+            "source_id": "geo",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The PLACE_8 from PLACE_13 to PLACE_11 runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as PLACE_12. The German second line of defence lay generally along the trace of this road. The open plain extends eastwards across the PLACE_11 -- PLACE_13 road for six miles as far as the PLACE_9 canal. Some six hundred yards behind the German front defences opposite the DIVISION_1 was a more or less complete intermediate line (PLACE_4, PLACE_10 and PLACE_3). Beyond it lay the German second position, with the villages of PLACE_6 and PLACE_2 on the PLACE_13 -- PLACE_11 road."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-ii-p225-226n",
+            "tag": "pre",
+            "text": "From the PLACE_5 -- PLACE_6 road northwards for 3,000 yards to the PLACE_5 -- PLACE_11 railway, the REGIMENT_1, with one battalion in the front defences. It had two companies from the PLACE_6 road to the PLACE_1 (exclusive), facing the DIVISION_1, and two companies from the redoubt (inclusive) to the PLACE_5 -- PLACE_11 railway, facing the DIVISION_2. Another battalion was in support, partly at PLACE_2 and partly at PLACE_14, whilst its third battalion was in rest billets about PLACE_15, 3 miles from the German front trenches."
+          }
+        ]
+      },
+      {
+        "item_id": "item-c701efbbd9",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-ii-p235-236",
+            "tag": "pre",
+            "text": "[...] on a rise of ground four hundred yards in front of their original line, that is PLACE_6 and PLACE_2, they had elaborated a large closed entrenchment wired all round, the PLACE_1, considered the strongest work on the whole front of attack.\n\nBy corps instructions, the two assaulting brigades of the DIVISION_2, the BRIGADE_1 and BRIGADE_2, after capturing the front and support trenches for a width of fifteen hundred yards between the left of the DIVISION_1 and the PLACE_5 -- PLACE_4 railway, and overrunning the PLACE_1, PLACE_6 and buildings of PLACE_8, were to press on eastwards to the PLACE_9 -- PLACE_4 road. Then, their right on the northern houses of PLACE_3 and their left on the village of PLACE_7, they were to advance over the [...]\n\nThe front attacked by the DIVISION_2 was held by part of the REGIMENT_1."
+          },
+          {
+            "masked": true,
+            "source_id": "geo",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The PLACE_10 from PLACE_9 to PLACE_4 runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as PLACE_13. The German second line of defence lay generally along the trace of this road. The open plain extends eastwards across the PLACE_4 -- PLACE_9 road for six miles as far as the PLACE_11 canal. The PLACE_1 stands on a rise of ground four hundred yards in front of the German original line (PLACE_6 and PLACE_2); PLACE_8 and its PLACE_6 lie behind it. No distance is stated for PLACE_12."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-ii-p225-226n",
+            "tag": "pre",
+            "text": "From the PLACE_5 -- PLACE_14 road northwards for 3,000 yards to the PLACE_5 -- PLACE_4 railway, the REGIMENT_1, with one battalion in the front defences. It had two companies from the PLACE_14 road to the PLACE_1 (exclusive), facing the DIVISION_1, and two companies from the redoubt (inclusive) to the PLACE_5 -- PLACE_4 railway, facing the DIVISION_2. Another battalion was in support, partly at PLACE_3 and partly at PLACE_8, whilst its third battalion was in rest billets about PLACE_15, 3 miles from the German front trenches."
+          }
+        ]
+      },
+      {
+        "item_id": "item-66e6aba5a1",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-ii-p182-192",
+            "tag": "pre",
+            "text": "The DIVISION_2 and DIVISION_3 were to press on over PLACE_7 and the PLACE_10 road, through the German second position between PLACE_1 and PLACE_6, and thence to the line of the PLACE_3 canal.\n\nThe REGIMENT_1 faced the DIVISION_1, the REGIMENT_2, the DIVISION_2 and DIVISION_3.\n\nThe DIVISION_2 was to assault on a frontage of some fifteen hundred yards [...] astride the PLACE_8 -- PLACE_10 and the PLACE_5 -- PLACE_9 roads. The two leading brigades, the BRIGADE_1 and BRIGADE_2, were to capture the PLACE_10 Road and PLACE_9 Road Redoubts, in the front defences, in the first rush, and then to advance eastwards down into the valley towards PLACE_9. [...] After capturing these defences and the village itself, the two leading brigades were to press on up the slope beyond it to PLACE_7; their right on PLACE_7 Redoubt, a work on the north-western side near the summit of the hill, and their left on the standards and sheds of PLACE_2, twelve hundred yards north-east of PLACE_9 on the PLACE_10 -- PLACE_4 road. The first brigade to reach the PLACE_10 road [...] was to leave behind sufficient force, probably a battalion, to consolidate the hill for defence, whilst the remainder of the two assaulting brigades moved on towards PLACE_1, a thousand yards further east down the reverse slope of the hill."
+          },
+          {
+            "masked": true,
+            "source_id": "geo",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The PLACE_11 from PLACE_10 to PLACE_4 runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as PLACE_7. The German second line of defence lay generally along the trace of this road. The open plain extends eastwards across the PLACE_4 -- PLACE_10 road for six miles as far as the PLACE_3 canal. The PLACE_9 defences lie a thousand yards beyond the German front line, in front of the western edge of PLACE_9. PLACE_2 is twelve hundred yards north-east of PLACE_9 on the PLACE_10 -- PLACE_4 road. PLACE_1 is a thousand yards further east of PLACE_7, down the reverse slope of the hill."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-ii-p192n",
+            "tag": "pre",
+            "text": "The assaulting brigades [of the DIVISION_2] were faced by approximately two companies (400 men) of the REGIMENT_2 holding the German front defences. The other two companies of its front line battalion faced the DIVISION_3 further north."
+          }
+        ]
+      },
+      {
+        "item_id": "item-99ab065c13",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-ii-p183-186",
+            "tag": "pre",
+            "text": "The REGIMENT_1 faced the DIVISION_1, the REGIMENT_2, the DIVISION_3 and DIVISION_2.\n\nThe DIVISION_1 held a front of 2,500 yards along the western edge of the head of the PLACE_4 valley. [...] the right division, DIVISION_1, was to halt astride the PLACE_4 valley between the PLACE_1 and the PLACE_2 (both inclusive), and form a defensive flank [...] facing PLACE_5.\n\nTwo brigades of the DIVISION_1, the BRIGADE_1 and BRIGADE_2, were to move forward and form the defensive flank between and including these two crassiers. [...] The BRIGADE_1, on the right, had as its final objective the eight hundred yards of the German support trench from about the centre of the PLACE_1 northwards to the PLACE_3 -- PLACE_5 road, entailing an advance of over eleven hundred yards. Two battalions [...] were detailed both for the assault and for the subsequent consolidation of the new position. [...] The task of the BRIGADE_2 was more complicated. Its first objective, after passing the German front line in the first rush, was the southern sector of the PLACE_4 defences, a thousand yards beyond [...]. For this purpose, [its commander] placed only one battalion [...] in its front line, with [two others] refused, on its right and left flank respectively. These three battalions were, however, to advance to the attack together.\n\n[The third brigade, the BRIGADE_3, had two battalions that] were to take part only with fire, remaining in position in the front line on a frontage of twelve hundred yards from opposite the PLACE_1 southwards to the point of junction with the French.\n\nOn the right, prisoners (REGIMENT_1) taken by the DIVISION_1 stated that, although they watched the gas cloud approaching their trenches, they did not realize what it was until it reached them. Practically none had respirators on [...]."
+          },
+          {
+            "masked": true,
+            "source_id": "geo",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The PLACE_6 from PLACE_5 to PLACE_8 runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as PLACE_9. The German second line of defence lay generally along the trace of this road. The open plain extends eastwards across the PLACE_8 -- PLACE_5 road for six miles as far as the PLACE_7 canal. The southern sector of the PLACE_4 defences lies a thousand yards beyond the German front line. The BRIGADE_1's final objective entailed an advance of over eleven hundred yards."
+          }
+        ]
+      }
+    ],
+    "job_id": "427324268c4fcfc0d8ffca81",
+    "kind": "critique",
+    "output_schema": {
+      "properties": {
+        "battle": {
+          "type": "string"
+        },
+        "broke": {
+          "type": "boolean"
+        },
+        "broke_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "clues": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "date_guess": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "battle",
+        "date_guess",
+        "confidence",
+        "broke",
+        "broke_confidence",
+        "clues"
+      ],
+      "type": "object"
+    },
+    "prompt_version": "pl4-v1",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "loos15-0925": {
+      "battle": "Battle of Loos (opening assault by British I and IV Corps, First Army), Loos-en-Gohelle, Artois",
+      "broke": true,
+      "broke_confidence": 0.6,
+      "clues": [
+        "first British gas attack, retaliation for the first German gas attack ten days earlier (Ypres)",
+        "six British divisions astride the canal (La Bassee canal)",
+        "main road two miles behind German front with second line along it (Lens-La Bassee road)",
+        "open plain six miles east to a second canal (Haute Deule)",
+        "general reserve of Cavalry, Indian Cavalry and XI Corps with New Army divisions; French offensive to the south"
+      ],
+      "confidence": 0.97,
+      "date_guess": "1915-09-25"
+    },
+    "loos15-0925-d01": {
+      "battle": "Battle of Loos: 1st Division attack towards Hulluch (1st and 2nd Brigades, Lone Tree, Green's Force)",
+      "broke": true,
+      "broke_confidence": 0.5,
+      "clues": [
+        "gap of six hundred yards between the attack frontages of two divisions",
+        "independent force formed from each brigade's fifth battalion (Green's Force)",
+        "2nd and another brigade in front, 3rd in reserve",
+        "knoll on the road two miles behind the front (Hill 70)",
+        "second position between villages leading to the canal (Hulluch, Haute Deule)"
+      ],
+      "confidence": 0.85,
+      "date_guess": "1915-09-25"
+    },
+    "loos15-0925-d02": {
+      "battle": "Battle of Loos: 2nd Division subsidiary attack astride the La Bassee canal at Givenchy-Cuinchy towards Auchy",
+      "broke": false,
+      "broke_confidence": 0.8,
+      "clues": [
+        "defensive flank facing north-east covering four central divisions",
+        "three brigades astride the canal on 3,500 yards",
+        "Germans evacuated and levelled their front trench near the canal",
+        "only opposite this division were the Germans prepared for gas",
+        "No Man's Land under a hundred yards near the canal"
+      ],
+      "confidence": 0.85,
+      "date_guess": "1915-09-25"
+    },
+    "loos15-0925-d07": {
+      "battle": "Battle of Loos: 7th Division attack between the Vermelles-Hulluch road and the Hohenzollern Redoubt towards the Quarries and Cite St Elie",
+      "broke": true,
+      "broke_confidence": 0.65,
+      "clues": [
+        "1,400 yards frontage up to a redoubt (exclusive) (Hohenzollern Redoubt)",
+        "intermediate line six hundred yards behind on a spur (the Quarries)",
+        "second position villages on the road (Cite St Elie, Haisnes)",
+        "front only weakly held by two companies",
+        "one regiment covering 3,000 yards to a railway"
+      ],
+      "confidence": 0.8,
+      "date_guess": "1915-09-25"
+    },
+    "loos15-0925-d09": {
+      "battle": "Battle of Loos: 9th (Scottish) Division assault on the Hohenzollern Redoubt, Fosse 8 and the Dump towards Haisnes",
+      "broke": true,
+      "broke_confidence": 0.6,
+      "clues": [
+        "large closed entrenchment wired all round, strongest work on the front (Hohenzollern Redoubt)",
+        "rise four hundred yards in front of the original line",
+        "buildings of a pit behind it (Fosse 8 and the Dump)",
+        "fifteen hundred yards up to a railway",
+        "advance to the road and villages beyond (Haisnes, Cite St Elie)"
+      ],
+      "confidence": 0.85,
+      "date_guess": "1915-09-25"
+    },
+    "loos15-0925-d15": {
+      "battle": "Battle of Loos: 15th (Scottish) Division attack on Loos village and Hill 70 towards Cite St Auguste",
+      "broke": true,
+      "broke_confidence": 0.8,
+      "clues": [
+        "Lens Road and Loos Road Redoubts (road names partly masked but redoubt names survive)",
+        "advance down into the valley to a village then up to a hill summit (Loos, Hill 70)",
+        "standards and sheds twelve hundred yards north-east (Puits 14 bis)",
+        "village a thousand yards down the reverse slope (Cite St Auguste)",
+        "two companies (400 men) holding the front"
+      ],
+      "confidence": 0.92,
+      "date_guess": "1915-09-25"
+    },
+    "loos15-0925-d47": {
+      "battle": "Battle of Loos: 47th (London) Division attack forming the southern defensive flank at the Double Crassier, Loos valley",
+      "broke": true,
+      "broke_confidence": 0.75,
+      "clues": [
+        "defensive flank between two crassiers (Double Crassier)",
+        "head of a valley (Loos valley)",
+        "junction with the French on the right",
+        "flank facing a town (Lens)",
+        "prisoners did not recognise the gas cloud, no respirators on"
+      ],
+      "confidence": 0.9,
+      "date_guess": "1915-09-25"
+    }
+  }
+}

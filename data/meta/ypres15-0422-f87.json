@@ -1,0 +1,11 @@
+{
+  "name": "Ypres 22 April, French 87th Territorial Division",
+  "date": "1915-04-22",
+  "campaign_id": "ypres-1915",
+  "series_id": "ypres-1915-gas",
+  "attack_id": "ypres15-0422",
+  "sector": "f87",
+  "kind": "novel",
+  "row_basis": "defender",
+  "fame": 3
+}

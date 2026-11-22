@@ -1,0 +1,206 @@
+{
+  "schema_version": "1",
+  "case_id": "artois15-0509-d08",
+  "name": "Aubers Ridge, 8th Division",
+  "date": "1915-05-09",
+  "campaign_id": "artois-1915",
+  "series_id": "barrage-1915",
+  "attack_id": "artois15-0509",
+  "sector": "d08",
+  "kind": "novel",
+  "matched_to": null,
+  "row_basis": "attacker",
+  "neighbour_of": null,
+  "fame": 2,
+  "pre": {
+    "method": {
+      "value": "barrage",
+      "quote": "they again arranged for a short and intense bombardment of only forty minutes, thereby hoping to retain for the infantry assault all the advantages of surprise",
+      "source_id": "boh-ii-p11-14",
+      "confidence": 0.5,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:38:11.639571Z"
+    },
+    "months_since_first_use": {
+      "value": 2.0,
+      "quote": "Short intense bombardment first used at Neuve Chapelle 10 Mar 1915; this attack 9 May 1915: 60 days = 2.0 months (P19).",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-16T12:00:00Z"
+    },
+    "warning": {
+      "value": 0,
+      "quote": "the British offensive came as a surprise on our front. No special preparations had been noticed, and even the presence of the mines driven under the front trenches of the regiment next to us had not been perceived.",
+      "source_id": "boh-ii-p7-31",
+      "confidence": 0.75,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:38:11.653269Z"
+    },
+    "countermeasures": {
+      "value": 3,
+      "quote": "Instead of light field defences, there were now fortifications of a semi-permanent character which required heavy high-explosive shell to breach them.",
+      "source_id": "boh-ii-p12-15",
+      "confidence": 0.5,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:38:11.639571Z"
+    },
+    "defender_experience": {
+      "value": 1,
+      "quote": "But the Germans had also learnt their lesson",
+      "source_id": "boh-ii-p12-15",
+      "confidence": 0.5,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:38:11.639571Z"
+    },
+    "force_ratio": {
+      "value": 4.38,
+      "quote": "Assuming the offensive to be unexpected there would be some ten German companies (say 1,600 men) immediately available in the front and support trenches to withstand the assault of the two leading brigades (approximately 7,000 men) of the DIVISION_3.",
+      "source_id": "boh-ii-p7-31",
+      "confidence": 0.6,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:38:11.653269Z"
+    },
+    "front_width_km": {
+      "value": 1.27,
+      "quote": "PERSON_1's plan was to attack with the DIVISION_3 towards PLACE_3 on a frontage of 1,400 yards astride the PLACE_6 -- PLACE_4 road.",
+      "source_id": "boh-ii-p7-31",
+      "confidence": 0.6,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:38:11.653269Z"
+    },
+    "terrain": {
+      "value": "fortified",
+      "quote": "Instead of light field defences, there were now fortifications of a semi-permanent character which required heavy high-explosive shell to breach them.",
+      "source_id": "boh-ii-p12-15",
+      "confidence": 0.5,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:38:11.639571Z"
+    },
+    "reserves_in_reach": {
+      "value": 3,
+      "quote": "he was prepared to employ ten divisions and about one hundred heavy and five hundred field guns in the operation, and that he would have in reserve five cavalry divisions",
+      "source_id": "boh-ii-p4-5",
+      "confidence": 0.5,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:38:11.639571Z"
+    },
+    "objective_depth_km": {
+      "value": 2.73,
+      "quote": "PLACE_5 lies three thousand yards beyond the German front defences.",
+      "source_id": "geo",
+      "confidence": 0.2,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:38:11.653269Z"
+    },
+    "series_position": {
+      "value": 1,
+      "quote": "First British use of the short bombardment within the artois-1915 campaign (P15, P19).",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-16T12:00:00Z"
+    },
+    "source_quality": {
+      "value": 3,
+      "quote": "The preliminary bombardment was to last forty minutes, of which the final ten minutes was to be intense.",
+      "source_id": "boh-ii-p7-8",
+      "confidence": 0.7,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:38:11.639571Z"
+    }
+  },
+  "outcomes": {
+    "depth_km": {
+      "value": 0.27,
+      "quote": "pressed on to their first objective, the bend of the Fromelles road, two hundred yards beyond.",
+      "source_id": "boh-ii-p35-39",
+      "confidence": 0.3,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v2"
+      },
+      "coded_at": "2026-11-16T14:38:11.664503Z"
+    },
+    "depth_km_range": null,
+    "exploited": {
+      "value": false,
+      "quote": "the offensive had come to a standstill",
+      "source_id": "boh-ii-p35-39",
+      "confidence": 0.9,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v2"
+      },
+      "coded_at": "2026-11-16T14:38:11.664503Z"
+    },
+    "broke": {
+      "value": false,
+      "quote": "It was clear that the men who had formed the lodgments were cut off.",
+      "source_id": "boh-ii-p35-39",
+      "confidence": 0.7,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v2"
+      },
+      "coded_at": "2026-11-16T14:38:11.664503Z"
+    },
+    "casualty_ratio": null,
+    "casualty_ratio_range": null
+  },
+  "what_is_new": "",
+  "location": null,
+  "front_before": null,
+  "front_after": null
+}

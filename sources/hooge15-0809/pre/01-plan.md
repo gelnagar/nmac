@@ -1,0 +1,6 @@
+source_id: boh-ii-p106-107
+It was clear that nothing but a regular attack, thoroughly prepared -- as distinguished from a hasty counter-attack -- would dislodge the enemy, and the 6th Division (Major-General W. N. Congreve) of the VI. Corps [...] was selected to make it. The 6th Division was relieved [...] and in its turn, quietly and unnoticed, took the place of the 14th [...].
+
+[...] various demonstrations were made along the front of the Second Army to deceive the enemy as regards the intended point of attack. [...] the 49th Division [...] feigned the beginning of operations against Pilckem ridge ; the 46th Division [...] engaged Hill 60 [...] ; the 17th Division [...] dug jumping-off trenches in front of its parapets and assembly trenches in rear, with the result that the enemy concentrated fire on its front and communication trenches ; the 28th Division [...] also simulated the preparation of an assault [...].
+
+To mislead the enemy as to the time of attack, each morning [...] his trenches were subjected to heavy shelling at an early hour, varied from day to day [...]. So, when the final and real bombardment was carried out the Germans assumed it was only the normal "hate", to which they had become accustomed, and retired to their dug-outs.

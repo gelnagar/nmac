@@ -1,0 +1,521 @@
+{
+  "completed_at": "2026-11-16T06:56:45+00:00",
+  "job": {
+    "instructions": "# Code what happened (code_outcome, v2)\n\nYou are coding the **outcome** of one attack, or of one division's sector of\nan attack, from the passages given for that item only. Use only the passages,\nnot anything you know about the battle.\n\nFor every field, return `value`, a `quote` copied exactly from one passage,\nthat passage's `source_id`, and a `confidence` from 0 to 1. Weak evidence:\nquote the nearest evidence and set confidence at or below 0.3. Never invent a\nquote.\n\n## When to measure\n\nCode the position at **nightfall on the day the assault began**. Ground taken\nand lost again before nightfall does not count. Ground lost later (that night\nor on following days) still counts. If the passages give only a result over\nseveral days, code it and set confidence at or below 0.3.\n\n## Distances\n\n- 1 mile = 1.61 km. 1,000 yards = 0.91 km.\n- Use a distance the text states, or convert a named place through a sentence\n  that gives its distance from the starting line (often in a \"Geography\"\n  passage), and quote that sentence.\n- Positions given only by trench or feature names with no distance (\"held\n  Brown Trench\") cannot be converted: give your nearest reading at confidence\n  0.3 or below. A person will measure those rows on a map.\n\n## Fields and anchors\n\n**depth_km**: the deepest advance held at nightfall, in kilometres from the\nattacker's starting line. 0 if the attackers ended in their own trenches.\n\n**depth_km_range**: optional, a pair [low, high] when the passages leave a\nrange. Give it as a plain list, not as a coded field.\n\n**broke**: true if the defender's line broke (a gap opened that the defender\ncould not immediately close, or the defenders abandoned the position), false\notherwise.\n\n**exploited**: true if the attacker advanced through the whole defended zone\ninto open country behind it **and held on there at nightfall**, false\notherwise. A break that was sealed, or a penetration of the second position\nthat was thrown back before nightfall, is broke = true, exploited = false.\n\n**casualty_ratio**: optional, attacker casualties divided by defender\ncasualties for this attack or sector. Omit (null) if the passages give no\nfigures for both sides.\n\n**casualty_ratio_range**: optional, a pair [low, high] when sources disagree.\n",
+    "items": [
+      {
+        "item_id": "loos15-0925-d01",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-ii-p227-265",
+            "tag": "outcome",
+            "text": "[...] the 1st and 7th Divisions had reached the Lens -- La Bassee road [...]; all the other divisions had gained possession of the German first position and advanced beyond it.\n\n[...] As a precaution they therefore decided to swing back their centre and right, and occupy for the night as a fire trench the German communication trench, Alley 4, in rear of the road. Out of over six thousand men on the strength of the two brigades that morning, only some fifteen hundred were now assembled, the left in touch with the 7th Division at the crossing of the Vermelles -- Hulluch and Lens -- La Bassee roads, and the right thrown back south-westwards, along the German communication trench (Alley 4) running towards Lone Tree."
+          },
+          {
+            "masked": false,
+            "source_id": "geo-loos15-0925-d01",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): The Route Nationale from Lens to La Bassee runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as Hill 70. The German second line of defence lay generally along the trace of this road. The open plain extends eastwards across the La Bassee -- Lens road for six miles as far as the Haute Deule canal. Puits 14 bis and Bois Hugo are 2,000 yards ahead of the 1st Division's front, on the Lens -- La Bassee road. The German trenches were three to four hundred yards from the 1st Division's jumping-off trenches."
+          }
+        ]
+      },
+      {
+        "item_id": "loos15-0925-d02",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-ii-p173-265",
+            "tag": "outcome",
+            "text": "In other places, particularly on the 2nd Division front, the discharge had to be discontinued at once, and no gas reached the German trenches.\n\nThe 56th Regiment, north of the canal opposite the 2nd Division, [...] reported: \"The gas masks were satisfactory.\" The report further states that there were only 72 gas casualties in hospital.\n\nThe 2nd Division awoke to a day of tragedy, unmitigated by any gleam of success.\n\nOnly the units of the 2nd Division, owing to extremely adverse conditions, had failed in their operation and had been obliged to return to their original trenches; all the other divisions had gained possession of the German first position and advanced beyond it."
+          },
+          {
+            "masked": false,
+            "source_id": "geo-loos15-0925-d02",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): The Route Nationale from Lens to La Bassee runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as Hill 70. The German second line of defence lay generally along the trace of this road. The open plain extends eastwards across the La Bassee -- Lens road for six miles as far as the Haute Deule canal. Near the canal the ground between the opposing trenches was less than a hundred yards across. No distance is stated for the 2nd Division's objective, the railway line between Haisnes and the canal."
+          }
+        ]
+      },
+      {
+        "item_id": "loos15-0925-d07",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-ii-p234-265",
+            "tag": "outcome",
+            "text": "[...] the 1st and 7th Divisions had reached the Lens -- La Bassee road [...]; all the other divisions had gained possession of the German first position and advanced beyond it.\n\nAt 7.30 p.m. corps orders [...] directed the consolidation of the ground gained, which was now as follows: The survivors of the 2/Gordons and 6/Gordons, with a mixture of 8/Devonshire and 9/Devonshire, were astride the Vermelles -- Hulluch road near where it crosses the Lens -- La Bassee road, on a front of five hundred yards. [...] The remainder of the 20th Brigade and the two battalions of the 21st [...] held Gun Trench from the Vermelles -- Hulluch road to Stone Alley. The two left battalions of the 21st Brigade held Stone Alley up to and including the southern edge of the Quarries [...]. The 22nd Brigade, a skeleton of its former self [...] held the eastern and northern fronts of the Quarries."
+          },
+          {
+            "masked": false,
+            "source_id": "geo-loos15-0925-d07",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): The Route Nationale from Lens to La Bassee runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as Hill 70. The German second line of defence lay generally along the trace of this road. The open plain extends eastwards across the La Bassee -- Lens road for six miles as far as the Haute Deule canal. Some six hundred yards behind the German front defences opposite the 7th Division was a more or less complete intermediate line (Gun Trench, Stone Alley and the Quarries). Beyond it lay the German second position, with the villages of Hulluch and Cite St. Elie on the Lens -- La Bassee road."
+          }
+        ]
+      },
+      {
+        "item_id": "loos15-0925-d09",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-ii-p178-265",
+            "tag": "outcome",
+            "text": "In the Hohenzollern sector, opposite the 9th Division, owing perhaps to the salient position of the Redoubt, the gas produced a great effect, drifting right across the work from south to north; most of the garrison (11th Reserve Regiment) abandoned it before the assault, either on account of the gas, or owing to its accurate bombardment by 9.2 howitzers.\n\n[...] the 9th Division had captured the Hohenzollern Redoubt, Fosse 8 and the Dump near by, and had actually broken into the German second position opposite Haisnes. [...] the enemy [...] was able merely by bombing to dispossess them of much of their hard-won gains, particularly of their footing in the second position opposite Haisnes.\n\nAt nightfall the situation of the 9th Division was as follows: The 27th Brigade with part of the 26th Brigade held Fosse Alley from north of the Quarries, where it was in touch with the left of the 7th Division, to the junction of Fosse Alley with Slag Alley, east of the Dump. [...] The 28th Brigade was back in its original trenches except for a small party of its right battalion [...] that had established itself in Little Willie, south of Strong Point."
+          },
+          {
+            "masked": false,
+            "source_id": "geo-loos15-0925-d09",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): The Route Nationale from Lens to La Bassee runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as Hill 70. The German second line of defence lay generally along the trace of this road. The open plain extends eastwards across the La Bassee -- Lens road for six miles as far as the Haute Deule canal. The Hohenzollern Redoubt stands on a rise of ground four hundred yards in front of the German original line (Dump and Fosse Trenches); Fosse 8 and its Dump lie behind it. No distance is stated for Fosse Alley."
+          }
+        ]
+      },
+      {
+        "item_id": "loos15-0925-d15",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-ii-p207-265",
+            "tag": "outcome",
+            "text": "[...] the 15th Division had captured the defences of Loos, passed through the village and not only obtained possession of Hill 70, but pressed on beyond it, although unfortunately in the wrong direction.\n\n[The reinforcing brigade arrived in Loos at nightfall and] was then ordered to relieve the remnants of the 46th Brigade holding the line approximately between the Loos -- Hill 70 track and Puits 14 bis.\n\nThus nightfall found both the 47th and 15th Divisions on a line between the German first and second defensive positions, from the Double Crassier to Chalk Pit Wood, along the western slope of the Cite spur which bounds the Loos valley on the south."
+          },
+          {
+            "masked": false,
+            "source_id": "geo-loos15-0925-d15",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): The Route Nationale from Lens to La Bassee runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as Hill 70. The German second line of defence lay generally along the trace of this road. The open plain extends eastwards across the La Bassee -- Lens road for six miles as far as the Haute Deule canal. The Loos defences lie a thousand yards beyond the German front line, in front of the western edge of Loos. Puits 14 bis is twelve hundred yards north-east of Loos on the Lens -- La Bassee road. Cite St. Auguste is a thousand yards further east of Hill 70, down the reverse slope of the hill."
+          }
+        ]
+      },
+      {
+        "item_id": "loos15-0925-d47",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-ii-p190-207",
+            "tag": "outcome",
+            "text": "On the right, prisoners (22nd Reserve Regiment) taken by the 47th Division stated that [...] Practically none had respirators on; some fell unconscious in the trench; others stumbled about as if drunk. A German officer in this sector remarked that, as soon as the gas entered his trench, he lost all control over his men, a panic ensued and he was unable to keep them in the front line.\n\n[...] by 10 a.m., with its supports holding a German trench from the centre of the Double Crassier to Loos cemetery, the division was ready to meet any counter-attack that the Germans might deliver from Lens west of the Loos Crassier.\n\nThe 47th Division had experienced no great difficulty in forming the defensive flank that was desired, facing Lens.\n\nThus nightfall found both the 47th and 15th Divisions on a line between the German first and second defensive positions, from the Double Crassier to Chalk Pit Wood, along the western slope of the Cite spur which bounds the Loos valley on the south."
+          },
+          {
+            "masked": false,
+            "source_id": "geo-loos15-0925-d47",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): The Route Nationale from Lens to La Bassee runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as Hill 70. The German second line of defence lay generally along the trace of this road. The open plain extends eastwards across the La Bassee -- Lens road for six miles as far as the Haute Deule canal. The southern sector of the Loos defences lies a thousand yards beyond the German front line. The 140th Brigade's final objective entailed an advance of over eleven hundred yards."
+          }
+        ]
+      }
+    ],
+    "job_id": "9d947fb2b85f477b52a7844a",
+    "kind": "code_outcome",
+    "output_schema": {
+      "$defs": {
+        "Draft_bool_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[bool]",
+          "type": "object"
+        },
+        "Draft_float_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "number"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[float]",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "broke": {
+          "$ref": "#/$defs/Draft_bool_"
+        },
+        "casualty_ratio": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_float_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "casualty_ratio_range": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Casualty Ratio Range"
+        },
+        "depth_km": {
+          "$ref": "#/$defs/Draft_float_"
+        },
+        "depth_km_range": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Depth Km Range"
+        },
+        "exploited": {
+          "$ref": "#/$defs/Draft_bool_"
+        }
+      },
+      "required": [
+        "depth_km",
+        "exploited",
+        "broke"
+      ],
+      "title": "OutcomeDraft",
+      "type": "object"
+    },
+    "prompt_version": "v2",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "loos15-0925-d01": {
+      "broke": {
+        "coded_at": "2026-11-16T06:58:03.509080+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.7,
+        "quote": "the 1st and 7th Divisions had reached the Lens -- La Bassee road",
+        "source_id": "boh-ii-p227-265",
+        "value": true
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T06:58:03.509080+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.45,
+        "quote": "The Route Nationale from Lens to La Bassee runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as Hill 70.",
+        "source_id": "geo-loos15-0925-d01",
+        "value": 3.5
+      },
+      "depth_km_range": [
+        3.2,
+        3.6
+      ],
+      "exploited": {
+        "coded_at": "2026-11-16T06:58:03.509080+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.7,
+        "quote": "As a precaution they therefore decided to swing back their centre and right, and occupy for the night as a fire trench the German communication trench, Alley 4, in rear of the road.",
+        "source_id": "boh-ii-p227-265",
+        "value": false
+      }
+    },
+    "loos15-0925-d02": {
+      "broke": {
+        "coded_at": "2026-11-16T06:58:03.509080+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.85,
+        "quote": "Only the units of the 2nd Division, owing to extremely adverse conditions, had failed in their operation and had been obliged to return to their original trenches",
+        "source_id": "boh-ii-p173-265",
+        "value": false
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T06:58:03.509080+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.9,
+        "quote": "Only the units of the 2nd Division, owing to extremely adverse conditions, had failed in their operation and had been obliged to return to their original trenches",
+        "source_id": "boh-ii-p173-265",
+        "value": 0.0
+      },
+      "depth_km_range": null,
+      "exploited": {
+        "coded_at": "2026-11-16T06:58:03.509080+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.9,
+        "quote": "Only the units of the 2nd Division, owing to extremely adverse conditions, had failed in their operation and had been obliged to return to their original trenches",
+        "source_id": "boh-ii-p173-265",
+        "value": false
+      }
+    },
+    "loos15-0925-d07": {
+      "broke": {
+        "coded_at": "2026-11-16T06:58:03.509080+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.7,
+        "quote": "The survivors of the 2/Gordons and 6/Gordons, with a mixture of 8/Devonshire and 9/Devonshire, were astride the Vermelles -- Hulluch road near where it crosses the Lens -- La Bassee road, on a front of five hundred yards.",
+        "source_id": "boh-ii-p234-265",
+        "value": true
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T06:58:03.509080+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.45,
+        "quote": "The Route Nationale from Lens to La Bassee runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as Hill 70.",
+        "source_id": "geo-loos15-0925-d07",
+        "value": 3.2
+      },
+      "depth_km_range": [
+        3.0,
+        3.5
+      ],
+      "exploited": {
+        "coded_at": "2026-11-16T06:58:03.509080+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.7,
+        "quote": "At 7.30 p.m. corps orders [...] directed the consolidation of the ground gained, which was now as follows",
+        "source_id": "boh-ii-p234-265",
+        "value": false
+      }
+    },
+    "loos15-0925-d09": {
+      "broke": {
+        "coded_at": "2026-11-16T06:58:03.509080+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.7,
+        "quote": "most of the garrison (11th Reserve Regiment) abandoned it before the assault, either on account of the gas, or owing to its accurate bombardment by 9.2 howitzers.",
+        "source_id": "boh-ii-p178-265",
+        "value": true
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T06:58:03.509080+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.2,
+        "quote": "The 27th Brigade with part of the 26th Brigade held Fosse Alley from north of the Quarries, where it was in touch with the left of the 7th Division, to the junction of Fosse Alley with Slag Alley, east of the Dump.",
+        "source_id": "boh-ii-p178-265",
+        "value": 1.0
+      },
+      "depth_km_range": [
+        0.6,
+        1.5
+      ],
+      "exploited": {
+        "coded_at": "2026-11-16T06:58:03.509080+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.85,
+        "quote": "the enemy [...] was able merely by bombing to dispossess them of much of their hard-won gains, particularly of their footing in the second position opposite Haisnes.",
+        "source_id": "boh-ii-p178-265",
+        "value": false
+      }
+    },
+    "loos15-0925-d15": {
+      "broke": {
+        "coded_at": "2026-11-16T06:58:03.509080+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.8,
+        "quote": "the 15th Division had captured the defences of Loos, passed through the village and not only obtained possession of Hill 70, but pressed on beyond it, although unfortunately in the wrong direction.",
+        "source_id": "boh-ii-p207-265",
+        "value": true
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T06:58:03.509080+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.35,
+        "quote": "Puits 14 bis is twelve hundred yards north-east of Loos on the Lens -- La Bassee road.",
+        "source_id": "geo-loos15-0925-d15",
+        "value": 3.2
+      },
+      "depth_km_range": [
+        2.0,
+        3.4
+      ],
+      "exploited": {
+        "coded_at": "2026-11-16T06:58:03.509080+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.8,
+        "quote": "Thus nightfall found both the 47th and 15th Divisions on a line between the German first and second defensive positions, from the Double Crassier to Chalk Pit Wood, along the western slope of the Cite spur which bounds the Loos valley on the south.",
+        "source_id": "boh-ii-p207-265",
+        "value": false
+      }
+    },
+    "loos15-0925-d47": {
+      "broke": {
+        "coded_at": "2026-11-16T06:58:03.509080+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.7,
+        "quote": "A German officer in this sector remarked that, as soon as the gas entered his trench, he lost all control over his men, a panic ensued and he was unable to keep them in the front line.",
+        "source_id": "boh-ii-p190-207",
+        "value": true
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T06:58:03.509080+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.5,
+        "quote": "The 140th Brigade's final objective entailed an advance of over eleven hundred yards.",
+        "source_id": "geo-loos15-0925-d47",
+        "value": 1.0
+      },
+      "depth_km_range": [
+        0.9,
+        1.1
+      ],
+      "exploited": {
+        "coded_at": "2026-11-16T06:58:03.509080+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v2"
+        },
+        "confidence": 0.85,
+        "quote": "Thus nightfall found both the 47th and 15th Divisions on a line between the German first and second defensive positions, from the Double Crassier to Chalk Pit Wood, along the western slope of the Cite spur which bounds the Loos valley on the south.",
+        "source_id": "boh-ii-p190-207",
+        "value": false
+      }
+    }
+  }
+}

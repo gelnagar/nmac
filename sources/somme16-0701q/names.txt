@@ -1,0 +1,108 @@
+PLACE: Carnoy
+PLACE: Montauban Alley | Montauban
+PLACE: Mametz spur | Mametz
+PLACE: Maricourt ridge | Maricourt
+PLACE: Carnoy spur
+PLACE: Pommiers Trench | Pommiers Redoubt | Pommiers Lane | Pommiers line | Pommiers
+PLACE: Casino Point
+PLACE: Breslau Support Trench | Breslau Alley | Breslau Trench
+PLACE: the Loop | The Loop | Loop Trench
+PLACE: Back Trench
+PLACE: Train Alley
+PLACE: Caterpillar Valley | Caterpillar Wood | Caterpillar Trench
+PLACE: Glatz Redoubt
+PLACE: Dublin Trench | Dublin Redoubt
+PLACE: Casement Trench
+PLACE: Alt Trench
+PLACE: Nord Alley
+PLACE: Talus Boise
+PLACE: Railway Valley
+PLACE: German's Wood
+PLACE: The Warren | the Warren
+PLACE: The Castle
+PLACE: Beetle Alley
+PLACE: Maple Trench
+PLACE: White Trench
+PLACE: Popoff Lane
+PLACE: Black Alley
+PLACE: The Triangle
+PLACE: La Briqueterie
+PLACE: Bernafay Wood
+PLACE: Trones Wood | Trônes Wood
+PLACE: Cambridge Copse
+PLACE: Billon Wood
+PLACE: Faviere Wood
+PLACE: Guillemont
+PLACE: Longueval
+PLACE: Bazentin le Grand | Bazentin
+PLACE: Maurepas
+PLACE: Hardecourt
+PLACE: Falfemont Farm
+PLACE: Somme
+CORPS: XIII. Corps
+CORPS: XV. Corps
+CORPS: French XX. Corps | XX. Corps
+DIVISION: 18th Division | 18th (Eastern) Division
+DIVISION: 30th Division
+DIVISION: 9th Division
+DIVISION: 7th Division
+DIVISION: French 39th Division
+DIVISION: 12th Division
+DIVISION: 28th Reserve Division
+DIVISION: 10th Bavarian Division
+BRIGADE: 53rd Brigade
+BRIGADE: 54th Brigade
+BRIGADE: 55th Brigade
+BRIGADE: 89th Brigade
+BRIGADE: 90th Brigade
+BRIGADE: 21st Brigade
+BRIGADE: 91st Brigade
+UNIT: 183rd Tunnelling Company R.E. | 183rd Tunnelling Company
+UNIT: 7/Buffs | Buffs
+UNIT: 7/Queen's | Queen's
+UNIT: 8/East Surrey | East Surrey
+UNIT: 7/Royal West Kent | 7/R. West Kent | West Kent
+UNIT: 8/Norfolk | Norfolk
+UNIT: 6/Royal Berkshire | 6/R. Berkshire | Berkshire
+UNIT: 10/Essex | Essex
+UNIT: 8/Suffolk
+UNIT: 7/Bedfordshire | Bedfordshire
+UNIT: 11/Royal Fusiliers | Royal Fusiliers
+UNIT: 6/Northamptonshire
+UNIT: 8/Royal Sussex
+UNIT: 17/King's
+UNIT: 20/King's
+UNIT: 18/King's
+UNIT: 19/Manchester
+UNIT: 17/Manchester
+UNIT: 16/Manchester | Manchesters
+UNIT: 2/R. Scots Fusiliers | Scots Fusiliers
+UNIT: 2/Green Howards
+UNIT: 2/Wiltshire
+UNIT: 2/Bedfordshire
+UNIT: 11/South Lancashire
+UNIT: 149th Brigade R.F.A.
+UNIT: 201st Field Company R.E.
+UNIT: No. 5 Battalion Special Brigade R.E.
+UNIT: 153rd Regiment
+UNIT: 6th Bavarian Reserve Regiment
+UNIT: 16th Bavarian Regiment
+UNIT: 109th Reserve Regiment | 109th Regiment
+UNIT: 62nd Regiment
+UNIT: 63rd
+UNIT: 23rd Regiment
+UNIT: Feld.-Art. Regt. No. 21
+PERSON: Maxse
+PERSON: Jackson
+PERSON: Higginson
+PERSON: Shoubridge
+PERSON: Livens
+PERSON: Shea
+PERSON: Stanley
+PERSON: Sackville-West | Sackville
+PERSON: Steavenson
+PERSON: Metcalfe
+PERSON: White
+PERSON: Fairfax
+PERSON: Le Petit
+PERSON: Walsh

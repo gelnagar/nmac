@@ -1,0 +1,28 @@
+{
+  "pre": {
+    "front_width_km": {
+      "value": 1.94,
+      "quote": "Row frontage on the 13 May line measured on BOH 1915 vol. I Sketch B (geo/work/ypres15-series.py): 1.94 km. PILOT.md P22.",
+      "source_id": "boh-i sketch B",
+      "confidence": 0.5,
+      "coder": {
+        "kind": "human",
+        "name": "map-p22 (traced by Claude, checked by eye)"
+      },
+      "coded_at": "2026-11-18T12:00:00Z"
+    }
+  },
+  "outcomes": {
+    "depth_km": {
+      "value": 0.07,
+      "quote": "Ground lost, mean over the frontage, 13 May line to the final line (25 May) measured on BOH 1915 vol. I Sketch B (geo/work/ypres15-series.py): 0.07 km, cover 1.00. PILOT.md P22.",
+      "source_id": "boh-i sketch B",
+      "confidence": 0.5,
+      "coder": {
+        "kind": "human",
+        "name": "map-p22 (traced by Claude, checked by eye)"
+      },
+      "coded_at": "2026-11-18T12:00:00Z"
+    }
+  }
+}

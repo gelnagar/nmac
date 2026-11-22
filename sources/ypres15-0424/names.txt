@@ -1,0 +1,45 @@
+PLACE: Ypres Salient | Ypres
+PLACE: Menin
+PLACE: Ledeghem
+PLACE: St. Julien
+PLACE: Keerselare
+PLACE: Gravenstafel ridge | Gravenstafel
+PLACE: Kitchener's Wood
+PLACE: Boetleer's Farm
+PLACE: Locality C
+PLACE: Fortuin
+PLACE: Zonnebeke ridge | Zonnebeke
+PLACE: Wieltje
+PLACE: Poelcappelle
+PLACE: Steenbeek | Haanebeek
+PLACE: Lizerne
+PLACE: Frezenberg
+PLACE: Poperinghe
+PLACE: Hazebrouck
+PLACE: Paris
+ARMY: Second Army
+CORPS: V. Corps
+CORPS: II. Corps
+CORPS: XXVI. Reserve Corps | XXVI.
+CORPS: XXVII. Reserve Corps | XXVII.
+CORPS: XXIII. Reserve Corps
+DIVISION: Canadian Division
+DIVISION: 51st Reserve Division
+DIVISION: 53rd Reserve Division
+BRIGADE: 2nd Canadian Brigade | 2nd Brigade
+BRIGADE: 3rd Canadian Brigade | 3rd Brigade
+BRIGADE: 4th Marine Brigade
+REGIMENT: 4th Reserve Ersatz Infantry Regiment
+BATTALION: 8th Battalion | 8th
+BATTALION: 15th Battalion | 15th
+BATTALION: 10th Battalion | 10th
+BATTALION: 16th Battalion | 16th
+BATTALION: 2nd Battalion
+BATTALION: 7th Battalion | 7th (1st British Columbia Regiment) | 7th
+BATTALION: 13th (Royal Highlanders of Canada) | 13th
+BATTALION: 14th (Royal Montreal Regiment) | 14th
+BATTALION: B Company of the Buffs | the Buffs
+PERSON: General Smith-Dorrien
+NATION: Canadian
+PERSON: Br.-General R. E. W. Turner | Turner
+PLACE: G.H.Q. Line | G.H.Q. line

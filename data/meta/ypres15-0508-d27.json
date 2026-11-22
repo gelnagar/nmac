@@ -1,0 +1,11 @@
+{
+  "name": "Frezenberg 8 May, 27th Division",
+  "date": "1915-05-08",
+  "campaign_id": "ypres-1915",
+  "series_id": null,
+  "attack_id": "ypres15-0508",
+  "sector": "d27",
+  "kind": "control",
+  "row_basis": "defender",
+  "fame": 2
+}

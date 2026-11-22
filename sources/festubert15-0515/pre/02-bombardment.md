@@ -1,0 +1,4 @@
+source_id: boh-ii-p52-55
+The bombardment of the German defences on a frontage of 5,000 yards [...] was to begin on the morning of the 13th May, and be continued without cessation throughout the 13th and 14th. [...] a total of 433 guns and howitzers on the front of attack and co-operating on the flanks. [...] For the first time wire-cutting may be described as deliberate : every round fired on the first two days was observed, and the wire on the I. Corps front was effectively cut. [...] The bombardment of 36 hours originally intended was thus prolonged over a period of 60 hours.
+
+The deliberateness of the artillery preparation [...] had necessarily discounted the factor of surprise. Nevertheless, it was hoped to obtain some of the advantages of an unexpected attack by misleading the enemy as to the hour of the assault. For this purpose feints were made during the 14th and 15th.

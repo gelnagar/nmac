@@ -1,0 +1,39 @@
+PLACE: Hulluch
+PLACE: Lens
+PLACE: Loos
+PLACE: Hohenzollern Redoubt | Hohenzollern
+PLACE: Puits 14bis
+PLACE: Quarries
+PLACE: Chalk Pit Wood
+PLACE: Cite St. Elie
+PLACE: Vermelles
+PLACE: Double Crassier
+CORPS: I. Corps
+CORPS: II. Bavarian Corps
+DIVISION: 1st Division
+DIVISION: 12th Division
+DIVISION: 15th Division
+DIVISION: 16th Division
+DIVISION: 3rd Bavarian Division
+DIVISION: 4th Bavarian Division
+BRIGADE: 44th Brigade
+BRIGADE: 48th Brigade
+BRIGADE: 49th Brigade
+REGIMENT: 5th Bavarian Reserve Regiment | 5th Bavarian Reserve
+REGIMENT: 5th Bavarian Regiment | 5th Bavarian
+REGIMENT: 9th Bavarian Regiment | 9th Bavarian
+BATTALION: 9/R. Munster Fusiliers
+BATTALION: 8/R. Dublin Fusiliers | 9/R. Dublin Fusiliers
+BATTALION: 7/R. Inniskilling Fusiliers
+BATTALION: 8/R. Irish Fusiliers
+BATTALION: 9/Black Watch | Black Watch
+PERSON: Kavanagh
+PERSON: Holland
+PERSON: Hickie
+PERSON: Scott
+PERSON: McCracken
+PERSON: Ramsay
+PERSON: Longe
+PERSON: Marshall
+NATION: Bavarian
+NATION: Irish

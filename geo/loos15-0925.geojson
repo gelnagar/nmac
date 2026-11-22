@@ -1,0 +1,1653 @@
+{
+ "type": "FeatureCollection",
+ "properties": {
+  "attack_id": "loos15-0925",
+  "crs": "EPSG:4326",
+  "georef": {
+   "plate": "s19",
+   "control_points": 7,
+   "residual_m": [
+    176,
+    207,
+    183,
+    113,
+    415,
+    136,
+    204
+   ],
+   "metres_per_px": 4.98,
+   "note": "Residuals mostly reflect OSM village points (town halls) vs the centre of the village outline; relative distances on one plate are better than absolute positions."
+  },
+  "s29_to_s19": {
+   "matches": 30,
+   "kept": 29,
+   "median_residual_px": 2.3
+  },
+  "bounds": {
+   "d02": "Corps boundary with the Indian Corps at Givenchy",
+   "d09": "dashed divisional boundary below '19th'",
+   "d07": "dashed divisional boundary below '26th'",
+   "d01": "Vermelles-Hulluch road (I/IV Corps boundary)",
+   "d15": "dashed divisional boundary south of '2nd'",
+   "d47": "dashed divisional boundary at Lens Road Redoubt",
+   "end": "47th Division right, at the Double Crassier"
+  },
+  "view": {
+   "title": "Loos, 25 September 1915",
+   "page_title": "Loos Attack Map",
+   "basis": "attacker",
+   "rows_heading": "Divisions, north to south",
+   "lede": "The first British cloud-gas attack. Six divisions went over at 06:30. The map shows the start line at zero hour and the line each division held that night. Drag the slider to watch the ground taken.",
+   "keyframes": [
+    {
+     "label": "06:30, zero hour",
+     "short": "06:30 \u00b7 Zero hour",
+     "source": "Sketch 19"
+    },
+    {
+     "label": "Night of 25/26 September",
+     "short": "Night 25/26 Sep",
+     "source": "Sketch 29"
+    }
+   ],
+   "underlay": {
+    "plate": "pilot/scans/boh-1915-2/plates/s19_400.png",
+    "crop": [
+     200,
+     250,
+     2147,
+     2600
+    ],
+    "control": [
+     [
+      "Auchy-les-Mines",
+      [
+       871,
+       943
+      ],
+      [
+       2.7855,
+       50.51145
+      ]
+     ],
+     [
+      "Haisnes",
+      [
+       1160,
+       1040
+      ],
+      [
+       2.80094,
+       50.50818
+      ]
+     ],
+     [
+      "Douvrin",
+      [
+       1521,
+       1021
+      ],
+      [
+       2.83181,
+       50.51019
+      ]
+     ],
+     [
+      "Vermelles",
+      [
+       367,
+       1458
+      ],
+      [
+       2.74653,
+       50.48846
+      ]
+     ],
+     [
+      "Hulluch",
+      [
+       1375,
+       1565
+      ],
+      [
+       2.81342,
+       50.48685
+      ]
+     ],
+     [
+      "Benifontaine",
+      [
+       1543,
+       1521
+      ],
+      [
+       2.83049,
+       50.48548
+      ]
+     ],
+     [
+      "Loos-en-Gohelle",
+      [
+       1015,
+       2085
+      ],
+      [
+       2.79259,
+       50.45761
+      ]
+     ]
+    ],
+    "source": "BOH 1915 vol. II, Sketch 19 (archive.org scan)"
+   },
+   "interpolated_note": "Only two moments are known: zero hour and night. Anything between them is a straight blend of the two, drawn so the change is easy to see. It is not a record of where anyone was at noon.",
+   "method": [
+    "The start line was traced on Sketch 19 (dispositions at zero hour). The night line comes from the beaded \"British line at night\" on Sketch 29, read division by division. Both sketches are in the British official history, 1915 vol. II."
+   ],
+   "accuracy": [
+    "Sketch 19 is pinned to 7 villages. The pins miss by 113-415 m, mostly because a village's map point is its town hall, not the middle of its outline. That error moves the whole map; it does not change distances.",
+    "Sketch 29 is matched to Sketch 19 at 29 of 30 points, median miss 2.3 px (about 11 m). Depths are measured between the two, so they carry this smaller error.",
+    "One pixel on the plate is about 5.0 m. Line placement by eye adds roughly 50-100 m."
+   ]
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.761014,
+      50.532656
+     ],
+     [
+      2.760965,
+      50.530631
+     ],
+     [
+      2.761708,
+      50.530131
+     ],
+     [
+      2.761674,
+      50.529565
+     ],
+     [
+      2.764324,
+      50.528076
+     ],
+     [
+      2.764968,
+      50.52828
+     ],
+     [
+      2.764535,
+      50.528081
+     ],
+     [
+      2.764473,
+      50.527044
+     ],
+     [
+      2.765143,
+      50.526496
+     ],
+     [
+      2.765141,
+      50.524095
+     ],
+     [
+      2.765884,
+      50.523596
+     ],
+     [
+      2.765922,
+      50.521855
+     ],
+     [
+      2.766462,
+      50.521492
+     ],
+     [
+      2.76632,
+      50.519088
+     ],
+     [
+      2.765957,
+      50.518891
+     ],
+     [
+      2.766405,
+      50.518149
+     ],
+     [
+      2.766411,
+      50.517067
+     ],
+     [
+      2.766209,
+      50.516026
+     ],
+     [
+      2.765405,
+      50.515489
+     ],
+     [
+      2.765335,
+      50.514311
+     ],
+     [
+      2.765026,
+      50.513833
+     ],
+     [
+      2.764851,
+      50.510863
+     ],
+     [
+      2.764559,
+      50.510668
+     ],
+     [
+      2.764298,
+      50.509815
+     ],
+     [
+      2.764133,
+      50.507034
+     ],
+     [
+      2.764876,
+      50.506534
+     ],
+     [
+      2.764848,
+      50.506063
+     ],
+     [
+      2.766131,
+      50.5052
+     ],
+     [
+      2.766741,
+      50.504838
+     ],
+     [
+      2.767793,
+      50.504816
+     ],
+     [
+      2.768119,
+      50.5044
+     ],
+     [
+      2.768255,
+      50.503133
+     ],
+     [
+      2.771085,
+      50.501131
+     ],
+     [
+      2.771316,
+      50.500289
+     ],
+     [
+      2.771923,
+      50.49988
+     ],
+     [
+      2.771826,
+      50.498231
+     ],
+     [
+      2.773168,
+      50.497181
+     ],
+     [
+      2.77314,
+      50.496709
+     ],
+     [
+      2.773548,
+      50.496484
+     ],
+     [
+      2.774321,
+      50.496502
+     ],
+     [
+      2.773548,
+      50.496484
+     ],
+     [
+      2.773709,
+      50.49564
+     ],
+     [
+      2.775869,
+      50.494187
+     ],
+     [
+      2.775704,
+      50.492582
+     ],
+     [
+      2.776244,
+      50.492219
+     ],
+     [
+      2.779123,
+      50.492242
+     ],
+     [
+      2.778927,
+      50.491296
+     ],
+     [
+      2.77913,
+      50.491159
+     ],
+     [
+      2.779231,
+      50.490503
+     ],
+     [
+      2.780905,
+      50.489131
+     ],
+     [
+      2.780982,
+      50.488051
+     ],
+     [
+      2.781404,
+      50.486884
+     ],
+     [
+      2.782144,
+      50.486337
+     ],
+     [
+      2.782493,
+      50.485122
+     ],
+     [
+      2.783435,
+      50.484439
+     ],
+     [
+      2.783787,
+      50.484448
+     ],
+     [
+      2.784057,
+      50.484266
+     ],
+     [
+      2.783731,
+      50.483505
+     ],
+     [
+      2.784122,
+      50.482997
+     ],
+     [
+      2.784033,
+      50.481488
+     ],
+     [
+      2.783595,
+      50.481195
+     ],
+     [
+      2.783317,
+      50.480059
+     ],
+     [
+      2.782421,
+      50.479143
+     ],
+     [
+      2.782325,
+      50.478717
+     ],
+     [
+      2.778016,
+      50.475883
+     ],
+     [
+      2.776613,
+      50.475897
+     ],
+     [
+      2.775615,
+      50.475637
+     ],
+     [
+      2.774935,
+      50.475997
+     ],
+     [
+      2.774443,
+      50.475985
+     ],
+     [
+      2.773344,
+      50.475206
+     ],
+     [
+      2.773029,
+      50.474633
+     ],
+     [
+      2.772976,
+      50.473738
+     ],
+     [
+      2.772248,
+      50.473297
+     ],
+     [
+      2.772229,
+      50.472967
+     ],
+     [
+      2.771498,
+      50.472478
+     ],
+     [
+      2.771008,
+      50.464183
+     ],
+     [
+      2.770496,
+      50.463841
+     ],
+     [
+      2.770449,
+      50.46304
+     ],
+     [
+      2.770151,
+      50.462751
+     ],
+     [
+      2.770137,
+      50.462515
+     ],
+     [
+      2.770348,
+      50.46252
+     ],
+     [
+      2.769918,
+      50.462368
+     ],
+     [
+      2.769893,
+      50.461944
+     ],
+     [
+      2.769089,
+      50.461407
+     ],
+     [
+      2.768918,
+      50.460885
+     ],
+     [
+      2.768178,
+      50.460256
+     ],
+     [
+      2.768151,
+      50.459784
+     ],
+     [
+      2.767931,
+      50.459638
+     ],
+     [
+      2.767653,
+      50.459678
+     ],
+     [
+      2.767136,
+      50.459242
+     ],
+     [
+      2.766932,
+      50.455801
+     ],
+     [
+      2.766626,
+      50.45537
+     ],
+     [
+      2.766669,
+      50.453724
+     ],
+     [
+      2.765573,
+      50.452992
+     ],
+     [
+      2.765883,
+      50.452293
+     ],
+     [
+      2.765838,
+      50.451539
+     ],
+     [
+      2.76511,
+      50.451098
+     ],
+     [
+      2.764698,
+      50.448876
+     ],
+     [
+      2.764114,
+      50.448485
+     ],
+     [
+      2.764044,
+      50.447307
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "front",
+    "side": "british",
+    "time": "1915-09-25T06:30",
+    "label": "British front line at zero",
+    "source": "boh-ii sketch 19",
+    "method": "traced",
+    "confidence": 0.8
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.761014,
+      50.532656
+     ],
+     [
+      2.760965,
+      50.530631
+     ],
+     [
+      2.761708,
+      50.530131
+     ],
+     [
+      2.761674,
+      50.529565
+     ],
+     [
+      2.764324,
+      50.528076
+     ],
+     [
+      2.764968,
+      50.52828
+     ],
+     [
+      2.764535,
+      50.528081
+     ],
+     [
+      2.764473,
+      50.527044
+     ],
+     [
+      2.765143,
+      50.526496
+     ],
+     [
+      2.765141,
+      50.524095
+     ],
+     [
+      2.765884,
+      50.523596
+     ],
+     [
+      2.765922,
+      50.521855
+     ],
+     [
+      2.766462,
+      50.521492
+     ],
+     [
+      2.76632,
+      50.519088
+     ],
+     [
+      2.765957,
+      50.518891
+     ],
+     [
+      2.766405,
+      50.518149
+     ],
+     [
+      2.766411,
+      50.517067
+     ],
+     [
+      2.766209,
+      50.516026
+     ],
+     [
+      2.765405,
+      50.515489
+     ],
+     [
+      2.765335,
+      50.514311
+     ],
+     [
+      2.765026,
+      50.513833
+     ],
+     [
+      2.764851,
+      50.510863
+     ],
+     [
+      2.764559,
+      50.510668
+     ],
+     [
+      2.764298,
+      50.509815
+     ],
+     [
+      2.764133,
+      50.507034
+     ],
+     [
+      2.764876,
+      50.506534
+     ],
+     [
+      2.764848,
+      50.506063
+     ],
+     [
+      2.766131,
+      50.5052
+     ],
+     [
+      2.766741,
+      50.504838
+     ],
+     [
+      2.767793,
+      50.504816
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "sector_start",
+    "case_id": "loos15-0925-d02",
+    "time": "1915-09-25T06:30",
+    "source": "boh-ii sketch 19",
+    "method": "traced",
+    "confidence": 0.8,
+    "short": "2nd"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.761014,
+      50.532656
+     ],
+     [
+      2.760965,
+      50.530631
+     ],
+     [
+      2.761708,
+      50.530131
+     ],
+     [
+      2.761674,
+      50.529565
+     ],
+     [
+      2.764324,
+      50.528076
+     ],
+     [
+      2.764968,
+      50.52828
+     ],
+     [
+      2.764535,
+      50.528081
+     ],
+     [
+      2.764473,
+      50.527044
+     ],
+     [
+      2.765143,
+      50.526496
+     ],
+     [
+      2.765141,
+      50.524095
+     ],
+     [
+      2.765884,
+      50.523596
+     ],
+     [
+      2.765922,
+      50.521855
+     ],
+     [
+      2.766462,
+      50.521492
+     ],
+     [
+      2.76632,
+      50.519088
+     ],
+     [
+      2.765957,
+      50.518891
+     ],
+     [
+      2.766405,
+      50.518149
+     ],
+     [
+      2.766411,
+      50.517067
+     ],
+     [
+      2.766209,
+      50.516026
+     ],
+     [
+      2.765405,
+      50.515489
+     ],
+     [
+      2.765335,
+      50.514311
+     ],
+     [
+      2.765026,
+      50.513833
+     ],
+     [
+      2.764851,
+      50.510863
+     ],
+     [
+      2.764559,
+      50.510668
+     ],
+     [
+      2.764298,
+      50.509815
+     ],
+     [
+      2.764133,
+      50.507034
+     ],
+     [
+      2.764876,
+      50.506534
+     ],
+     [
+      2.764848,
+      50.506063
+     ],
+     [
+      2.766131,
+      50.5052
+     ],
+     [
+      2.766741,
+      50.504838
+     ],
+     [
+      2.767793,
+      50.504816
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "sector_night",
+    "case_id": "loos15-0925-d02",
+    "time": "1915-09-25T19:00",
+    "source": "boh-ii sketch 29",
+    "method": "beads",
+    "confidence": 0.6,
+    "note": "No gain: night line is the start line (sketch shows no beads forward of it)."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.769331,
+      50.539163
+     ],
+     [
+      2.781849,
+      50.530053
+     ],
+     [
+      2.802911,
+      50.521808
+     ],
+     [
+      2.808731,
+      50.50863
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "objective",
+    "case_id": "loos15-0925-d02",
+    "note": "5th Bde: Canteleux and Chapelle St Roch; 6th and 19th Bdes: the railway between Haisnes and the canal (boh-ii-p251-253).",
+    "label": "2nd Div. objective",
+    "method": "placed",
+    "confidence": 0.6
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.767793,
+      50.504816
+     ],
+     [
+      2.768119,
+      50.5044
+     ],
+     [
+      2.768255,
+      50.503133
+     ],
+     [
+      2.771085,
+      50.501131
+     ],
+     [
+      2.771316,
+      50.500289
+     ],
+     [
+      2.771923,
+      50.49988
+     ],
+     [
+      2.771826,
+      50.498231
+     ],
+     [
+      2.773168,
+      50.497181
+     ],
+     [
+      2.77314,
+      50.496709
+     ],
+     [
+      2.773548,
+      50.496484
+     ],
+     [
+      2.774321,
+      50.496502
+     ],
+     [
+      2.773548,
+      50.496484
+     ],
+     [
+      2.773709,
+      50.49564
+     ],
+     [
+      2.775869,
+      50.494187
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "sector_start",
+    "case_id": "loos15-0925-d09",
+    "time": "1915-09-25T06:30",
+    "source": "boh-ii sketch 19",
+    "method": "traced",
+    "confidence": 0.8,
+    "short": "9th"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.767793,
+      50.504816
+     ],
+     [
+      2.768119,
+      50.5044
+     ],
+     [
+      2.768255,
+      50.503133
+     ],
+     [
+      2.771085,
+      50.501131
+     ],
+     [
+      2.792096,
+      50.500948
+     ],
+     [
+      2.792162,
+      50.49882
+     ],
+     [
+      2.795846,
+      50.497201
+     ],
+     [
+      2.796848,
+      50.496669
+     ],
+     [
+      2.797661,
+      50.49452
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "sector_night",
+    "case_id": "loos15-0925-d09",
+    "time": "1915-09-25T19:00",
+    "source": "boh-ii sketch 29",
+    "method": "beads",
+    "confidence": 0.6,
+    "note": "28th Brigade half on the start line; 26th Brigade at Fosse 8 and the Dump. Beads in Pekin Trench near Haisnes (parties) left out."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.89357,
+      50.51911
+     ],
+     [
+      2.89009,
+      50.49539
+     ],
+     [
+      2.88627,
+      50.4738
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "objective",
+    "case_id": "loos15-0925-d09",
+    "note": "As 7th: through Douvrin to the Haute Deule canal (boh-ii p. 19040 in OCR text).",
+    "label": "Haute De\u00fble canal (9th, 7th)",
+    "method": "placed",
+    "confidence": 0.6
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.775869,
+      50.494187
+     ],
+     [
+      2.775704,
+      50.492582
+     ],
+     [
+      2.776244,
+      50.492219
+     ],
+     [
+      2.779123,
+      50.492242
+     ],
+     [
+      2.778927,
+      50.491296
+     ],
+     [
+      2.77913,
+      50.491159
+     ],
+     [
+      2.779231,
+      50.490503
+     ],
+     [
+      2.780905,
+      50.489131
+     ],
+     [
+      2.780982,
+      50.488051
+     ],
+     [
+      2.781404,
+      50.486884
+     ],
+     [
+      2.782144,
+      50.486337
+     ],
+     [
+      2.782493,
+      50.485122
+     ],
+     [
+      2.783435,
+      50.484439
+     ],
+     [
+      2.783787,
+      50.484448
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "sector_start",
+    "case_id": "loos15-0925-d07",
+    "time": "1915-09-25T06:30",
+    "source": "boh-ii sketch 19",
+    "method": "traced",
+    "confidence": 0.8,
+    "short": "7th"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.801262,
+      50.494508
+     ],
+     [
+      2.801964,
+      50.493113
+     ],
+     [
+      2.80422,
+      50.491442
+     ],
+     [
+      2.805019,
+      50.49095
+     ],
+     [
+      2.801467,
+      50.488314
+     ],
+     [
+      2.802058,
+      50.48559
+     ],
+     [
+      2.802747,
+      50.483816
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "sector_night",
+    "case_id": "loos15-0925-d07",
+    "time": "1915-09-25T19:00",
+    "source": "boh-ii sketch 29",
+    "method": "beads",
+    "confidence": 0.6,
+    "note": "Quarries and the trench west of Cite St Elie."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.89357,
+      50.51911
+     ],
+     [
+      2.89009,
+      50.49539
+     ],
+     [
+      2.88627,
+      50.4738
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "objective",
+    "case_id": "loos15-0925-d07",
+    "note": "Haute Deule canal, Bauvin - Meurchin - Pont-a-Vendin (I Corps orders).",
+    "label": "Haute De\u00fble canal (9th, 7th)",
+    "method": "placed",
+    "confidence": 0.6
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.783787,
+      50.484448
+     ],
+     [
+      2.784057,
+      50.484266
+     ],
+     [
+      2.783731,
+      50.483505
+     ],
+     [
+      2.784122,
+      50.482997
+     ],
+     [
+      2.784033,
+      50.481488
+     ],
+     [
+      2.783595,
+      50.481195
+     ],
+     [
+      2.783317,
+      50.480059
+     ],
+     [
+      2.782421,
+      50.479143
+     ],
+     [
+      2.782325,
+      50.478717
+     ],
+     [
+      2.778016,
+      50.475883
+     ],
+     [
+      2.776613,
+      50.475897
+     ],
+     [
+      2.775615,
+      50.475637
+     ],
+     [
+      2.774935,
+      50.475997
+     ],
+     [
+      2.774443,
+      50.475985
+     ],
+     [
+      2.773344,
+      50.475206
+     ],
+     [
+      2.773029,
+      50.474633
+     ],
+     [
+      2.772976,
+      50.473738
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "sector_start",
+    "case_id": "loos15-0925-d01",
+    "time": "1915-09-25T06:30",
+    "source": "boh-ii sketch 19",
+    "method": "traced",
+    "confidence": 0.8,
+    "short": "1st"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.817035,
+      50.484328
+     ],
+     [
+      2.816934,
+      50.481248
+     ],
+     [
+      2.817247,
+      50.478372
+     ],
+     [
+      2.785623,
+      50.475533
+     ],
+     [
+      2.784277,
+      50.473875
+     ],
+     [
+      2.783504,
+      50.47309
+     ],
+     [
+      2.782728,
+      50.47221
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "sector_night",
+    "case_id": "loos15-0925-d01",
+    "time": "1915-09-25T19:00",
+    "source": "boh-ii sketch 29",
+    "method": "beads",
+    "confidence": 0.6,
+    "note": "1st Brigade near the Lens road north of Puits 13bis; 2nd Brigade held up at Lone Tree."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.772976,
+      50.473738
+     ],
+     [
+      2.772248,
+      50.473297
+     ],
+     [
+      2.772229,
+      50.472967
+     ],
+     [
+      2.771498,
+      50.472478
+     ],
+     [
+      2.771008,
+      50.464183
+     ],
+     [
+      2.770496,
+      50.463841
+     ],
+     [
+      2.770449,
+      50.46304
+     ],
+     [
+      2.770151,
+      50.462751
+     ],
+     [
+      2.770137,
+      50.462515
+     ],
+     [
+      2.770348,
+      50.46252
+     ],
+     [
+      2.769918,
+      50.462368
+     ],
+     [
+      2.769893,
+      50.461944
+     ],
+     [
+      2.769089,
+      50.461407
+     ],
+     [
+      2.768918,
+      50.460885
+     ],
+     [
+      2.768178,
+      50.460256
+     ],
+     [
+      2.768151,
+      50.459784
+     ],
+     [
+      2.767931,
+      50.459638
+     ],
+     [
+      2.767653,
+      50.459678
+     ],
+     [
+      2.767136,
+      50.459242
+     ],
+     [
+      2.766932,
+      50.455801
+     ],
+     [
+      2.766626,
+      50.45537
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "sector_start",
+    "case_id": "loos15-0925-d15",
+    "time": "1915-09-25T06:30",
+    "source": "boh-ii sketch 19",
+    "method": "traced",
+    "confidence": 0.8,
+    "short": "15th"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.80788,
+      50.474533
+     ],
+     [
+      2.807701,
+      50.469083
+     ],
+     [
+      2.811154,
+      50.466603
+     ],
+     [
+      2.812953,
+      50.465532
+     ],
+     [
+      2.813738,
+      50.462531
+     ],
+     [
+      2.812493,
+      50.457705
+     ],
+     [
+      2.808359,
+      50.453912
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "sector_night",
+    "case_id": "loos15-0925-d15",
+    "time": "1915-09-25T19:00",
+    "source": "boh-ii sketch 29",
+    "method": "beads",
+    "confidence": 0.6,
+    "note": "Chalk Pit Wood, Hill 70 west slope and redoubt. Beads east of Hill 70 (strongpoints III-V) left out as forward parties."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.766626,
+      50.45537
+     ],
+     [
+      2.766669,
+      50.453724
+     ],
+     [
+      2.765573,
+      50.452992
+     ],
+     [
+      2.765883,
+      50.452293
+     ],
+     [
+      2.765838,
+      50.451539
+     ],
+     [
+      2.76511,
+      50.451098
+     ],
+     [
+      2.764698,
+      50.448876
+     ],
+     [
+      2.764114,
+      50.448485
+     ],
+     [
+      2.764044,
+      50.447307
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "sector_start",
+    "case_id": "loos15-0925-d47",
+    "time": "1915-09-25T06:30",
+    "source": "boh-ii sketch 19",
+    "method": "traced",
+    "confidence": 0.8,
+    "short": "47th"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.784974,
+      50.455724
+     ],
+     [
+      2.784865,
+      50.452406
+     ],
+     [
+      2.786212,
+      50.452029
+     ],
+     [
+      2.786903,
+      50.448219
+     ],
+     [
+      2.785084,
+      50.444556
+     ],
+     [
+      2.781336,
+      50.44215
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "sector_night",
+    "case_id": "loos15-0925-d47",
+    "time": "1915-09-25T19:00",
+    "source": "boh-ii sketch 29",
+    "method": "beads",
+    "confidence": 0.6,
+    "note": "Old German front line, the Loos road, and the Double Crassier flank."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.7855,
+     50.51145
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Auchy-les-Mines",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.80094,
+     50.50818
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Haisnes",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.83181,
+     50.51019
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Douvrin",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.74653,
+     50.48846
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Vermelles",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.81342,
+     50.48685
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Hulluch",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.83049,
+     50.48548
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Benifontaine",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.79259,
+     50.45761
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Loos-en-Gohelle",
+    "source": "OSM"
+   }
+  }
+ ]
+}

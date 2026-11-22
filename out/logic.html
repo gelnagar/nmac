@@ -1,0 +1,158 @@
+<title>NMAC Model Logic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; the argument runs top to bottom, each step a numbered section because the order is the logic. Equations sit in ruled blocks. */
+:root{
+  --bg:#f5f6f3; --surface:#ffffff; --fg:#1d2321; --muted:#5b6560; --rule:#d5dad4;
+  --accent:#4f6b3a; --accent-soft:#e7eddf; --warn:#8a5a1c;
+  --display:"IBM Plex Sans",system-ui,sans-serif;
+  --body:"Source Serif 4",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121614; --surface:#191e1b; --fg:#e3e8e3; --muted:#9aa59e; --rule:#2e3631;
+  --accent:#a3c085; --accent-soft:#222b1d; --warn:#d9a564; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121614; --surface:#191e1b; --fg:#e3e8e3; --muted:#9aa59e; --rule:#2e3631;
+  --accent:#a3c085; --accent-soft:#222b1d; --warn:#d9a564; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:48px 72px}
+main{max-width:46rem;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+header{display:flex;flex-direction:column;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:28px}
+.eyebrow{font-family:var(--display);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,5vw,38px);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.3;margin:0;text-wrap:balance;display:flex;gap:12px;align-items:baseline}
+h2 .n{font-family:var(--mono);font-size:14px;color:var(--accent);font-weight:500;min-width:1.6em}
+h3{font-family:var(--display);font-weight:600;font-size:15px;margin:8px 0 0;color:var(--muted);letter-spacing:.02em}
+p{margin:0;max-width:65ch}
+.lede{font-size:19px;color:var(--fg)}
+section{display:flex;flex-direction:column;gap:14px}
+.eq{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:4px;
+  padding:16px 20px;overflow-x:auto;display:flex;flex-direction:column;gap:12px}
+.eq math{font-size:19px}
+.eq .why{font-size:15px;color:var(--muted);font-family:var(--body)}
+math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",serif}
+.vars{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:15.5px;margin:0}
+.vars dt{font-family:var(--mono);color:var(--accent);white-space:nowrap}
+.vars dd{margin:0;min-width:0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--display);font-size:13.5px}
+.flow span{background:var(--accent-soft);color:var(--fg);padding:5px 10px;border-radius:3px}
+.flow i{color:var(--muted);font-style:normal}
+.rule{background:var(--accent-soft);border-radius:4px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.rule strong{font-family:var(--display)}
+.note{font-size:15px;color:var(--muted)}
+.stop{color:var(--warn);font-family:var(--display);font-weight:600}
+footer{border-top:1px solid var(--rule);padding-top:20px;font-size:14.5px;color:var(--muted)}
+@media (max-width:520px){body{font-size:16px}.vars{grid-template-columns:1fr}.vars dd{padding-bottom:6px}}
+</style>
+
+<main>
+<header>
+  <div class="eyebrow">NMAC · how the work fits together</div>
+  <h1>How long does a new method of attack keep working?</h1>
+  <p class="lede">Every step below serves that one question: what we measure, how the model turns measurements into predictions, how it is fitted and tested, and the rule that decides whether the answer can be trusted.</p>
+</header>
+
+<section>
+  <h2><span class="n">1</span>The question, made precise</h2>
+  <p>A new method (gas, flame, a new artillery or infantry technique) gives the attacker an edge the first time it is used. Defenders then learn: they are warned, they issue countermeasures, they gain experience. The edge fades. We want the time it takes to fade.</p>
+  <p>"Fades" needs a definition we can compute. We use the extra chance that the defender's line breaks because the method was used, compared with the same attack made without it. The <em>effective window</em> is how many months after the method's first use that extra chance takes to fall to half of what it was at first use (section 6).</p>
+</section>
+
+<section>
+  <h2><span class="n">2</span>The unit of analysis: one engagement row</h2>
+  <p>Each row is one formation's attack on one day, usually a division's sector. Each row records the situation before the attack and what happened.</p>
+  <dl class="vars">
+    <dt>n</dt><dd>1 if a new method was used, 0 if not</dd>
+    <dt>τ</dt><dd>months since the method was first used by anyone</dd>
+    <dt>w, c</dt><dd>defender's warning and countermeasures, each on a 0–3 scale, rescaled to 0–1</dd>
+    <dt>r</dt><dd>force ratio, attacker strength over defender strength</dd>
+    <dt>ρ</dt><dd>reserves in reach to exploit a break, 0–3, rescaled to 0–1</dd>
+    <dt>L</dt><dd>objective depth, the distance to the attack's objective</dd>
+    <dt>B, E, d</dt><dd>outcomes: did the line break, was the break exploited, how deep did the attack get</dd>
+  </dl>
+  <p>Rows come in three kinds. <strong>Novel</strong> rows used a new method. <strong>Controls</strong> are ordinary attacks by the same army close in time. <strong>Neighbours</strong> attacked on the same day beside a novel row, against the same enemy, without the method. Controls and neighbours are what let the model separate the method's effect from the ordinary fight (section 8).</p>
+</section>
+
+<section>
+  <h2><span class="n">3</span>Measurement: reading the history without hindsight</h2>
+  <p>The inputs come from the text of official histories. The danger is hindsight: a reader who knows an attack succeeded will tend to code the situation as favourable. The coding process is built to block that.</p>
+  <div class="flow"><span>source passages</span><i>→</i><span>mask names and dates</span><i>→</i><span>blind coding of the situation</span><i>→</i><span>then the outcome</span><i>→</i><span>human values override</span><i>→</i><span>assembled rows</span></div>
+  <p>The situation is coded from passages with places, units, people and dates masked, by a coder that has seen nothing else. Outcomes are coded only after that. Every value must quote the passage it rests on. A value the text does not state is left empty, not guessed. A value set by a person, from a map or a decision, always outranks a model's coding. Only complete rows enter the fit.</p>
+</section>
+
+<section>
+  <h2><span class="n">4</span>The model: an ordinary fight, plus a fading shock</h2>
+  <h3>4.1 How much novelty is left</h3>
+  <div class="eq">
+    <math display="block"><mi>ν</mi><mo>=</mo><mi>n</mi><mo>·</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi>τ</mi></mrow></msup><mo>·</mo><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>κ</mi><mi>w</mi></msub><mi>w</mi><mo>)</mo><mo>·</mo><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>κ</mi><mi>c</mi></msub><mi>c</mi><mo>)</mo></math>
+    <div class="why">Novelty ν is 1 at first use against an unwarned, unprotected defender and 0 for an ordinary attack. It decays with time at rate λ, and is cut further by warning and countermeasures, with strengths κ<sub>w</sub> and κ<sub>c</sub>.</div>
+  </div>
+  <h3>4.2 Two ways novelty helps the attacker</h3>
+  <div class="eq">
+    <math display="block"><msub><mi>D</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>φ</mi><mn>0</mn></msub><mi>ν</mi><mspace width="2em"/><msub><mi>β</mi><mi>d</mi></msub><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>(</mo><mn>1</mn><mo>−</mo><mi>ψ</mi><mi>ν</mi><mo>)</mo></math>
+    <div class="why"><strong>Shock:</strong> a fraction φ<sub>0</sub>ν of the defenders is out of action before the fight starts. <strong>Panic:</strong> the defenders' breaking point β<sub>d</sub> drops, so they give way after smaller losses. These are the only two places the method enters the model.</div>
+  </div>
+  <h3>4.3 The fight itself</h3>
+  <div class="eq">
+    <math display="block"><mfrac><mrow><mi>d</mi><mi>A</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mi>b</mi><mi>D</mi><mspace width="2em"/><mfrac><mrow><mi>d</mi><mi>D</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mi>a</mi><mi>A</mi><mspace width="2em"/><msub><mi>A</mi><mn>0</mn></msub><mo>=</mo><mi>r</mi></math>
+    <div class="why">Lanchester's square law: each side loses strength in proportion to the other side's strength. Defender effectiveness b is set higher than attacker effectiveness a, which is the trench-war defender's advantage. Both vary at random from one engagement to the next.</div>
+  </div>
+  <h3>4.4 How the fight ends, and how far the attacker gets</h3>
+  <div class="eq">
+    <math display="block"><mtext>break if </mtext><mn>1</mn><mo>−</mo><mi>D</mi><mo>≥</mo><msub><mi>β</mi><mi>d</mi></msub><mspace width="2em"/><mtext>culminate if </mtext><mfrac><mrow><mi>r</mi><mo>−</mo><mi>A</mi></mrow><mi>r</mi></mfrac><mo>≥</mo><msub><mi>β</mi><mi>a</mi></msub></math>
+    <math display="block"><mi>d</mi><mo>=</mo><mrow><mo>{</mo><mtable columnalign="left"><mtr><mtd><mo>min</mo><mo>(</mo><mi>L</mi><mo>,</mo><mspace width="0.2em"/><msub><mi>d</mi><mtext>break</mtext></msub><mo>+</mo><msub><mi>v</mi><mn>0</mn></msub><mi>ρ</mi><mi>T</mi><mo>)</mo></mtd><mtd><mtext>if the line broke</mtext></mtd></mtr><mtr><mtd><msub><mi>d</mi><mtext>creep</mtext></msub><mo>·</mo><mo>min</mo><mo>(</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>D</mi></mrow><msub><mi>β</mi><mi>d</mi></msub></mfrac><mo>,</mo><mn>1</mn><mo>)</mo></mtd><mtd><mtext>if it held</mtext></mtd></mtr></mtable></mrow></math>
+    <math display="block"><mi>E</mi><mo>=</mo><mi>B</mi><mo>∧</mo><mo>(</mo><mi>d</mi><mo>≥</mo><msub><mi>d</mi><mtext>zone</mtext></msub><mo>)</mo></math>
+    <div class="why">The defender breaks once losses pass the breaking point; the attacker stops once its own losses pass its limit. After a break, the attacker pushes on at a speed set by its reserves until the defender's reserves close the gap after a random time T, but never beyond its objective. If the line held, it gains only a little ground. A break counts as exploited when the advance clears the whole defended zone.</div>
+  </div>
+  <p>The design choice that matters: with ν = 0 the model is an ordinary attrition fight. Every effect of a new method has to pass through shock and panic, so the model cannot credit the method with anything the ordinary fight already explains.</p>
+</section>
+
+<section>
+  <h2><span class="n">5</span>Fitting: which values best reproduce history</h2>
+  <p>Five parameters are fitted, θ = (λ, φ<sub>0</sub>, ψ, κ<sub>w</sub>, κ<sub>c</sub>). The rest (combat effectiveness, breaking points, speeds and distances) are fixed by assumption and checked by sensitivity runs instead, because the rows are too few to learn them too.</p>
+  <div class="eq">
+    <math display="block"><mi>ℓ</mi><mo>=</mo><msup><mrow><mo>(</mo><msub><mover><mi>p</mi><mo>^</mo></mover><mi>B</mi></msub><mo>−</mo><mi>B</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><msub><mover><mi>p</mi><mo>^</mo></mover><mi>E</mi></msub><mo>−</mo><mi>E</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mover><mrow><mo>log</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>d</mi><mo>)</mo></mrow><mo>^</mo></mover><mo>−</mo><mo>log</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>d</mi><mo>)</mo><mo>)</mo></mrow><mn>2</mn></msup></math>
+    <math display="block"><mover><mi>θ</mi><mo>^</mo></mover><mo>=</mo><munder><mo>arg min</mo><mi>θ</mi></munder><munder><mo>∑</mo><mtext>rows</mtext></munder><mi>ℓ</mi></math>
+    <div class="why">For each row the model is run many times to get predicted chances of a break and of exploitation and a predicted depth. The loss scores those against what happened. The same random draws are reused for every θ tried, so differences in loss come from the parameters, not from luck. This one loss is used for fitting, for testing and for choosing between models.</div>
+  </div>
+  <p>Erosion by countermeasures, κ<sub>c</sub>, is fitted two ways: fixed at a set value, and fitted freely. The two versions are compared in the decision rule.</p>
+</section>
+
+<section>
+  <h2><span class="n">6</span>The answer we report: the effective window</h2>
+  <div class="eq">
+    <math display="block"><mi>Δ</mi><mo>(</mo><mi>τ</mi><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>B</mi><mo>∣</mo><mi>n</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>τ</mi><mo>)</mo><mo>−</mo><mi>P</mi><mo>(</mo><mi>B</mi><mo>∣</mo><mi>n</mi><mo>=</mo><mn>0</mn><mo>)</mo><mspace width="2em"/><mtext>window </mtext><msup><mi>τ</mi><mo>*</mo></msup><mo>:</mo><mspace width="0.4em"/><mi>Δ</mi><mo>(</mo><msup><mi>τ</mi><mo>*</mo></msup><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>Δ</mi><mo>(</mo><mn>0</mn><mo>)</mo></math>
+    <div class="why">Both chances are computed for one stated reference attack (force ratio, warning, countermeasures, reserves, objective). A window always belongs to a method in a setting, so the setting is always stated with it.</div>
+  </div>
+  <p>We report the window, not λ, for a reason. At first use the effect is often so large that the line breaks whatever its exact size. The data then cannot tell "a large effect that fades fast" from "a moderate effect that fades slowly". They can tell when the effect stops mattering, and that is what the window measures. In tests on made-up data where the true answer is known, the window was recovered closely while λ was not.</p>
+</section>
+
+<section>
+  <h2><span class="n">7</span>Testing: does the model know anything?</h2>
+  <p>A model that fits its own data well proves little. Each model is fitted with whole campaigns held out, then scored on the held-out campaign, and this is repeated for every campaign. Whole campaigns are held out because attacks within a campaign share ground, enemy and commanders; holding out single rows would leak that shared information into the test.</p>
+  <p>The simulation is compared on that score against simpler rivals: the overall base rate, force ratio alone, a logistic regression and nearest-neighbour matching. If the simulation cannot beat force ratio alone, the novelty machinery is adding nothing. Uncertainty in the window comes from refitting on campaigns drawn at random with replacement.</p>
+</section>
+
+<section>
+  <h2><span class="n">8</span>Why controls and neighbours matter</h2>
+  <p>With only novel rows, every success could be put down to the method, because nothing shows how the same attack would have gone without it. Controls pin down the ordinary fight: with ν = 0, only force ratio, reserves and depth are at work. Neighbours are the closest thing to a true comparison: the same day, the same enemy, the same artillery plan, with only the method missing. The difference between novel rows and these rows is what identifies shock and panic, and therefore the window.</p>
+</section>
+
+<section>
+  <h2><span class="n">9</span>The decision rule, set before the fit</h2>
+  <div class="rule">
+    <p><strong>Pass</strong> only if both hold:</p>
+    <p>(a) on held-out campaigns the simulation's loss is lower than force ratio alone by more than one standard error; and</p>
+    <p>(b) the window with countermeasure erosion fixed and the window with it fitted agree within a factor of two.</p>
+    <p>Otherwise the recommendation is <span class="stop">STOP</span> for the window question.</p>
+  </div>
+  <p>Part (a) asks whether the model predicts better than the obvious alternative. Part (b) asks whether the answer survives the assumption we are least sure of. If the window depends on how countermeasures are treated, the data cannot settle the question, and more modelling will not fix that; only more or better data can. The rule is run once, on a set of rows frozen in advance, so the result cannot be steered by when we choose to look.</p>
+</section>
+
+<footer>
+  The order of work follows from this chain: draft passages, code blind, fill gaps only from stated evidence, freeze the rows, fit, test against the rule, then report the window with its setting and its uncertainty. The scenario explorer runs the same equations in the browser.
+</footer>
+</main>

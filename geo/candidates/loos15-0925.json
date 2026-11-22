@@ -1,0 +1,226 @@
+{
+  "meta": {
+    "attack_id": "loos15-0925",
+    "crs": "EPSG:4326",
+    "georef": {
+      "plate": "s19",
+      "control_points": 7,
+      "residual_m": [
+        176,
+        207,
+        183,
+        113,
+        415,
+        136,
+        204
+      ],
+      "metres_per_px": 4.98,
+      "note": "Residuals mostly reflect OSM village points (town halls) vs the centre of the village outline; relative distances on one plate are better than absolute positions."
+    },
+    "s29_to_s19": {
+      "matches": 30,
+      "kept": 29,
+      "median_residual_px": 2.3
+    },
+    "bounds": {
+      "d02": "Corps boundary with the Indian Corps at Givenchy",
+      "d09": "dashed divisional boundary below '19th'",
+      "d07": "dashed divisional boundary below '26th'",
+      "d01": "Vermelles-Hulluch road (I/IV Corps boundary)",
+      "d15": "dashed divisional boundary south of '2nd'",
+      "d47": "dashed divisional boundary at Lens Road Redoubt",
+      "end": "47th Division right, at the Double Crassier"
+    },
+    "view": {
+      "title": "Loos, 25 September 1915",
+      "page_title": "Loos Attack Map",
+      "basis": "attacker",
+      "rows_heading": "Divisions, north to south",
+      "lede": "The first British cloud-gas attack. Six divisions went over at 06:30. The map shows the start line at zero hour and the line each division held that night. Drag the slider to watch the ground taken.",
+      "keyframes": [
+        {
+          "label": "06:30, zero hour",
+          "short": "06:30 \u00b7 Zero hour",
+          "source": "Sketch 19"
+        },
+        {
+          "label": "Night of 25/26 September",
+          "short": "Night 25/26 Sep",
+          "source": "Sketch 29"
+        }
+      ],
+      "underlay": {
+        "plate": "pilot/scans/boh-1915-2/plates/s19_400.png",
+        "crop": [
+          200,
+          250,
+          2147,
+          2600
+        ],
+        "control": [
+          [
+            "Auchy-les-Mines",
+            [
+              871,
+              943
+            ],
+            [
+              2.7855,
+              50.51145
+            ]
+          ],
+          [
+            "Haisnes",
+            [
+              1160,
+              1040
+            ],
+            [
+              2.80094,
+              50.50818
+            ]
+          ],
+          [
+            "Douvrin",
+            [
+              1521,
+              1021
+            ],
+            [
+              2.83181,
+              50.51019
+            ]
+          ],
+          [
+            "Vermelles",
+            [
+              367,
+              1458
+            ],
+            [
+              2.74653,
+              50.48846
+            ]
+          ],
+          [
+            "Hulluch",
+            [
+              1375,
+              1565
+            ],
+            [
+              2.81342,
+              50.48685
+            ]
+          ],
+          [
+            "Benifontaine",
+            [
+              1543,
+              1521
+            ],
+            [
+              2.83049,
+              50.48548
+            ]
+          ],
+          [
+            "Loos-en-Gohelle",
+            [
+              1015,
+              2085
+            ],
+            [
+              2.79259,
+              50.45761
+            ]
+          ]
+        ],
+        "source": "BOH 1915 vol. II, Sketch 19 (archive.org scan)"
+      },
+      "interpolated_note": "Only two moments are known: zero hour and night. Anything between them is a straight blend of the two, drawn so the change is easy to see. It is not a record of where anyone was at noon.",
+      "method": [
+        "The start line was traced on Sketch 19 (dispositions at zero hour). The night line comes from the beaded \"British line at night\" on Sketch 29, read division by division. Both sketches are in the British official history, 1915 vol. II."
+      ],
+      "accuracy": [
+        "Sketch 19 is pinned to 7 villages. The pins miss by 113-415 m, mostly because a village's map point is its town hall, not the middle of its outline. That error moves the whole map; it does not change distances.",
+        "Sketch 29 is matched to Sketch 19 at 29 of 30 points, median miss 2.3 px (about 11 m). Depths are measured between the two, so they carry this smaller error.",
+        "One pixel on the plate is about 5.0 m. Line placement by eye adds roughly 50-100 m."
+      ]
+    }
+  },
+  "rows": {
+    "loos15-0925-d02": {
+      "width_km": 3.356,
+      "trace_km": 3.547,
+      "depth_cover": 1.0,
+      "depth_km": 0.0,
+      "depth_min_km": -0.0,
+      "depth_max_km": 0.0,
+      "ordered_cover": 0.76,
+      "ordered_km": 2.161,
+      "ordered_min_km": 1.05,
+      "ordered_max_km": 3.182,
+      "night_note": "No gain: night line is the start line (sketch shows no beads forward of it).",
+      "objective_note": "5th Bde: Canteleux and Chapelle St Roch; 6th and 19th Bdes: the railway between Haisnes and the canal (boh-ii-p251-253)."
+    },
+    "loos15-0925-d09": {
+      "width_km": 1.313,
+      "trace_km": 1.501,
+      "depth_cover": 1.0,
+      "depth_km": 0.664,
+      "depth_min_km": 0.0,
+      "depth_max_km": 1.652,
+      "ordered_cover": 0.16,
+      "ordered_km": 8.508,
+      "ordered_min_km": 8.256,
+      "ordered_max_km": 8.726,
+      "night_note": "28th Brigade half on the start line; 26th Brigade at Fosse 8 and the Dump. Beads in Pekin Trench near Haisnes (parties) left out.",
+      "objective_note": "As 7th: through Douvrin to the Haute Deule canal (boh-ii p. 19040 in OCR text)."
+    },
+    "loos15-0925-d07": {
+      "width_km": 1.351,
+      "trace_km": 1.428,
+      "depth_cover": 0.5,
+      "depth_km": 1.699,
+      "depth_min_km": 1.563,
+      "depth_max_km": 1.9,
+      "ordered_cover": 0.57,
+      "ordered_km": 8.245,
+      "ordered_min_km": 7.81,
+      "ordered_max_km": 8.695,
+      "night_note": "Quarries and the trench west of Cite St Elie.",
+      "objective_note": "Haute Deule canal, Bauvin - Meurchin - Pont-a-Vendin (I Corps orders)."
+    },
+    "loos15-0925-d01": {
+      "width_km": 1.608,
+      "trace_km": 1.682,
+      "depth_cover": 0.63,
+      "depth_km": 1.006,
+      "depth_min_km": 0.42,
+      "depth_max_km": 2.343,
+      "night_note": "1st Brigade near the Lens road north of Puits 13bis; 2nd Brigade held up at Lone Tree.",
+      "objective_note": null
+    },
+    "loos15-0925-d15": {
+      "width_km": 2.091,
+      "trace_km": 2.23,
+      "depth_cover": 0.72,
+      "depth_km": 2.936,
+      "depth_min_km": 2.572,
+      "depth_max_km": 3.325,
+      "night_note": "Chalk Pit Wood, Hill 70 west slope and redoubt. Beads east of Hill 70 (strongpoints III-V) left out as forward parties.",
+      "objective_note": null
+    },
+    "loos15-0925-d47": {
+      "width_km": 0.915,
+      "trace_km": 0.971,
+      "depth_cover": 1.0,
+      "depth_km": 1.502,
+      "depth_min_km": 1.295,
+      "depth_max_km": 1.577,
+      "night_note": "Old German front line, the Loos road, and the Double Crassier flank.",
+      "objective_note": null
+    }
+  }
+}

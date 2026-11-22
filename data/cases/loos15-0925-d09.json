@@ -1,0 +1,209 @@
+{
+  "schema_version": "1",
+  "case_id": "loos15-0925-d09",
+  "name": "Loos, 9th Division",
+  "date": "1915-09-25",
+  "campaign_id": "loos-1915",
+  "series_id": "loos-1915-gas",
+  "attack_id": "loos15-0925",
+  "sector": "d09",
+  "kind": "novel",
+  "matched_to": null,
+  "row_basis": "attacker",
+  "neighbour_of": null,
+  "fame": 3,
+  "pre": {
+    "method": {
+      "value": "chemical",
+      "quote": "the method of carrying out the first British gas attack was conceived by Major PERSON_2, R.E.",
+      "source_id": "boh-ii-p151-159",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:26:10.031856Z"
+    },
+    "months_since_first_use": {
+      "value": 5.1,
+      "quote": "First cloud-gas attack 22 Apr 1915; this attack 25 Sep 1915: 156 days = 5.1 months.",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-16T06:24:12.470066Z"
+    },
+    "warning": {
+      "value": 0,
+      "quote": "A report from the German ARMY_1, captured later, says \"Nothing was noticed of preparations for a gas attack\".",
+      "source_id": "boh-ii-p172-178",
+      "confidence": 0.75,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:26:10.031856Z"
+    },
+    "countermeasures": {
+      "value": 2,
+      "quote": "The gas masks taken from German prisoners were found to be respirators of the PLACE_10 type, and for the most part in poor condition.",
+      "source_id": "boh-ii-p151-159",
+      "confidence": 0.65,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:26:10.031856Z"
+    },
+    "defender_experience": {
+      "value": 0,
+      "quote": "the method of carrying out the first British gas attack was conceived by Major PERSON_2, R.E.",
+      "source_id": "boh-ii-p151-159",
+      "confidence": 0.55,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:26:10.031856Z"
+    },
+    "force_ratio": {
+      "value": 5.33,
+      "quote": "The front attacked by the DIVISION_2 was held by part of the REGIMENT_1.",
+      "source_id": "boh-ii-p235-236",
+      "confidence": 0.6,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:26:10.072721Z"
+    },
+    "front_width_km": {
+      "value": 1.37,
+      "quote": "capturing the front and support trenches for a width of fifteen hundred yards between the left of the DIVISION_1 and the PLACE_5 -- PLACE_4 railway",
+      "source_id": "boh-ii-p235-236",
+      "confidence": 0.8,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:26:10.072721Z"
+    },
+    "terrain": {
+      "value": "open",
+      "quote": "It was over this great open space that a break-through of the German lines was to be attempted.",
+      "source_id": "boh-ii-p145-148",
+      "confidence": 0.65,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:26:10.031856Z"
+    },
+    "reserves_in_reach": {
+      "value": 2,
+      "quote": "As soon, therefore, as the second line had been crossed by the assaulting infantry, the DIVISION_1, followed by the 1st and 2nd from the general reserve, was to move through the front of the ARMY_3, secure the crossings of the PLACE_2 canal",
+      "source_id": "boh-ii-p139-183",
+      "confidence": 0.5,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:26:10.031856Z"
+    },
+    "objective_depth_km": {
+      "value": 3.22,
+      "quote": "The PLACE_10 from PLACE_9 to PLACE_4 runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as PLACE_13.",
+      "source_id": "geo",
+      "confidence": 0.3,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:26:10.072721Z"
+    },
+    "series_position": {
+      "value": 1,
+      "quote": "First gas attack of the Loos campaign (rule P1).",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-16T06:24:12.470066Z"
+    },
+    "source_quality": {
+      "value": 3,
+      "quote": "The average strength of a German battalion at this time was estimated by British G.H.Q. Intelligence at 750 to 800 men.",
+      "source_id": "boh-ii-p149-177",
+      "confidence": 0.7,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:26:10.031856Z"
+    }
+  },
+  "outcomes": {
+    "depth_km": {
+      "value": 1.0,
+      "quote": "The 27th Brigade with part of the 26th Brigade held Fosse Alley from north of the Quarries, where it was in touch with the left of the 7th Division, to the junction of Fosse Alley with Slag Alley, east of the Dump.",
+      "source_id": "boh-ii-p178-265",
+      "confidence": 0.2,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v2"
+      },
+      "coded_at": "2026-11-16T06:58:03.509080Z"
+    },
+    "depth_km_range": [
+      0.6,
+      1.5
+    ],
+    "exploited": {
+      "value": false,
+      "quote": "the enemy [...] was able merely by bombing to dispossess them of much of their hard-won gains, particularly of their footing in the second position opposite Haisnes.",
+      "source_id": "boh-ii-p178-265",
+      "confidence": 0.85,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v2"
+      },
+      "coded_at": "2026-11-16T06:58:03.509080Z"
+    },
+    "broke": {
+      "value": true,
+      "quote": "most of the garrison (11th Reserve Regiment) abandoned it before the assault, either on account of the gas, or owing to its accurate bombardment by 9.2 howitzers.",
+      "source_id": "boh-ii-p178-265",
+      "confidence": 0.7,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v2"
+      },
+      "coded_at": "2026-11-16T06:58:03.509080Z"
+    },
+    "casualty_ratio": null,
+    "casualty_ratio_range": null
+  },
+  "what_is_new": "",
+  "location": null,
+  "front_before": null,
+  "front_after": null
+}

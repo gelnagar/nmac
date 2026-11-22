@@ -1,0 +1,503 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attack Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a sketch-map table. Map on the left with its time control, the divisions' ledger on the right; method notes below. */
+:root {
+  --bg: #eceee9; --panel: #f7f8f5; --ink: #1c2320; --muted: #5a645d; --rule: #c6ccc4;
+  --brit: #b0261d; --brit-soft: rgba(176, 38, 29, .22); --brit-faint: rgba(176, 38, 29, .08);
+  --obj: #2e6a3a; --flag: #8f5600; --flag-bg: #f6ead6; --focus: #1d4ed8;
+  --under-op: .5; --under-filter: none;
+  /* one colour per division, north to south; neighbours never share a hue family */
+  --c0: #d0384f; --c1: #1f6fc0; --c2: #d96a00; --c3: #6a46c4; --c4: #13917c; --c5: #b2307e; --gain-op: .26;
+  --f-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, sans-serif;
+  --f-data: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141916; --panel: #1b211d; --ink: #e2e7e1; --muted: #98a39b; --rule: #313b34;
+  --brit: #f07064; --brit-soft: rgba(240, 112, 100, .28); --brit-faint: rgba(240, 112, 100, .1);
+  --obj: #74c283; --flag: #e7b05a; --flag-bg: #33291a; --focus: #93b4ff;
+  --under-op: .32; --under-filter: invert(1);
+  --c0: #f27486; --c1: #67aef0; --c2: #f4a04c; --c3: #a991f2; --c4: #4fd0b6; --c5: #e279b8; --gain-op: .3;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #141916; --panel: #1b211d; --ink: #e2e7e1; --muted: #98a39b; --rule: #313b34;
+  --brit: #f07064; --brit-soft: rgba(240, 112, 100, .28); --brit-faint: rgba(240, 112, 100, .1);
+  --obj: #74c283; --flag: #e7b05a; --flag-bg: #33291a; --focus: #93b4ff;
+  --under-op: .32; --under-filter: invert(1);
+  --c0: #f27486; --c1: #67aef0; --c2: #f4a04c; --c3: #a991f2; --c4: #4fd0b6; --c5: #e279b8; --gain-op: .3;
+  color-scheme: dark; }
+
+body { background: var(--bg); color: var(--ink); font: 14px/1.5 var(--f-body); }
+.wrap { max-width: 1320px; margin: 0 auto; padding-block: 20px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 18px; }
+header { display: grid; gap: 4px; }
+.eyebrow { font: 600 12px/1 var(--f-display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+h1 { margin: 0; font: 700 clamp(30px, 4.6vw, 46px)/1.02 var(--f-display); letter-spacing: .01em; text-wrap: balance; }
+.lede { margin: 2px 0 0; max-width: 70ch; color: var(--muted); }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 18px; align-items: start; }
+@media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+.mapbox { background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; display: grid; }
+.mapbar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--rule); }
+.mapbar .views { display: flex; gap: 4px; flex-wrap: wrap; }
+button, .btn { font: 500 12px/1 var(--f-body); color: var(--ink); background: transparent; border: 1px solid var(--rule);
+  border-radius: 3px; padding: 6px 9px; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+button:focus-visible, input:focus-visible, summary:focus-visible, .card:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+label.tog { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); cursor: pointer; }
+svg#map { display: block; width: 100%; aspect-ratio: 4 / 3.4; max-width: 100%; touch-action: none; cursor: grab; background: var(--panel); }
+svg#map.dragging { cursor: grabbing; }
+#under { opacity: var(--under-op); filter: var(--under-filter); }
+.gainlayer { opacity: var(--gain-op); }
+.gain { fill: var(--c, var(--brit)); stroke: none; cursor: pointer; transition: opacity .2s; }
+.gain.dim { opacity: .25; }
+.start { fill: none; stroke: var(--c, var(--ink)); stroke-width: 1.6; stroke-dasharray: 5 3; stroke-linejoin: round; opacity: .85; }
+.now { fill: none; stroke: var(--c, var(--brit)); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.halo-line { fill: none; stroke: var(--panel); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; opacity: .9; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; background: var(--c); margin-right: 7px; vertical-align: -1px; }
+.obj { fill: none; stroke: var(--obj); stroke-width: 2.2; stroke-dasharray: 2 4; stroke-linecap: round; }
+.objlab { fill: var(--obj); font-family: var(--f-data); }
+.place circle { fill: var(--ink); }
+.place text, .divlab { font-family: var(--f-display); font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--panel); stroke-linejoin: round; }
+.divlab { fill: var(--c, var(--brit)); letter-spacing: .04em; transition: opacity .2s; }
+.divlab.dim { opacity: .3; }
+g.row { cursor: pointer; transition: opacity .2s; }
+g.row.dim { opacity: .3; }
+g.row.sel .now { stroke-width: 4.5; }
+.scale line { stroke: var(--ink); stroke-width: 2; }
+.scale text { fill: var(--ink); font-family: var(--f-data); }
+.halo { stroke: var(--panel); }
+
+.timebar { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: center; padding: 10px 12px 12px; border-top: 1px solid var(--rule); }
+#play { width: 64px; }
+input[type=range] { width: 100%; accent-color: var(--brit); margin: 0; }
+.ticks { grid-column: 2; display: flex; justify-content: space-between; font: 500 12px/1.2 var(--f-data); color: var(--muted); }
+.ticks span:last-child { text-align: right; }
+.status { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; font-size: 13px; }
+.status b { font: 600 18px/1 var(--f-display); letter-spacing: .02em; }
+.pill { font: 500 11px/1 var(--f-data); padding: 4px 7px; border-radius: 99px; border: 1px solid var(--rule); color: var(--muted); }
+.pill.interp { color: var(--flag); border-color: var(--flag); background: var(--flag-bg); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 8px 12px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend svg { flex: none; }
+
+aside { display: grid; gap: 10px; min-width: 0; }
+.aside-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.aside-h h2 { margin: 0; font: 700 20px/1 var(--f-display); letter-spacing: .02em; }
+.aside-h small { color: var(--muted); font-size: 12px; }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 12px; display: grid; gap: 8px; min-width: 0; cursor: pointer; }
+.card.sel { border-color: var(--c); box-shadow: inset 3px 0 0 var(--c); }
+.card-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.card-h h3 { margin: 0; font: 700 19px/1 var(--f-display); letter-spacing: .02em; }
+.chips { display: flex; gap: 4px; flex-wrap: wrap; }
+.chip { font: 500 11px/1 var(--f-data); padding: 4px 6px; border-radius: 3px; background: var(--brit-faint); color: var(--muted); }
+.chip.yes { color: var(--brit); }
+table.cmp { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 12.5px; }
+table.cmp th { text-align: left; font: 500 11px/1.2 var(--f-body); color: var(--muted); padding: 2px 0; }
+table.cmp th.n, table.cmp td.n { text-align: right; font-family: var(--f-data); }
+table.cmp td { padding: 3px 0; border-top: 1px solid var(--rule); }
+table.cmp td.gap { color: var(--flag); font-weight: 500; }
+.rng { display: block; width: 100%; height: 26px; }
+.rng text { font: 10px var(--f-data); fill: var(--muted); }
+.notasm { font-size: 12px; color: var(--muted); border: 1px dashed var(--rule); border-radius: 3px; padding: 5px 8px; }
+.flags { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.flags li { font-size: 12px; color: var(--flag); background: var(--flag-bg); padding: 4px 7px; border-radius: 3px; }
+details { font-size: 12.5px; }
+summary { cursor: pointer; color: var(--muted); font-weight: 500; }
+.q { margin: 6px 0 0; padding-left: 9px; border-left: 2px solid var(--rule); }
+.q p { margin: 0; }
+.q cite { display: block; font: 11px/1.4 var(--f-data); font-style: normal; color: var(--muted); }
+
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; border-top: 1px solid var(--rule); padding-top: 16px; }
+.notes h2 { margin: 0 0 4px; font: 700 18px/1.1 var(--f-display); letter-spacing: .02em; }
+.notes p, .notes li { margin: 0 0 6px; color: var(--muted); max-width: 62ch; }
+.notes ul { margin: 0; padding-left: 18px; }
+.mono { font-family: var(--f-data); font-size: 12px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">NMAC · Attack view · prototype</div>
+    <h1 id="h1"></h1>
+    <p class="lede" id="lede"></p>
+  </header>
+
+  <div class="grid">
+    <section class="mapbox" aria-label="Map">
+      <div class="mapbar">
+        <div class="views" role="group" aria-label="Map view">
+          <button id="v-battle" aria-pressed="true">Battle area</button>
+          <button id="v-obj" aria-pressed="false">With objectives</button>
+        </div>
+        <label class="tog"><input type="checkbox" id="t-under" checked> Sketch underlay</label>
+        <label class="tog"><input type="checkbox" id="t-start" checked> Start line</label>
+      </div>
+      <svg id="map" role="img" aria-label="Map of the front before and after the attack"></svg>
+      <div class="timebar">
+        <button id="play" aria-label="Play the advance">Play</button>
+        <input type="range" id="t" min="0" max="1000" value="1000" aria-label="Time between zero hour and night">
+        <div class="ticks"><span id="tk0"></span><span id="tk1"></span></div>
+        <div class="status" id="status"></div>
+      </div>
+      <div class="legend">
+        <span><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="5 3"/></svg><span id="lg-start"></span></span>
+        <span><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="var(--muted)" stroke-width="3"/></svg>Line at the time shown</span>
+        <span><svg width="18" height="12"><rect width="18" height="12" fill="var(--muted)" opacity=".35"/></svg><span id="lg-gain"></span></span>
+        <span>Colour shows the division, as on its card</span>
+        <span><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="var(--obj)" stroke-width="2.2" stroke-dasharray="2 4" stroke-linecap="round"/></svg>Ordered objective</span>
+      </div>
+    </section>
+
+    <aside aria-label="Divisions">
+      <div class="aside-h"><h2 id="rows-h"></h2><small>map vs coded</small></div>
+      <div id="cards" style="display:grid;gap:10px"></div>
+    </aside>
+  </div>
+
+  <section class="notes">
+    <div>
+      <h2>How the lines were drawn</h2>
+      <div id="method"></div>
+    </div>
+    <div>
+      <h2>Accuracy</h2>
+      <ul id="acc"></ul>
+    </div>
+    <div>
+      <h2>What the flags mean</h2>
+      <p>Map measures sit beside the coded values; nothing on this page changes the coded data. A flag marks a gap worth a ruling.</p>
+      <ul id="thr"></ul>
+      <p>Quotes are from the masked text the coder read, so names show as placeholders such as DIVISION_2.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+const D = /*DATA*/null;
+const V = D.view, DEF = V.basis === "defender";
+document.getElementById("h1").textContent = V.title;
+document.getElementById("lede").textContent = V.lede;
+document.getElementById("tk0").textContent = V.keyframes[0].short;
+document.getElementById("tk1").textContent = V.keyframes[1].short;
+document.getElementById("lg-start").textContent = `${DEF ? "Line before" : "Start line"}: ${V.keyframes[0].label} (${V.keyframes[0].source})`;
+document.getElementById("lg-gain").textContent = DEF ? "Ground lost" : "Ground taken";
+document.getElementById("rows-h").textContent = V.rows_heading || "Rows, north to south";
+if (!D.rows.some(r => r.objective)) document.getElementById("v-obj").hidden = true;
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("map");
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const fmt = (v, d = 2) => v == null ? "–" : Number(v).toFixed(d);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const P4 = p => p[0].toFixed(4) + "," + p[1].toFixed(4);
+const pathOf = pts => "M" + pts.map(P4).join("L");
+// Display only: a centripetal Catmull-Rom curve that passes through every
+// point it is given, so it never leaves the traced line by more than a
+// rounded corner (a few metres). Measurements use the raw points.
+function segs(pts) {
+  const n = pts.length;
+  if (n < 3) return pts.slice(1).map(p => "L" + P4(p)).join("");
+  let d = "";
+  const dist = (a, b) => Math.pow(Math.hypot(b[0] - a[0], b[1] - a[1]), 0.5);
+  for (let i = 0; i < n - 1; i++) {
+    const p0 = pts[Math.max(i - 1, 0)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(i + 2, n - 1)];
+    const a = dist(p0, p1), b = dist(p1, p2), c = dist(p2, p3);
+    if (b < 1e-9) continue;
+    let c1 = p1, c2 = p2;
+    if (a > 1e-9) c1 = [0, 1].map(k => (p2[k] * a * a - p0[k] * b * b + p1[k] * (2 * a * a + 3 * a * b + b * b)) / (3 * a * (a + b)));
+    if (c > 1e-9) c2 = [0, 1].map(k => (p1[k] * c * c - p3[k] * b * b + p2[k] * (2 * c * c + 3 * c * b + b * b)) / (3 * c * (c + b)));
+    d += "C" + P4(c1) + " " + P4(c2) + " " + P4(p2);
+  }
+  return d;
+}
+const curve = pts => "M" + P4(pts[0]) + segs(pts);
+
+function resample(xy, n) {
+  const L = [0];
+  for (let i = 1; i < xy.length; i++) L.push(L[i - 1] + Math.hypot(xy[i][0] - xy[i - 1][0], xy[i][1] - xy[i - 1][1]));
+  const tot = L[L.length - 1] || 1, out = [];
+  let j = 0;
+  for (let k = 0; k < n; k++) {
+    const s = tot * k / (n - 1);
+    while (j < L.length - 2 && L[j + 1] < s) j++;
+    const seg = (L[j + 1] - L[j]) || 1, t = Math.min(1, Math.max(0, (s - L[j]) / seg));
+    out.push([xy[j][0] + t * (xy[j + 1][0] - xy[j][0]), xy[j][1] + t * (xy[j + 1][1] - xy[j][1])]);
+  }
+  return out;
+}
+const N = 90;
+
+// ---- layers
+const gUnder = el("g", { id: "under" }, svg);
+const im = D.image;
+el("image", { href: im.href, width: im.w, height: im.h, transform: `matrix(${im.matrix.join(" ")})`, preserveAspectRatio: "none" }, gUnder);
+const gGain = el("g", { class: "gainlayer" }, svg);
+const gRows = el("g", {}, svg), gPlaces = el("g", {}, svg), gLabels = el("g", {}, svg), gScale = el("g", { class: "scale" }, svg);
+const texts = []; // [elem, px size, haloPx]
+
+const colOf = i => `var(--c${i % 6})`;
+const rows = D.rows.map((r, idx) => {
+  const g = el("g", { class: "row", "data-id": r.id, tabindex: "-1", style: `--c:${colOf(idx)}` }, gRows);
+  el("path", { class: "halo-line", "vector-effect": "non-scaling-stroke" }, g);
+  const S = resample(r.start.xy, N), Nt = resample((r.night || r.start).xy, N);
+  const gain = el("path", { class: "gain", style: `--c:${colOf(idx)}` }, gGain);
+  gain.addEventListener("click", () => select(r.id, true));
+  const st = el("path", { class: "start", d: curve(r.start.xy), "vector-effect": "non-scaling-stroke" }, g);
+  const now = el("path", { class: "now", "vector-effect": "non-scaling-stroke" }, g);
+  let obj = null;
+  if (r.objective) {
+    obj = el("path", { class: "obj", d: curve(r.objective.xy), "vector-effect": "non-scaling-stroke" }, g);
+  }
+  // label west of the start line's middle
+  const mid = S[Math.floor(N / 2)];
+  const lab = el("text", { class: "divlab", "text-anchor": "end", "dominant-baseline": "middle", style: `--c:${colOf(idx)}` }, gLabels);
+  lab.addEventListener("click", () => select(r.id, true));
+  lab.textContent = r.short;
+  texts.push([lab, 15, 3]);
+  g.addEventListener("click", () => select(r.id, true));
+  return { r, g, S, Nt, gain, st, now, obj, lab, mid };
+});
+// objective labels, once per distinct line
+const seenObj = new Set();
+rows.forEach(o => {
+  if (!o.r.objective) return;
+  const key = JSON.stringify(o.r.objective.xy);
+  if (seenObj.has(key)) return; seenObj.add(key);
+  const p = o.r.objective.xy[Math.floor(o.r.objective.xy.length / 2)];
+  const t = el("text", { class: "objlab", x: p[0], y: p[1], "dominant-baseline": "middle" }, gLabels);
+  t.textContent = o.r.objective.label || "Objective";
+  texts.push([t, 11, 0, 8]);
+});
+D.places.forEach(p => {
+  const g = el("g", { class: "place" }, gPlaces);
+  const c = el("circle", { cx: p.xy[0], cy: p.xy[1] }, g);
+  const t = el("text", { x: p.xy[0], y: p.xy[1], "dominant-baseline": "middle" }, g);
+  t.textContent = p.name.replace("Loos-en-Gohelle", "Loos");
+  texts.push([t, 13, 3, 6]); texts.push([c, 2.6, -1]);
+});
+// front line at zero (full), drawn under rows as the reference
+if (D.front) el("path", { class: "start", d: curve(D.front.xy), "vector-effect": "non-scaling-stroke", opacity: .35 }, gRows).parentNode.insertBefore(gRows.lastChild, gRows.firstChild);
+
+// ---- time
+// At the two keyframes the drawn line is the traced line itself; in between,
+// each of N points moves straight from its start-line place to its night-line place.
+let T = 1;
+const KEY_END = rows.map(o => o.r.night ? o.r.night.xy : o.r.start.xy);
+function draw() {
+  rows.forEach((o, j) => {
+    const cur = T === 1 ? KEY_END[j] : T === 0 ? o.r.start.xy
+      : o.S.map((p, i) => [p[0] + T * (o.Nt[i][0] - p[0]), p[1] + T * (o.Nt[i][1] - p[1])]);
+    const back = (T === 1 || T === 0) ? resample(cur, N) : cur;
+    o.now.setAttribute("d", curve(cur));
+    o.g.firstChild.setAttribute("d", curve(cur));
+    o.gain.setAttribute("d", curve(o.S) + "L" + P4(back[back.length - 1]) + segs(back.slice().reverse()) + "Z");
+  });
+  const st = document.getElementById("status");
+  const K = D.view.keyframes;
+  if (T === 0) st.innerHTML = `<b>${esc(K[0].label)}</b><span class="pill">${esc(K[0].source)}</span>`;
+  else if (T === 1) st.innerHTML = `<b>${esc(K[1].label)}</b><span class="pill">${esc(K[1].source)}</span>`;
+  else st.innerHTML = `<b>Between keyframes</b><span class="pill interp">Interpolated: no positions known</span>`;
+}
+const slider = document.getElementById("t");
+let pending = false;
+slider.addEventListener("input", () => {
+  stop(); T = slider.value / 1000;
+  if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; draw(); }); }
+});
+const DUR = 5000, ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const unease = t => { let lo = 0, hi = 1; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; ease(m) < t ? lo = m : hi = m; } return lo; };
+let raf = null;
+const playBtn = document.getElementById("play");
+function stop() { if (raf) cancelAnimationFrame(raf); raf = null; playBtn.textContent = "Play"; }
+playBtn.addEventListener("click", () => {
+  if (raf) return stop();
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { T = T === 1 ? 0 : 1; slider.value = T * 1000; draw(); return; }
+  if (T >= 1) { T = 0; draw(); }
+  const t0 = performance.now() - unease(T) * DUR;
+  playBtn.textContent = "Pause";
+  const step = now => {
+    const k = Math.min(1, (now - t0) / DUR);
+    T = k >= 1 ? 1 : ease(k);
+    slider.value = Math.round(T * 1000); draw();
+    if (T < 1) raf = requestAnimationFrame(step); else stop();
+  };
+  raf = requestAnimationFrame(step);
+});
+
+// ---- view
+function bbox(pts, pad) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  pts.forEach(p => { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); });
+  return { x: x0 - pad, y: y0 - pad, w: x1 - x0 + 2 * pad, h: y1 - y0 + 2 * pad };
+}
+const battlePts = rows.flatMap(o => o.S.concat(o.Nt));
+const objPts = battlePts.concat(rows.flatMap(o => o.r.objective ? o.r.objective.xy : []));
+const VIEWS = { battle: bbox(battlePts, 1.2), obj: bbox(objPts, 0.8) };
+let vb = { ...VIEWS.battle };
+function fitAspect(b) {
+  const ar = svg.clientWidth / Math.max(1, svg.clientHeight);
+  const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+  let w = b.w, h = b.h;
+  if (w / h > ar) h = w / ar; else w = h * ar;
+  return { x: cx - w / 2, y: cy - h / 2, w, h };
+}
+function applyView() {
+  svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  const u = vb.w / Math.max(1, svg.clientWidth); // km per screen px
+  texts.forEach(([t, px, halo, dx]) => {
+    if (t.tagName === "circle") { t.setAttribute("r", px * u); return; }
+    t.setAttribute("font-size", px * u);
+    if (halo > 0) t.setAttribute("stroke-width", halo * u);
+    if (dx) t.setAttribute("dx", dx * u);
+  });
+  rows.forEach(o => { o.lab.setAttribute("x", o.mid[0] - 10 * u); o.lab.setAttribute("y", o.mid[1]); });
+  // scale bar: 1 or 2 km, bottom left
+  gScale.innerHTML = "";
+  const km = vb.w > 14 ? 2 : 1, x = vb.x + 16 * u, y = vb.y + vb.h - 18 * u;
+  el("line", { x1: x, y1: y, x2: x + km, y2: y, "vector-effect": "non-scaling-stroke" }, gScale);
+  [x, x + km].forEach(xx => el("line", { x1: xx, y1: y - 4 * u, x2: xx, y2: y + 4 * u, "vector-effect": "non-scaling-stroke" }, gScale));
+  const t = el("text", { x: x + km + 6 * u, y, "dominant-baseline": "middle", "font-size": 11 * u }, gScale);
+  t.textContent = km + " km";
+  const n = el("text", { x: vb.x + vb.w - 18 * u, y: vb.y + 20 * u, "text-anchor": "middle", "font-size": 12 * u }, gScale);
+  n.textContent = "N ↑";
+}
+let anim = null;
+function goTo(target, smooth = true) {
+  const to = fitAspect(target), from = { ...vb };
+  if (anim) cancelAnimationFrame(anim);
+  if (!smooth || matchMedia("(prefers-reduced-motion: reduce)").matches) { vb = to; applyView(); return; }
+  const t0 = performance.now();
+  const step = now => {
+    const k = Math.min(1, (now - t0) / 450), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    vb = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, w: from.w + (to.w - from.w) * e, h: from.h + (to.h - from.h) * e };
+    applyView();
+    if (k < 1) anim = requestAnimationFrame(step);
+  };
+  anim = requestAnimationFrame(step);
+}
+function setViewBtn(name) {
+  ["battle", "obj"].forEach(k => document.getElementById("v-" + k).setAttribute("aria-pressed", String(k === name)));
+}
+document.getElementById("v-battle").addEventListener("click", () => { setViewBtn("battle"); goTo(VIEWS.battle); });
+document.getElementById("v-obj").addEventListener("click", () => { setViewBtn("obj"); goTo(VIEWS.obj); });
+document.getElementById("t-under").addEventListener("change", e => { gUnder.style.display = e.target.checked ? "" : "none"; });
+document.getElementById("t-start").addEventListener("change", e => { svg.querySelectorAll(".start").forEach(p => p.style.display = e.target.checked ? "" : "none"); });
+
+// pan and zoom
+const toKm = (cx, cy) => { const r = svg.getBoundingClientRect(); return [vb.x + (cx - r.left) / r.width * vb.w, vb.y + (cy - r.top) / r.height * vb.h]; };
+svg.addEventListener("wheel", e => {
+  e.preventDefault();
+  const [mx, my] = toKm(e.clientX, e.clientY), k = Math.exp(e.deltaY * 0.0015);
+  const w = Math.min(60, Math.max(0.8, vb.w * k)), s = w / vb.w;
+  vb = { x: mx - (mx - vb.x) * s, y: my - (my - vb.y) * s, w, h: vb.h * s }; setViewBtn(""); applyView();
+}, { passive: false });
+const ptrs = new Map(); let pinch = null, moved = 0;
+svg.addEventListener("pointerdown", e => { svg.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; svg.classList.add("dragging"); });
+svg.addEventListener("pointermove", e => {
+  if (!ptrs.has(e.pointerId)) return;
+  const prev = ptrs.get(e.pointerId), r = svg.getBoundingClientRect();
+  ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptrs.size === 2) {
+    const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    if (pinch) { const s = pinch / d, [mx, my] = toKm((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+      vb = { x: mx - (mx - vb.x) * s, y: my - (my - vb.y) * s, w: vb.w * s, h: vb.h * s }; applyView(); }
+    pinch = d; return;
+  }
+  const dx = e.clientX - prev[0], dy = e.clientY - prev[1]; moved += Math.abs(dx) + Math.abs(dy);
+  vb.x -= dx / r.width * vb.w; vb.y -= dy / r.height * vb.h; if (moved > 3) setViewBtn(""); applyView();
+});
+const up = e => { ptrs.delete(e.pointerId); pinch = null; if (!ptrs.size) svg.classList.remove("dragging"); };
+svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
+svg.addEventListener("click", e => { if (moved > 3) e.stopPropagation(); }, true);
+
+// ---- cards
+const MAXD = Math.max(3.5, ...D.rows.map(r => Math.max(r.map.depth_max_km || 0, (r.coded.depth || {}).value || 0)));
+function rangeSvg(r) {
+  const W = 300, x = v => 8 + (W - 16) * v / MAXD, m = r.map, c = (r.coded.depth || {}).value;
+  // map mean and spread in the division's colour; coded value as a dark pin
+  let s = `<svg class="rng" viewBox="0 0 ${W} 26" preserveAspectRatio="none" aria-label="Depth: map range and coded value">`;
+  s += `<line x1="${x(0)}" y1="11" x2="${x(MAXD)}" y2="11" stroke="var(--rule)" stroke-width="1"/>`;
+  for (let k = 0; k <= MAXD; k++) s += `<line x1="${x(k)}" y1="8" x2="${x(k)}" y2="14" stroke="var(--rule)"/><text x="${x(k)}" y="25" text-anchor="middle">${k}</text>`;
+  if (m.depth_km != null) {
+    s += `<line x1="${x(m.depth_min_km)}" y1="11" x2="${x(m.depth_max_km)}" y2="11" stroke="var(--c)" stroke-width="4" stroke-opacity=".4" stroke-linecap="round"/>`;
+    s += `<circle cx="${x(m.depth_km)}" cy="11" r="4.5" fill="var(--c)"/>`;
+  }
+  if (c != null) s += `<path d="M${x(c)},3 l4,-0 l-4,7 l-4,-7z" fill="var(--ink)"/><line x1="${x(c)}" y1="10" x2="${x(c)}" y2="17" stroke="var(--ink)" stroke-width="1.5"/>`;
+  return s + `</svg>`;
+}
+function q(label, f) {
+  if (!f || !f.quote) return "";
+  return `<div class="q"><p>${label}: “${esc(f.quote)}”</p><cite>${esc(f.source)} · confidence ${fmt(f.conf)} · ${esc(f.coder)}</cite></div>`;
+}
+const cards = document.getElementById("cards");
+const cardEls = {};
+D.rows.forEach((r, idx) => {
+  const c = r.coded, m = r.map, f = new Set(r.flags.map(x => x.kind));
+  const yn = (fld, word) => fld ? `<span class="chip ${fld.value ? "yes" : ""}">${word}: ${fld.value ? "yes" : "no"}</span>` : "";
+  const row = (label, mv, cv, kind, extra = "") => `<tr><td>${label}</td><td class="n ${f.has(kind) ? "gap" : ""}">${mv}${extra}</td><td class="n ${f.has(kind) ? "gap" : ""}">${cv}</td></tr>`;
+  const div = document.createElement("div");
+  div.className = "card"; div.tabIndex = 0; div.style.setProperty("--c", colOf(idx)); div.setAttribute("role", "button"); div.setAttribute("aria-label", r.name + ": show on map");
+  div.innerHTML = `
+    <div class="card-h"><h3><span class="sw" aria-hidden="true"></span>${esc(r.name)}</h3><div class="chips">${yn(c.broke, "Broke")}${yn(c.exploited, "Exploited")}</div></div>
+    ${r.status === "incomplete" ? `<div class="notasm">Not assembled: this row is incomplete under rule P20. Coded values below come straight from the accepted codings${r.missing.length ? `; none coded for ${r.missing.join(", ")}` : ""}.</div>` : ""}
+    <table class="cmp"><thead><tr><th>km</th><th class="n">Map</th><th class="n">Coded</th></tr></thead><tbody>
+      ${row("Width of front", fmt(m.width_km), fmt((c.width || {}).value), "width")}
+      ${row(DEF ? "Ground lost" : "Depth gained", fmt(m.depth_km), fmt((c.depth || {}).value), "depth")}
+      ${row("Ordered depth", m.ordered_km != null ? fmt(m.ordered_km) : "–", fmt((c.ordered || {}).value), "ordered")}
+    </tbody></table>
+    ${rangeSvg(r)}
+    ${r.flags.length ? `<ul class="flags">${r.flags.map(x => `<li>${esc(x.text)}</li>`).join("")}</ul>` : ""}
+    <details><summary>Quotes and map notes</summary>
+      ${q("Width", c.width)}${q("Depth", c.depth)}${q("Ordered depth", c.ordered)}
+      ${r.bounds_note ? `<div class="q"><p>Frontage: ${esc(r.bounds_note)}</p><cite>Row bounds on the map</cite></div>` : ""}
+      <div class="q"><p>Later line: ${esc(r.night_note)}</p><cite>Map reading, ${esc(D.view.keyframes[1].source)}</cite></div>
+      ${r.objective_note ? `<div class="q"><p>Objective: ${esc(r.objective_note)}</p><cite>Placed from the text</cite></div>` : ""}
+    </details>`;
+  div.addEventListener("click", e => { if (e.target.closest("details")) return; select(r.id, false); });
+  div.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(r.id, false); } });
+  cards.appendChild(div); cardEls[r.id] = div;
+});
+let SEL = null;
+function select(id, fromMap) {
+  SEL = SEL === id ? null : id;
+  rows.forEach(o => {
+    const dim = !!SEL && o.r.id !== SEL;
+    o.g.classList.toggle("sel", o.r.id === SEL);
+    [o.g, o.gain, o.lab].forEach(e => e.classList.toggle("dim", dim));
+  });
+  Object.entries(cardEls).forEach(([k, e]) => e.classList.toggle("sel", k === SEL));
+  if (!SEL) return;
+  const o = rows.find(o => o.r.id === SEL);
+  if (fromMap) cardEls[SEL].scrollIntoView({ block: "nearest", behavior: "smooth" });
+  else { setViewBtn(""); goTo(bbox(o.S.concat(o.Nt), 1.2)); }
+}
+svg.addEventListener("click", e => { if (!e.target.closest("g.row") && SEL && moved <= 3) select(SEL, true); });
+
+// ---- notes
+const th = D.thresholds;
+document.getElementById("acc").innerHTML = (D.view.accuracy || []).map(s => `<li>${esc(s)}</li>`).join("");
+document.getElementById("method").innerHTML = (D.view.method || []).concat(D.view.interpolated_note ? [D.view.interpolated_note] : [])
+  .map(s => `<p>${esc(s)}</p>`).join("");
+document.getElementById("thr").innerHTML = [
+  `Depth: map and coded differ by ${th.depth_gap_km} km or more.`,
+  `Width: they differ by more than ${th.width_gap * 100}%.`,
+  `Ordered depth: they differ by more than ${th.ordered_gap * 100}%.`,
+  `Partial depth: the night line meets less than ${th.low_cover * 100}% of the start line, so the mean is over part of the front.`,
+  `Low confidence: the coder gave a value below ${th.low_conf}.`,
+].map(s => `<li>${s}</li>`).join("");
+
+// ---- go
+draw();
+vb = fitAspect(VIEWS.battle); applyView();
+new ResizeObserver(() => applyView()).observe(svg);
+</script>

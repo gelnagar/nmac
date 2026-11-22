@@ -1,0 +1,11 @@
+{
+  "name": "St Julien 24 April, 2nd Canadian Brigade",
+  "date": "1915-04-24",
+  "campaign_id": "ypres-1915",
+  "series_id": "ypres-1915-gas",
+  "attack_id": "ypres15-0424",
+  "sector": "c2",
+  "kind": "novel",
+  "row_basis": "defender",
+  "fame": 2
+}

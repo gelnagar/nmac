@@ -1,0 +1,11 @@
+{
+  "series_id": "flame-1916",
+  "fame": 1,
+  "name": "Carnoy 1 July 1916, 18th Division",
+  "date": "1916-07-01",
+  "campaign_id": "somme-1916",
+  "attack_id": "somme16-0701",
+  "sector": "d18",
+  "kind": "novel",
+  "row_basis": "attacker"
+}

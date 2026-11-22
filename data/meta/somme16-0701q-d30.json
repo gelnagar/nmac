@@ -1,0 +1,12 @@
+{
+  "series_id": null,
+  "fame": 1,
+  "name": "Montauban 1 July 1916, 30th Division",
+  "date": "1916-07-01",
+  "campaign_id": "somme-1916",
+  "attack_id": "somme16-0701q",
+  "sector": "d30",
+  "kind": "control",
+  "neighbour_of": "somme16-0701",
+  "row_basis": "attacker"
+}

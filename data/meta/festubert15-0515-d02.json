@@ -1,0 +1,12 @@
+{
+  "name": "Festubert 15 May, 2nd Division",
+  "date": "1915-05-15",
+  "campaign_id": "festubert-1915",
+  "series_id": null,
+  "attack_id": "festubert15-0515",
+  "sector": "d02",
+  "kind": "control",
+  "matched_to": "artois15-0509-d01",
+  "row_basis": "attacker",
+  "fame": 1
+}

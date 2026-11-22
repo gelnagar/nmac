@@ -1,0 +1,711 @@
+{
+  "completed_at": "2026-11-19T03:15:05+00:00",
+  "job": {
+    "instructions": "# Code what happened (code_outcome, v5)\n\nYou are coding the **outcome** of one attack, or of one division's sector of\nan attack (an attacking division's sector, or a defending formation's\nsector), from the passages given for that item only. Use only the passages,\nnot anything you know about the battle.\n\nFor every field, return `value`, a `quote` copied exactly from one passage,\nthat passage's `source_id`, and a `confidence` from 0 to 1. Weak but real\nevidence: quote it and set a low confidence. Never invent a quote.\nIf the passages give no basis for `depth_km`, return `null` and a one-line\nreason under `missing_reasons`, e.g. `{\"depth_km\": \"position given only by\ntrench names\"}`. Do not fill it with a placeholder.\n\n## When to measure\n\nCode the position at **nightfall on the day the assault began**. Ground taken\nand lost again before nightfall does not count. Ground lost later (that night\nor on following days) still counts. If the passages give only a result over\nseveral days, code it and set confidence at or below 0.3.\n\n## Distances\n\n- 1 mile = 1.61 km. 1,000 yards = 0.91 km.\n- Use a distance the text states, or convert a named place through a sentence\n  that gives its distance from the starting line (often in a \"Geography\"\n  passage), and quote that sentence.\n- Positions given only by trench or feature names with no distance (\"held\n  Brown Trench\") cannot be converted: return null with that reason. A person\n  will measure those rows on a map.\n\n## Fields and anchors\n\n**depth_km**: the advance held at nightfall, in kilometres from the row's own\nstarting line, taken as the typical (mean) advance across the row's frontage,\nnot its furthest point. 0 if the attackers ended in their own trenches. For a\ndefending formation's sector, the attacker's typical advance into it (ground lost).\nIf the passages give only one distance for a part of the frontage, use it and say\nso in the quote; put the furthest point in depth_km_range.\n\n**depth_km_range**: optional, a pair [low, high] when the passages leave a\nrange; high is the furthest point reached. Give it as a plain list, not as a\ncoded field. If the passages give only a minimum (\"at least\", \"beyond\"), give\ndepth_km as that number and the range as [number, null].\n\n**broke**: true if the defender's line (in this sector) broke (a gap opened that the defender\ncould not immediately close, or the defenders abandoned the position), false\notherwise.\n\n**exploited**: true if the attacker advanced through the whole defended zone\ninto open country behind it **and held on there at nightfall**, false\notherwise. A break that was sealed, or a penetration of the second position\nthat was thrown back before nightfall, is broke = true, exploited = false.\n\nDo not code casualty figures; they are not part of this coding (P28).\n",
+    "items": [
+      {
+        "item_id": "item-31b95b44a0",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-ii-p100-102",
+            "tag": "outcome",
+            "text": "The bombardment was begun at 2.30 a.m. and continued, with pauses, until 4.15 a.m., when the artillery lifted, and the infantry assaulted and captured the German front line with very little resistance. [...] The 3rd Line caught up the 2nd, which was waiting for the barrage to lift, and so fast did the four battalions push on, that they ran into their own artillery fire directed on the second objective [...].\n\nThe trenches grew crowded with men, units got mixed up, and it became almost impossible to organize or control the fight ; and to add to the confusion, German artillery fire, very heavy and accurate, swept the battalions of the 3rd Division from three sides. Nevertheless, the German second line was reached, and some [...] actually got through to the final objective. [...] About 7.30 a.m. the enemy made a definite counter-attack, which was repulsed [...] ; but at 9.30 a.m., being still under very heavy shell fire and having no bombs left, the attackers fell back to the first line of German trenches [...].\n\n[The 42nd Brigade was ordered up; the afternoon attack, delivered at 3.30 p.m. by less than two battalions, was stopped by fire.] Thus no further progress could be made, and eventually, at 6 p.m., it was decided to consolidate what had been previously gained, the German front line for half a mile between the Menin road and Railway Wood, and the area of No Man's Land behind. The re-entrant had been slightly reduced [...] but the enemy remained in possession of [the] ridge and the observation posts on it.\n\nThe casualties of the 3rd Division had been 140 officers and 3,391 men [...]. The Germans lost 157 prisoners and had some three hundred other casualties."
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): the German front trench was fifty to two hundred yards from the British front. The ground held at the end was the German front line, for half a mile of front."
+          }
+        ]
+      },
+      {
+        "item_id": "item-44d22e3cdd",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-ii-p56-57",
+            "tag": "outcome",
+            "text": "The attack of the 6th Brigade on the right was entirely successful. Advancing in silence at a walk with bayonets fixed, the leading half companies almost reached the enemy breastwork before a shot was fired, and secured it without serious opposition [...]. Soon afterwards the pre-arranged signal [...] indicated to brigade headquarters that the supporting companies had passed through and reached the German support trench. There these companies halted and consolidated, to be ready at daybreak to continue the attack.\n\nUnfortunately the 5th Brigade and the Garhwal Brigade had no chance of surprise. [...] When the assaulting battalions of the 5th and Garhwal Brigades rose to advance, this fire raked them from flank to flank. [...] Only the right half of the Inniskilling Fusilier attack, that nearest the 6th Brigade, was able to reach the German front trench. [...] An attempt to bomb up the German trenches northwards was made ; but the enemy rapidly improvised a trench block on this side and the attempt was of no avail.\n\n[At dawn] the enemy with three hours in which to reorganize, had developed a new position by the conversion of communication trenches opposite the successful battalions of the 6th Brigade. [...] Thus the dawn attack of the 2nd and Meerut Divisions [...] failed to develop and the situation of the two divisions remained unchanged."
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): the German front trench was three hundred yards from the British front breastwork; the support trench lay behind it."
+          }
+        ]
+      },
+      {
+        "item_id": "item-7e42d87619",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-ii-p57",
+            "tag": "outcome",
+            "text": "When the assaulting battalions of the 5th and Garhwal Brigades rose to advance, this fire raked them from flank to flank. In a moment too No Man's Land was illuminated by the enemy who used a searchlight in addition to light-ball grenades and flares [...]. The shell fire broke some of the bridges over the dyke and prevented the immediate advance of the supporting lines.\n\nIn the Garhwal Brigade, which was back at its starting point, two fresh battalions [...] were put in, but the leading lines at once lost so heavily that the remainder were held back. [...] the situation of the two divisions remained unchanged."
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): the German front trench was three hundred yards from the British front breastwork."
+          }
+        ]
+      },
+      {
+        "item_id": "item-93e7f60812",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-ii-p94-95",
+            "tag": "outcome",
+            "text": "The attack did not come as a surprise to the enemy [...]. The attacks were made with great dash and gallantry, but no covering fire was arranged for and directly they were launched a thick row of rifles appeared over the German parapet. [...] In spite of the heavy fire, and severe losses owing to little of the wire having been cut, the German trenches were entered at a number of places by both brigades, and some progress was made even beyond the front line ; but the strong points were not captured and in the support trenches the German resistance stiffened. [...] the main cause was the German cross-fire in No Man's Land. This made it well-nigh impossible, even after dusk, to send reinforcements or stores to the companies which had entered the German defences, and these were therefore left stranded. [...] they were gradually driven back, and by 3 a.m. only the 1/6th Scottish Rifles and a company of the 1/6th Seaforth Highlanders [...] were in possession of the ground originally won. At 4 a.m. these troops were also compelled to retire."
+          }
+        ]
+      },
+      {
+        "item_id": "item-70780435fb",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-ii-p94-95",
+            "tag": "outcome",
+            "text": "The attack did not come as a surprise to the enemy [...]. The attacks were made with great dash and gallantry, but no covering fire was arranged for and directly they were launched a thick row of rifles appeared over the German parapet. [...] In spite of the heavy fire, and severe losses owing to little of the wire having been cut, the German trenches were entered at a number of places by both brigades, and some progress was made even beyond the front line ; but the strong points were not captured and in the support trenches the German resistance stiffened. [...] the main cause was the German cross-fire in No Man's Land. This made it well-nigh impossible, even after dusk, to send reinforcements or stores to the companies which had entered the German defences, and these were therefore left stranded. [...] they were gradually driven back, and by 3 a.m. only the 1/6th Scottish Rifles and a company of the 1/6th Seaforth Highlanders [...] were in possession of the ground originally won. At 4 a.m. these troops were also compelled to retire."
+          }
+        ]
+      },
+      {
+        "item_id": "item-3004764efc",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-ii-p104-105",
+            "tag": "outcome",
+            "text": "At the same time fire of every other kind was opened: trench-mortar bombs and hand-grenades deluged the front trenches, machine-gun and shrapnel bullets swept the two communication trenches and the three hundred yards of open ground between the front and support lines in Sanctuary and Zouave Woods [...].\n\nThe surprise was complete and would probably have led to an entry even at the strongest part of the line. Most of the 8/Rifle Brigade in the front trenches were overwhelmed, the rest fell back gradually over the fire-swept open ground to the support line. The enemy did not follow : he at once set about consolidating the trenches he had secured, and trying to increase his gain by attacking the 7/K.R.R.C. in front, flank and rear. There was desperate trench fighting, in which parties again brought up Flammenwerfer, but rapid fire was turned on to them at twenty yards' range, and the attempt to use them broke down. In the end, however, after several counter-attacks, all but a small sector of the K.R.R.C. trenches were lost.\n\nThe 42nd Brigade, on the left of the 41st, was not affected, and the 1/8th Sherwood Foresters (the left of the 46th Division) on the right, though attacked, managed to maintain its position. With the help of brigade reinforcements, the new line on the edge of the woods was held [...]. [A British counter-attack at 2.45 p.m.:] The attack northwards of the 41st Brigade [...] failed, not a man getting within 150 yards of the Germans ; but the attack eastwards by the 9/K.R.R.C. of the 42nd Brigade succeeded in regaining part of the lost trenches. [...] A new line was consolidated fifty yards inside the northern edge of Sanctuary Wood, and the north-east edge of Zouave Wood."
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): three hundred yards of open ground lay between the British front and support lines in Sanctuary and Zouave Woods. The front lost on this day and retaken on 9 August was 700 yards."
+          }
+        ]
+      },
+      {
+        "item_id": "item-057ad7d68d",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-ii-p108-109",
+            "tag": "outcome",
+            "text": "The two assaults went right through, the leading officers and men being in the enemy front trench immediately -- some even before -- the barrage lifted ; practically the only opposition came from a few bombers. The two brigades joined hands at the crater, where there was a melee of hand-to-hand fighting, and recovered the whole front of 700 yards that had been lost. Three officers and 130 men of the 126th and 132nd Regiments and 11 machine guns were taken, and a large number of dead were found [...].\n\nThe position was immediately consolidated [...]. Some attempts at counter-attack were made by the enemy, but were at once broken up by the British artillery [...].\n\nSubsequently a very heavy enemy bombardment compelled the evacuation, during the night, of part of the trenches east of Hooge, so that the front ran from west to east north of the Menin road and included Hooge village, the crater and the stables of the chateau ; thence it turned south to Zouave Wood, and east to the old line in Sanctuary Wood. The enemy was unable to occupy the ground vacated."
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): the distance between the front trenches varied from 500 yards on the right to 75 on the left. Three hundred yards of open ground lay between the old British front and support lines in Sanctuary and Zouave Woods."
+          }
+        ]
+      },
+      {
+        "item_id": "item-066ac03f1c",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-iii-p330-333",
+            "tag": "outcome",
+            "text": "The bombardment of the crater area had not, however, destroyed its garrison, and, although the flame projector on the western side of it successfully stifled resistance there, the eastern side was not affected, and the clearing party [...] was unable to force an entry. A German machine gun firing eastwards along No Man's Land from the craters, and some others just east of the crater area, were therefore able to rake the line of the 7/Queen's, on the left of the 55th Brigade, causing it, and the following troops of the 7/Royal West Kent, heavy casualties. The confusion and delay which ensued gave the Germans time to man the support trench [...]. When therefore the barrage lifted and the advance was continued, there were over three hundred Germans ready in position [...].\n\nThe 53rd Brigade, west of the Carnoy road [...] was able to get forward more easily. This was due to the effect on its right of the flame projector, which cleared resistance off the western edge of the Carnoy craters, and on its left, of the mine under Casino Point, which destroyed the flanking arrangements [...]. The wire having been almost completely cut, the battalions crossed the enemy front and support lines, meeting little opposition [...] and at 7.50 a.m. Pommiers Trench was occupied [...].\n\nMeantime the 54th Brigade [...] had crossed both the German front and support lines with little loss. [...] At 7.50 a.m., on the lift of the guns, this trench, the first objective, was at once assaulted and entered [...].\n\n[Pommiers Redoubt] made a stout defence. [...] The fight for the redoubt lasted an hour ; the casualties incurred were heavy [...] the Bedfordshire and Royal Fusiliers [...] pressed on to Beetle Alley [...]. This trench was entered at 10.15 a.m. [...]."
+          },
+          {
+            "masked": false,
+            "source_id": "boh-iii-p338-340",
+            "tag": "outcome",
+            "text": "By the original time-table, the objective of the 18th Division, the northern face of the Montauban ridge, should have been reached by 10 a.m. ; although the left of the division had got there by that hour, the right was still short of Train Alley, while the centre -- the inner wings of the 55th and 53rd Brigades -- was still near the German old front trench. It was not till 9.30 a.m. that the clearing party of the 7/Buffs was able to overcome the unexpectedly strenuous opposition in the Carnoy crater area, which had proved a regular warren of Germans. [...]\n\n[The Germans about Breslau Support Trench and the Loop gave way after 10 a.m.; the strongpoint in Back Trench surrendered about 2 p.m.] Thus the right half of the second objective of the 18th Division was secured. [...] the whole alley, the second objective of the 18th Division, was in British possession.\n\n[...] Both Norfolks and Berkshire established advanced parties in the third objective, the advanced line overlooking Caterpillar Wood [...]. On the front of the 54th Brigade, the 7/Bedfordshire and 11/Royal Fusiliers had worked forward to White Trench, their third objective [...].\n\n[Casualties: 7/Queen's 15 officers and 463 other ranks ; 8/Norfolk 11 and 292 ; 6/R. Berkshire 12 and 339.]"
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): the second objective, Montauban Alley, lay nearly two thousand yards from the start line; the third objective lay a short distance beyond it on the right and four hundred yards or more on the left."
+          }
+        ]
+      },
+      {
+        "item_id": "item-83cf6eb408",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-iii-p326-328",
+            "tag": "outcome",
+            "text": "The wire of the front line was found to have been exceedingly well cut [...]. The German defenders, cowed perhaps by the bombardment and certainly depressed by want of food, no rations having reached them for six days, were not out of their dug-outs in time to man the trench, and offered little resistance. Three hundred prisoners [...] were subsequently captured in the dug-outs by the \"mopping-up\" parties [...]. The 89th Brigade pressed on with the utmost steadiness to Dublin Trench, the first objective, which was reached at 8.30 a.m. [...]\n\nThe 21st Brigade achieved similar success. The German front line was crossed with few casualties. [...] The 18/King's [...] had been severely handled by enfilade machine-gun and rifle fire from the western side of Railway Valley, where the 18th Division was in difficulties. [...] The 21st Brigade [...] advanced without further incident to Glatz Redoubt, which was reached at 8.35 a.m. [...] The 30th Division [...] had thus attained its first objective in little over an hour."
+          },
+          {
+            "masked": false,
+            "source_id": "boh-iii-p334-335",
+            "tag": "outcome",
+            "text": "[The 90th Brigade went through at 8.30 a.m.] Train Alley and the 21st Brigade line was reached fifteen minutes before scheduled time [...]. The front wave sprang forward and swept up the slope to the village [...]. Although the trench outside the southern edge of Montauban was well-sited, the Germans made no effort to defend it, and the village was entered [...] at 10.5 a.m. without opposition. [...] By 11 a.m. [...] the part of Montauban Alley beyond the northernmost houses, the second and last objective, was entered. [...] Across Caterpillar Valley beyond could be seen several hundreds more [Germans] streaming northwards [...]. The last to leave were the German field artillerymen, driven from their guns in Caterpillar Valley [...].\n\n[La Briqueterie was taken at 12.34 p.m.] The 30th Division had most successfully and expeditiously accomplished the first phase of its task, reaching and holding its second objective. It had cleared the Germans off a frontage of fifteen hundred yards to a depth of two thousand yards, captured 12 officers and 489 other ranks, and three field guns [...]. The French XX. Corps on the right [...] was prepared to go on ; the men of the 30th Division were not tired, nor had the losses been heavy ; and the XIII. Corps reserve, the 9th Division, was available [...]. But failure on other parts of the British battle line led to Major-General Shea being ordered to delay the initiation of the further phases [...]. Patrols were sent out, including some into Bernafay Wood which was found empty [...]."
+          },
+          {
+            "masked": false,
+            "source_id": "geo",
+            "tag": "outcome",
+            "text": "Geography (distances as stated in the source): the division cleared a frontage of fifteen hundred yards to a depth of two thousand yards."
+          }
+        ]
+      }
+    ],
+    "job_id": "dc38713fc3bb1ce5c35be73f",
+    "kind": "code_outcome",
+    "output_schema": {
+      "$defs": {
+        "Draft_bool_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[bool]",
+          "type": "object"
+        },
+        "Draft_float_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "number"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[float]",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "broke": {
+          "$ref": "#/$defs/Draft_bool_"
+        },
+        "casualty_ratio": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_float_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "casualty_ratio_range": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Casualty Ratio Range"
+        },
+        "depth_km": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_float_"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "depth_km_range": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Depth Km Range"
+        },
+        "exploited": {
+          "$ref": "#/$defs/Draft_bool_"
+        },
+        "missing_reasons": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Missing Reasons",
+          "type": "object"
+        }
+      },
+      "required": [
+        "depth_km",
+        "exploited",
+        "broke"
+      ],
+      "title": "OutcomeDraft",
+      "type": "object"
+    },
+    "prompt_version": "v5",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "bellewaarde15-0616-d03": {
+      "broke": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.45,
+        "quote": "Nevertheless, the German second line was reached, and some [...] actually got through to the final objective.",
+        "source_id": "boh-ii-p100-102",
+        "value": true
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.55,
+        "quote": "the German front trench was fifty to two hundred yards from the British front",
+        "source_id": "geo",
+        "value": 0.11
+      },
+      "depth_km_range": [
+        0.05,
+        0.18
+      ],
+      "exploited": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.9,
+        "quote": "it was decided to consolidate what had been previously gained, the German front line for half a mile between the Menin road and Railway Wood",
+        "source_id": "boh-ii-p100-102",
+        "value": false
+      },
+      "missing_reasons": {}
+    },
+    "festubert15-0515-d02": {
+      "broke": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.4,
+        "quote": "the enemy with three hours in which to reorganize, had developed a new position by the conversion of communication trenches opposite the successful battalions of the 6th Brigade.",
+        "source_id": "boh-ii-p56-57",
+        "value": true
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.3,
+        "quote": "the German front trench was three hundred yards from the British front breastwork; the support trench lay behind it.",
+        "source_id": "geo",
+        "value": 0.27
+      },
+      "depth_km_range": null,
+      "exploited": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.85,
+        "quote": "There these companies halted and consolidated, to be ready at daybreak to continue the attack.",
+        "source_id": "boh-ii-p56-57",
+        "value": false
+      },
+      "missing_reasons": {}
+    },
+    "festubert15-0515-dme": {
+      "broke": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.85,
+        "quote": "the situation of the two divisions remained unchanged.",
+        "source_id": "boh-ii-p57",
+        "value": false
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.7,
+        "quote": "In the Garhwal Brigade, which was back at its starting point, two fresh battalions [...] were put in, but the leading lines at once lost so heavily that the remainder were held back.",
+        "source_id": "boh-ii-p57",
+        "value": 0.0
+      },
+      "depth_km_range": null,
+      "exploited": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.9,
+        "quote": "the situation of the two divisions remained unchanged.",
+        "source_id": "boh-ii-p57",
+        "value": false
+      },
+      "missing_reasons": {}
+    },
+    "givenchy15-0615-d07": {
+      "broke": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.7,
+        "quote": "the strong points were not captured and in the support trenches the German resistance stiffened.",
+        "source_id": "boh-ii-p94-95",
+        "value": false
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.7,
+        "quote": "At 4 a.m. these troops were also compelled to retire.",
+        "source_id": "boh-ii-p94-95",
+        "value": 0.0
+      },
+      "depth_km_range": null,
+      "exploited": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.9,
+        "quote": "they were gradually driven back, and by 3 a.m. only the 1/6th Scottish Rifles and a company of the 1/6th Seaforth Highlanders [...] were in possession of the ground originally won.",
+        "source_id": "boh-ii-p94-95",
+        "value": false
+      },
+      "missing_reasons": {}
+    },
+    "givenchy15-0615-d51": {
+      "broke": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.7,
+        "quote": "the strong points were not captured and in the support trenches the German resistance stiffened.",
+        "source_id": "boh-ii-p94-95",
+        "value": false
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.7,
+        "quote": "At 4 a.m. these troops were also compelled to retire.",
+        "source_id": "boh-ii-p94-95",
+        "value": 0.0
+      },
+      "depth_km_range": null,
+      "exploited": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.9,
+        "quote": "they were gradually driven back, and by 3 a.m. only the 1/6th Scottish Rifles and a company of the 1/6th Seaforth Highlanders [...] were in possession of the ground originally won.",
+        "source_id": "boh-ii-p94-95",
+        "value": false
+      },
+      "missing_reasons": {}
+    },
+    "hooge15-0730-b41": {
+      "broke": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.6,
+        "quote": "Most of the 8/Rifle Brigade in the front trenches were overwhelmed, the rest fell back gradually over the fire-swept open ground to the support line.",
+        "source_id": "boh-ii-p104-105",
+        "value": true
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": null,
+      "depth_km_range": null,
+      "exploited": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.9,
+        "quote": "The enemy did not follow : he at once set about consolidating the trenches he had secured",
+        "source_id": "boh-ii-p104-105",
+        "value": false
+      },
+      "missing_reasons": {
+        "depth_km": "ground lost given only by trench and wood-edge names (front trenches lost, new line inside edge of Sanctuary Wood); no distance for the attacker's advance"
+      }
+    },
+    "hooge15-0809-d06": {
+      "broke": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.6,
+        "quote": "The two assaults went right through, the leading officers and men being in the enemy front trench immediately",
+        "source_id": "boh-ii-p108-109",
+        "value": true
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.35,
+        "quote": "the distance between the front trenches varied from 500 yards on the right to 75 on the left.",
+        "source_id": "geo",
+        "value": 0.26
+      },
+      "depth_km_range": [
+        0.07,
+        0.46
+      ],
+      "exploited": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.8,
+        "quote": "recovered the whole front of 700 yards that had been lost",
+        "source_id": "boh-ii-p108-109",
+        "value": false
+      },
+      "missing_reasons": {}
+    },
+    "somme16-0701-d18": {
+      "broke": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.7,
+        "quote": "the whole alley, the second objective of the 18th Division, was in British possession.",
+        "source_id": "boh-iii-p338-340",
+        "value": true
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.5,
+        "quote": "the second objective, Montauban Alley, lay nearly two thousand yards from the start line; the third objective lay a short distance beyond it on the right and four hundred yards or more on the left.",
+        "source_id": "geo",
+        "value": 1.82
+      },
+      "depth_km_range": [
+        1.82,
+        2.19
+      ],
+      "exploited": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.5,
+        "quote": "Both Norfolks and Berkshire established advanced parties in the third objective, the advanced line overlooking Caterpillar Wood",
+        "source_id": "boh-iii-p338-340",
+        "value": false
+      },
+      "missing_reasons": {}
+    },
+    "somme16-0701q-d30": {
+      "broke": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.85,
+        "quote": "Across Caterpillar Valley beyond could be seen several hundreds more [Germans] streaming northwards [...]. The last to leave were the German field artillerymen, driven from their guns in Caterpillar Valley",
+        "source_id": "boh-iii-p334-335",
+        "value": true
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.75,
+        "quote": "It had cleared the Germans off a frontage of fifteen hundred yards to a depth of two thousand yards",
+        "source_id": "boh-iii-p334-335",
+        "value": 1.82
+      },
+      "depth_km_range": null,
+      "exploited": {
+        "coded_at": "2026-11-19T03:15:10.641744+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v5"
+        },
+        "confidence": 0.45,
+        "quote": "But failure on other parts of the British battle line led to Major-General Shea being ordered to delay the initiation of the further phases",
+        "source_id": "boh-iii-p334-335",
+        "value": false
+      },
+      "missing_reasons": {}
+    }
+  }
+}

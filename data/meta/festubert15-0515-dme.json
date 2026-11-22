@@ -1,0 +1,12 @@
+{
+  "name": "Festubert 15 May, Meerut Division",
+  "date": "1915-05-15",
+  "campaign_id": "festubert-1915",
+  "series_id": null,
+  "attack_id": "festubert15-0515",
+  "sector": "dme",
+  "kind": "control",
+  "matched_to": "artois15-0509-dme",
+  "row_basis": "attacker",
+  "fame": 1
+}

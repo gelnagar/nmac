@@ -1,0 +1,327 @@
+{
+  "instructions": "# Code the pre-attack situation (code_pre, v1)\n\nYou are coding the situation **before** one attack, from the passages given\nfor that item only. Names, places and dates are masked (UNIT_1, PLACE_2,\nDATE_3). Do not try to identify the battle, and do not use anything you know\nabout how it turned out. These passages describe only what was known or true\nbefore the attack.\n\nFor every field, return `value`, a `quote` copied exactly from one passage,\nthat passage's `source_id`, and a `confidence` from 0 to 1. If the passages do\nnot support a value, give your best reading of the nearest evidence, quote it,\nand set confidence at or below 0.3. Never invent a quote.\n\n## Fields and anchors\n\n**method**: the new method used by the attacker. One of `chemical`, `armor`,\n`barrage` (a new artillery technique), `mine`, `infiltration` (a new infantry\ntactic), `other`, `none` (no new method; ordinary attack).\n\n**months_since_first_use**: months since anyone first used this method in\nthis war. 0 for a first use. For `none`, 0.\n\n**warning**: how much warning the defender had of this method being used here.\n- 0: none.\n- 1: vague or general reports, not acted on.\n- 2: specific reports of this attack, partly acted on or disputed.\n- 3: specific warning that was believed and acted on.\n\n**countermeasures**: protection available to the defending troops against\nthis method.\n- 0: none.\n- 1: improvised only (wet cloths, ad hoc measures).\n- 2: issued but incomplete, or untrained.\n- 3: issued, adequate and trained.\n\n**defender_experience**: the defending unit's experience of this method.\n- 0: had never faced it.\n- 1: had heard of it or seen it once.\n- 2: had faced it a few times.\n- 3: routine.\n\n**force_ratio**: attacker strength divided by defender strength on the attacked\nfront, as a number. Use the passages' figures; if only qualitative (\"heavily\noutnumbered\"), estimate and lower the confidence.\n\n**front_width_km**: width of the attacked front in kilometres.\n\n**terrain**: `open`, `broken` (woods, villages, ridges), `waterlogged`, or\n`fortified`.\n\n**reserves_in_reach**: attacker reserves placed to exploit a breakthrough.\n- 0: none.\n- 1: small or distant.\n- 2: meaningful, but not massed for exploitation.\n- 3: massed and positioned to exploit.\n\n**objective_depth_km**: how far the attacker planned to advance, in kilometres.\n\n**series_position**: 1 if this is the first use of this method in this\ncampaign, 2 for the second, and so on.\n\n**source_quality**: the passages as evidence.\n- 1: thin or secondary.\n- 2: adequate.\n- 3: detailed primary or official-history account.\n",
+  "items": [
+    {
+      "item_id": "loos15-0925",
+      "passages": [
+        {
+          "masked": true,
+          "source_id": "boh-1915-2-p145-148",
+          "tag": "pre",
+          "text": "An important feature and landmark was the Route Nationale from PLACE_6 to PLACE_2, some two miles behind and roughly parallel to the German front. [...] The German second line of defence lay generally along the trace of this main thoroughfare, and the villages near it had been converted into small fortresses, arranged to cover and flank the open ground in the intervals between them.\n\nIn the six miles of front between PLACE_4 and the PLACE_2 canal, the principal mining areas -- and, in consequence of their buildings, the most easily defensible sectors -- were, in the southern part, near PLACE_5 and PLACE_4, and, in the northern part, near the canal. Between these two areas lay a comparatively open stretch of undulating plain, four miles in breadth from about PLACE_5 in the south to PLACE_3 in the north, extending eastwards across the PLACE_2 -- PLACE_6 road for six miles as far as the PLACE_1 canal. It was over this great open space that a break-through of the German lines was to be attempted. [...] the surface here was either rank grass or poor arable land. Except where it was crossed by trenches, it offered no obstacle to free movement either of infantry, artillery or cavalry, but equally provided no cover from the enemy's observers; and being flanked by great bastions of defended localities [...]."
+        },
+        {
+          "masked": true,
+          "source_id": "boh-1915-2-p149-177",
+          "tag": "pre",
+          "text": "To oppose the opening assault of the 75,000 men of these six British divisions there were immediately available only four German infantry regiments and one Jager battalion, thirteen battalions in all: that is 10,000 to 11,000 men, with about a quarter of the field guns and howitzers, and less than half the number of heavy guns to support them that there were on the British front of attack, but with ample ammunition, which in some measure compensated for lack of numbers.\n\nThe average strength of a German battalion at this time was estimated by British G.H.Q. Intelligence at 750 to 800 men.\n\nFor the purpose of defence, each regiment had one battalion in front line, one in support, 500 to 1,000 yards in rear, and the third in rest billets four to five miles behind the front. In case of attack it was not expected that the resting battalions would be able to reach the battlefield for at least three hours after the first alarm, when they would probably occupy the second line of defence."
+        },
+        {
+          "masked": true,
+          "source_id": "boh-1915-2-p151-159",
+          "tag": "pre",
+          "text": "The decision to employ gas as an accessory for offensive operations dated back to the DATE_1, when, as a result of the first German gas attack at PLACE_8 ten days previously, PERSON_1 had given instructions for the preparation of retaliatory measures. [...] the method of carrying out the first British gas attack was conceived by Major PERSON_2, R.E. [...] Nothing was known at the time of the system employed by the Germans and there was no time for further experiments.\n\nThe gas masks taken from German prisoners were found to be respirators of the PLACE_8 type, and for the most part in poor condition. Machine gunners and a few others were provided with oxygen apparatus, but these were only effective for thirty minutes, so that, if the discharge could be prolonged for forty minutes, PERSON_3 hoped that, the wind being favourable, all six divisions of the UNIT_1 would be able to advance through the German defences without any serious opposition.\n\nThe long flow of gas was necessary to overcome protection afforded by the German respirators. The short surprise discharges used by the enemy at Second PLACE_8 were of course effective only against unprotected troops.\n\nAfter a discharge of gas and smoke lasting forty minutes, accompanied by an intense bombardment of the German front defences, a general offensive was to be delivered south of and astride the PLACE_2 canal by all six divisions of the UNIT_1.\n\nThe immediate intention was to break through the German first and second defence systems on the frontage of four miles between PLACE_5 and PLACE_3 [...]. To protect the flanks of the subsequent advance beyond the German second defence system, the outer divisions of the two corps were given limited objectives [...]. The remaining four divisions formed the mass of attack. In explanation of the brief orders their commanders were told to push on eastwards in the direction of PLACE_7 and the PLACE_1 canal \"to the extreme limit of their power. Adequate reserves are behind us, and all attacks will be pressed forward with energy until the enemy's resistance is crushed.\""
+        },
+        {
+          "masked": true,
+          "source_id": "boh-1915-2-p172-178",
+          "tag": "pre",
+          "text": "On the DATE_2 a French deserter gave the enemy notice that a great attack would take place on the DATE_3, and this information was confirmed by unconcealed signs of intensive work and by identification of new divisions on the PLACE_10 front, which was recognized as the principal scene of operations. In PLACE_11 such reinforcements as the UNIT_4 had available were assembled on the French front, the German command believing that the PLACE_11 attack would not extend north of PLACE_9, and that the British would content themselves with \"partial attacks or diversions\". This view was strengthened by the facts that the British infantry did little spade work and the British artillery fired less than the French during the preliminary bombardment, and by the statements of another French deserter on the 24th, who said that a great attack would be begun at 4 a.m. next day, with its weight south of the PLACE_12, that is south of PLACE_13.\n\nThe history of the UNIT_2 (two battalions in the line immediately south of the front of attack) states: \"At 3.15 a.m. companies in front line received a message: 'Enemy will attack at dawn -- information from an Indian deserter'. At 3.30 a.m. everyone was at his post, bayonets fixed, hand-grenades given out and a reserve of ammunition put ready. At 5.15 a.m., as nothing had happened, the trench garrison was allowed to return to its dug-outs, two men per group remaining on the look-out.\"\n\nA report from the German UNIT_3, captured later, says \"Nothing was noticed of preparations for a gas attack\"."
+        },
+        {
+          "masked": true,
+          "source_id": "boh-1915-2-p139-183",
+          "tag": "pre",
+          "text": "PERSON_4 had decided to retain a strong force as a general reserve in his own hands ready to meet any emergency. It was to consist of the UNIT_7, the UNIT_11, and the UNIT_5. [...] There was no choice, therefore, but to use two of the New Army divisions, the UNIT_8 [...]. In separate orders issued with the G.H.Q. instructions of the DATE_4, the bulk of the general reserve was ordered to take position behind the front of the UNIT_9 for the impending operations: the UNIT_11 in an area north and south of PLACE_15 (7 miles west by north of PLACE_16), and the UNIT_7 near PLACE_14 (10 miles north-west of PLACE_15).\n\nAs soon, therefore, as the second line had been crossed by the assaulting infantry, the UNIT_6, followed by the 1st and 2nd from the general reserve, was to move through the front of the UNIT_9, secure the crossings of the PLACE_1 canal [...].\n\nThe attack of the UNIT_10 was, therefore, to be pressed home to \"the utmost extent of its power\", and no corps reserve was detailed."
+        }
+      ]
+    }
+  ],
+  "job_id": "ba0786b225b31b837d5260d5",
+  "kind": "code_pre",
+  "output_schema": {
+    "$defs": {
+      "Draft_Literal_0__1__2__3__": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "quote": {
+            "minLength": 1,
+            "title": "Quote",
+            "type": "string"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          },
+          "value": {
+            "enum": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "title": "Value",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value",
+          "quote",
+          "source_id",
+          "confidence"
+        ],
+        "title": "Draft[Literal[0, 1, 2, 3]]",
+        "type": "object"
+      },
+      "Draft_Literal_1__2__3__": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "quote": {
+            "minLength": 1,
+            "title": "Quote",
+            "type": "string"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          },
+          "value": {
+            "enum": [
+              1,
+              2,
+              3
+            ],
+            "title": "Value",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value",
+          "quote",
+          "source_id",
+          "confidence"
+        ],
+        "title": "Draft[Literal[1, 2, 3]]",
+        "type": "object"
+      },
+      "Draft_Method_": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "quote": {
+            "minLength": 1,
+            "title": "Quote",
+            "type": "string"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          },
+          "value": {
+            "$ref": "#/$defs/Method"
+          }
+        },
+        "required": [
+          "value",
+          "quote",
+          "source_id",
+          "confidence"
+        ],
+        "title": "Draft[Method]",
+        "type": "object"
+      },
+      "Draft_Terrain_": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "quote": {
+            "minLength": 1,
+            "title": "Quote",
+            "type": "string"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          },
+          "value": {
+            "$ref": "#/$defs/Terrain"
+          }
+        },
+        "required": [
+          "value",
+          "quote",
+          "source_id",
+          "confidence"
+        ],
+        "title": "Draft[Terrain]",
+        "type": "object"
+      },
+      "Draft_float_": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "quote": {
+            "minLength": 1,
+            "title": "Quote",
+            "type": "string"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value",
+          "quote",
+          "source_id",
+          "confidence"
+        ],
+        "title": "Draft[float]",
+        "type": "object"
+      },
+      "Draft_int_": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "quote": {
+            "minLength": 1,
+            "title": "Quote",
+            "type": "string"
+          },
+          "source_id": {
+            "title": "Source Id",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value",
+          "quote",
+          "source_id",
+          "confidence"
+        ],
+        "title": "Draft[int]",
+        "type": "object"
+      },
+      "Method": {
+        "enum": [
+          "chemical",
+          "armor",
+          "barrage",
+          "mine",
+          "infiltration",
+          "other",
+          "none"
+        ],
+        "title": "Method",
+        "type": "string"
+      },
+      "Terrain": {
+        "enum": [
+          "open",
+          "broken",
+          "waterlogged",
+          "fortified"
+        ],
+        "title": "Terrain",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "countermeasures": {
+        "$ref": "#/$defs/Draft_Literal_0__1__2__3__"
+      },
+      "defender_experience": {
+        "$ref": "#/$defs/Draft_Literal_0__1__2__3__"
+      },
+      "force_ratio": {
+        "$ref": "#/$defs/Draft_float_"
+      },
+      "front_width_km": {
+        "$ref": "#/$defs/Draft_float_"
+      },
+      "method": {
+        "$ref": "#/$defs/Draft_Method_"
+      },
+      "months_since_first_use": {
+        "$ref": "#/$defs/Draft_float_"
+      },
+      "objective_depth_km": {
+        "$ref": "#/$defs/Draft_float_"
+      },
+      "reserves_in_reach": {
+        "$ref": "#/$defs/Draft_Literal_0__1__2__3__"
+      },
+      "series_position": {
+        "$ref": "#/$defs/Draft_int_"
+      },
+      "source_quality": {
+        "$ref": "#/$defs/Draft_Literal_1__2__3__"
+      },
+      "terrain": {
+        "$ref": "#/$defs/Draft_Terrain_"
+      },
+      "warning": {
+        "$ref": "#/$defs/Draft_Literal_0__1__2__3__"
+      }
+    },
+    "required": [
+      "method",
+      "months_since_first_use",
+      "warning",
+      "countermeasures",
+      "defender_experience",
+      "force_ratio",
+      "front_width_km",
+      "terrain",
+      "reserves_in_reach",
+      "objective_depth_km",
+      "series_position",
+      "source_quality"
+    ],
+    "title": "PreDraft",
+    "type": "object"
+  },
+  "prompt_version": "v1",
+  "schema_version": "1"
+}

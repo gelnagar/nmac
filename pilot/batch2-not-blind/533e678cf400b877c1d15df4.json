@@ -1,0 +1,34 @@
+{
+  "job_id": "533e678cf400b877c1d15df4",
+  "model": "claude-opus-5-5",
+  "completed_at": "2026-11-16T12:05:00Z",
+  "outputs": {
+    "item-0fb361b7db": {
+      "force_ratio": {"value": 1.75, "quote": "It was opposed by the two right companies of the German REGIMENT_1.", "source_id": "boh-i-p90-97", "confidence": 0.4},
+      "front_width_km": {"value": 0.73, "quote": "[The BRIGADE_1] was to assault the German defences on a frontage of four hundred yards between the PLACE_2 road (inclusive) and PLACE_3 (exclusive).", "source_id": "boh-i-p90-97", "confidence": 0.6},
+      "objective_depth_km": {"value": 0.91, "quote": "At 8.5 a.m. the artillery was to lift to a general line 800 yards further east, including PLACE_2 village, whose eastern edge is the line of the PLACE_7.", "source_id": "geo", "confidence": 0.35},
+      "warning": null,
+      "countermeasures": null,
+      "defender_experience": null,
+      "missing_reasons": {
+        "warning": "nothing specific to this sector's defenders",
+        "countermeasures": "nothing specific to this sector's defenders",
+        "defender_experience": "nothing specific to this sector's defenders"
+      }
+    },
+    "item-e38eb83fb3": {
+      "force_ratio": {"value": 1.33, "quote": "The brigade was confronted by two companies of the German REGIMENT_1.", "source_id": "boh-i-p89-93", "confidence": 0.4},
+      "front_width_km": {"value": 0.55, "quote": "The BRIGADE_1 was disposed for the assault with four battalions in the front line on a frontage of 600 yards between the PLACE_1 (inclusive) and PLACE_2.", "source_id": "boh-i-p89-93", "confidence": 0.8},
+      "objective_depth_km": null,
+      "warning": null,
+      "countermeasures": null,
+      "defender_experience": null,
+      "missing_reasons": {
+        "objective_depth_km": "this item's passages do not state the brigade's own objective; the Geography lift line is for the whole attack",
+        "warning": "nothing specific to this sector's defenders",
+        "countermeasures": "nothing specific to this sector's defenders",
+        "defender_experience": "nothing specific to this sector's defenders"
+      }
+    }
+  }
+}

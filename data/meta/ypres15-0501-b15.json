@@ -1,0 +1,11 @@
+{
+  "name": "Hill 60 1 May, 15th Brigade",
+  "date": "1915-05-01",
+  "campaign_id": "ypres-1915",
+  "series_id": "ypres-1915-gas",
+  "attack_id": "ypres15-0501",
+  "sector": "b15",
+  "kind": "novel",
+  "row_basis": "defender",
+  "fame": 1
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Aubers Ridge, Meerut Division",
+  "date": "1915-05-09",
+  "campaign_id": "artois-1915",
+  "series_id": "barrage-1915",
+  "attack_id": "artois15-0509",
+  "sector": "dme",
+  "kind": "novel",
+  "fame": 2,
+  "row_basis": "attacker"
+}

@@ -1,0 +1,320 @@
+{
+  "completed_at": "2026-11-16T06:25:26.017266+00:00",
+  "job": {
+    "instructions": "# Code what happened (code_outcome, v1)\n\nYou are coding the **outcome** of one attack, from the passages given for that\nitem only. Use only the passages, not anything you know about the battle.\n\nFor every field, return `value`, a `quote` copied exactly from one passage,\nthat passage's `source_id`, and a `confidence` from 0 to 1. Weak evidence:\nquote the nearest evidence and set confidence at or below 0.3. Never invent a\nquote.\n\n## Fields and anchors\n\n**depth_km**: the deepest advance the attacker held at the end of the attack,\nin kilometres. Ground taken and then lost again does not count.\n\n**depth_km_range**: optional, a pair [low, high] when sources disagree.\nGive it as a plain list, not as a coded field.\n\n**broke**: true if the defender's line broke (a gap opened that the defender\ncould not immediately close, or the defenders abandoned the position), false\notherwise.\n\n**exploited**: true if the attacker advanced through the whole defended zone\ninto open country behind it, false otherwise. A break that was sealed before\nthe attacker got through is broke = true, exploited = false.\n\n**casualty_ratio**: optional, attacker casualties divided by defender\ncasualties for this attack. Omit (null) if the passages give no figures.\n\n**casualty_ratio_range**: optional, a pair [low, high] when sources disagree.\n",
+    "items": [
+      {
+        "item_id": "loos15-0925-centre",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-1915-2-p145-267",
+            "tag": "outcome",
+            "text": "Geography: the Route Nationale from Lens to La Bassee runs some two miles behind and roughly parallel to the German front. The German second line of defence lay generally along the trace of this road.\n\nIn the Hohenzollern sector, opposite the 9th Division, owing perhaps to the salient position of the Redoubt, the gas produced a great effect, drifting right across the work from south to north; most of the garrison (11th Reserve Regiment) abandoned it before the assault, either on account of the gas, or owing to its accurate bombardment by 9.2 howitzers. In the centre, opposite the 15th, 1st and 7th Divisions, the effect varied extremely. In the centre, on both sides of the Vermelles -- Hulluch road, the gas drifted in the right direction at first; but towards the end of the discharge began to float back towards the British trenches, causing great inconvenience and some loss.\n\nThe 1st and 7th Divisions had reached the Lens -- La Bassee road; the 9th Division had captured the Hohenzollern Redoubt, Fosse 8 and the Dump near by, and had actually broken into the German second position opposite Haisnes. [...] The enemy recovered from his first surprise. Better equipped with hand-grenades than the British, he was able merely by bombing to dispossess them of much of their hard-won gains, particularly of their footing in the second position opposite Haisnes. When night fell the First Army, instead of being in old-established continuous trenches covered by wire, was in extemporized positions broken by gaps.\n\nAt nightfall the situation of the 9th Division was as follows: The 27th Brigade with part of the 26th Brigade held Fosse Alley from north of the Quarries, where it was in touch with the left of the 7th Division, to the junction of Fosse Alley with Slag Alley, east of the Dump. [...] The 28th Brigade was back in its original trenches except for a small party of its right battalion that had established itself in Little Willie, south of Strong Point."
+          }
+        ]
+      },
+      {
+        "item_id": "loos15-0925-north",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-1915-2-p173-265",
+            "tag": "outcome",
+            "text": "In other places, particularly on the 2nd Division front, the discharge had to be discontinued at once, and no gas reached the German trenches.\n\nOnly opposite the 2nd Division were the Germans (14th Division) prepared to meet a gas attack. The 56th Regiment, north of the canal opposite the 2nd Division, reported: \"The gas masks were satisfactory.\" The report further states that there were only 72 gas casualties in hospital.\n\nThe 2nd Division awoke to a day of tragedy, unmitigated by any gleam of success.\n\nOnly the units of the 2nd Division, owing to extremely adverse conditions, had failed in their operation and had been obliged to return to their original trenches; all the other divisions had gained possession of the German first position and advanced beyond it."
+          }
+        ]
+      },
+      {
+        "item_id": "loos15-0925-south",
+        "passages": [
+          {
+            "masked": false,
+            "source_id": "boh-1915-2-p145-265",
+            "tag": "outcome",
+            "text": "Geography: the village of Loos lies two miles north-east of Grenay, in the valley behind the German front. The Route Nationale from Lens to La Bassee runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as Hill 70. The German second line of defence lay generally along the trace of this road.\n\nOn the right, prisoners (22nd Reserve Regiment) taken by the 47th Division stated that, although they watched the gas cloud approaching their trenches, they did not realize what it was until it reached them. Practically none had respirators on. A German officer in this sector remarked that, as soon as the gas entered his trench, he lost all control over his men, a panic ensued and he was unable to keep them in the front line. He said that, without the gas, we should have had no earthly chance of taking his trenches, as the barbed wire was still strong in front, and his dug-outs were undamaged by the bombardment.\n\nThe 47th Division had experienced no great difficulty in forming the defensive flank that was desired, facing Lens; the 15th Division had captured the defences of Loos, passed through the village and not only obtained possession of Hill 70, but pressed on beyond it, although unfortunately in the wrong direction.\n\n[Night of the 25th/26th:] The situation on the hill was not clear to the IV. Corps, and the brigade sent up to support the troops on Hill 70 was told that, if on reaching Loos it found that Hill 70 had been abandoned, it was to retake it."
+          }
+        ]
+      }
+    ],
+    "job_id": "81656193ea10c8e82dba2d38",
+    "kind": "code_outcome",
+    "output_schema": {
+      "$defs": {
+        "Draft_bool_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[bool]",
+          "type": "object"
+        },
+        "Draft_float_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "number"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[float]",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "broke": {
+          "$ref": "#/$defs/Draft_bool_"
+        },
+        "casualty_ratio": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_float_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "casualty_ratio_range": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Casualty Ratio Range"
+        },
+        "depth_km": {
+          "$ref": "#/$defs/Draft_float_"
+        },
+        "depth_km_range": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Depth Km Range"
+        },
+        "exploited": {
+          "$ref": "#/$defs/Draft_bool_"
+        }
+      },
+      "required": [
+        "depth_km",
+        "exploited",
+        "broke"
+      ],
+      "title": "OutcomeDraft",
+      "type": "object"
+    },
+    "prompt_version": "v1",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "loos15-0925-centre": {
+      "broke": {
+        "coded_at": "2026-11-16T06:25:26.361678+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v1"
+        },
+        "confidence": 0.8,
+        "quote": "most of the garrison (11th Reserve Regiment) abandoned it before the assault",
+        "source_id": "boh-1915-2-p145-267",
+        "value": true
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T06:25:26.361678+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v1"
+        },
+        "confidence": 0.3,
+        "quote": "The 1st and 7th Divisions had reached the Lens -- La Bassee road",
+        "source_id": "boh-1915-2-p145-267",
+        "value": 2.0
+      },
+      "depth_km_range": [
+        1.0,
+        3.2
+      ],
+      "exploited": {
+        "coded_at": "2026-11-16T06:25:26.361678+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v1"
+        },
+        "confidence": 0.75,
+        "quote": "dispossess them of much of their hard-won gains, particularly of their footing in the second position opposite Haisnes",
+        "source_id": "boh-1915-2-p145-267",
+        "value": false
+      }
+    },
+    "loos15-0925-north": {
+      "broke": {
+        "coded_at": "2026-11-16T06:25:26.361678+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v1"
+        },
+        "confidence": 0.9,
+        "quote": "had failed in their operation and had been obliged to return to their original trenches",
+        "source_id": "boh-1915-2-p173-265",
+        "value": false
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T06:25:26.361678+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v1"
+        },
+        "confidence": 0.9,
+        "quote": "had been obliged to return to their original trenches",
+        "source_id": "boh-1915-2-p173-265",
+        "value": 0.0
+      },
+      "depth_km_range": null,
+      "exploited": {
+        "coded_at": "2026-11-16T06:25:26.361678+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v1"
+        },
+        "confidence": 0.9,
+        "quote": "unmitigated by any gleam of success",
+        "source_id": "boh-1915-2-p173-265",
+        "value": false
+      }
+    },
+    "loos15-0925-south": {
+      "broke": {
+        "coded_at": "2026-11-16T06:25:26.361678+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v1"
+        },
+        "confidence": 0.85,
+        "quote": "he lost all control over his men, a panic ensued and he was unable to keep them in the front line",
+        "source_id": "boh-1915-2-p145-265",
+        "value": true
+      },
+      "casualty_ratio": null,
+      "casualty_ratio_range": null,
+      "depth_km": {
+        "coded_at": "2026-11-16T06:25:26.361678+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v1"
+        },
+        "confidence": 0.35,
+        "quote": "not only obtained possession of Hill 70, but pressed on beyond it",
+        "source_id": "boh-1915-2-p145-265",
+        "value": 3.0
+      },
+      "depth_km_range": [
+        2.0,
+        3.5
+      ],
+      "exploited": {
+        "coded_at": "2026-11-16T06:25:26.361678+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v1"
+        },
+        "confidence": 0.45,
+        "quote": "pressed on beyond it, although unfortunately in the wrong direction",
+        "source_id": "boh-1915-2-p145-265",
+        "value": false
+      }
+    }
+  }
+}

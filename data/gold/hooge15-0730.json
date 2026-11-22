@@ -1,0 +1,26 @@
+{
+  "pre": {
+    "months_since_first_use": {
+      "value": 5.1,
+      "quote": "First German flame-projector attack, on the French at Malancourt 26 Feb 1915; this attack 30 Jul: 154 days = 5.1 months. Confirmed by the user.",
+      "source_id": "timeline",
+      "confidence": 0.8,
+      "coder": {
+        "kind": "human",
+        "name": "user decision 2026-11-19"
+      },
+      "coded_at": "2026-11-19T12:00:00Z"
+    },
+    "series_position": {
+      "value": 1,
+      "quote": "First German flame attack on the British (BOH ii p104).",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline"
+      },
+      "coded_at": "2026-11-18T12:00:00Z"
+    }
+  }
+}

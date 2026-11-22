@@ -1,0 +1,4 @@
+source_id: boh-iii-p329
+There had been mine fighting in May on the [sector] front, resulting in a mass of small craters which covered a width of about a hundred and fifty yards in No Man's Land close to the Carnoy -- Montauban road. The Germans here had withdrawn from the front line after filling it with barbed wire and spiked stakes, and held the support line ; but they continued to occupy some of the craters, in which they had built dug-outs, with a few machine guns and snipers. The 55th and 53rd Brigades were to pass on either side of the crater zone, which was to be cleared and occupied by a party from the 55th Brigade, assisted by a large flame projector.
+
+[Footnote:] This flame projector was under the direction of Major W. H. Livens, R.E. [...]. The range of the flame was limited by its being in a fixed emplacement at the end of a Russian sap.

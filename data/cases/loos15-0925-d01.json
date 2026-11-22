@@ -1,0 +1,209 @@
+{
+  "schema_version": "1",
+  "case_id": "loos15-0925-d01",
+  "name": "Loos, 1st Division",
+  "date": "1915-09-25",
+  "campaign_id": "loos-1915",
+  "series_id": "loos-1915-gas",
+  "attack_id": "loos15-0925",
+  "sector": "d01",
+  "kind": "novel",
+  "matched_to": null,
+  "row_basis": "attacker",
+  "neighbour_of": null,
+  "fame": 3,
+  "pre": {
+    "method": {
+      "value": "chemical",
+      "quote": "the method of carrying out the first British gas attack was conceived by Major PERSON_2, R.E.",
+      "source_id": "boh-ii-p151-159",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:26:10.031856Z"
+    },
+    "months_since_first_use": {
+      "value": 5.1,
+      "quote": "First cloud-gas attack 22 Apr 1915; this attack 25 Sep 1915: 156 days = 5.1 months.",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-16T06:24:12.470066Z"
+    },
+    "warning": {
+      "value": 0,
+      "quote": "A report from the German ARMY_1, captured later, says \"Nothing was noticed of preparations for a gas attack\".",
+      "source_id": "boh-ii-p172-178",
+      "confidence": 0.75,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:26:10.031856Z"
+    },
+    "countermeasures": {
+      "value": 2,
+      "quote": "The gas masks taken from German prisoners were found to be respirators of the PLACE_10 type, and for the most part in poor condition.",
+      "source_id": "boh-ii-p151-159",
+      "confidence": 0.65,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:26:10.031856Z"
+    },
+    "defender_experience": {
+      "value": 0,
+      "quote": "the method of carrying out the first British gas attack was conceived by Major PERSON_2, R.E.",
+      "source_id": "boh-ii-p151-159",
+      "confidence": 0.55,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:26:10.031856Z"
+    },
+    "force_ratio": {
+      "value": 5.33,
+      "quote": "The REGIMENT_1 faced the DIVISION_1, the REGIMENT_2, the DIVISION_2 and DIVISION_3.",
+      "source_id": "boh-ii-p182-209",
+      "confidence": 0.55,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:26:10.072721Z"
+    },
+    "front_width_km": {
+      "value": 1.27,
+      "quote": "took over the fourteen hundred yards of front on the left of the DIVISION_2, from opposite PLACE_2 to the PLACE_6 -- PLACE_9 road",
+      "source_id": "boh-ii-p182-209",
+      "confidence": 0.5,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:26:10.072721Z"
+    },
+    "terrain": {
+      "value": "open",
+      "quote": "It was over this great open space that a break-through of the German lines was to be attempted.",
+      "source_id": "boh-ii-p145-148",
+      "confidence": 0.65,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:26:10.031856Z"
+    },
+    "reserves_in_reach": {
+      "value": 2,
+      "quote": "As soon, therefore, as the second line had been crossed by the assaulting infantry, the DIVISION_1, followed by the 1st and 2nd from the general reserve, was to move through the front of the ARMY_3, secure the crossings of the PLACE_2 canal",
+      "source_id": "boh-ii-p139-183",
+      "confidence": 0.5,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:26:10.031856Z"
+    },
+    "objective_depth_km": {
+      "value": 12.88,
+      "quote": "The open plain extends eastwards across the PLACE_5 -- PLACE_11 road for six miles as far as the PLACE_4 canal.",
+      "source_id": "geo",
+      "confidence": 0.45,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:26:10.072721Z"
+    },
+    "series_position": {
+      "value": 1,
+      "quote": "First gas attack of the Loos campaign (rule P1).",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-16T06:24:12.470066Z"
+    },
+    "source_quality": {
+      "value": 3,
+      "quote": "The average strength of a German battalion at this time was estimated by British G.H.Q. Intelligence at 750 to 800 men.",
+      "source_id": "boh-ii-p149-177",
+      "confidence": 0.7,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:26:10.031856Z"
+    }
+  },
+  "outcomes": {
+    "depth_km": {
+      "value": 3.5,
+      "quote": "The Route Nationale from Lens to La Bassee runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as Hill 70.",
+      "source_id": "geo-loos15-0925-d01",
+      "confidence": 0.45,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v2"
+      },
+      "coded_at": "2026-11-16T06:58:03.509080Z"
+    },
+    "depth_km_range": [
+      3.2,
+      3.6
+    ],
+    "exploited": {
+      "value": false,
+      "quote": "As a precaution they therefore decided to swing back their centre and right, and occupy for the night as a fire trench the German communication trench, Alley 4, in rear of the road.",
+      "source_id": "boh-ii-p227-265",
+      "confidence": 0.7,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v2"
+      },
+      "coded_at": "2026-11-16T06:58:03.509080Z"
+    },
+    "broke": {
+      "value": true,
+      "quote": "the 1st and 7th Divisions had reached the Lens -- La Bassee road",
+      "source_id": "boh-ii-p227-265",
+      "confidence": 0.7,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v2"
+      },
+      "coded_at": "2026-11-16T06:58:03.509080Z"
+    },
+    "casualty_ratio": null,
+    "casualty_ratio_range": null
+  },
+  "what_is_new": "",
+  "location": null,
+  "front_before": null,
+  "front_after": null
+}

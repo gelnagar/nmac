@@ -1,0 +1,26 @@
+{
+  "pre": {
+    "months_since_first_use": {
+      "value": 2.0,
+      "quote": "Short intense bombardment first used at Neuve Chapelle 10 Mar 1915; this attack 9 May 1915: 60 days = 2.0 months (P19).",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline"
+      },
+      "coded_at": "2026-11-16T12:00:00Z"
+    },
+    "series_position": {
+      "value": 1,
+      "quote": "First British use of the short bombardment within the artois-1915 campaign (P15, P19).",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline"
+      },
+      "coded_at": "2026-11-16T12:00:00Z"
+    }
+  }
+}

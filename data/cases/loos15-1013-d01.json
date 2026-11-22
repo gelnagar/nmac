@@ -1,0 +1,206 @@
+{
+  "schema_version": "1",
+  "case_id": "loos15-1013-d01",
+  "name": "Hohenzollern Redoubt, 1st Division",
+  "date": "1915-10-13",
+  "campaign_id": "loos-1915",
+  "series_id": "loos-1915-gas",
+  "attack_id": "loos15-1013",
+  "sector": "d01",
+  "kind": "novel",
+  "matched_to": null,
+  "row_basis": "attacker",
+  "neighbour_of": null,
+  "fame": 2,
+  "pre": {
+    "method": {
+      "value": "chemical",
+      "quote": "The installation of the gas cylinders was carried out on the three following nights, and the date of the attack fixed for the 13th.",
+      "source_id": "boh-ii-p378-381",
+      "confidence": 0.9,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:38:11.639571Z"
+    },
+    "months_since_first_use": {
+      "value": 5.7,
+      "quote": "First cloud-gas attack 22 Apr 1915; this attack 13 Oct 1915: 174 days = 5.7 months.",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-16T12:00:00Z"
+    },
+    "warning": {
+      "value": 0,
+      "quote": "The installation of the gas cylinders was carried out on the three following nights",
+      "source_id": "boh-ii-p378-381",
+      "confidence": 0.3,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:38:11.639571Z"
+    },
+    "countermeasures": {
+      "value": 2,
+      "quote": "The first four cylinders were discharged two at a time in order to catch the Germans with a strong concentration of gas when they were adjusting their respirators",
+      "source_id": "boh-ii-p378-381",
+      "confidence": 0.4,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v5"
+      },
+      "coded_at": "2026-11-18T07:06:11.198399Z"
+    },
+    "defender_experience": {
+      "value": 1,
+      "quote": "catch the Germans with a strong concentration of gas when they were adjusting their respirators",
+      "source_id": "boh-ii-p378-381",
+      "confidence": 0.25,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:38:11.639571Z"
+    },
+    "force_ratio": {
+      "value": 0.61,
+      "quote": "From here northwards to the PLACE_4 canal the line continued to be held by the DIVISION_6, supported by the BRIGADE_1 (DIVISION_4) that had come up on the evening of the 25th, the REGIMENT_1 and a battalion of the REGIMENT_3 that arrived from the CORPS_3 reserve on the 28th.",
+      "source_id": "boh-ii-p376",
+      "confidence": 0.25,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v5"
+      },
+      "coded_at": "2026-11-18T07:06:11.198399Z"
+    },
+    "front_width_km": {
+      "value": 1.27,
+      "quote": "The new German trench to be captured ran a length of fourteen hundred yards.",
+      "source_id": "geo",
+      "confidence": 0.65,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:38:11.653269Z"
+    },
+    "terrain": {
+      "value": "fortified",
+      "quote": "in the second position, including the advanced trenches on PLACE_15 and at PLACE_13",
+      "source_id": "boh-ii-p376",
+      "confidence": 0.45,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v5"
+      },
+      "coded_at": "2026-11-18T07:06:11.198399Z"
+    },
+    "reserves_in_reach": {
+      "value": 0,
+      "quote": "It would thereby straighten its front in order to facilitate the preparation of a further offensive against the German second position at and south of PLACE_7.",
+      "source_id": "boh-ii-p378-381",
+      "confidence": 0.3,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:38:11.639571Z"
+    },
+    "objective_depth_km": {
+      "value": 0.27,
+      "quote": "They had to cover three hundred yards of open ground before reaching the German position along the PLACE_6 road",
+      "source_id": "boh-ii-p381",
+      "confidence": 0.65,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T14:38:11.653269Z"
+    },
+    "series_position": {
+      "value": 2,
+      "quote": "Second British gas attack of the Loos campaign, after 25 Sep 1915 (P15).",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-16T12:00:00Z"
+    },
+    "source_quality": {
+      "value": 3,
+      "quote": "The total number of cylinders brought up was 3,170",
+      "source_id": "boh-ii-p378-381",
+      "confidence": 0.8,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v5"
+      },
+      "coded_at": "2026-11-18T07:06:11.198399Z"
+    }
+  },
+  "outcomes": {
+    "depth_km": {
+      "value": 0.0,
+      "quote": "were withdrawn to their starting trenches under cover of darkness",
+      "source_id": "boh-ii-p381-388",
+      "confidence": 0.85,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v2"
+      },
+      "coded_at": "2026-11-16T14:38:11.664503Z"
+    },
+    "depth_km_range": null,
+    "exploited": {
+      "value": false,
+      "quote": "The British IV. Corps, in touch with the French left, had gained no ground",
+      "source_id": "boh-ii-p381-388",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v2"
+      },
+      "coded_at": "2026-11-16T14:38:11.664503Z"
+    },
+    "broke": {
+      "value": false,
+      "quote": "Thus, both above ground and in the trenches the attacks came to an end.",
+      "source_id": "boh-ii-p381-388",
+      "confidence": 0.85,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v2"
+      },
+      "coded_at": "2026-11-16T14:38:11.664503Z"
+    },
+    "casualty_ratio": null,
+    "casualty_ratio_range": null
+  },
+  "what_is_new": "",
+  "location": null,
+  "front_before": null,
+  "front_after": null
+}

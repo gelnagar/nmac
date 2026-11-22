@@ -1,0 +1,206 @@
+{
+  "schema_version": "1",
+  "case_id": "ypres15-0422-f87",
+  "name": "Ypres 22 April, French 87th Territorial Division",
+  "date": "1915-04-22",
+  "campaign_id": "ypres-1915",
+  "series_id": "ypres-1915-gas",
+  "attack_id": "ypres15-0422",
+  "sector": "f87",
+  "kind": "novel",
+  "matched_to": null,
+  "row_basis": "defender",
+  "neighbour_of": null,
+  "fame": 3,
+  "pre": {
+    "method": {
+      "value": "chemical",
+      "quote": "no special tactics for the new weapon seem to have been thought out",
+      "source_id": "boh-i-p189-192",
+      "confidence": 0.9,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v4"
+      },
+      "coded_at": "2026-11-16T21:03:34.724703Z"
+    },
+    "months_since_first_use": {
+      "value": 0.0,
+      "quote": "First cloud-gas attack of the war, 22 Apr 1915.",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-16T12:00:00Z"
+    },
+    "warning": {
+      "value": 2,
+      "quote": "In sending this very circumstantial information to the ARMY_3, PERSON_1 told the liaison officer that he did not believe it",
+      "source_id": "boh-i-p163-166",
+      "confidence": 0.75,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v4"
+      },
+      "coded_at": "2026-11-16T21:03:34.724703Z"
+    },
+    "countermeasures": {
+      "value": 0,
+      "quote": "As the area threatened was clear of the British front, and as the particular gas that might be employed could not be guessed, no gas precautions were suggested or ordered.",
+      "source_id": "boh-i-p163-166",
+      "confidence": 0.5,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v4"
+      },
+      "coded_at": "2026-11-16T21:03:34.724703Z"
+    },
+    "defender_experience": {
+      "value": 0,
+      "quote": "It has not yet been made use of [...].",
+      "source_id": "boh-i-p163-166",
+      "confidence": 0.6,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v4"
+      },
+      "coded_at": "2026-11-16T21:03:34.724703Z"
+    },
+    "force_ratio": {
+      "value": 4.0,
+      "quote": "Of the French front, [...] the DIVISION_1, two-thirds, with 4 1/2 battalions (18 companies).",
+      "source_id": "boh-i-p173-192",
+      "confidence": 0.35,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v4"
+      },
+      "coded_at": "2026-11-16T21:03:34.749183Z"
+    },
+    "front_width_km": {
+      "value": 5.37,
+      "quote": "The French front was 5 miles from the PLACE_7 road to the canal at PLACE_1; the DIVISION_1 held about two-thirds of it, on the left, reaching the canal at PLACE_1.",
+      "source_id": "geo",
+      "confidence": 0.6,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v4"
+      },
+      "coded_at": "2026-11-16T21:03:34.749183Z"
+    },
+    "terrain": {
+      "value": "open",
+      "quote": "The ground north-east and east of PLACE_1, very open and passable for all arms, was [...] still under cultivation.",
+      "source_id": "boh-i-p173-174",
+      "confidence": 0.75,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v4"
+      },
+      "coded_at": "2026-11-16T21:03:34.724703Z"
+    },
+    "reserves_in_reach": {
+      "value": 1,
+      "quote": "Further, the only additional reserves brought up to support the attack of the CORPS_1 and CORPS_4 was the BRIGADE_1.",
+      "source_id": "boh-i-p189-192",
+      "confidence": 0.65,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v4"
+      },
+      "coded_at": "2026-11-16T21:03:34.724703Z"
+    },
+    "objective_depth_km": {
+      "value": 1.61,
+      "quote": "A second French position lay about a mile in rear of the front, covering PLACE_4 and PLACE_6; a third line on the east bank of the canal defended PLACE_3.",
+      "source_id": "geo",
+      "confidence": 0.35,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v4"
+      },
+      "coded_at": "2026-11-16T21:03:34.749183Z"
+    },
+    "series_position": {
+      "value": 1,
+      "quote": "First German gas attack of the Ypres 1915 battles (P15).",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-16T12:00:00Z"
+    },
+    "source_quality": {
+      "value": 3,
+      "quote": "No allotment of reserves was made to the ARMY_4 by the Supreme Command either before the attack or during the fighting [...].",
+      "source_id": "boh-i-p189-192",
+      "confidence": 0.7,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v4"
+      },
+      "coded_at": "2026-11-16T21:03:34.724703Z"
+    }
+  },
+  "outcomes": {
+    "depth_km": {
+      "value": 1.61,
+      "quote": "A second French position lay about a mile in rear of the front, covering Pilckem and Het Sas",
+      "source_id": "geo",
+      "confidence": 0.35,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T22:30:02.322377Z"
+    },
+    "depth_km_range": null,
+    "exploited": {
+      "value": true,
+      "quote": "but late in the evening it reached the canal everywhere, and at Het Sas, passed across it",
+      "source_id": "boh-i-p176-190",
+      "confidence": 0.5,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T22:30:02.322377Z"
+    },
+    "broke": {
+      "value": true,
+      "quote": "both their first line and second line and the guns had been abandoned",
+      "source_id": "boh-i-p176-190",
+      "confidence": 0.9,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v3"
+      },
+      "coded_at": "2026-11-16T22:30:02.322377Z"
+    },
+    "casualty_ratio": null,
+    "casualty_ratio_range": null
+  },
+  "what_is_new": "",
+  "location": null,
+  "front_before": null,
+  "front_after": null
+}

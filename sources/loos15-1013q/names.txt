@@ -1,0 +1,36 @@
+PLACE: the Quarries | Quarries
+PLACE: Gun Trench
+PLACE: Quarry Trench
+PLACE: Stone Alley
+PLACE: Slag Alley
+PLACE: Fosse Alley
+PLACE: Fosse 8
+PLACE: the Dump | Dump
+PLACE: the Hairpin | Hairpin
+PLACE: Hohenzollern Redoubt | the Hohenzollern | Hohenzollern
+PLACE: Hulluch
+PLACE: Cite St. Elie
+PLACE: Vermelles
+PLACE: Lens
+PLACE: La Bassee
+PLACE: Stutzpunkt IV
+ARMY: First Army
+CORPS: XI. Corps
+CORPS: IV. Corps
+DIVISION: 12th Division
+DIVISION: 46th Division
+DIVISION: Guards Division
+DIVISION: 117th Division
+DIVISION: 14th Division
+DIVISION: 8th Division
+DIVISION: 7th Division
+BRIGADE: 37th Brigade
+BRIGADE: 35th Brigade
+BATTALION: 6/Queen's
+BATTALION: 7/East Surrey | East Surreys
+BATTALION: 6/Royal West Kent
+BATTALION: 6/Buffs | Buffs
+BATTALION: 7/Norfolk | Norfolk
+BATTALION: 7/Suffolk | Suffolk
+BATTALION: 5/Royal Berkshire | R. Berkshire
+BATTALION: 9/Essex | Essex

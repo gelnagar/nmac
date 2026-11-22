@@ -1,0 +1,45 @@
+{
+  "job_id": "638298ba814221d8b4f7f244",
+  "model": "claude-opus-5-5",
+  "completed_at": "2026-11-16T12:00:00Z",
+  "outputs": {
+    "item-f537294a63": {
+      "method": {"value": "none", "quote": "Here no gas had been installed, but smoke candles and smoke grenades were available and were used.", "source_id": "boh-ii-p380-382", "confidence": 0.6},
+      "months_since_first_use": {"value": 0, "quote": "Here no gas had been installed, but smoke candles and smoke grenades were available and were used.", "source_id": "boh-ii-p380-382", "confidence": 0.5},
+      "warning": {"value": 0, "quote": "Here no gas had been installed, but smoke candles and smoke grenades were available and were used.", "source_id": "boh-ii-p380-382", "confidence": 0.5},
+      "countermeasures": null,
+      "defender_experience": null,
+      "force_ratio": null,
+      "front_width_km": null,
+      "terrain": {"value": "open", "quote": "The BRIGADE_2 attacked PLACE_1 across open ground; no distance is stated.", "source_id": "geo", "confidence": 0.5},
+      "reserves_in_reach": null,
+      "objective_depth_km": null,
+      "series_position": null,
+      "source_quality": {"value": 3, "quote": "the attack of the ARMY_1 was begun at noon by a bombardment, carried out by fifty-four heavy howitzers, eighty-six field howitzers, 286 field guns and nineteen counter-batteries, and continued for two hours.", "source_id": "boh-ii-p380-382", "confidence": 0.7},
+      "missing_reasons": {
+        "countermeasures": "method coded none (ordinary attack with smoke); passages describe no new method for the defender to protect against",
+        "defender_experience": "method coded none; passages say nothing of the defenders' experience of any new method",
+        "force_ratio": "defending battalions opposite this attack are not identified; only divisional boundaries (DIVISION_3 to PLACE_1 inclusive, DIVISION_4 north of it) are given, with no battalion counts for the attacked stretch",
+        "front_width_km": "only a 250-yard sector for the right of BRIGADE_1 is stated; no width given for the whole attacked front",
+        "reserves_in_reach": "passages describe no attacker reserves",
+        "objective_depth_km": "only the 150-yard crossing for BRIGADE_1's right is stated; distance to the main objective PLACE_1 is explicitly not stated",
+        "series_position": "method coded none and passages give no count of uses"
+      }
+    },
+    "item-fe21bb71af": {
+      "method": {"value": "barrage", "quote": "This was the first time that an artillery barrier or \"barrage\" had been put down to isolate an enemy force holding the objective of the infantry assault.", "source_id": "boh-i-p91-92", "confidence": 0.85},
+      "months_since_first_use": {"value": 0, "quote": "This was the first time that an artillery barrier or \"barrage\" had been put down to isolate an enemy force holding the objective of the infantry assault.", "source_id": "boh-i-p91-92", "confidence": 0.6},
+      "warning": {"value": 0, "quote": "the Germans, though realizing the imminence of an offensive, were uncertain as to the point and direction of the assault until it was actually delivered.", "source_id": "boh-i-p77-86", "confidence": 0.75},
+      "countermeasures": {"value": 0, "quote": "It therefore gave adequate cover for normal purposes, but could not withstand a bombardment by high explosive howitzer shell.", "source_id": "boh-i-p91-92", "confidence": 0.45},
+      "defender_experience": {"value": 0, "quote": "This was the first time that an artillery barrier or \"barrage\" had been put down to isolate an enemy force holding the objective of the infantry assault.", "source_id": "boh-i-p91-92", "confidence": 0.6},
+      "force_ratio": {"value": 3.75, "quote": "In front of the CORPS_1, the REGIMENT_1 (DIVISION_1) held the line with all its three battalions.", "source_id": "boh-i-p87-88", "confidence": 0.5},
+      "front_width_km": {"value": 1.82, "quote": "Three infantry brigades (one of the CORPS_1 and two of the CORPS_2) were detailed for this first assault on a frontage of 2,000 yards.", "source_id": "boh-i-p77-79", "confidence": 0.85},
+      "terrain": {"value": "broken", "quote": "would advance across the mile of flat broken country that separated them from PLACE_4, and thence on to the ridge itself.", "source_id": "boh-i-p77-79", "confidence": 0.45},
+      "reserves_in_reach": {"value": 3, "quote": "The second stage of the battle was therefore to consist of an offensive by the remainder of the Indian and CORPS_2 on the whole five-mile frontage held by them.", "source_id": "boh-i-p77-79", "confidence": 0.5},
+      "objective_depth_km": {"value": 1.61, "quote": "would advance across the mile of flat broken country that separated them from PLACE_4, and thence on to the ridge itself.", "source_id": "boh-i-p77-79", "confidence": 0.4},
+      "series_position": {"value": 1, "quote": "This was the first time that an artillery barrier or \"barrage\" had been put down to isolate an enemy force holding the objective of the infantry assault.", "source_id": "boh-i-p91-92", "confidence": 0.6},
+      "source_quality": {"value": 3, "quote": "The ninety guns of five 18-pdr. brigades were detailed for the work of cutting broad passages through the German wire, and 50 rounds per gun were allowed.", "source_id": "boh-i-p91-92", "confidence": 0.8},
+      "missing_reasons": {}
+    }
+  }
+}

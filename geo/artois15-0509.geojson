@@ -1,0 +1,1084 @@
+{
+ "type": "FeatureCollection",
+ "properties": {
+  "attack_id": "artois15-0509",
+  "crs": "EPSG:4326",
+  "view": {
+   "title": "Aubers Ridge, 9 May 1915",
+   "page_title": "Aubers Ridge Attack Map",
+   "basis": "attacker",
+   "rows_heading": "Divisions, north to south",
+   "lede": "Two British attacks, north and south of Neuve Chapelle, after a forty-minute bombardment. Neither held ground by nightfall. The map shows where each attack went in and the first objective it was given.",
+   "keyframes": [
+    {
+     "label": "05:40, start of the bombardment",
+     "short": "05:40 \u00b7 Zero",
+     "source": "Sketch 3 (front line, arrows)"
+    },
+    {
+     "label": "Nightfall, 9 May: back on the start line",
+     "short": "Nightfall",
+     "source": "Sketch 3 (no later line drawn)"
+    }
+   ],
+   "underlay": {
+    "plate": "pilot/scans/boh-1915-2/plates/pages/p071r.png",
+    "crop": [
+     900,
+     450,
+     2150,
+     1600
+    ],
+    "control": [
+     [
+      "Laventie",
+      [
+       1260,
+       545
+      ],
+      [
+       2.7719156,
+       50.6283001
+      ]
+     ],
+     [
+      "Aubers",
+      [
+       1575,
+       875
+      ],
+      [
+       2.8257168,
+       50.5954349
+      ]
+     ],
+     [
+      "Fromelles",
+      [
+       1785,
+       790
+      ],
+      [
+       2.8549219,
+       50.6066721
+      ]
+     ],
+     [
+      "Herlies",
+      [
+       1770,
+       1060
+      ],
+      [
+       2.8537456,
+       50.5773885
+      ]
+     ],
+     [
+      "Illies",
+      [
+       1620,
+       1225
+      ],
+      [
+       2.8315834,
+       50.5615788
+      ]
+     ],
+     [
+      "Neuve-Chapelle",
+      [
+       1300,
+       975
+      ],
+      [
+       2.7799149,
+       50.583883
+      ]
+     ],
+     [
+      "Fournes-en-Weppes",
+      [
+       2040,
+       1005
+      ],
+      [
+       2.8889707,
+       50.5847131
+      ]
+     ],
+     [
+      "La Bassee",
+      [
+       1440,
+       1524
+      ],
+      [
+       2.8046597,
+       50.5316305
+      ]
+     ],
+     [
+      "Festubert",
+      [
+       990,
+       1435
+      ],
+      [
+       2.7365113,
+       50.5426104
+      ]
+     ],
+     [
+      "Givenchy",
+      [
+       1104,
+       1515
+      ],
+      [
+       2.757521,
+       50.5289471
+      ]
+     ]
+    ],
+    "source": "BOH 1915 vol. II, Sketch 3 (archive.org scan)"
+   },
+   "interpolated_note": "No line for the end of the day is drawn, so the start line is shown at both ends of the slider.",
+   "method": [
+    "The British front line and the first objective are traced from Sketch 3, a small-scale plate of First Army objectives.",
+    "The plate marks each attack by an arrow only, so frontages are not measured. Each row's start line is the coded frontage laid on the traced front line, centred on the arrow. Ordered depth is measured from that placed line to the stretch of first objective its arrow points at."
+   ],
+   "accuracy": [
+    "Sketch 3 is schematic. It is pinned to 10 villages (residuals 47-390 m). At about 9.5 m per pixel, its heavy lines are some 100 m thick, so take distances to about \u00b1150 m. Lorgies was left out of the fit: the plate puts it 1.3 km from where it is.",
+    "The coded ordered depth for the 1st and Meerut Divisions is to the Haute Deule canal (the final objective), not to the first objective drawn here."
+   ]
+  },
+  "georef": {
+   "plate": "p071r",
+   "control_points": 10,
+   "residual_m": [
+    103,
+    257,
+    216,
+    131,
+    47,
+    228,
+    251,
+    78,
+    390,
+    320
+   ]
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.810039,
+      50.614152
+     ],
+     [
+      2.810066,
+      50.613656
+     ],
+     [
+      2.812308,
+      50.61369
+     ],
+     [
+      2.816502,
+      50.616238
+     ],
+     [
+      2.817979,
+      50.616559
+     ],
+     [
+      2.819274,
+      50.617473
+     ],
+     [
+      2.824492,
+      50.617752
+     ],
+     [
+      2.824814,
+      50.617359
+     ],
+     [
+      2.825998,
+      50.617576
+     ],
+     [
+      2.826231,
+      50.616088
+     ],
+     [
+      2.83146,
+      50.616168
+     ],
+     [
+      2.837254,
+      50.616853
+     ],
+     [
+      2.839688,
+      50.618778
+     ],
+     [
+      2.841055,
+      50.618402
+     ],
+     [
+      2.846883,
+      50.61849
+     ],
+     [
+      2.848753,
+      50.619811
+     ],
+     [
+      2.850994,
+      50.619845
+     ],
+     [
+      2.854447,
+      50.622283
+     ],
+     [
+      2.856372,
+      50.622611
+     ],
+     [
+      2.858685,
+      50.624037
+     ],
+     [
+      2.859875,
+      50.624155
+     ],
+     [
+      2.862066,
+      50.625083
+     ],
+     [
+      2.865038,
+      50.625426
+     ],
+     [
+      2.869138,
+      50.62698
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "front",
+    "side": "british",
+    "time": "1915-05-09T05:40",
+    "label": "British front line",
+    "source": "boh-ii sketch 3",
+    "method": "traced",
+    "confidence": 0.4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.754289,
+      50.554861
+     ],
+     [
+      2.753752,
+      50.556443
+     ],
+     [
+      2.754471,
+      50.556951
+     ],
+     [
+      2.754427,
+      50.557746
+     ],
+     [
+      2.753657,
+      50.558132
+     ],
+     [
+      2.753286,
+      50.559418
+     ],
+     [
+      2.754476,
+      50.559536
+     ],
+     [
+      2.754542,
+      50.561027
+     ],
+     [
+      2.753457,
+      50.561707
+     ],
+     [
+      2.753368,
+      50.563295
+     ],
+     [
+      2.758862,
+      50.566659
+     ],
+     [
+      2.759881,
+      50.567171
+     ],
+     [
+      2.760345,
+      50.56688
+     ],
+     [
+      2.76439,
+      50.569427
+     ],
+     [
+      2.765585,
+      50.569445
+     ],
+     [
+      2.766161,
+      50.569851
+     ],
+     [
+      2.768529,
+      50.570285
+     ],
+     [
+      2.76921,
+      50.568805
+     ],
+     [
+      2.76983,
+      50.568416
+     ],
+     [
+      2.771324,
+      50.568439
+     ],
+     [
+      2.782285,
+      50.575663
+     ],
+     [
+      2.782667,
+      50.576861
+     ],
+     [
+      2.786545,
+      50.579703
+     ],
+     [
+      2.786893,
+      50.581498
+     ],
+     [
+      2.789339,
+      50.583225
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "front",
+    "side": "british",
+    "time": "1915-05-09T05:40",
+    "label": "British front line",
+    "source": "boh-ii sketch 3",
+    "method": "traced",
+    "confidence": 0.4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.832233853456711,
+      50.61625948940591
+     ],
+     [
+      2.832843680816051,
+      50.61633158670331
+     ],
+     [
+      2.8334535081753915,
+      50.616403684000716
+     ],
+     [
+      2.834063335534732,
+      50.61647578129812
+     ],
+     [
+      2.834673162894072,
+      50.61654787859552
+     ],
+     [
+      2.8352829902534125,
+      50.61661997589292
+     ],
+     [
+      2.835892817612753,
+      50.61669207319032
+     ],
+     [
+      2.836502644972093,
+      50.61676417048773
+     ],
+     [
+      2.837112472331434,
+      50.61683626778513
+     ],
+     [
+      2.8375522043500725,
+      50.61708884362115
+     ],
+     [
+      2.8379405308318777,
+      50.61739596296276
+     ],
+     [
+      2.838328857313683,
+      50.617703082304374
+     ],
+     [
+      2.8387171837954877,
+      50.61801020164598
+     ],
+     [
+      2.839105510277293,
+      50.618317320987586
+     ],
+     [
+      2.8394938367590976,
+      50.6186244403292
+     ],
+     [
+      2.8399725961995776,
+      50.61869972043084
+     ],
+     [
+      2.840541788598733,
+      50.61854316129252
+     ],
+     [
+      2.8411159912293114,
+      50.618402920938266
+     ],
+     [
+      2.84173612565793,
+      50.6184122846702
+     ],
+     [
+      2.8423562600865475,
+      50.61842164840213
+     ],
+     [
+      2.842976394515165,
+      50.61843101213407
+     ],
+     [
+      2.8435965289437832,
+      50.618440375866
+     ],
+     [
+      2.8442166633724013,
+      50.618449739597935
+     ],
+     [
+      2.8448367978010194,
+      50.61845910332987
+     ],
+     [
+      2.8454569322296375,
+      50.61846846706181
+     ],
+     [
+      2.846077066658255,
+      50.61847783079374
+     ],
+     [
+      2.8466972010868736,
+      50.61848719452568
+     ],
+     [
+      2.847173418292493,
+      50.618695156451544
+     ],
+     [
+      2.8475880709641057,
+      50.618988074194434
+     ],
+     [
+      2.8480027236357186,
+      50.619280991937316
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "sector_start",
+    "case_id": "artois15-0509-d08",
+    "short": "8th",
+    "note": "Northern attack at Rouges Bancs (IV Corps)",
+    "time": "1915-05-09T05:40",
+    "source": "boh-ii sketch 3",
+    "method": "placed (coded width on traced line)",
+    "confidence": 0.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.848880924707903,
+      50.617722818644644
+     ],
+     [
+      2.855906,
+      50.609584
+     ],
+     [
+      2.851399,
+      50.596594
+     ],
+     [
+      2.845673,
+      50.592034
+     ],
+     [
+      2.839974,
+      50.586978
+     ],
+     [
+      2.833183247524016,
+      50.583149769506505
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "objective",
+    "case_id": "artois15-0509-d08",
+    "label": "First objective",
+    "note": "First objective, Sketch 3",
+    "source": "boh-ii sketch 3",
+    "method": "dash-dot points",
+    "confidence": 0.4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.778698082276353,
+      50.57329899182231
+     ],
+     [
+      2.7789454559124667,
+      50.573462026869045
+     ],
+     [
+      2.77919282954858,
+      50.573625061915784
+     ],
+     [
+      2.779440203184694,
+      50.57378809696252
+     ],
+     [
+      2.779687576820807,
+      50.573951132009256
+     ],
+     [
+      2.779934950456921,
+      50.574114167055995
+     ],
+     [
+      2.780182324093034,
+      50.574277202102735
+     ],
+     [
+      2.780429697729148,
+      50.574440237149474
+     ],
+     [
+      2.780677071365262,
+      50.57460327219621
+     ],
+     [
+      2.780924445001375,
+      50.57476630724294
+     ],
+     [
+      2.781171818637489,
+      50.57492934228968
+     ],
+     [
+      2.7814191922736025,
+      50.57509237733642
+     ],
+     [
+      2.781666565909716,
+      50.57525541238315
+     ],
+     [
+      2.7819139395458294,
+      50.5754184474299
+     ],
+     [
+      2.7821613131819434,
+      50.57558148247663
+     ],
+     [
+      2.782320374750265,
+      50.57577393966183
+     ],
+     [
+      2.782391124250796,
+      50.575995818985476
+     ],
+     [
+      2.782461873751326,
+      50.57621769830914
+     ],
+     [
+      2.782532623251856,
+      50.57643957763278
+     ],
+     [
+      2.7826033727523867,
+      50.576661456956444
+     ],
+     [
+      2.782690503224086,
+      50.57687822438444
+     ],
+     [
+      2.7829239744844085,
+      50.57704932426114
+     ],
+     [
+      2.783157445744731,
+      50.57722042413784
+     ],
+     [
+      2.7833909170050535,
+      50.57739152401454
+     ],
+     [
+      2.783624388265376,
+      50.57756262389124
+     ],
+     [
+      2.7838578595256984,
+      50.57773372376793
+     ],
+     [
+      2.784091330786021,
+      50.57790482364463
+     ],
+     [
+      2.7843248020463434,
+      50.578075923521325
+     ],
+     [
+      2.784558273306666,
+      50.57824702339802
+     ],
+     [
+      2.7847917445669887,
+      50.57841812327473
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "sector_start",
+    "case_id": "artois15-0509-dme",
+    "short": "Meerut",
+    "note": "Southern attack, Indian Corps, at Rue du Bois",
+    "time": "1915-05-09T05:40",
+    "source": "boh-ii sketch 3",
+    "method": "placed (coded width on traced line)",
+    "confidence": 0.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.8255399773008976,
+      50.56586175835176
+     ],
+     [
+      2.824762,
+      50.564881
+     ],
+     [
+      2.820446,
+      50.561833
+     ],
+     [
+      2.813889,
+      50.558752
+     ],
+     [
+      2.8093029320531473,
+      50.556443201699516
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "objective",
+    "case_id": "artois15-0509-dme",
+    "label": "First objective",
+    "note": "First objective, Sketch 3",
+    "source": "boh-ii sketch 3",
+    "method": "dash-dot points",
+    "confidence": 0.4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.7541299953441807,
+      50.55671006764234
+     ],
+     [
+      2.7544686762894237,
+      50.55699298522518
+     ],
+     [
+      2.7544484360326305,
+      50.55735868986498
+     ],
+     [
+      2.754428195775837,
+      50.55772439450477
+     ],
+     [
+      2.75400137549157,
+      50.55795936501332
+     ],
+     [
+      2.7536322138623985,
+      50.55821791636915
+     ],
+     [
+      2.753528373620651,
+      50.55857785855484
+     ],
+     [
+      2.7534245333789036,
+      50.55893780074051
+     ],
+     [
+      2.7533206931371557,
+      50.5592977429262
+     ],
+     [
+      2.753665194592855,
+      50.55945560080837
+     ],
+     [
+      2.7542346422714488,
+      50.55951206704877
+     ],
+     [
+      2.7544853289417017,
+      50.559746749273906
+     ],
+     [
+      2.754501520672644,
+      50.56011253519564
+     ],
+     [
+      2.7545177124035867,
+      50.56047832111739
+     ],
+     [
+      2.7545339041345285,
+      50.56084410703913
+     ],
+     [
+      2.7543369121971066,
+      50.56115553429122
+     ],
+     [
+      2.7539267365913194,
+      50.561412602873645
+     ],
+     [
+      2.753516560985533,
+      50.56166967145607
+     ],
+     [
+      2.7534394804332845,
+      50.56201959631399
+     ],
+     [
+      2.7534189847138375,
+      50.56238529521827
+     ],
+     [
+      2.7533984889943905,
+      50.56275099412257
+     ],
+     [
+      2.7533779932749436,
+      50.56311669302685
+     ],
+     [
+      2.7535805830228655,
+      50.563425165505805
+     ],
+     [
+      2.7539954428199658,
+      50.563679185956744
+     ],
+     [
+      2.7544103026170665,
+      50.56393320640768
+     ],
+     [
+      2.754825162414166,
+      50.56418722685862
+     ],
+     [
+      2.7552400222112663,
+      50.56444124730955
+     ],
+     [
+      2.7556548820083666,
+      50.5646952677605
+     ],
+     [
+      2.756069741805467,
+      50.56494928821143
+     ],
+     [
+      2.7564846016025673,
+      50.56520330866236
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "sector_start",
+    "case_id": "artois15-0509-d01",
+    "short": "1st",
+    "note": "Southern attack, I Corps, right of the Meerut Division",
+    "time": "1915-05-09T05:40",
+    "source": "boh-ii sketch 3",
+    "method": "placed (coded width on traced line)",
+    "confidence": 0.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.8110832875457965,
+      50.55733949930856
+     ],
+     [
+      2.808798,
+      50.556189
+     ],
+     [
+      2.800028,
+      50.552577
+     ],
+     [
+      2.786084,
+      50.547892
+     ],
+     [
+      2.781082580575574,
+      50.54706993106041
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "objective",
+    "case_id": "artois15-0509-d01",
+    "label": "First objective",
+    "note": "First objective, Sketch 3",
+    "source": "boh-ii sketch 3",
+    "method": "dash-dot points",
+    "confidence": 0.4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.7719156,
+     50.6283001
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Laventie",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.8257168,
+     50.5954349
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Aubers",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.8549219,
+     50.6066721
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Fromelles",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.8537456,
+     50.5773885
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Herlies",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.8315834,
+     50.5615788
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Illies",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.7799149,
+     50.583883
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Neuve-Chapelle",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.8889707,
+     50.5847131
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Fournes-en-Weppes",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.8046597,
+     50.5316305
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "La Bassee",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.7365113,
+     50.5426104
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Festubert",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.757521,
+     50.5289471
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Givenchy",
+    "source": "OSM"
+   }
+  }
+ ]
+}

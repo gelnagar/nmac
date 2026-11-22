@@ -1,0 +1,210 @@
+{
+  "meta": {
+    "attack_id": "artois15-0509",
+    "crs": "EPSG:4326",
+    "view": {
+      "title": "Aubers Ridge, 9 May 1915",
+      "page_title": "Aubers Ridge Attack Map",
+      "basis": "attacker",
+      "rows_heading": "Divisions, north to south",
+      "lede": "Two British attacks, north and south of Neuve Chapelle, after a forty-minute bombardment. Neither held ground by nightfall. The map shows where each attack went in and the first objective it was given.",
+      "keyframes": [
+        {
+          "label": "05:40, start of the bombardment",
+          "short": "05:40 \u00b7 Zero",
+          "source": "Sketch 3 (front line, arrows)"
+        },
+        {
+          "label": "Nightfall, 9 May: back on the start line",
+          "short": "Nightfall",
+          "source": "Sketch 3 (no later line drawn)"
+        }
+      ],
+      "underlay": {
+        "plate": "pilot/scans/boh-1915-2/plates/pages/p071r.png",
+        "crop": [
+          900,
+          450,
+          2150,
+          1600
+        ],
+        "control": [
+          [
+            "Laventie",
+            [
+              1260,
+              545
+            ],
+            [
+              2.7719156,
+              50.6283001
+            ]
+          ],
+          [
+            "Aubers",
+            [
+              1575,
+              875
+            ],
+            [
+              2.8257168,
+              50.5954349
+            ]
+          ],
+          [
+            "Fromelles",
+            [
+              1785,
+              790
+            ],
+            [
+              2.8549219,
+              50.6066721
+            ]
+          ],
+          [
+            "Herlies",
+            [
+              1770,
+              1060
+            ],
+            [
+              2.8537456,
+              50.5773885
+            ]
+          ],
+          [
+            "Illies",
+            [
+              1620,
+              1225
+            ],
+            [
+              2.8315834,
+              50.5615788
+            ]
+          ],
+          [
+            "Neuve-Chapelle",
+            [
+              1300,
+              975
+            ],
+            [
+              2.7799149,
+              50.583883
+            ]
+          ],
+          [
+            "Fournes-en-Weppes",
+            [
+              2040,
+              1005
+            ],
+            [
+              2.8889707,
+              50.5847131
+            ]
+          ],
+          [
+            "La Bassee",
+            [
+              1440,
+              1524
+            ],
+            [
+              2.8046597,
+              50.5316305
+            ]
+          ],
+          [
+            "Festubert",
+            [
+              990,
+              1435
+            ],
+            [
+              2.7365113,
+              50.5426104
+            ]
+          ],
+          [
+            "Givenchy",
+            [
+              1104,
+              1515
+            ],
+            [
+              2.757521,
+              50.5289471
+            ]
+          ]
+        ],
+        "source": "BOH 1915 vol. II, Sketch 3 (archive.org scan)"
+      },
+      "interpolated_note": "No line for the end of the day is drawn, so the start line is shown at both ends of the slider.",
+      "method": [
+        "The British front line and the first objective are traced from Sketch 3, a small-scale plate of First Army objectives.",
+        "The plate marks each attack by an arrow only, so frontages are not measured. Each row's start line is the coded frontage laid on the traced front line, centred on the arrow. Ordered depth is measured from that placed line to the stretch of first objective its arrow points at."
+      ],
+      "accuracy": [
+        "Sketch 3 is schematic. It is pinned to 10 villages (residuals 47-390 m). At about 9.5 m per pixel, its heavy lines are some 100 m thick, so take distances to about \u00b1150 m. Lorgies was left out of the fit: the plate puts it 1.3 km from where it is.",
+        "The coded ordered depth for the 1st and Meerut Divisions is to the Haute Deule canal (the final objective), not to the first objective drawn here."
+      ]
+    },
+    "georef": {
+      "plate": "p071r",
+      "control_points": 10,
+      "residual_m": [
+        103,
+        257,
+        216,
+        131,
+        47,
+        228,
+        251,
+        78,
+        390,
+        320
+      ]
+    }
+  },
+  "rows": {
+    "artois15-0509-d08": {
+      "width_km": null,
+      "trace_km": null,
+      "ordered_cover": 0.93,
+      "ordered_km": 2.587,
+      "ordered_min_km": 0.165,
+      "ordered_max_km": 3.962,
+      "width_note": "Not measured: the plate marks the attack by an arrow only. The start line is the coded 1.27 km laid on the traced front line, centred on the arrow's tail.",
+      "bounds_note": "Northern attack at Rouges Bancs (IV Corps)",
+      "night_note": "None drawn: the plate shows no line for the end of the day.",
+      "objective_note": "First objective (dash-dot line marked 1), the stretch the row's arrow points at."
+    },
+    "artois15-0509-dme": {
+      "width_km": null,
+      "trace_km": null,
+      "ordered_cover": 0.81,
+      "ordered_km": 3.048,
+      "ordered_min_km": 2.857,
+      "ordered_max_km": 3.256,
+      "width_note": "Not measured: the plate marks the attack by an arrow only. The start line is the coded 0.73 km laid on the traced front line, centred on the arrow's tail.",
+      "bounds_note": "Southern attack, Indian Corps, at Rue du Bois",
+      "night_note": "None drawn: the plate shows no line for the end of the day.",
+      "objective_note": "First objective (dash-dot line marked 1), the stretch the row's arrow points at."
+    },
+    "artois15-0509-d01": {
+      "width_km": null,
+      "trace_km": null,
+      "ordered_cover": 0.58,
+      "ordered_km": 3.0,
+      "ordered_min_km": 2.634,
+      "ordered_max_km": 4.0,
+      "width_note": "Not measured: the plate marks the attack by an arrow only. The start line is the coded 1.18 km laid on the traced front line, centred on the arrow's tail.",
+      "bounds_note": "Southern attack, I Corps, right of the Meerut Division",
+      "night_note": "None drawn: the plate shows no line for the end of the day.",
+      "objective_note": "First objective (dash-dot line marked 1), the stretch the row's arrow points at."
+    }
+  }
+}

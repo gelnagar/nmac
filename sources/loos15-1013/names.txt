@@ -1,0 +1,60 @@
+PLACE: Hulluch
+PLACE: Lens
+PLACE: La Bassee
+PLACE: Loos
+PLACE: Chalk Pit Wood
+PLACE: Chalk Pit
+PLACE: Vermelles
+PLACE: Auchy
+PLACE: Mad Point
+PLACE: Hohenzollern Redoubt | the Hohenzollern | Hohenzollern
+PLACE: Fosse 8
+PLACE: the Dump | Dump
+PLACE: Big Willie
+PLACE: Little Willie
+PLACE: Dump Trench
+PLACE: Fosse Trench
+PLACE: Fosse Alley
+PLACE: the Corons | Corons
+PLACE: the Quarries | Quarries
+PLACE: Hill 70
+PLACE: Bois Hugo
+PLACE: Puits 14 bis
+PLACE: Ypres Salient | Ypres
+PLACE: Vimy
+ARMY: First Army
+ARMY: Tenth Army
+CORPS: IV. Corps
+CORPS: XI. Corps
+CORPS: IX. Corps
+DIVISION: 1st Division
+DIVISION: 2nd Division
+DIVISION: 9th Division
+DIVISION: 12th Division
+DIVISION: Guards Division
+DIVISION: 46th (North Midland) Division | 46th Division
+BRIGADE: 1st Brigade
+BRIGADE: 2nd Brigade
+BRIGADE: 3rd Brigade
+BRIGADE: 137th Brigade
+BRIGADE: 138th Brigade
+BRIGADE: 139th Brigade
+BATTALION: 1/5th South Staffordshire
+PERSON: General Foch
+PLACE: Cite St. Pierre
+PLACE: Bethune
+PLACE: Stutzpunkt IV. | Stutzpunkt IV
+PLACE: Meurchin
+PLACE: Wingles
+CORPS: XIX. Corps
+DIVISION: 2nd Guard Reserve Division
+DIVISION: 117th Division
+DIVISION: 14th Division
+DIVISION: 7th Division
+DIVISION: 8th Division
+BRIGADE: 26th Reserve Brigade
+REGIMENT: Composite Bavarian Regiment (Staubwasser) | Composite Bavarian Regiment
+REGIMENT: 3rd Guard Grenadier Regiment | 3rd Guard Grenadier
+REGIMENT: 104th Regiment
+PERSON: Staubwasser
+PLACE: Fosse Trench

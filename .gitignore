@@ -1,0 +1,28 @@
+# Environment and secrets: never commit
+.env
+.env.*
+*.pem
+*.key
+.claude/
+
+# Blinding key: maps opaque item ids back to cases; regenerated on demand
+cache/item_salt.txt
+cache/item_ids.json
+
+# Coding queue (transient)
+jobs/pending/*
+jobs/done/*
+jobs/rejected/*
+!jobs/*/.gitkeep
+
+# Page scans: fetch from archive.org (see README, Sources)
+pilot/scans/**/*.png
+pilot/scans/**/pages/
+
+# Python and local clutter
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+*.log
+out/_figs/

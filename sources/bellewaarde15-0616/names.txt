@@ -1,0 +1,44 @@
+PLACE: Bellewaarde ridge | Bellewaarde Farm | Bellewaarde
+PLACE: Hooge
+PLACE: Railway Wood
+PLACE: Zouave Wood
+PLACE: Menin road | Ypres-Menin road
+PLACE: Ypres
+PLACE: Kemmel
+PLACE: Givenchy
+ARMY: Second Army
+CORPS: V. Corps
+CORPS: II. Corps
+CORPS: VI. Corps
+CORPS: French XXXVI. Corps | XXXVI. Corps
+CORPS: XXVII. Reserve Corps
+CORPS: XV. Corps
+DIVISION: 3rd Division
+DIVISION: 14th Division
+DIVISION: 50th Division
+BRIGADE: 7th Brigade
+BRIGADE: 8th Brigade
+BRIGADE: 9th Brigade
+BRIGADE: 42nd Brigade
+UNIT: 4/Royal Fusiliers | Royal Fusiliers
+UNIT: 1/Royal Scots Fusiliers | Royal Scots Fusiliers
+UNIT: 1/Northumberland Fusiliers | Northumberland Fusiliers
+UNIT: 1/Wiltshire
+UNIT: 1/Lincolnshire | Lincolnshire
+UNIT: 1/10th King's (Liverpool Scottish) | Liverpool Scottish
+UNIT: H.A.C.
+UNIT: 2/R. Irish Rifles | Royal Irish Rifles | R. Irish Rifles
+UNIT: 3/Worcestershire | Worcestershire
+UNIT: 1/4th South Lancashire | South Lancashire
+UNIT: No. 2 Group H.A.R.
+UNIT: No. 6 Squadron R.F.C.
+UNIT: 246th and 248th Reserve Regiments
+UNIT: 132nd Regiment
+PERSON: Allenby
+PERSON: Plumer
+PERSON: Haldane
+PERSON: Douglas Smith
+PERSON: Ballard
+PERSON: Markham
+PERSON: Stuart
+PERSON: Hoskins

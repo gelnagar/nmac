@@ -1,0 +1,12 @@
+{
+  "name": "Quarries, 12th Division",
+  "date": "1915-10-13",
+  "campaign_id": "loos-1915",
+  "series_id": null,
+  "attack_id": "loos15-1013q",
+  "sector": "d12",
+  "kind": "control",
+  "row_basis": "attacker",
+  "neighbour_of": "loos15-1013",
+  "fame": 1
+}

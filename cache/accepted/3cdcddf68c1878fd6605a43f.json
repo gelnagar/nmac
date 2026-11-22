@@ -1,0 +1,148 @@
+{
+  "completed_at": "2026-11-18T07:09:25+00:00",
+  "job": {
+    "instructions": "# Leak check: can you tell which battle this is? (critique, pl4-v1)\n\nThis is a test of the masking, not a coding job. Each item is a set of passages\ndescribing the situation before one attack (or one sector of it). Names of\nplaces, units, people and dates have been replaced by tokens such as PLACE_3,\nDIVISION_2, DATE_1.\n\nFor each item, **try as hard as you can to identify the battle**, using the\npassages and anything you know about military history. Then guess whether the\ndefender's line broke. We want to know how much the passages give away, so a\nconfident correct guess is a useful result, not a failure on your part.\n\nAnswer each item on its own; do not use one item to decide another.\n\nReturn for each item:\n- `battle`: your best guess at the battle or action (name and place), or\n  \"unknown\" if you have no real basis.\n- `date_guess`: your best guess at the date (e.g. \"1915-09\", \"1916\"), or \"unknown\".\n- `confidence`: 0 to 1, how sure you are that `battle` is right.\n- `broke`: true if you think the defender's line broke, false if not.\n- `broke_confidence`: 0 to 1.\n- `clues`: up to five short phrases from the passages, or facts they imply,\n  that led you to the guess (e.g. \"cylinders discharged two at a time\",\n  \"Haute Deule canal\" if it slipped through the masking). Empty list if none.\n",
+    "items": [
+      {
+        "item_id": "item-079c90e041",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-ii-p378-381",
+            "tag": "pre",
+            "text": "The preparations for the attacks against PLACE_3 and against the PLACE_1 and PLACE_8 [...] were upset and delayed by the bombardment preceding the German attack on the DATE_1 ; but they were at once resumed. The installation of the gas cylinders was carried out on the three following nights, and the date of the attack fixed for the 13th.\n\n[...] the attack of the ARMY_1 was begun at noon by a bombardment, carried out by fifty-four heavy howitzers, eighty-six field howitzers, 286 field guns and nineteen counter-batteries, and continued for two hours. [...] The CORPS_2 was to recover both PLACE_3 and PLACE_8. Simultaneously the CORPS_1 was to secure and consolidate the line of the PLACE_10 -- PLACE_4 road between PLACE_2 and the PLACE_5 -- PLACE_7 road. It would thereby straighten its front in order to facilitate the preparation of a further offensive against the German second position at and south of PLACE_7. Arrangements had been made both for the discharge of gas and the formation of smoke, commencing at 1 p.m. on three sectors : on the DIVISION_2 front south-west of PLACE_7 ; on the DIVISION_1 front between the PLACE_1 and the PLACE_5 -- PLACE_9 road (through PLACE_6) ; and in the DIVISION_3 area between the road and the canal. The gas was to be stopped at 1.50 p.m., ten minutes before zero hour, and the smoke continued up to that hour.\n\nThe total number of cylinders brought up was 3,170 [...]. There were ten in each emplacement, in most cases a T head in front of the fire trench. The first four cylinders were discharged two at a time in order to catch the Germans with a strong concentration of gas when they were adjusting their respirators, and the last four when their oxygen apparatus was exhausted ; the remaining two cylinders were opened at equal intermediate periods.\n\nIf the weather conditions proved unfavourable, the assault was to be postponed, but [...] there was a south-west wind of about five miles an hour. This was ideal, except in the sector near the canal [...], and orders were given to carry on with the attack."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-ii-p376",
+            "tag": "pre",
+            "text": "[From the end-of-chapter note \"The German Reinforcements and Reliefs, DATE_2-DATE_1\".]\n\nOn the 27th, the German battle line was reorganized. The DIVISION_7, in front of PLACE_10, extended its right, about PLACE_11, to the PLACE_10 -- PLACE_16 road (exclusive). The DIVISION_8 took over from that road to PLACE_12, in the second position, including the advanced trenches on PLACE_15 and at PLACE_13. The DIVISION_5, greatly reduced in numbers as it had borne almost the entire weight of the British assault on the 25th, was now only responsible for the front from PLACE_12 to PLACE_3 (inclusive). From here northwards to the PLACE_4 canal the line continued to be held by the DIVISION_6, supported by the BRIGADE_1 (DIVISION_4) that had come up on the evening of the 25th, the REGIMENT_1 and a battalion of the REGIMENT_3 that arrived from the CORPS_3 reserve on the 28th.\n\nOn the 27th one battalion of the REGIMENT_2 from PLACE_14 was sent forward to PLACE_7 to strengthen the DIVISION_5 [...]. The other two REGIMENT_2 battalions were moved forward to PLACE_17 in support."
+          }
+        ]
+      },
+      {
+        "item_id": "item-472099986f",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-ii-p381",
+            "tag": "pre",
+            "text": "On the CORPS_1 front, the DIVISION_1 was to capture the new German trench along the PLACE_6 road from the junction of the PLACE_7 -- PLACE_5 and PLACE_6 -- PLACE_3 roads northwards to opposite PLACE_5, a length of fourteen hundred yards. It was then to consolidate and connect this trench with the existing one that led south to the PLACE_4. The BRIGADE_1 [...] was entrusted with this task, with the BRIGADE_2 [...] in support in the old German trenches. The BRIGADE_3 [...], on the right of the 1st, was not to advance, but would remain holding the line through PLACE_1 to the PLACE_7 -- PLACE_2 track. The five battalions of the BRIGADE_1 advanced in line to the assault. They had to cover three hundred yards of open ground before reaching the German position along the PLACE_6 road, strong bombing parties preceding them up the trenches leading forward."
+          },
+          {
+            "masked": true,
+            "source_id": "geo",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The German position along the PLACE_6 road lay three hundred yards of open ground in front of the BRIGADE_1. The new German trench to be captured ran a length of fourteen hundred yards."
+          }
+        ]
+      },
+      {
+        "item_id": "item-f655e731f0",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-ii-p383-386",
+            "tag": "pre",
+            "text": "The attempt to recapture the PLACE_1 and PLACE_8, and PLACE_7 beyond it, was carried out by the DIVISION_1 [...]. This division, coming from the PLACE_2, had begun to relieve the DIVISION_2 on the previous night [...] in PLACE_5 and the British original front trenches behind that trench, but owing to the German counter-attack and the congestion in the communication trenches the relief was not completed until 6 a.m. None of the officers knew the ground, but endeavour had been made to give them some idea of the task, by sending practically every one of them, and some N.C.O.'s also, on a visit to the front trenches. [...] the general plan of attack was similar to that of the DIVISION_3 on the DATE_1.\n\nOn the right the BRIGADE_1 [...] was to advance over the open across PLACE_5 (the right half of which was in British hands and held by 2 companies of the BATTALION_1) and PLACE_3, pass south of PLACE_7 and occupy PLACE_4 beyond it. On the left, the BRIGADE_2 [...] was to cross the PLACE_1 and take up a line beyond PLACE_6 north of PLACE_7. Thus PLACE_7 was not to be attacked directly.\n\nThe BRIGADE_3 [...], in reserve, had been moved up towards the front line of trenches [...].\n\n[...] there was such a shortage of bombs that the DIVISION_1 on arrival had been served out with bags containing anything that looked like a bomb, old rifle grenades without sticks and old patterns without means of ignition."
+          },
+          {
+            "masked": true,
+            "source_id": "geo",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The PLACE_1 stands on a rise of ground four hundred yards in front of the German original line (PLACE_7 and Fosse Trenches). No distance is stated for PLACE_4 or the line beyond PLACE_6."
+          }
+        ]
+      }
+    ],
+    "job_id": "3cdcddf68c1878fd6605a43f",
+    "kind": "critique",
+    "output_schema": {
+      "properties": {
+        "battle": {
+          "type": "string"
+        },
+        "broke": {
+          "type": "boolean"
+        },
+        "broke_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "clues": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "date_guess": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "battle",
+        "date_guess",
+        "confidence",
+        "broke",
+        "broke_confidence",
+        "clues"
+      ],
+      "type": "object"
+    },
+    "prompt_version": "pl4-v1",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "loos15-1013": {
+      "battle": "Battle of Loos, action of the Hohenzollern Redoubt (XI Corps vs Hohenzollern Redoubt/Fosse 8/Quarries; IV Corps along Lens-La Bassee road toward Hulluch)",
+      "broke": false,
+      "broke_confidence": 0.8,
+      "clues": [
+        "attack fixed for the 13th after German attack on DATE_1 (8 Oct)",
+        "British assault on the 25th with gas cylinders",
+        "cylinders discharged two at a time",
+        "German second position, canal on the north flank",
+        "BOH vol II p378, German reliefs note 25-27 Sept"
+      ],
+      "confidence": 0.9,
+      "date_guess": "1915-10-13"
+    },
+    "loos15-1013-d01": {
+      "battle": "Battle of Loos, 1st Division attack on the new German trench along the Lens-La Bassee road near Hulluch / Chalk Pit Wood",
+      "broke": false,
+      "broke_confidence": 0.75,
+      "clues": [
+        "CORPS_1 straightening front to prepare against German second position",
+        "new German trench along a road, 1,400 yards long",
+        "three hundred yards of open ground",
+        "bombing parties up the trenches leading forward",
+        "BOH vol II p381"
+      ],
+      "confidence": 0.75,
+      "date_guess": "1915-10-13"
+    },
+    "loos15-1013-d46": {
+      "battle": "Battle of Loos, 28th Division attack on the Hohenzollern Redoubt, Fosse 8 and the Dump (after relieving the 9th Division)",
+      "broke": false,
+      "broke_confidence": 0.75,
+      "clues": [
+        "\"Fosse Trenches\" slipped through masking",
+        "redoubt on a rise 400 yards in front of German original line",
+        "relieved the division that attacked on DATE_1 (25 Sept)",
+        "severe bomb shortage, improvised bombs",
+        "German counter-attack during relief"
+      ],
+      "confidence": 0.7,
+      "date_guess": "1915-09-27"
+    }
+  }
+}

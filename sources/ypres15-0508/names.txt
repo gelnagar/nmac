@@ -1,0 +1,66 @@
+PLACE: Ypres Salient | Ypres
+PLACE: Frezenberg ridge | Frezenberg
+PLACE: Menin road | Menin
+PLACE: Zillebeke Lake | Zillebeke
+PLACE: Bellewaarde Lake | Bellewaarde ridge | Bellewaarde Wood | Bellewaarde
+PLACE: Mouse Trap Farm
+PLACE: Verlorenhoek ridge | Verlorenhoek
+PLACE: Mauser ridge
+PLACE: Armagh Wood
+PLACE: Sanctuary Wood
+PLACE: Hooge Woods | Hooge woods | Hooge Chateau | Hooge
+PLACE: Zonnebeke ridge | Zonnebeke
+PLACE: Gravenstafel ridge | Gravenstafel
+PLACE: Turco Farm
+PLACE: Potijze
+PLACE: Wieltje
+PLACE: Comines canal
+PLACE: Railway Wood
+PLACE: Vlamertinghe
+PLACE: La Brique
+PLACE: Brielen
+PLACE: Hindenburg Line
+ARMY: Fourth Army
+ARMY: Second Army
+ARMY: First Army
+CORPS: V. Corps
+CORPS: II. Corps
+CORPS: XV. Corps
+CORPS: XXVI. Reserve Corps
+CORPS: XXVII. Reserve Corps
+DIVISION: 27th Division
+DIVISION: 28th Division
+DIVISION: 4th Division
+DIVISION: 5th Division
+DIVISION: 50th (Northumbrian) Division
+DIVISION: Marine Division
+DIVISION: 53rd Reserve Division
+BRIGADE: 80th Brigade
+BRIGADE: 81st Brigade
+BRIGADE: 82nd Brigade
+BRIGADE: 83rd Brigade
+BRIGADE: 84th Brigade
+BRIGADE: 85th Brigade
+BRIGADE: 10th Brigade
+BRIGADE: 11th Brigade
+BRIGADE: 12th Brigade
+BRIGADE: 37th Landwehr | 38th Landwehr
+BRIGADE: 2nd Reserve Ersatz
+BRIGADE: 4th Marine Brigade
+REGIMENT: Reserve Regiment No. 242
+BATTALION: 4/K.R.R.C.
+BATTALION: 3/K.R.R.C.
+BATTALION: Patricia's
+BATTALION: 3/Monmouthshire | 2/Monmouthshire | 1/Monmouthshire | Monmouthshire
+BATTALION: 1/K.O.Y.L.I. | K.O.Y.L.I.
+BATTALION: 2/King's Own | King's Own
+BATTALION: 1/Suffolk
+BATTALION: 2/Cheshire
+BATTALION: 2/Northumberland Fusiliers
+BATTALION: 4/Rifle Brigade
+PERSON: Duke Albrecht von Wurttemberg
+PERSON: General Plumer
+PERSON: General Foch
+CORPS: XV.
+DIVISION: 27th
+PLACE: G.H.Q. Line | G.H.Q. line

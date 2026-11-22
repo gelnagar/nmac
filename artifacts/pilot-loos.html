@@ -1,0 +1,174 @@
+<title>Loos Pilot Run</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one report column; verdict first, then six division rows as a depth chart + table, measures, open items ranked. */
+:root {
+  --bg: #f3f4f0; --surface: #ffffff; --ink: #1d2320; --muted: #5d6660; --rule: #d8dcd4;
+  --olive: #56662a; --slate: #3d6a8a; --warn: #8a5a12; --bad: #a3402f; --good: #2f7a4b; --soft: #e9ece3;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #151917; --surface: #1d2220; --ink: #e6e9e3; --muted: #9ba49d; --rule: #323a35;
+  --olive: #a3b866; --slate: #7fb0d4; --warn: #e0b060; --bad: #e08b79; --good: #6fc08d; --soft: #252b28; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #151917; --surface: #1d2220; --ink: #e6e9e3; --muted: #9ba49d; --rule: #323a35;
+  --olive: #a3b866; --slate: #7fb0d4; --warn: #e0b060; --bad: #e08b79; --good: #6fc08d; --soft: #252b28; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--body); }
+.wrap { max-width: 900px; margin: 0 auto; padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 36px; }
+header, section { display: grid; gap: 14px; }
+.eyebrow { font: 500 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 700 clamp(26px, 4.5vw, 36px)/1.15 var(--display); margin: 0; text-wrap: balance; }
+h2 { font: 700 20px/1.25 var(--display); margin: 0; text-wrap: balance; }
+h3 { font: 600 15px/1.3 var(--body); margin: 0; }
+p { margin: 0; max-width: 68ch; }
+.lede, .note { color: var(--muted); }
+.note { font-size: 13px; }
+.sec-head { display: grid; gap: 4px; border-top: 2px solid var(--ink); padding-top: 12px; }
+.sec-head .eyebrow { color: var(--olive); }
+.box { background: var(--surface); border: 1px solid var(--rule); }
+.verdict { border-left: 4px solid var(--good); padding: 16px 20px; display: grid; gap: 10px; }
+.verdict ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; max-width: 70ch; }
+.caveat { border-left: 4px solid var(--warn); padding: 14px 18px; display: grid; gap: 6px; }
+
+.chart { padding: 14px 10px 8px; overflow-x: auto; }
+.chart svg { display: block; width: 100%; min-width: 620px; height: auto; }
+.chart text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 680px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); font-size: 14px; vertical-align: top; }
+th { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--soft); }
+tr:last-child td { border-bottom: 0; }
+.pill { display: inline-block; font: 500 12px var(--mono); padding: 2px 8px; border-radius: 3px; white-space: nowrap; }
+.pass { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); }
+.fail { background: color-mix(in srgb, var(--bad) 16%, transparent); color: var(--bad); }
+.open { background: var(--soft); color: var(--muted); }
+.map { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
+.dots { font: 500 13px var(--mono); letter-spacing: 1px; color: var(--slate); white-space: nowrap; }
+
+.probs { display: grid; gap: 12px; }
+.prob { padding: 14px 16px; display: grid; gap: 6px; grid-template-columns: auto 1fr; column-gap: 14px; align-items: start; }
+.prob .tag { grid-row: span 2; font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 3px; white-space: nowrap; }
+.code { background: color-mix(in srgb, var(--slate) 16%, transparent); color: var(--slate); }
+.design { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+.person { background: color-mix(in srgb, var(--olive) 18%, transparent); color: var(--olive); }
+.prob p { font-size: 14px; color: var(--muted); }
+@media (max-width: 520px) { .prob { grid-template-columns: 1fr; } .prob .tag { grid-row: auto; justify-self: start; } }
+footer { border-top: 2px solid var(--ink); padding-top: 14px; }
+</style>
+
+<main class="wrap">
+  <header>
+    <div class="eyebrow">NMAC pilot · step 1 of 3 · Loos, 25 September 1915 · v2</div>
+    <h1>Loos, rebuilt as six divisions and coded blind</h1>
+    <p class="lede">Each assaulting division is now its own row, with its own frontage, odds and objective. The coding came from a separate AI session that never saw the outcomes, working only from masked text. It agreed with a second blind run on nearly every number.</p>
+  </header>
+
+  <div class="box verdict">
+    <div class="eyebrow">Bottom line</div>
+    <ul>
+      <li><strong>Division rows work.</strong> The history states every division's frontage, assault brigades and defending regiment, so odds and width are now sourced rather than guessed.</li>
+      <li><strong>Blind coding is repeatable.</strong> Three independent runs gave the same front width and ordered depth for every division. Odds changed only where the rules or the masking changed.</li>
+      <li><strong>The three design decisions worked.</strong> Once the history's own sentence naming both divisions was shown, the coder split the shared German regiment. The 7th and 9th went from 2.7 : 1 to 5.3 : 1.</li>
+      <li><strong>Quote checking held:</strong> 7 coded jobs, 0 rejected.</li>
+      <li><strong>A person still has to measure 8 numbers on a map.</strong> Five end-of-day depths are given only as trench names, and three objectives have no stated distance.</li>
+    </ul>
+    <p class="note">Recommendation: Loos is ready. Run the other nine attacks the same way, and do the map measurements for all ten in one batch at the end.</p>
+  </div>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">1 · The six rows</div><h2>How far each division got by nightfall</h2></div>
+    <div class="box chart">
+      <svg id="depth" viewBox="0 0 700 360" role="img" aria-label="Ground held at nightfall by each of six divisions at Loos, with uncertainty range and gas delivery score"></svg>
+    </div>
+    <p class="note">Bars show the coded depth and the thin line its plausible range. Faded bars rest only on trench names and need a map. The dots show how well the gas actually reached the Germans (0–3, scored by hand from the history). With six rows nothing should be read into the pattern yet. The 47th, for one, stopped short by design: its orders were to form a flank about 1 km out.</p>
+    <div class="box tbl"><table>
+      <thead><tr><th>Division</th><th>Front</th><th>Odds <span class="note">(battalions)</span></th><th>Ordered depth</th><th>Gas delivered</th><th>Line broke</th><th>Broke through</th></tr></thead>
+      <tbody>
+        <tr><td>47th · flank</td><td>1.2 km</td><td>1.7 : 1</td><td>1.0 km</td><td><span class="dots">●●○</span></td><td><span class="pill pass">yes</span></td><td><span class="pill open">no</span></td></tr>
+        <tr><td>15th</td><td>1.4 km</td><td>5.3 : 1</td><td>12.9 km <span class="note">to the canal</span></td><td><span class="dots">●●○</span></td><td><span class="pill pass">yes</span></td><td><span class="pill open">no</span></td></tr>
+        <tr><td>1st</td><td>1.3 km</td><td>5.3 : 1</td><td>12.9 km <span class="note">to the canal</span></td><td><span class="dots">●○○</span></td><td><span class="pill pass">yes</span></td><td><span class="pill open">no</span></td></tr>
+        <tr><td>7th</td><td>1.3 km</td><td>5.3 : 1 <span class="note">was 2.7</span></td><td>3.2 km+ <span class="pill map">map</span></td><td><span class="dots">●●○</span></td><td><span class="pill pass">yes</span></td><td><span class="pill open">no</span></td></tr>
+        <tr><td>9th</td><td>1.4 km</td><td>5.3 : 1 <span class="note">was 2.7</span></td><td>3.2 km+ <span class="pill map">map</span></td><td><span class="dots">●●●</span></td><td><span class="pill pass">yes</span></td><td><span class="pill open">no</span></td></tr>
+        <tr><td>2nd · flank</td><td>3.2 km</td><td>2.0 : 1</td><td>? <span class="pill map">map</span></td><td><span class="dots">○○○</span></td><td><span class="pill fail">no</span></td><td><span class="pill open">no</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Only the 2nd Division's defenders differed in kind: they were "prepared to meet a gas attack", so that row has its own warning of gas (3) and protection (3). The other five take the whole-attack values: no warning of gas (0), masks issued but poor (2). Warning of an attack as such was real (deserters gave the date) and is noted beside the data, scored 2, and 3 on the 2nd's front. The calendar fields were entered by hand: series position 1, 5.1 months after the first gas attack anywhere.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">2 · Measures</div><h2>Against the thresholds set in the plan</h2></div>
+    <div class="box tbl"><table>
+      <thead><tr><th>Question</th><th>Result</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Does the AI quote accurately?</td><td>7 of 7 jobs accepted, every quote matched word for word</td><td><span class="pill pass">pass</span></td></tr>
+        <tr><td>Is blind coding repeatable?</td><td>Width and ordered depth identical across three runs. Odds moved only where the inputs changed</td><td><span class="pill pass">pass</span></td></tr>
+        <tr><td>Can the sources answer our questions?</td><td>Width and odds: 6 of 6 sourced. Ordered depth: 4 of 6. Depth at nightfall: 1 of 6 firm</td><td><span class="pill map">needs map</span></td></tr>
+        <tr><td>Do sources support division rows?</td><td>6 of 6 divisions have frontage, brigades and defenders stated</td><td><span class="pill pass">pass</span></td></tr>
+        <tr><td>Can the AI name the battle?</td><td>The leak check is step 3 of the pilot. Jobs now carry no names, dates or identifying IDs</td><td><span class="pill open">not yet</span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="eyebrow">3 · What's left</div><h2>What's left, and what was fixed</h2></div>
+    <div class="probs">
+      <div class="box prob"><span class="tag person">Person</span><h3>Eight numbers need a trench map</h3><p>End-of-day depth for the 47th, 15th, 1st, 7th and 9th, given as trench names such as "held Fosse Alley". Ordered depth for the 2nd (a railway line), the 7th and the 9th (both beyond the main road). About 30–45 minutes with the history's sketch maps.</p></div>
+      <div class="box prob"><span class="tag code">Settled</span><h3>Three definitions, now in the coding rules</h3><p>A German regiment facing two divisions is split between them, using the history's own sentence naming both. "Warning" means warning of the method: the Germans expected an attack but knew nothing of the gas, so 0. A campaign is a named offensive, and series position counts the attacker's own uses within it, so Loos is 1.</p></div>
+      <div class="box prob"><span class="tag code">Fixed</span><h3>Job IDs named the battle</h3><p>Items were labelled "loos15-0925-d07", and a blind coder noticed. They now carry anonymous codes that are translated back when codings are loaded.</p></div>
+      <div class="box prob"><span class="tag code">Fixed</span><h3>Masking merged units and let plurals through</h3><p>"20th and 22nd Brigades" had masked to one token, so the first blind run saw one brigade and put the 7th's odds at 1.3 : 1. Each brigade now gets its own token, and plurals and "Second Ypres" are masked. The flawed coding is archived, not pooled.</p></div>
+    </div>
+  </section>
+
+  <footer><p class="note">Source: British official history, <i>Military Operations France and Belgium 1915</i>, vol. II, chapters VIII–XIV (archive.org scan). Both blind coders were the same AI model in fresh sessions, so this tests independence of context, not of model. Full notes in the project file out/pilot-loos.md.</p></footer>
+</main>
+
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg", svg = document.getElementById("depth");
+  var L = 160, R = 600, T = 26, xmax = 4;
+  function x(v) { return L + v / xmax * (R - L); }
+  function el(n, a, txt) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+  // name, role, depth, low, high, firm (stated distance), delivery 0-3
+  var rows = [
+    ["47th", "flank, south", 1.0, 0.9, 1.1, true, 2],
+    ["15th", "assault", 3.2, 2.0, 3.4, false, 2],
+    ["1st", "assault", 3.5, 3.2, 3.6, false, 1],
+    ["7th", "assault", 3.2, 3.0, 3.5, false, 2],
+    ["9th", "assault", 1.0, 0.6, 1.5, false, 3],
+    ["2nd", "flank, north", 0.0, 0, 0, true, 0]
+  ];
+  var bottom = T + rows.length * 48 + 4;
+  for (var v = 0; v <= 4; v++) {
+    el("line", { x1: x(v), x2: x(v), y1: T, y2: bottom, stroke: "var(--rule)", "stroke-width": 1 });
+    el("text", { x: x(v), y: bottom + 18, "text-anchor": "middle" }, v + " km");
+  }
+  el("line", { x1: x(3.2), x2: x(3.2), y1: T - 8, y2: bottom, stroke: "var(--muted)", "stroke-dasharray": "5 4", "stroke-width": 1.2 });
+  el("text", { x: x(3.2), y: T - 12, "text-anchor": "middle" }, "main road (German 2nd line)");
+  el("text", { x: (L + R) / 2, y: bottom + 40, "text-anchor": "middle" }, "ground held at nightfall");
+  el("text", { x: 690, y: T - 12, "text-anchor": "end" }, "gas delivered");
+  rows.forEach(function (r, i) {
+    var cy = T + 26 + i * 48;
+    el("text", { x: 8, y: cy - 2, style: "fill:var(--ink);font-weight:500" }, r[0] + " Division");
+    el("text", { x: 8, y: cy + 13 }, r[1]);
+    if (r[2] > 0) {
+      el("rect", { x: x(0), y: cy - 11, width: x(r[2]) - x(0), height: 20, fill: "var(--olive)", opacity: r[5] ? 0.9 : 0.4 });
+      el("line", { x1: x(r[3]), x2: x(r[4]), y1: cy - 1, y2: cy - 1, stroke: "var(--ink)", "stroke-width": 1.5 });
+      [r[3], r[4]].forEach(function (e) { el("line", { x1: x(e), x2: x(e), y1: cy - 7, y2: cy + 5, stroke: "var(--ink)", "stroke-width": 1.5 }); });
+      el("text", { x: x(r[4]) + 8, y: cy + 3, style: "fill:var(--ink)" }, r[2].toFixed(1) + " km" + (r[5] ? "" : " · map"));
+    } else {
+      el("circle", { cx: x(0), cy: cy - 1, r: 5, fill: "var(--bad)" });
+      el("text", { x: x(0) + 12, y: cy + 3, style: "fill:var(--ink)" }, "0 km, back in own trenches");
+    }
+    for (var d = 0; d < 3; d++) {
+      el("circle", { cx: 652 + d * 14, cy: cy - 1, r: 5, fill: d < r[6] ? "var(--slate)" : "none", stroke: "var(--slate)", "stroke-width": 1.2 });
+    }
+  });
+})();
+</script>

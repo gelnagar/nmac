@@ -1,0 +1,588 @@
+{
+  "completed_at": "2026-11-16T08:08:10+00:00",
+  "job": {
+    "instructions": "# Code one division's sector of a split attack (code_sector, v3)\n\nThis attack has been split into one row per attacking division. The whole\nattack's situation is coded separately. Here you code, for **this division's\nsector only**, the six things that can differ between sectors, from the\npassages given for this item only.\n\nNames, places and dates are masked. Unit tokens keep their size (DIVISION_3,\nREGIMENT_2). Do not try to identify the battle, and do not use anything you\nknow about how it turned out.\n\n**Every field may be null.** Return a field only when the passages say\nsomething specific to this sector. If they say nothing, or only repeat what\nholds for the whole attack, return `null` for that field: the row then takes\nthe whole attack's value. Null is a correct answer, not a failure.\n\nFor a field you return, give `value`, a `quote` copied exactly from one\npassage, that passage's `source_id`, and a `confidence` from 0 to 1. Never\ninvent a quote.\n\n## Counting and converting\n\n- 1 mile = 1.61 km. 1,000 yards = 0.91 km.\n- **Force ratio is counted in infantry battalions**: the battalions this\n  division put into the assault, over every battalion of the defending\n  regiments named as holding its front (front line, support and rest). If the\n  passages give numbers of men for both sides, use those instead. Conventions:\n  a brigade = 4 battalions; a British or French division = 12; a German\n  regiment = 3. The passages name every attacking division a defending\n  regiment faced: split the regiment evenly between them (one regiment facing\n  two divisions counts 1.5 battalions for each). If the passages name no other\n  division, count the regiment whole at confidence 0.5 or below. Quote the\n  sentence that names the defenders.\n- **Distances only from the passages**: a stated distance, or a named place\n  converted through a sentence that gives its distance (often a \"Geography\"\n  passage). Quote that sentence. Never estimate a distance from general\n  knowledge. If no sentence supports it, give your nearest reading at\n  confidence 0.3 or below.\n\n## Fields (all optional)\n\n**force_ratio**: see above.\n\n**front_width_km**: width of this division's assault front, in kilometres.\n\n**objective_depth_km**: how far this division was ordered to advance, in\nkilometres. A limited objective (\"form a defensive flank\", \"advance 1,100\nyards\") is this division's objective, not the whole attack's.\n\n**warning**, **countermeasures**, **defender_experience**: only if the\npassages describe the defenders **of this sector** specifically. Same anchors\nas the attack-level coding:\n- warning (of **this method**, not of an attack as such; a defender who\n  expected an attack but knew nothing of the method scores 0): 0 none;\n  1 vague, not acted on; 2 specific, partly acted on; 3 specific, believed\n  and acted on.\n- countermeasures 0 none; 1 improvised; 2 issued but incomplete or untrained;\n  3 issued, adequate, trained.\n- defender_experience 0 never faced it; 1 heard of it or seen it once;\n  2 faced it a few times; 3 routine. Having used the method itself does not\n  count.\n",
+    "items": [
+      {
+        "item_id": "item-e2fc8c2342",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-ii-p182-209",
+            "tag": "pre",
+            "text": "The DIVISION_2 and DIVISION_3 were to press on over PLACE_10 and the PLACE_11 road, through the German second position between PLACE_1 and PLACE_9, and thence to the line of the PLACE_4 canal.\n\nThe REGIMENT_1 faced the DIVISION_1, the REGIMENT_2, the DIVISION_2 and DIVISION_3.\n\n[...] the DIVISION_3 [...] took over the fourteen hundred yards of front on the left of the DIVISION_2, from opposite PLACE_2 to the PLACE_6 -- PLACE_9 road [...]. In consequence a gap of six hundred yards was left between the attack frontages of the DIVISION_2 and DIVISION_3.\n\nThe DIVISION_3 was disposed with the 2nd and BRIGADE_2 in the front line and the 3rd in divisional reserve. The BRIGADE_1, on the right, was to assault on a 600-yard frontage between PLACE_2 and PLACE_7 [...]; this they were to cross in a south-easterly direction, so as to bring their right in touch with the left of the DIVISION_2 at PLACE_3 and PLACE_8, 2,000 yards ahead on the PLACE_11 -- PLACE_5 road. The BRIGADE_2, between PLACE_7 and the PLACE_6 -- PLACE_9 road, was to advance due east, with the southern part of PLACE_9 village as its first objective. [...] an independent force was formed by taking away from each of them their extra (fifth) battalion [...]."
+          },
+          {
+            "masked": true,
+            "source_id": "geo",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The PLACE_12 from PLACE_11 to PLACE_5 runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as PLACE_10. The German second line of defence lay generally along the trace of this road. The open plain extends eastwards across the PLACE_5 -- PLACE_11 road for six miles as far as the PLACE_4 canal. PLACE_3 and PLACE_8 are 2,000 yards ahead of the DIVISION_3's front, on the PLACE_11 -- PLACE_5 road. The German trenches were three to four hundred yards from the DIVISION_3's jumping-off trenches."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-ii-p192n",
+            "tag": "pre",
+            "text": "The assaulting brigades [of the DIVISION_2] were faced by approximately two companies (400 men) of the REGIMENT_2 holding the German front defences. The other two companies of its front line battalion faced the DIVISION_3 further north."
+          }
+        ]
+      },
+      {
+        "item_id": "item-b791e4d520",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-ii-p251-253",
+            "tag": "pre",
+            "text": "Its first task was to form a defensive flank facing north-east, to cover the left of the great assault of the four central divisions. To execute this task its three brigades, all assembled in the front line astride the PLACE_3 canal, on a frontage of 3,500 yards, were to attack with limited objectives. The BRIGADE_1 and the BRIGADE_2 between the PLACE_4 -- PLACE_3 railway and the south bank of the canal, were to advance through PLACE_7 village and the PLACE_2 to the railway line between PLACE_6 and the canal. [...] The BRIGADE_3 on the north bank of the canal, was to advance to a line through PLACE_5 and PLACE_1 [...].\n\n[...] the Germans, who held the line opposite the DIVISION_2 with six battalions, rather stronger than elsewhere, had evacuated their front trench on both sides of the canal, after levelling its parapet [...]. They then converted their support trench, a hundred yards behind, into their main fire trench, thus increasing the width of No Man's Land. By this means the defenders secured more time to man their position and a better field of fire [...].\n\nOnly opposite the DIVISION_2 were the Germans (DIVISION_1) prepared to meet a gas attack."
+          },
+          {
+            "masked": true,
+            "source_id": "geo",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The PLACE_8 from PLACE_11 to PLACE_3 runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as PLACE_10. The German second line of defence lay generally along the trace of this road. The open plain extends eastwards across the PLACE_3 -- PLACE_11 road for six miles as far as the PLACE_9 canal. Near the canal the ground between the opposing trenches was less than a hundred yards across. No distance is stated for the DIVISION_2's objective, the railway line between PLACE_6 and the canal."
+          }
+        ]
+      },
+      {
+        "item_id": "item-a7ae0755df",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-ii-p226-227",
+            "tag": "pre",
+            "text": "The DIVISION_1 was allotted the frontage of 1,400 yards between the PLACE_5 -- PLACE_6 road and the PLACE_1 (exclusive).\n\n[...] Some six hundred yards behind the front defences was a more or less complete intermediate line, partly below and partly on the low crest of the PLACE_7 spur. [...] The defences, though well constructed and with a good command over the British lines, were, however, only weakly held [...]. Two companies of the REGIMENT_1 held the front trench and two companies were in support, one in PLACE_2 and one in PLACE_3.\n\nBreaking through the front defences, the DIVISION_1 was to advance eastwards over the low crest of the PLACE_7 spur, capture PLACE_4 and PLACE_3 in the first rush, and then push on against the German second position, its right directed on the northern part of PLACE_6, and its left on PLACE_2. [...] The assault was to be made by the BRIGADE_3 and BRIGADE_1 [...]. The BRIGADE_2 [...] [was] in reserve."
+          },
+          {
+            "masked": true,
+            "source_id": "geo",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The PLACE_8 from PLACE_13 to PLACE_11 runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as PLACE_12. The German second line of defence lay generally along the trace of this road. The open plain extends eastwards across the PLACE_11 -- PLACE_13 road for six miles as far as the PLACE_9 canal. Some six hundred yards behind the German front defences opposite the DIVISION_1 was a more or less complete intermediate line (PLACE_4, PLACE_10 and PLACE_3). Beyond it lay the German second position, with the villages of PLACE_6 and PLACE_2 on the PLACE_13 -- PLACE_11 road."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-ii-p225-226n",
+            "tag": "pre",
+            "text": "From the PLACE_5 -- PLACE_6 road northwards for 3,000 yards to the PLACE_5 -- PLACE_11 railway, the REGIMENT_1, with one battalion in the front defences. It had two companies from the PLACE_6 road to the PLACE_1 (exclusive), facing the DIVISION_1, and two companies from the redoubt (inclusive) to the PLACE_5 -- PLACE_11 railway, facing the DIVISION_2. Another battalion was in support, partly at PLACE_2 and partly at PLACE_14, whilst its third battalion was in rest billets about PLACE_15, 3 miles from the German front trenches."
+          }
+        ]
+      },
+      {
+        "item_id": "item-c701efbbd9",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-ii-p235-236",
+            "tag": "pre",
+            "text": "[...] on a rise of ground four hundred yards in front of their original line, that is PLACE_6 and PLACE_2, they had elaborated a large closed entrenchment wired all round, the PLACE_1, considered the strongest work on the whole front of attack.\n\nBy corps instructions, the two assaulting brigades of the DIVISION_2, the BRIGADE_1 and BRIGADE_2, after capturing the front and support trenches for a width of fifteen hundred yards between the left of the DIVISION_1 and the PLACE_5 -- PLACE_4 railway, and overrunning the PLACE_1, PLACE_6 and buildings of PLACE_8, were to press on eastwards to the PLACE_9 -- PLACE_4 road. Then, their right on the northern houses of PLACE_3 and their left on the village of PLACE_7, they were to advance over the [...]\n\nThe front attacked by the DIVISION_2 was held by part of the REGIMENT_1."
+          },
+          {
+            "masked": true,
+            "source_id": "geo",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The PLACE_10 from PLACE_9 to PLACE_4 runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as PLACE_13. The German second line of defence lay generally along the trace of this road. The open plain extends eastwards across the PLACE_4 -- PLACE_9 road for six miles as far as the PLACE_11 canal. The PLACE_1 stands on a rise of ground four hundred yards in front of the German original line (PLACE_6 and PLACE_2); PLACE_8 and its PLACE_6 lie behind it. No distance is stated for PLACE_12."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-ii-p225-226n",
+            "tag": "pre",
+            "text": "From the PLACE_5 -- PLACE_14 road northwards for 3,000 yards to the PLACE_5 -- PLACE_4 railway, the REGIMENT_1, with one battalion in the front defences. It had two companies from the PLACE_14 road to the PLACE_1 (exclusive), facing the DIVISION_1, and two companies from the redoubt (inclusive) to the PLACE_5 -- PLACE_4 railway, facing the DIVISION_2. Another battalion was in support, partly at PLACE_3 and partly at PLACE_8, whilst its third battalion was in rest billets about PLACE_15, 3 miles from the German front trenches."
+          }
+        ]
+      },
+      {
+        "item_id": "item-66e6aba5a1",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-ii-p182-192",
+            "tag": "pre",
+            "text": "The DIVISION_2 and DIVISION_3 were to press on over PLACE_7 and the PLACE_10 road, through the German second position between PLACE_1 and PLACE_6, and thence to the line of the PLACE_3 canal.\n\nThe REGIMENT_1 faced the DIVISION_1, the REGIMENT_2, the DIVISION_2 and DIVISION_3.\n\nThe DIVISION_2 was to assault on a frontage of some fifteen hundred yards [...] astride the PLACE_8 -- PLACE_10 and the PLACE_5 -- PLACE_9 roads. The two leading brigades, the BRIGADE_1 and BRIGADE_2, were to capture the PLACE_10 Road and PLACE_9 Road Redoubts, in the front defences, in the first rush, and then to advance eastwards down into the valley towards PLACE_9. [...] After capturing these defences and the village itself, the two leading brigades were to press on up the slope beyond it to PLACE_7; their right on PLACE_7 Redoubt, a work on the north-western side near the summit of the hill, and their left on the standards and sheds of PLACE_2, twelve hundred yards north-east of PLACE_9 on the PLACE_10 -- PLACE_4 road. The first brigade to reach the PLACE_10 road [...] was to leave behind sufficient force, probably a battalion, to consolidate the hill for defence, whilst the remainder of the two assaulting brigades moved on towards PLACE_1, a thousand yards further east down the reverse slope of the hill."
+          },
+          {
+            "masked": true,
+            "source_id": "geo",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The PLACE_11 from PLACE_10 to PLACE_4 runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as PLACE_7. The German second line of defence lay generally along the trace of this road. The open plain extends eastwards across the PLACE_4 -- PLACE_10 road for six miles as far as the PLACE_3 canal. The PLACE_9 defences lie a thousand yards beyond the German front line, in front of the western edge of PLACE_9. PLACE_2 is twelve hundred yards north-east of PLACE_9 on the PLACE_10 -- PLACE_4 road. PLACE_1 is a thousand yards further east of PLACE_7, down the reverse slope of the hill."
+          },
+          {
+            "masked": true,
+            "source_id": "boh-ii-p192n",
+            "tag": "pre",
+            "text": "The assaulting brigades [of the DIVISION_2] were faced by approximately two companies (400 men) of the REGIMENT_2 holding the German front defences. The other two companies of its front line battalion faced the DIVISION_3 further north."
+          }
+        ]
+      },
+      {
+        "item_id": "item-99ab065c13",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "boh-ii-p183-186",
+            "tag": "pre",
+            "text": "The REGIMENT_1 faced the DIVISION_1, the REGIMENT_2, the DIVISION_3 and DIVISION_2.\n\nThe DIVISION_1 held a front of 2,500 yards along the western edge of the head of the PLACE_4 valley. [...] the right division, DIVISION_1, was to halt astride the PLACE_4 valley between the PLACE_1 and the PLACE_2 (both inclusive), and form a defensive flank [...] facing PLACE_5.\n\nTwo brigades of the DIVISION_1, the BRIGADE_1 and BRIGADE_2, were to move forward and form the defensive flank between and including these two crassiers. [...] The BRIGADE_1, on the right, had as its final objective the eight hundred yards of the German support trench from about the centre of the PLACE_1 northwards to the PLACE_3 -- PLACE_5 road, entailing an advance of over eleven hundred yards. Two battalions [...] were detailed both for the assault and for the subsequent consolidation of the new position. [...] The task of the BRIGADE_2 was more complicated. Its first objective, after passing the German front line in the first rush, was the southern sector of the PLACE_4 defences, a thousand yards beyond [...]. For this purpose, [its commander] placed only one battalion [...] in its front line, with [two others] refused, on its right and left flank respectively. These three battalions were, however, to advance to the attack together.\n\n[The third brigade, the BRIGADE_3, had two battalions that] were to take part only with fire, remaining in position in the front line on a frontage of twelve hundred yards from opposite the PLACE_1 southwards to the point of junction with the French.\n\nOn the right, prisoners (REGIMENT_1) taken by the DIVISION_1 stated that, although they watched the gas cloud approaching their trenches, they did not realize what it was until it reached them. Practically none had respirators on [...]."
+          },
+          {
+            "masked": true,
+            "source_id": "geo",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The PLACE_6 from PLACE_5 to PLACE_8 runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as PLACE_9. The German second line of defence lay generally along the trace of this road. The open plain extends eastwards across the PLACE_8 -- PLACE_5 road for six miles as far as the PLACE_7 canal. The southern sector of the PLACE_4 defences lies a thousand yards beyond the German front line. The BRIGADE_1's final objective entailed an advance of over eleven hundred yards."
+          }
+        ]
+      }
+    ],
+    "job_id": "9015fa30f17979de571ef78f",
+    "kind": "code_sector",
+    "output_schema": {
+      "$defs": {
+        "Draft_Literal_0__1__2__3__": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "enum": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "title": "Value",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[Literal[0, 1, 2, 3]]",
+          "type": "object"
+        },
+        "Draft_float_": {
+          "additionalProperties": false,
+          "properties": {
+            "confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Confidence",
+              "type": "number"
+            },
+            "quote": {
+              "minLength": 1,
+              "title": "Quote",
+              "type": "string"
+            },
+            "source_id": {
+              "title": "Source Id",
+              "type": "string"
+            },
+            "value": {
+              "title": "Value",
+              "type": "number"
+            }
+          },
+          "required": [
+            "value",
+            "quote",
+            "source_id",
+            "confidence"
+          ],
+          "title": "Draft[float]",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "countermeasures": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_Literal_0__1__2__3__"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "defender_experience": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_Literal_0__1__2__3__"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "force_ratio": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_float_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "front_width_km": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_float_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "objective_depth_km": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_float_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "warning": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Draft_Literal_0__1__2__3__"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "SectorDraft",
+      "type": "object"
+    },
+    "prompt_version": "v3",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "loos15-0925-d01": {
+      "countermeasures": null,
+      "defender_experience": null,
+      "force_ratio": {
+        "coded_at": "2026-11-16T14:26:10.072721+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.55,
+        "quote": "The REGIMENT_1 faced the DIVISION_1, the REGIMENT_2, the DIVISION_2 and DIVISION_3.",
+        "source_id": "boh-ii-p182-209",
+        "value": 5.33
+      },
+      "front_width_km": {
+        "coded_at": "2026-11-16T14:26:10.072721+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.5,
+        "quote": "took over the fourteen hundred yards of front on the left of the DIVISION_2, from opposite PLACE_2 to the PLACE_6 -- PLACE_9 road",
+        "source_id": "boh-ii-p182-209",
+        "value": 1.27
+      },
+      "objective_depth_km": {
+        "coded_at": "2026-11-16T14:26:10.072721+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.45,
+        "quote": "The open plain extends eastwards across the PLACE_5 -- PLACE_11 road for six miles as far as the PLACE_4 canal.",
+        "source_id": "geo",
+        "value": 12.88
+      },
+      "warning": null
+    },
+    "loos15-0925-d02": {
+      "countermeasures": {
+        "coded_at": "2026-11-16T14:26:10.072721+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.35,
+        "quote": "Only opposite the DIVISION_2 were the Germans (DIVISION_1) prepared to meet a gas attack.",
+        "source_id": "boh-ii-p251-253",
+        "value": 3
+      },
+      "defender_experience": null,
+      "force_ratio": {
+        "coded_at": "2026-11-16T14:26:10.072721+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.55,
+        "quote": "the Germans, who held the line opposite the DIVISION_2 with six battalions, rather stronger than elsewhere, had evacuated their front trench on both sides of the canal",
+        "source_id": "boh-ii-p251-253",
+        "value": 2.0
+      },
+      "front_width_km": {
+        "coded_at": "2026-11-16T14:26:10.072721+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.85,
+        "quote": "To execute this task its three brigades, all assembled in the front line astride the PLACE_3 canal, on a frontage of 3,500 yards, were to attack with limited objectives.",
+        "source_id": "boh-ii-p251-253",
+        "value": 3.19
+      },
+      "objective_depth_km": {
+        "coded_at": "2026-11-16T14:26:10.072721+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.1,
+        "quote": "No distance is stated for the DIVISION_2's objective, the railway line between PLACE_6 and the canal.",
+        "source_id": "geo",
+        "value": 1.0
+      },
+      "warning": {
+        "coded_at": "2026-11-16T14:26:10.072721+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.4,
+        "quote": "Only opposite the DIVISION_2 were the Germans (DIVISION_1) prepared to meet a gas attack.",
+        "source_id": "boh-ii-p251-253",
+        "value": 3
+      }
+    },
+    "loos15-0925-d07": {
+      "countermeasures": null,
+      "defender_experience": null,
+      "force_ratio": {
+        "coded_at": "2026-11-16T14:26:10.072721+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.6,
+        "quote": "From the PLACE_5 -- PLACE_6 road northwards for 3,000 yards to the PLACE_5 -- PLACE_11 railway, the REGIMENT_1, with one battalion in the front defences.",
+        "source_id": "boh-ii-p225-226n",
+        "value": 5.33
+      },
+      "front_width_km": {
+        "coded_at": "2026-11-16T14:26:10.072721+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.85,
+        "quote": "The DIVISION_1 was allotted the frontage of 1,400 yards between the PLACE_5 -- PLACE_6 road and the PLACE_1 (exclusive).",
+        "source_id": "boh-ii-p226-227",
+        "value": 1.27
+      },
+      "objective_depth_km": {
+        "coded_at": "2026-11-16T14:26:10.072721+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.5,
+        "quote": "The PLACE_8 from PLACE_13 to PLACE_11 runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as PLACE_12.",
+        "source_id": "geo",
+        "value": 3.22
+      },
+      "warning": null
+    },
+    "loos15-0925-d09": {
+      "countermeasures": null,
+      "defender_experience": null,
+      "force_ratio": {
+        "coded_at": "2026-11-16T14:26:10.072721+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.6,
+        "quote": "The front attacked by the DIVISION_2 was held by part of the REGIMENT_1.",
+        "source_id": "boh-ii-p235-236",
+        "value": 5.33
+      },
+      "front_width_km": {
+        "coded_at": "2026-11-16T14:26:10.072721+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.8,
+        "quote": "capturing the front and support trenches for a width of fifteen hundred yards between the left of the DIVISION_1 and the PLACE_5 -- PLACE_4 railway",
+        "source_id": "boh-ii-p235-236",
+        "value": 1.37
+      },
+      "objective_depth_km": {
+        "coded_at": "2026-11-16T14:26:10.072721+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.3,
+        "quote": "The PLACE_10 from PLACE_9 to PLACE_4 runs some two miles behind and roughly parallel to the German front; it crosses a prominent knoll known as PLACE_13.",
+        "source_id": "geo",
+        "value": 3.22
+      },
+      "warning": null
+    },
+    "loos15-0925-d15": {
+      "countermeasures": null,
+      "defender_experience": null,
+      "force_ratio": {
+        "coded_at": "2026-11-16T14:26:10.072721+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.55,
+        "quote": "The REGIMENT_1 faced the DIVISION_1, the REGIMENT_2, the DIVISION_2 and DIVISION_3.",
+        "source_id": "boh-ii-p182-192",
+        "value": 5.33
+      },
+      "front_width_km": {
+        "coded_at": "2026-11-16T14:26:10.072721+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.8,
+        "quote": "The DIVISION_2 was to assault on a frontage of some fifteen hundred yards",
+        "source_id": "boh-ii-p182-192",
+        "value": 1.37
+      },
+      "objective_depth_km": {
+        "coded_at": "2026-11-16T14:26:10.072721+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.45,
+        "quote": "The open plain extends eastwards across the PLACE_4 -- PLACE_10 road for six miles as far as the PLACE_3 canal.",
+        "source_id": "geo",
+        "value": 12.88
+      },
+      "warning": null
+    },
+    "loos15-0925-d47": {
+      "countermeasures": {
+        "coded_at": "2026-11-16T14:26:10.072721+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.3,
+        "quote": "Practically none had respirators on",
+        "source_id": "boh-ii-p183-186",
+        "value": 2
+      },
+      "defender_experience": {
+        "coded_at": "2026-11-16T14:26:10.072721+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.55,
+        "quote": "On the right, prisoners (REGIMENT_1) taken by the DIVISION_1 stated that, although they watched the gas cloud approaching their trenches, they did not realize what it was until it reached them.",
+        "source_id": "boh-ii-p183-186",
+        "value": 0
+      },
+      "force_ratio": {
+        "coded_at": "2026-11-16T14:26:10.072721+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.45,
+        "quote": "The REGIMENT_1 faced the DIVISION_1, the REGIMENT_2, the DIVISION_3 and DIVISION_2.",
+        "source_id": "boh-ii-p183-186",
+        "value": 1.67
+      },
+      "front_width_km": {
+        "coded_at": "2026-11-16T14:26:10.072721+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.4,
+        "quote": "The DIVISION_1 held a front of 2,500 yards along the western edge of the head of the PLACE_4 valley.",
+        "source_id": "boh-ii-p183-186",
+        "value": 1.18
+      },
+      "objective_depth_km": {
+        "coded_at": "2026-11-16T14:26:10.072721+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.65,
+        "quote": "The BRIGADE_1's final objective entailed an advance of over eleven hundred yards.",
+        "source_id": "geo",
+        "value": 1.0
+      },
+      "warning": {
+        "coded_at": "2026-11-16T14:26:10.072721+00:00",
+        "coder": {
+          "kind": "model",
+          "name": "claude-opus-5-5",
+          "prompt_version": "v3"
+        },
+        "confidence": 0.6,
+        "quote": "On the right, prisoners (REGIMENT_1) taken by the DIVISION_1 stated that, although they watched the gas cloud approaching their trenches, they did not realize what it was until it reached them.",
+        "source_id": "boh-ii-p183-186",
+        "value": 0
+      }
+    }
+  }
+}

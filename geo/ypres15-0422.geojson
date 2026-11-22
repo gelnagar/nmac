@@ -1,0 +1,1373 @@
+{
+ "type": "FeatureCollection",
+ "properties": {
+  "attack_id": "ypres15-0422",
+  "crs": "EPSG:4326",
+  "view": {
+   "title": "Ypres, 22 April 1915",
+   "page_title": "Ypres 22 April Map",
+   "lede": "The first cloud-gas attack. Chlorine was released against two French divisions between the canal at Steenstraat and the Poelcappelle road. The map shows their front before the gas and the Allied line the next day.",
+   "basis": "defender",
+   "rows_heading": "Formations, north to south",
+   "keyframes": [
+    {
+     "label": "Line on 22 April (before the gas)",
+     "short": "22 Apr",
+     "source": "BOH 1915 vol. I, Sketch B"
+    },
+    {
+     "label": "New line on 23 April",
+     "short": "23 Apr",
+     "source": "BOH 1915 vol. I, Sketch B"
+    }
+   ],
+   "underlay": {
+    "plate": "pilot/scans/boh-1915-1/plates/eB.png",
+    "crop": [
+     280,
+     380,
+     1800,
+     2860
+    ],
+    "control": [
+     [
+      "Poelkapelle",
+      [
+       1245,
+       476
+      ],
+      [
+       2.9572108,
+       50.9179465
+      ]
+     ],
+     [
+      "Langemark",
+      [
+       1000,
+       631
+      ],
+      [
+       2.9183672,
+       50.9135381
+      ]
+     ],
+     [
+      "Passendale",
+      [
+       1707,
+       912
+      ],
+      [
+       3.0203891,
+       50.9003015
+      ]
+     ],
+     [
+      "Pilkem",
+      [
+       767,
+       912
+      ],
+      [
+       2.8887056,
+       50.9003175
+      ]
+     ],
+     [
+      "Boezinge",
+      [
+       524,
+       995
+      ],
+      [
+       2.8556799,
+       50.8961176
+      ]
+     ],
+     [
+      "Sint-Juliaan",
+      [
+       1090,
+       1138
+      ],
+      [
+       2.9372489,
+       50.8901779
+      ]
+     ],
+     [
+      "Zonnebeke",
+      [
+       1481,
+       1571
+      ],
+      [
+       2.9874678,
+       50.8731885
+      ]
+     ],
+     [
+      "Wieltje",
+      [
+       1000,
+       1548
+      ],
+      [
+       2.9175338,
+       50.8706884
+      ]
+     ],
+     [
+      "Vlamertinge",
+      [
+       276,
+       1917
+      ],
+      [
+       2.8218204,
+       50.8553795
+      ]
+     ],
+     [
+      "Zillebeke",
+      [
+       1024,
+       2381
+      ],
+      [
+       2.9224029,
+       50.8346385
+      ]
+     ],
+     [
+      "Geluveld",
+      [
+       1536,
+       2381
+      ],
+      [
+       2.9944002,
+       50.8345167
+      ]
+     ],
+     [
+      "Beselare",
+      [
+       1750,
+       2060
+      ],
+      [
+       3.0244208,
+       50.84815
+      ]
+     ],
+     [
+      "Brielen",
+      [
+       476,
+       1590
+      ],
+      [
+       2.8475388,
+       50.8689046
+      ]
+     ],
+     [
+      "Broodseinde",
+      [
+       1576,
+       1448
+      ],
+      [
+       3.0021847,
+       50.8755899
+      ]
+     ],
+     [
+      "Ieper",
+      [
+       714,
+       2048
+      ],
+      [
+       2.8846047,
+       50.8521947
+      ]
+     ]
+    ],
+    "source": "BOH 1915 vol. I, Sketch B (archive.org scan)"
+   },
+   "interpolated_note": "Only the dated lines on Sketch B are known. Anything between them is a straight blend, drawn so the change is easy to see.",
+   "method": [
+    "Both lines are traced from Sketch B, \"Ypres, 1915: the stages of the battle\", which draws the Allied line on six dates by dash pattern. Which pattern is which line was read from close-ups and checked against the narrative.",
+    "Rows are cut from the earlier line at points given in the sources; the later line is cut to match by nearest points. Depth here is ground lost, measured back toward Ypres."
+   ],
+   "accuracy": [
+    "Sketch B is pinned to 15 villages; the pins miss by 33-354 m.",
+    "The scan squeezed this fold-out map unevenly: one pixel is about 5.4 m north-south and 9.7 m east-west. The fit allows for that. Both lines come from the same plate, so depths do not carry the pinning error.",
+    "Where several dated lines run together the line identity is uncertain; those lines carry confidence 0.5."
+   ]
+  },
+  "georef": {
+   "plate": "eB",
+   "control_points": 15,
+   "residual_m": [
+    176,
+    267,
+    75,
+    51,
+    33,
+    236,
+    266,
+    288,
+    88,
+    120,
+    61,
+    111,
+    150,
+    106,
+    354
+   ],
+   "metres_per_px": 9.73
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.848444,
+      50.920958
+     ],
+     [
+      2.849266,
+      50.920338
+     ],
+     [
+      2.849241,
+      50.918569
+     ],
+     [
+      2.850758,
+      50.918081
+     ],
+     [
+      2.853113,
+      50.918035
+     ],
+     [
+      2.85464,
+      50.918299
+     ],
+     [
+      2.856857,
+      50.918296
+     ],
+     [
+      2.857831,
+      50.918605
+     ],
+     [
+      2.860464,
+      50.918602
+     ],
+     [
+      2.860875,
+      50.918292
+     ],
+     [
+      2.860877,
+      50.918469
+     ],
+     [
+      2.861987,
+      50.918601
+     ],
+     [
+      2.867777,
+      50.916516
+     ],
+     [
+      2.868885,
+      50.916515
+     ],
+     [
+      2.869165,
+      50.916736
+     ],
+     [
+      2.869024,
+      50.916515
+     ],
+     [
+      2.870266,
+      50.91616
+     ],
+     [
+      2.875392,
+      50.916154
+     ],
+     [
+      2.875393,
+      50.916287
+     ],
+     [
+      2.880124,
+      50.917742
+     ],
+     [
+      2.880956,
+      50.917741
+     ],
+     [
+      2.881653,
+      50.91805
+     ],
+     [
+      2.883317,
+      50.91818
+     ],
+     [
+      2.883874,
+      50.918357
+     ],
+     [
+      2.889554,
+      50.918395
+     ],
+     [
+      2.890945,
+      50.918748
+     ],
+     [
+      2.891365,
+      50.919057
+     ],
+     [
+      2.89261,
+      50.918967
+     ],
+     [
+      2.893438,
+      50.918701
+     ],
+     [
+      2.902859,
+      50.918691
+     ],
+     [
+      2.903272,
+      50.918558
+     ],
+     [
+      2.904381,
+      50.918557
+     ],
+     [
+      2.905208,
+      50.918291
+     ],
+     [
+      2.90784,
+      50.918288
+     ],
+     [
+      2.908392,
+      50.91811
+     ],
+     [
+      2.911717,
+      50.918107
+     ],
+     [
+      2.912134,
+      50.918239
+     ],
+     [
+      2.912687,
+      50.918106
+     ],
+     [
+      2.920168,
+      50.918142
+     ],
+     [
+      2.921838,
+      50.918671
+     ],
+     [
+      2.924332,
+      50.918669
+     ],
+     [
+      2.925301,
+      50.918624
+     ],
+     [
+      2.927094,
+      50.918047
+     ],
+     [
+      2.929172,
+      50.918045
+     ],
+     [
+      2.930138,
+      50.917734
+     ],
+     [
+      2.930135,
+      50.917557
+     ],
+     [
+      2.930138,
+      50.917734
+     ],
+     [
+      2.931662,
+      50.917777
+     ],
+     [
+      2.93249,
+      50.917511
+     ],
+     [
+      2.932624,
+      50.917201
+     ],
+     [
+      2.933866,
+      50.91689
+     ],
+     [
+      2.933861,
+      50.916536
+     ],
+     [
+      2.936068,
+      50.915826
+     ],
+     [
+      2.936202,
+      50.915472
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "front",
+    "side": "allied",
+    "time": "1915-04-22",
+    "label": "Line on 22 April (before the gas)",
+    "source": "boh-i sketch B",
+    "method": "traced",
+    "confidence": 0.7
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.848444,
+      50.920958
+     ],
+     [
+      2.849266,
+      50.920338
+     ],
+     [
+      2.849241,
+      50.918569
+     ],
+     [
+      2.850758,
+      50.918081
+     ],
+     [
+      2.853113,
+      50.918035
+     ],
+     [
+      2.85464,
+      50.918299
+     ],
+     [
+      2.856857,
+      50.918296
+     ],
+     [
+      2.857831,
+      50.918605
+     ],
+     [
+      2.860464,
+      50.918602
+     ],
+     [
+      2.860875,
+      50.918292
+     ],
+     [
+      2.860877,
+      50.918469
+     ],
+     [
+      2.861987,
+      50.918601
+     ],
+     [
+      2.867777,
+      50.916516
+     ],
+     [
+      2.868885,
+      50.916515
+     ],
+     [
+      2.869165,
+      50.916736
+     ],
+     [
+      2.869024,
+      50.916515
+     ],
+     [
+      2.870266,
+      50.91616
+     ],
+     [
+      2.875392,
+      50.916154
+     ],
+     [
+      2.875393,
+      50.916287
+     ],
+     [
+      2.880124,
+      50.917742
+     ],
+     [
+      2.880956,
+      50.917741
+     ],
+     [
+      2.881653,
+      50.91805
+     ],
+     [
+      2.883317,
+      50.91818
+     ],
+     [
+      2.883874,
+      50.918357
+     ],
+     [
+      2.889554,
+      50.918395
+     ],
+     [
+      2.890945,
+      50.918748
+     ],
+     [
+      2.891365,
+      50.919057
+     ],
+     [
+      2.89261,
+      50.918967
+     ],
+     [
+      2.893438,
+      50.918701
+     ],
+     [
+      2.902859,
+      50.918691
+     ],
+     [
+      2.903272,
+      50.918558
+     ],
+     [
+      2.904381,
+      50.918557
+     ],
+     [
+      2.905208,
+      50.918291
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "sector_start",
+    "case_id": "ypres15-0422-f87",
+    "short": "87th Fr.",
+    "time": "1915-04-22",
+    "source": "boh-i sketch B",
+    "method": "traced",
+    "confidence": 0.7,
+    "note": "French front 5 miles; 87th Division the left two-thirds, to the canal at Steenstraat (source geography)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.8299237798857892,
+      50.9163831927012
+     ],
+     [
+      2.830502,
+      50.915979
+     ],
+     [
+      2.831743,
+      50.91558
+     ],
+     [
+      2.83187,
+      50.914784
+     ],
+     [
+      2.832558,
+      50.914474
+     ],
+     [
+      2.833506,
+      50.912925
+     ],
+     [
+      2.83585,
+      50.912126
+     ],
+     [
+      2.836397,
+      50.911595
+     ],
+     [
+      2.837362,
+      50.911284
+     ],
+     [
+      2.837628,
+      50.910488
+     ],
+     [
+      2.838456,
+      50.910222
+     ],
+     [
+      2.838453,
+      50.910001
+     ],
+     [
+      2.837205,
+      50.909914
+     ],
+     [
+      2.838453,
+      50.910001
+     ],
+     [
+      2.841072,
+      50.909114
+     ],
+     [
+      2.84162,
+      50.908626
+     ],
+     [
+      2.842447,
+      50.90836
+     ],
+     [
+      2.84285,
+      50.907431
+     ],
+     [
+      2.843949,
+      50.906811
+     ],
+     [
+      2.842696,
+      50.90637
+     ],
+     [
+      2.846992,
+      50.90641
+     ],
+     [
+      2.847543,
+      50.906232
+     ],
+     [
+      2.848496,
+      50.905037
+     ],
+     [
+      2.84848,
+      50.903887
+     ],
+     [
+      2.849997,
+      50.903399
+     ],
+     [
+      2.851914,
+      50.901805
+     ],
+     [
+      2.851773,
+      50.901584
+     ],
+     [
+      2.849555,
+      50.901498
+     ],
+     [
+      2.851494,
+      50.901496
+     ],
+     [
+      2.851912,
+      50.901628
+     ],
+     [
+      2.852188,
+      50.901539
+     ],
+     [
+      2.857807,
+      50.897199
+     ],
+     [
+      2.860563,
+      50.896179
+     ],
+     [
+      2.861102,
+      50.895117
+     ],
+     [
+      2.862888,
+      50.894054
+     ],
+     [
+      2.867853,
+      50.892413
+     ],
+     [
+      2.868375,
+      50.890157
+     ],
+     [
+      2.870167,
+      50.889536
+     ],
+     [
+      2.869765,
+      50.890465
+     ],
+     [
+      2.872268,
+      50.89117
+     ],
+     [
+      2.874622,
+      50.891079
+     ],
+     [
+      2.877381,
+      50.890192
+     ],
+     [
+      2.878895,
+      50.889482
+     ],
+     [
+      2.88026,
+      50.888022
+     ],
+     [
+      2.881086,
+      50.887667
+     ],
+     [
+      2.882726,
+      50.886117
+     ],
+     [
+      2.881755,
+      50.88603
+     ],
+     [
+      2.880225,
+      50.885545
+     ],
+     [
+      2.878424,
+      50.885547
+     ],
+     [
+      2.880779,
+      50.885589
+     ],
+     [
+      2.882726,
+      50.886117
+     ],
+     [
+      2.891,
+      50.883322
+     ],
+     [
+      2.890858,
+      50.883102
+     ],
+     [
+      2.891691,
+      50.883233
+     ],
+     [
+      2.898342,
+      50.883315
+     ],
+     [
+      2.900553,
+      50.88287
+     ],
+     [
+      2.901941,
+      50.88309
+     ],
+     [
+      2.905821,
+      50.88313
+     ],
+     [
+      2.907476,
+      50.882642
+     ],
+     [
+      2.907205,
+      50.88304
+     ],
+     [
+      2.91178,
+      50.883257
+     ],
+     [
+      2.912700482451571,
+      50.88354811394695
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "sector_night",
+    "case_id": "ypres15-0422-f87",
+    "time": "1915-04-23",
+    "source": "boh-i sketch B",
+    "method": "traced",
+    "confidence": 0.5,
+    "note": "New line on 23 April (Sketch B); depth is measured back toward Ypres to the first crossing of that line."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.905208,
+      50.918291
+     ],
+     [
+      2.90784,
+      50.918288
+     ],
+     [
+      2.908392,
+      50.91811
+     ],
+     [
+      2.911717,
+      50.918107
+     ],
+     [
+      2.912134,
+      50.918239
+     ],
+     [
+      2.912687,
+      50.918106
+     ],
+     [
+      2.920168,
+      50.918142
+     ],
+     [
+      2.921838,
+      50.918671
+     ],
+     [
+      2.924332,
+      50.918669
+     ],
+     [
+      2.925301,
+      50.918624
+     ],
+     [
+      2.927094,
+      50.918047
+     ],
+     [
+      2.929172,
+      50.918045
+     ],
+     [
+      2.930138,
+      50.917734
+     ],
+     [
+      2.930135,
+      50.917557
+     ],
+     [
+      2.930138,
+      50.917734
+     ],
+     [
+      2.931662,
+      50.917777
+     ],
+     [
+      2.93249,
+      50.917511
+     ],
+     [
+      2.932624,
+      50.917201
+     ],
+     [
+      2.933866,
+      50.91689
+     ],
+     [
+      2.933861,
+      50.916536
+     ],
+     [
+      2.936068,
+      50.915826
+     ],
+     [
+      2.936202,
+      50.915472
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "sector_start",
+    "case_id": "ypres15-0422-f45",
+    "short": "45th Fr.",
+    "time": "1915-04-22",
+    "source": "boh-i sketch B",
+    "method": "traced",
+    "confidence": 0.7,
+    "note": "45th Division the right third, about Langemarck"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.883339644394568,
+      50.885909707749235
+     ],
+     [
+      2.891,
+      50.883322
+     ],
+     [
+      2.890858,
+      50.883102
+     ],
+     [
+      2.891691,
+      50.883233
+     ],
+     [
+      2.898342,
+      50.883315
+     ],
+     [
+      2.900553,
+      50.88287
+     ],
+     [
+      2.901941,
+      50.88309
+     ],
+     [
+      2.905821,
+      50.88313
+     ],
+     [
+      2.907476,
+      50.882642
+     ],
+     [
+      2.907205,
+      50.88304
+     ],
+     [
+      2.91178,
+      50.883257
+     ],
+     [
+      2.912893,
+      50.883609
+     ],
+     [
+      2.912898,
+      50.883919
+     ],
+     [
+      2.91582,
+      50.884845
+     ],
+     [
+      2.922193,
+      50.884838
+     ],
+     [
+      2.923028,
+      50.885103
+     ],
+     [
+      2.923172,
+      50.885501
+     ],
+     [
+      2.923729,
+      50.885677
+     ],
+     [
+      2.923179,
+      50.886031
+     ],
+     [
+      2.92319,
+      50.886783
+     ],
+     [
+      2.92458,
+      50.887091
+     ],
+     [
+      2.924588,
+      50.887666
+     ],
+     [
+      2.925006,
+      50.887843
+     ],
+     [
+      2.926119,
+      50.888195
+     ],
+     [
+      2.92695,
+      50.88815
+     ],
+     [
+      2.926259,
+      50.888284
+     ],
+     [
+      2.92627,
+      50.889035
+     ],
+     [
+      2.927105,
+      50.8893
+     ],
+     [
+      2.927111,
+      50.889786
+     ],
+     [
+      2.929338,
+      50.890492
+     ],
+     [
+      2.930873,
+      50.891242
+     ],
+     [
+      2.932541,
+      50.891683
+     ],
+     [
+      2.932546,
+      50.891992
+     ],
+     [
+      2.934218,
+      50.892698
+     ],
+     [
+      2.934218568036637,
+      50.892735703431775
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "sector_night",
+    "case_id": "ypres15-0422-f45",
+    "time": "1915-04-23",
+    "source": "boh-i sketch B",
+    "method": "traced",
+    "confidence": 0.5,
+    "note": "New line on 23 April (Sketch B); depth is measured back toward Ypres to the first crossing of that line."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.9572108,
+     50.9179465
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Poelkapelle",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.9183672,
+     50.9135381
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Langemark",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.0203891,
+     50.9003015
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Passendale",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.8887056,
+     50.9003175
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Pilkem",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.8556799,
+     50.8961176
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Boezinge",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.9372489,
+     50.8901779
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Sint-Juliaan",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.9874678,
+     50.8731885
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Zonnebeke",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.9175338,
+     50.8706884
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Wieltje",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.8218204,
+     50.8553795
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Vlamertinge",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.9224029,
+     50.8346385
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Zillebeke",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.9944002,
+     50.8345167
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Geluveld",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.0244208,
+     50.84815
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Beselare",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.8475388,
+     50.8689046
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Brielen",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.0021847,
+     50.8755899
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Broodseinde",
+    "source": "OSM"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.8846047,
+     50.8521947
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "name": "Ieper",
+    "source": "OSM"
+   }
+  }
+ ]
+}

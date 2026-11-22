@@ -1,0 +1,10 @@
+source_id: boh-1915-2-p151-159
+The decision to employ gas as an accessory for offensive operations dated back to the 3rd May 1915, when, as a result of the first German gas attack at Ypres ten days previously, Lord Kitchener had given instructions for the preparation of retaliatory measures. [...] the method of carrying out the first British gas attack was conceived by Major C. H. Foulkes, R.E. [...] Nothing was known at the time of the system employed by the Germans and there was no time for further experiments.
+
+The gas masks taken from German prisoners were found to be respirators of the Ypres type, and for the most part in poor condition. Machine gunners and a few others were provided with oxygen apparatus, but these were only effective for thirty minutes, so that, if the discharge could be prolonged for forty minutes, General Haig hoped that, the wind being favourable, all six divisions of the I. and IV. Corps would be able to advance through the German defences without any serious opposition.
+
+The long flow of gas was necessary to overcome protection afforded by the German respirators. The short surprise discharges used by the enemy at Second Ypres were of course effective only against unprotected troops.
+
+After a discharge of gas and smoke lasting forty minutes, accompanied by an intense bombardment of the German front defences, a general offensive was to be delivered south of and astride the La Bassee canal by all six divisions of the I. and IV. Corps.
+
+The immediate intention was to break through the German first and second defence systems on the frontage of four miles between Loos and Haisnes [...]. To protect the flanks of the subsequent advance beyond the German second defence system, the outer divisions of the two corps were given limited objectives [...]. The remaining four divisions formed the mass of attack. In explanation of the brief orders their commanders were told to push on eastwards in the direction of Pont a Vendin and the Haute Deule canal "to the extreme limit of their power. Adequate reserves are behind us, and all attacks will be pressed forward with energy until the enemy's resistance is crushed."

@@ -1,0 +1,12 @@
+{
+  "name": "Givenchy 15 June, 51st Division",
+  "date": "1915-06-15",
+  "campaign_id": "givenchy-1915",
+  "series_id": null,
+  "attack_id": "givenchy15-0615",
+  "sector": "d51",
+  "kind": "control",
+  "matched_to": "artois15-0509-d08",
+  "row_basis": "attacker",
+  "fame": 1
+}
