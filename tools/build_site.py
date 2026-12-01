@@ -21,6 +21,28 @@ SECTIONS = (("board.html", "Counterfactual board"), ("explorer/", "Model"), ("nm
             ("pass-result.html", "Result"), ("sources.html", "Sources"))
 
 
+# "Plain view" switches the 1917 newspaper look off: the theme stylesheet is disabled and each page falls back to
+# its own plain styles. The choice is remembered in the visitor's browser and applies to every NMAC page,
+# including a page shown inside another. The bar needs a few plain styles of its own, since the theme styled it.
+PLAIN = ('<style>'
+         'html.plain #nmac-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px 16px;margin:0 0 20px;'
+         'background:#0c0e11;font:500 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}'
+         'html.plain #nmac-bar .top,html.plain #nmac-bar nav{display:contents}'
+         'html.plain #nmac-bar .ear,html.plain #nmac-bar .folio,html.plain #nmac-bar .plate small{display:none}'
+         'html.plain #nmac-bar a,html.plain #nmac-bar .plate b{color:#fff;font:inherit;text-decoration:none}'
+         'html.plain #nmac-style{margin-left:auto;background:none;color:#fff;border:1px solid #fff;font:inherit;padding:2px 8px;cursor:pointer}'
+         'html.plain #nmac-foot{border-top:1px solid;font:12px/1.5 ui-monospace,Consolas,monospace;opacity:.8}'
+         '</style>'
+         '<script>(function(){var K="nmac-plain",d=document,b=d.getElementById("nmac-style");'
+         'function get(){try{return localStorage.getItem(K)==="1"}catch(e){return false}}'
+         'function set(on){d.documentElement.classList.toggle("plain",on);'
+         'd.querySelectorAll(\'link[rel="stylesheet"][href$="theme.css"]\').forEach(function(l){l.disabled=on});'
+         'if(b){b.textContent=on?"Newspaper view":"Plain view";b.setAttribute("aria-pressed",on?"true":"false")}}'
+         'set(get());if(b)b.addEventListener("click",function(){var on=!d.documentElement.classList.contains("plain");'
+         'try{localStorage.setItem(K,on?"1":"0")}catch(e){}set(on);'
+         'd.querySelectorAll("iframe").forEach(function(f){try{f.contentWindow.location.reload()}catch(e){}})})})()</script>\n')
+
+
 def bar(up: str, home: bool = False) -> str:
     """The masthead, laid out as on a 1917 front page: two ears, the nameplate, a folio line, the section index.
     Styled in out/theme.css (#nmac-bar)."""
@@ -32,8 +54,9 @@ def bar(up: str, home: bool = False) -> str:
             '<div class="ear">Result: the sources cannot fix the answer. The test was set before the model was fitted.</div>'
             '</div><div class="folio"><span>Version 0.2</span><span>gordonelnagar.dev/nmac, 30 November 2026.</span>'
             '<span>18 case records</span></div>'
-            f'<nav aria-label="NMAC"><a href="{up or "./"}">Front page</a>{links}<a href="/#projects">All projects</a></nav>'
-            '</div>\n')
+            f'<nav aria-label="NMAC"><a href="{up or "./"}">Front page</a>{links}<a href="/#projects">All projects</a>'
+            '<button type="button" id="nmac-style" aria-pressed="false">Plain view</button></nav>'
+            '</div>\n' + PLAIN)
 
 
 def footer(up: str) -> str:

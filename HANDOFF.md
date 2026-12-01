@@ -694,3 +694,7 @@ Plan: the lean product brief (private doc). Goal: one pass/stop run of the pre-r
   tools), bold italic deck, indented justified copy, gothic crossline heads. Boxes: torn edges and heavy texture
   dropped (tools/paper_css.py deleted); every box is one thin ink rule on faint-grain newsprint; ears carry a
   reversed band; index cards are ruled boxes with a condensed head. All in out/theme.css. Not committed (ask).
+- Published c5c7ee0 (Journal-style text, thin-ruled boxes), 2026-12-01. Then a switch (user: "an option to switch
+  it off"): a "Plain view" button in the masthead disables out/theme.css so pages fall back to their own plain
+  styles, with a plain dark bar; "Newspaper view" switches back. Remembered per browser (localStorage, guarded);
+  applies to every page and to framed pages. In tools/build_site.py (PLAIN). Not committed (ask).

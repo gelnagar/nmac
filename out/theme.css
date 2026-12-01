@@ -223,3 +223,7 @@ a.card:hover { background: var(--accent-soft) !important; }
 #nmac-bar .ear > *, #nmac-bar .ear { font-size: 11px; }
 #nmac-bar .ear { border-radius: 0 !important; }
 @media print { html body { background: #fff; } }
+
+/* the switch that turns this look off (tools/build_site.py: "Plain view") */
+#nmac-style { font: inherit !important; letter-spacing: inherit; padding: 1px 8px; cursor: pointer; background: var(--ink); color: var(--bg); border: 1px solid var(--ink); }
+#nmac-style:hover { background: var(--bg); color: var(--ink); }
