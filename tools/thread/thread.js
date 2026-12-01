@@ -1,0 +1,211 @@
+// The model in pictures: small figures drawn by the same simulator and fitted values as the explorer.
+// Built into out/thread.js by tools/thread/build.py. A page asks for a figure with <figure data-fig="novelty">
+// (novelty, shock, fight, outcome, window) and for the shared controls with <div data-thread-controls>.
+(function () {
+const M = /*MODEL*/null;
+const F = M.fixed;
+const S = { novel: 1, tau: 0, fr: 1.5, warning: 0, counter: 0, reserves: 1, od: 8, fit: "fixed", row: "" };
+/*SIM*/
+// One engagement, step by step, with the same arithmetic as run(): the path of both sides and how it ends.
+function trace(p, x, d) {
+  const nu = novelty(p, x), a = F.a0 * Math.exp(F.sigma_ab * d[0]), b = F.b0 * Math.exp(F.sigma_ab * d[1]);
+  const a0 = x.fr, beta = F.beta0 * (1 - p.psi * nu), dt = F.t_max / F.n_steps;
+  let A = a0, D = 1 - p.phi0 * nu, end = (1 - D) >= beta ? "break" : null;
+  const pts = [[0, 1, D]];
+  if (!end) for (let s = 0; s < F.n_steps; s++) {
+    const am = A - 0.5 * dt * b * D, dm = D - 0.5 * dt * a * A;
+    A = Math.max(A - dt * b * dm, 0); D = Math.max(D - dt * a * am, 0);
+    pts.push([(s + 1) * dt, A / a0, D]);
+    if ((1 - D) >= beta) { end = "break"; break; }
+    if ((a0 - A) / a0 >= F.beta_a) { end = "stop"; break; }
+  }
+  return { pts, end: end || "none", beta, nu };
+}
+
+const css = `
+:root{--ka:var(--atk,#b0261d);--kd:var(--def,#1f5f9a);--kn:var(--c2,#a8660f);--ko:var(--obj,#2e6a3a)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ka:var(--atk,#f07064);--kd:var(--def,#79acd0);--kn:var(--c2,#e5a653);--ko:var(--obj,#74c283)}}
+.ka{color:var(--ka)}.kd{color:var(--kd)}.kn{color:var(--kn)}
+figure.tf{margin:0;display:grid;gap:8px;min-width:0}
+figure.tf svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto;overflow:visible}
+figure.tf svg text{font-size:13px;fill:currentColor;font-family:inherit}
+figure.tf svg .m{opacity:.72}
+@media (max-width:520px){figure.tf svg text{font-size:16px}}
+figure.tf figcaption{font-size:15px;line-height:1.45;max-width:62ch;margin:0 auto;text-align:left;text-indent:0}
+figure.tf figcaption b{font-weight:700}
+.tctl{display:grid;gap:10px 18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:end;padding:14px 16px;border:1px solid currentColor;font-size:14px}
+.tctl label{display:grid;gap:4px;font-weight:700}
+.tctl select,.tctl input[type=range]{width:100%;font:inherit;font-weight:400;min-width:0}
+.tctl output{font-weight:400}
+.tctl .seg{display:flex}.tctl .seg button{flex:1;padding:6px 6px;cursor:pointer}
+.tctl .key{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px}
+.tctl .key i{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:6px;background:currentColor}
+.tctl .links{grid-column:1/-1;font-size:13.5px}
+`;
+document.head.insertAdjacentHTML("beforeend", `<style>${css}</style>`);
+
+const pct = v => Math.round(v * 100) + "%";
+const P = () => M.fits[S.fit];
+const rowOf = () => M.cases.find(c => c.id === S.row) || null;
+const LEVEL = { warning: ["no warning", "vague warning", "specific warning, partly acted on", "specific warning, acted on"],
+  counter: ["no countermeasures", "improvised countermeasures", "countermeasures issued but incomplete", "full, trained countermeasures"] };
+
+function frame(W, H, body, label) { return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">${body}</svg>`; }
+const line = (x1, y1, x2, y2, c, w = 1, dash = "", o = 1) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ""} opacity="${o}"/>`;
+const text = (x, y, s, a = "start", cls = "", fill = "") => `<text x="${x}" y="${y}" text-anchor="${a}"${cls ? ` class="${cls}"` : ""}${fill ? ` style="fill:${fill}"` : ""}>${s}</text>`;
+const poly = (pts, c, w = 2.5, dash = "", o = 1) => `<polyline points="${pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ")}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ""} opacity="${o}"/>`;
+
+const FIG = {
+  // How much of the first-use effect is left: time alone, then warning and countermeasures.
+  novelty() {
+    const p = P(), x = inputs(), W = 560, H = 230, L = 46, R = 16, T = 14, B = 40;
+    const X = t => L + (W - L - R) * t / 24, Y = v => T + (H - T - B) * (1 - v);
+    const cut = (1 - p.kappa_w * x.warning) * (1 - p.kappa_c * x.counter);
+    let g = "";
+    for (const v of [0, .5, 1]) g += line(L, Y(v), W - R, Y(v), "currentColor", 1, "", .18) + text(L - 7, Y(v) + 4, pct(v), "end", "m");
+    for (const t of [0, 6, 12, 18, 24]) g += text(X(t), H - 20, t, "middle", "m");
+    g += text((L + W - R) / 2, H - 3, "months since the method was first used (τ)", "middle", "m");
+    const ts = Array.from({ length: 97 }, (_, i) => i / 4);
+    g += poly(ts.map(t => [X(t), Y(Math.exp(-p.lam * t))]), "var(--kn)", 1.5, "5 4", .8);
+    g += poly(ts.map(t => [X(t), Y(Math.exp(-p.lam * t) * cut)]), "var(--kn)", 3);
+    const nu = x.novel ? Math.exp(-p.lam * x.tau) * cut : 0, tx = X(Math.min(24, x.tau));
+    if (x.novel) {
+      g += line(tx, Y(0), tx, Y(nu), "currentColor", 1, "3 3", .6) + `<circle cx="${tx}" cy="${Y(nu)}" r="6" fill="var(--kn)" stroke="currentColor" stroke-width="1.5"/>`;
+      const right = tx < W - 150;
+      g += text(tx + (right ? 11 : -11), Y(nu) - 9, `ν = ${nu.toFixed(2)}`, right ? "start" : "end", "", "var(--kn)");
+    }
+    const cap = !x.novel ? "This attack used no new method, so its novelty ν is zero and the rest of the model is an ordinary fight."
+      : `<b>${pct(nu)} of the first-use effect is left.</b> After ${x.tau.toFixed(1)} months, time alone leaves ${pct(Math.exp(-p.lam * x.tau))} (dashed line). With ${LEVEL.warning[S.warning]} and ${LEVEL.counter[S.counter]}, the solid line applies.`;
+    return [frame(W, H, g, "Novelty left by months since first use"), cap];
+  },
+  // The two places novelty enters: defenders out of action at the start, and a lower breaking point.
+  shock() {
+    const p = P(), x = inputs(), nu = novelty(p, x), W = 560, H = 190, L = 16, R = 16, bw = W - L - R;
+    const out = p.phi0 * nu, beta = F.beta0 * (1 - p.psi * nu), X = v => L + bw * v;
+    let g = `<defs><pattern id="tfh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--kn)" stroke-width="3"/></pattern></defs>`;
+    g += text(L, 16, "Shock: defenders at the start of the fight (D₀)", "start", "m");
+    g += `<rect x="${L}" y="24" width="${bw * (1 - out)}" height="26" fill="var(--kd)"/>`;
+    g += `<rect x="${X(1 - out)}" y="24" width="${Math.max(bw * out, 0)}" height="26" fill="url(#tfh)" stroke="var(--kn)"/>`;
+    g += `<rect x="${L}" y="24" width="${bw}" height="26" fill="none" stroke="currentColor"/>`;
+    g += text(L + 8, 42, `${pct(1 - out)} fit to fight`, "start", "", "var(--bg,#fff)");
+    if (out > 0.004) g += text(W - R, 66, `${(out * 100).toFixed(1)}% out of action`, "end", "", "var(--kn)");
+    g += text(L, 88, "Panic: the share of losses at which the defenders break (β)", "start", "m");
+    g += line(L, 132, W - R, 132, "currentColor", 1.5);
+    for (const v of [0, .25, .5, .75, 1]) g += line(X(v), 127, X(v), 137, "currentColor", 1) + text(X(v), 154, pct(v), v === 0 ? "start" : v === 1 ? "end" : "middle", "m");
+    const pin = (v, c, lab, up) => `<path d="M${X(v)},132 l-6,-13 h12z" fill="${c}"/>` + text(X(v), up ? 112 : 176, lab, v > .6 ? "end" : "middle", "", c);
+    if (nu > 0.005) {
+      g += `<path d="M${X(F.beta0) - 8},125 H${X(beta) + 12}" stroke="var(--kn)" stroke-width="2" fill="none"/><path d="M${X(beta) + 5},125 l8,-4 v8z" fill="var(--kn)"/>`;
+      g += `<path d="M${X(F.beta0)},132 l-6,-13 h12z" fill="none" stroke="var(--kd)" stroke-width="1.5"/>` + text(X(F.beta0), 176, `ordinary: ${pct(F.beta0)}`, "middle", "m");
+      g += pin(beta, "var(--kd)", `with the method: ${pct(beta)}`, true);
+    } else g += pin(F.beta0, "var(--kd)", `breaks at ${pct(F.beta0)} losses`, true);
+    const cap = nu < 0.005 ? "With no novelty left, every defender is in the line and they hold until 40% are lost. Nothing of the method remains."
+      : `<b>The method does two things, and only these two.</b> It puts ${(out * 100).toFixed(1)}% of the defenders out of action before the fight, and it makes the rest give way at ${pct(beta)} losses, down from ${pct(F.beta0)}.`;
+    return [frame(W, H, g, "Shock and panic"), cap];
+  },
+  // The fight: both sides wear down; whichever limit is reached first decides it.
+  fight() {
+    const p = P(), x = inputs(), W = 560, H = 260, L = 46, R = 120, T = 14, B = 38;
+    const X = t => L + (W - L - R) * t / F.t_max, Y = v => T + (H - T - B) * (1 - v) / .6;   // shows 100% down to 40%
+    const mid = trace(p, x, [0, 0, 1, 0]), dBreak = 1 - mid.beta, aStop = 1 - F.beta_a;
+    let g = "";
+    for (const v of [1, .8, .6, .4]) g += line(L, Y(v), W - R, Y(v), "currentColor", 1, "", .15) + text(L - 7, Y(v) + 4, pct(v), "end", "m");
+    g += text((L + W - R) / 2, H - 6, "the fight, from zero hour onward →", "middle", "m") + text(L, H - 22, "start", "start", "m");
+    g += line(L, Y(dBreak), W - R, Y(dBreak), "var(--kd)", 1.5, "6 4") + text(W - R + 6, Y(dBreak) + 4, "defenders break", "start", "", "var(--kd)");
+    g += line(L, Y(aStop), W - R, Y(aStop), "var(--ka)", 1.5, "6 4") + text(W - R + 6, Y(aStop) + (Math.abs(Y(aStop) - Y(dBreak)) < 14 ? (aStop > dBreak ? -8 : 16) : 4), "attack stops", "start", "", "var(--ka)");
+    let br = 0; const n = 400;
+    for (let i = 0; i < n; i++) {
+      const t = trace(p, x, DRAWS[i]); br += t.end === "break";
+      if (i < 22) g += poly(t.pts.map(q => [X(q[0]), Y(Math.max(q[2], .4))]), "var(--kd)", 1, "", .22) + poly(t.pts.map(q => [X(q[0]), Y(Math.max(q[1], .4))]), "var(--ka)", 1, "", .22);
+    }
+    g += poly(mid.pts.map(q => [X(q[0]), Y(Math.max(q[2], .4))]), "var(--kd)", 3.2) + poly(mid.pts.map(q => [X(q[0]), Y(Math.max(q[1], .4))]), "var(--ka)", 3.2);
+    const e = mid.pts[mid.pts.length - 1];
+    if (mid.end !== "none") g += `<circle cx="${X(e[0])}" cy="${Y(mid.end === "break" ? Math.max(e[2], .4) : e[1])}" r="7" fill="none" stroke="currentColor" stroke-width="2"/>`;
+    g += text(L + 8, Y(.455), "defenders (D)", "start", "", "var(--kd)") + text(L + 120, Y(.455), "attackers (A)", "start", "", "var(--ka)");
+    const pb = pBreak(p, x, 3000);
+    const cap = `<b>${mid.end === "break" ? "In a typical run the defenders break first." : mid.end === "stop" ? "In a typical run the attack stops first." : "In a typical run neither side gives way."}</b> Each side loses men in proportion to the other's strength. The heavy lines are the typical run and the faint lines are others with different luck. Across 3,000 runs the line breaks in ${pct(pb)}.`;
+    return [frame(W, H, g, "The fight: strength remaining on each side"), cap];
+  },
+  // How far the attack gets, against the objective and against what happened.
+  outcome() {
+    const p = P(), x = inputs(), r = stats(p, x, 3000), c = rowOf(), obs = c ? c.observed.depth_km : null;
+    const W = 560, H = 200, L = 16, R = 16, T = 30, B = 40, max = Math.max(3, x.od * 1.2, (obs || 0) * 1.2, r.d90 * 1.15), bins = 28, cnt = new Array(bins).fill(0);
+    for (const d of r.ds) cnt[Math.min(bins - 1, Math.floor(d / max * bins))]++;
+    const top = Math.max(...cnt), X = v => L + (W - L - R) * Math.min(v, max) / max, bw = (W - L - R) / bins;
+    let g = "";
+    cnt.forEach((k, i) => { const h = (H - T - B) * k / top; g += `<rect x="${L + i * bw + 1}" y="${H - B - h}" width="${bw - 2}" height="${h}" fill="var(--ka)" opacity=".8"/>`; });
+    g += line(L, H - B, W - R, H - B, "currentColor", 1.5);
+    const step = max > 12 ? 4 : max > 6 ? 2 : 1;
+    for (let v = 0; v <= max; v += step) g += text(X(v), H - 22, v, "middle", "m");
+    g += text((L + W - R) / 2, H - 4, "kilometres advanced (d)", "middle", "m");
+    g += line(X(x.od), T - 6, X(x.od), H - B, "var(--ko)", 2, "3 4") + text(X(x.od) + (x.od > max * .7 ? -6 : 6), T - 10, `objective, ${x.od.toFixed(1)} km`, x.od > max * .7 ? "end" : "start", "", "var(--ko)");
+    if (obs != null) g += `<path d="M${X(obs)},${H - B - 1} l-7,-14 h14z" fill="currentColor" stroke="var(--bg,#fff)" stroke-width="1.5"/>`;
+    const cap = c ? `<b>Model: the line breaks in ${pct(r.pb)} of runs, with a typical advance of ${r.d50.toFixed(1)} km. History: the line ${c.observed.broke ? "broke" : "held"}, and the advance was ${obs.toFixed(2)} km</b> (black marker, measured on the map). The bars show how far the simulated attacks got.`
+      : `<b>The line breaks in ${pct(r.pb)} of runs, with a typical advance of ${r.d50.toFixed(1)} km.</b> The bars show how far the simulated attacks got. A break carries the attack forward until the defender's reserves close the gap, and never past the objective.`;
+    return [frame(W, H, g, "Distance advanced in simulated runs"), cap];
+  },
+  // The result in one picture: the advantage against time under the two fits, with the half-way point of each.
+  window() {
+    const R0 = M.reference, ref = { novel: 1, tau: 0, warning: R0.warning, counter: R0.counter, fr: R0.force_ratio, reserves: R0.reserves, od: R0.objective_depth_km };
+    const ts = [0, .25, .5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24], n = 2000;
+    const ex = k => { const p = M.fits[k], base = pBreak(p, { ...ref, novel: 0 }, n); return ts.map(t => Math.max(0, pBreak(p, { ...ref, tau: t }, n) - base)); };
+    const a = ex("fixed"), b = ex("fitted"), top = Math.max(a[0], b[0], .1) * 1.12;
+    const W = 600, H = 290, L = 50, R = 18, T = 16, B = 44, X = t => L + (W - L - R) * t / 24, Y = v => T + (H - T - B) * (1 - v / top);
+    let g = "";
+    for (const v of [0, .25, .5, .75].filter(v => v < top)) g += line(L, Y(v), W - R, Y(v), "currentColor", 1, "", .16) + text(L - 7, Y(v) + 4, "+" + pct(v), "end", "m");
+    for (const t of [0, 6, 12, 18, 24]) g += text(X(t), H - 24, t, "middle", "m");
+    g += text((L + W - R) / 2, H - 5, "months since the method was first used", "middle", "m");
+    g += poly(ts.map((t, i) => [X(t), Y(b[i])]), "currentColor", 2.5, "7 5") + poly(ts.map((t, i) => [X(t), Y(a[i])]), "var(--ka)", 3.2);
+    const w = M.fits.fixed_window_months, hx = X(w), hy = Y(a[0] / 2);
+    g += line(L, hy, hx, hy, "var(--ka)", 1, "3 3") + line(hx, hy, hx, Y(0), "var(--ka)", 1, "3 3") + `<circle cx="${hx}" cy="${hy}" r="6.5" fill="var(--ka)" stroke="currentColor" stroke-width="1.5"/>`;
+    g += text(hx + 12, hy - 8, `halved after ${w.toFixed(1)} months`, "start", "", "var(--ka)");
+    g += text(W - R, Y(b[b.length - 1]) + 22, "not halved after 24 months", "end");
+    g += text(L + 6, Y(a[0] / 2) + 18, "half", "start", "m");
+    const cap = `<b>Both lines fit the 18 records. They disagree about the answer.</b> Each shows how much a new method adds to the chance of a break, for the same reference attack. Red, solid: the countermeasure effect is fixed in advance. Black, dashed: it is fitted from the records.`;
+    return [frame(W, H, g, "The method's added chance of a break against months since first use, under the two fits"), cap];
+  },
+};
+
+function render() {
+  document.querySelectorAll("figure[data-fig]").forEach(f => {
+    const fn = FIG[f.dataset.fig]; if (!fn) return;
+    if (f.dataset.fig === "window" && f.dataset.done) return;
+    const [svg, cap] = fn(); f.classList.add("tf"); f.dataset.done = "1";
+    f.innerHTML = svg + `<figcaption>${cap}</figcaption>`;
+  });
+  document.querySelectorAll("[data-thread-controls]").forEach(syncControls);
+}
+
+function load(id) {
+  const c = M.cases.find(c => c.id === id), R0 = M.reference;
+  if (!c) Object.assign(S, { row: "", novel: 1, tau: 0, fr: R0.force_ratio, warning: 0, counter: 0, reserves: 1, od: R0.objective_depth_km });
+  else { const f = c.features; Object.assign(S, { row: id, novel: f.method === "none" ? 0 : 1, tau: +f.months_since_first_use, fr: +f.force_ratio, warning: +f.warning, counter: +f.countermeasures, reserves: +f.reserves_in_reach, od: Math.max(.5, +f.objective_depth_km) }); }
+}
+const MAPS = { "nchap15-0310": 1, "ypres15-0422": 1, "artois15-0509": 1, "loos15-0925": 1 };
+function syncControls(el) {
+  el.querySelector("select").value = S.row;
+  const t = el.querySelector("input[type=range]"); t.value = S.tau; t.disabled = !S.novel;
+  el.querySelector("output").textContent = S.novel ? S.tau.toFixed(1) : "no new method";
+  el.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === S.fit)));
+  const c = rowOf(), up = el.dataset.threadControls || "", map = c && MAPS[c.id.slice(0, c.id.lastIndexOf("-"))] ? c.id.slice(0, c.id.lastIndexOf("-")) : null;
+  el.querySelector(".links").innerHTML = (c ? `This record: force ratio ${(+c.features.force_ratio).toFixed(2)}, warning ${c.features.warning} of 3, countermeasures ${c.features.countermeasures} of 3, reserves ${c.features.reserves_in_reach} of 3, objective ${(+c.features.objective_depth_km).toFixed(1)} km. ` : "The reference attack: force ratio 1.5, no warning or countermeasures, reserves 1 of 3, objective 8 km. ")
+    + (map ? `<a href="${up}${map}-map.html">See it on the map</a> · ` : "") + `<a href="${up}explorer/${c ? "?row=" + c.id : ""}">Change every setting in the explorer</a>`;
+}
+function buildControls(el) {
+  el.classList.add("tctl");
+  el.innerHTML = `<label>Attack shown<select><option value="">Reference attack</option>${M.cases.map(c => `<option value="${c.id}">${c.name}</option>`).join("")}</select></label>`
+    + `<label><span>Months since first use: <output></output></span><input type="range" min="0" max="24" step="0.1" aria-label="Months since the method was first used"></label>`
+    + `<label>Version of the model<span class="seg"><button type="button" data-v="fixed">Fixed</button><button type="button" data-v="fitted">Fitted</button></span></label>`
+    + `<div class="key"><span class="kd"><i></i>defenders</span><span class="ka"><i></i>attackers</span><span class="kn"><i></i>the new method's novelty</span></div><div class="links"></div>`;
+  el.querySelector("select").addEventListener("change", e => { load(e.target.value); render(); });
+  el.querySelector("input").addEventListener("input", e => { S.tau = +e.target.value; render(); });
+  el.querySelector(".seg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { S.fit = b.dataset.v; render(); } });
+}
+
+function start() {
+  let id = ""; try { id = new URLSearchParams(location.search).get("row") || ""; } catch (e) {}
+  load(id);
+  document.querySelectorAll("[data-thread-controls]").forEach(buildControls);
+  render();
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();

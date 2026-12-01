@@ -191,7 +191,9 @@ def main():
                          objective_note=cand["rows"][cid].get("objective_note"),
                          coded=coded, flags=flags_for(m, coded, floor)))
 
+    model = _load(ROOT / "out" / "explorer" / "model.json") or {}
     bundle = dict(
+        in_model=[c["id"] for c in model.get("cases", [])],
         view={k: v for k, v in view.items() if k != "underlay"},
         image=dict(href=href, w=img.width, h=img.height, matrix=[round(v, 7) for v in matrix],
                    source=u.get("source")),

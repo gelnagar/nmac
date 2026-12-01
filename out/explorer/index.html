@@ -49,7 +49,7 @@ tr.pick{cursor:pointer} tr.pick:hover{background:var(--bg)}
 <div class="w">
 <div style="display:grid;gap:8px">
 <h1>Scenario explorer: what the model expects from a new-method attack</h1>
-<p class="lede">Set up an attack and the fitted model simulates it several thousand times in the browser. It returns the chance the defender's line breaks, the chance the attacker exploits into open country, and how far the attacker gets. The curve shows how fast the method's advantage fades with time since its first use.</p>
+<p class="lede">Set up an attack and the fitted model simulates it several thousand times in the browser. It returns the chance the defender's line breaks, the chance the attacker exploits into open country, and how far the attacker gets. The curve shows how fast the method's advantage fades with time since its first use. The letters beside each setting are the symbols in <a href="../logic.html#model">the equations, which are drawn step by step on the How it works page</a>.</p>
 </div>
 <div class="warnbar"><b>Status.</b> This model failed its pre-registered test (28 November 2026: STOP). It is fitted to 18 rows from 6 campaigns of 1915–16, 15 with a new method and 3 ordinary attacks. The two fits below disagree about how long a method keeps working (4.6 months against 24 or more), and the coding was not blind. Outputs show what the model implies, not forecasts.</div>
 
@@ -62,24 +62,24 @@ tr.pick{cursor:pointer} tr.pick:hover{background:var(--bg)}
 <div class="ctl"><label>Method</label>
 <div class="seg" id="novel"><button type="button" data-v="1" aria-pressed="true">New method</button><button type="button" data-v="0" aria-pressed="false">None (ordinary attack)</button></div></div>
 
-<div class="ctl"><label for="tau">Months since the method's first use <output id="tauO"></output></label>
+<div class="ctl"><label for="tau">Months since the method's first use (τ) <output id="tauO"></output></label>
 <input type="range" id="tau" min="0" max="24" step="0.1">
 <div class="hint">0 = first use in the war.</div></div>
 
-<div class="ctl"><label for="fr">Force ratio, attacker to defender <output id="frO"></output></label>
+<div class="ctl"><label for="fr">Force ratio, attacker to defender (r) <output id="frO"></output></label>
 <input type="range" id="fr" min="-0.7" max="1.6" step="0.01">
 <div class="hint">Infantry at the point of attack. With no new method, the attacker needs about 1.7 to win.</div></div>
 
-<div class="ctl"><label>Defender's warning of the method</label>
+<div class="ctl"><label>Defender's warning of the method (w)</label>
 <div class="seg" id="warning"></div><div class="hint" id="warningH"></div></div>
 
-<div class="ctl"><label>Defender's countermeasures</label>
+<div class="ctl"><label>Defender's countermeasures (c)</label>
 <div class="seg" id="counter"></div><div class="hint" id="counterH"></div></div>
 
-<div class="ctl"><label>Attacker reserves in reach</label>
+<div class="ctl"><label>Attacker reserves in reach (ρ)</label>
 <div class="seg" id="reserves"></div><div class="hint" id="reservesH"></div></div>
 
-<div class="ctl"><label for="od">Objective depth <output id="odO"></output></label>
+<div class="ctl"><label for="od">Objective depth (L) <output id="odO"></output></label>
 <input type="range" id="od" min="0.5" max="15" step="0.1">
 <div class="hint">How far the attacker plans to go. Exploitation means passing 8 km, the depth of the defended zone.</div></div>
 
@@ -93,7 +93,7 @@ tr.pick{cursor:pointer} tr.pick:hover{background:var(--bg)}
 <div class="kpi"><span>Line breaks</span><b id="kB">–</b><small id="kBd"></small></div>
 <div class="kpi"><span>Exploits past 8 km</span><b id="kE">–</b><small id="kEd"></small></div>
 <div class="kpi"><span>Advance, median</span><b id="kD">–</b><small id="kDd"></small></div>
-<div class="kpi"><span>Novelty left</span><b id="kN">–</b><small>share of the method's first-use effect</small></div>
+<div class="kpi"><span>Novelty left (ν)</span><b id="kN">–</b><small>share of the method's first-use effect</small></div>
 </div>
 <div class="chart"><h2>Chance the line breaks, by months since first use</h2>
 <div id="curve"></div>
@@ -1305,5 +1305,5 @@ tb.addEventListener("keydown",e=>{if(e.key==="Enter"){const tr=e.target.closest(
 // Port check against the Python simulator's predictions.
 (function(){const rows=M.checks.map(c=>{const i=c.input;const x={novel:1,tau:i.months_since_first_use,warning:i.warning/3,counter:i.countermeasures/3,fr:i.force_ratio,reserves:i.reserves_in_reach/3,od:i.objective_depth_km};const r=stats(M.fits.fixed,x,4000);return Math.abs(r.pb-c.python.p_broke[0]);});
  $("portcheck").textContent=`Validation: on ${rows.length} fixed scenarios, P(break) here differs from the Python reference implementation by at most ${(Math.max(...rows)*100).toFixed(1)} points (sampling noise is about 1–2 points).`;})();
-load("");
+{let q="";try{q=new URLSearchParams(location.search).get("row")||""}catch(e){}const i=M.cases.findIndex(c=>c.id===q);load(i<0?"":i);}
 </script>

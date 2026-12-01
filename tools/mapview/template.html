@@ -119,6 +119,7 @@ summary { cursor: pointer; color: var(--muted); font-weight: 500; }
 .notes p, .notes li { margin: 0 0 6px; color: var(--muted); max-width: 62ch; }
 .notes ul { margin: 0; padding-left: 18px; }
 .mono { font-family: var(--f-data); font-size: 12px; }
+.tomodel { margin: 0; font-size: 12.5px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 <link rel="stylesheet" href="theme.css">
@@ -523,8 +524,9 @@ D.rows.forEach((r, idx) => {
       ${r.bounds_note ? `<div class="q"><p>Frontage: ${esc(r.bounds_note)}</p><cite>Row bounds on the map</cite></div>` : ""}
       <div class="q"><p>Later line: ${esc(r.night_note)}</p><cite>Map reading, ${esc(D.view.keyframes[1].source)}</cite></div>
       ${r.objective_note ? `<div class="q"><p>Objective: ${esc(r.objective_note)}</p><cite>Placed from the text</cite></div>` : ""}
-    </details>`;
-  div.addEventListener("click", e => { if (e.target.closest("details")) return; select(r.id, false); });
+    </details>
+    ${(D.in_model || []).includes(r.id) ? `<p class="tomodel"><a href="logic.html?row=${r.id}#model">Follow this record through the model</a> · <a href="explorer/?row=${r.id}">Open it in the explorer</a></p>` : ""}`;
+  div.addEventListener("click", e => { if (e.target.closest("details, a")) return; select(r.id, false); });
   div.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(r.id, false); } });
   cards.appendChild(div); cardEls[r.id] = div;
 });

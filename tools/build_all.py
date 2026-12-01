@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ATTACKS = sorted(p.stem for p in (ROOT / "geo").glob("*.geojson") if not p.stem.endswith("-series"))
 STEPS = ([["tools/mapview/build.py", a] for a in ATTACKS] +
-         [["tools/mapview/series.py"], ["tools/build_sources.py"], ["tools/explorer/build.py"],
+         [["tools/mapview/series.py"], ["tools/build_sources.py"], ["tools/explorer/build.py"], ["tools/thread/build.py"],
           ["tools/board/build.py"], ["tools/mapview/apply_theme.py"]])
 
 

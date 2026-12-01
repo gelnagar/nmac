@@ -56,7 +56,7 @@ footer{border-top:1px solid var(--rule);padding-top:20px;font-size:14.5px;color:
 <header>
   <div class="eyebrow">NMAC · Model logic</div>
   <h1>How long does a new method of attack keep working?</h1>
-  <p class="lede">Every step below serves that question: what is measured, how the model turns measurements into predictions, how it is fitted and tested, and the rule that decides whether the answer stands.</p>
+  <p class="lede">Every step below serves that question: what is measured, how the model turns measurements into predictions, how it is fitted and tested, and the rule that decides whether the answer stands. <a href="#model">The model in pictures</a> starts at step 4.</p>
 </header>
 
 <section>
@@ -87,30 +87,36 @@ footer{border-top:1px solid var(--rule);padding-top:20px;font-size:14.5px;color:
   <p>The situation is coded first, from passages with places, units, people and dates masked. Outcomes are coded only after that. A later check showed that masking did not hide the battles, so this coding cannot be called blind (<a href="pass-result.html">result and limits</a>). Every value must quote the passage it rests on. A value the text does not state is left empty, not guessed. A value set by a person, from a map or a decision, always outranks a model's coding. Only complete rows enter the fit.</p>
 </section>
 
-<section>
+<section id="model">
   <h2><span class="n">4</span>The model: an ordinary fight, plus a fading shock</h2>
+  <p>Each equation below is followed by its picture, drawn by the model itself. Pick an attack and the same attack is carried through all four steps: how much novelty is left, what it does to the defenders, how the fight goes, and how far the attack gets.</p>
+  <div data-thread-controls></div>
   <h3>4.1 How much novelty is left</h3>
   <div class="eq">
-    <math display="block"><mi>ν</mi><mo>=</mo><mi>n</mi><mo>·</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi>τ</mi></mrow></msup><mo>·</mo><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>κ</mi><mi>w</mi></msub><mi>w</mi><mo>)</mo><mo>·</mo><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>κ</mi><mi>c</mi></msub><mi>c</mi><mo>)</mo></math>
+    <math display="block"><mi class="kn">ν</mi><mo>=</mo><mi>n</mi><mo>·</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi>τ</mi></mrow></msup><mo>·</mo><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>κ</mi><mi>w</mi></msub><mi>w</mi><mo>)</mo><mo>·</mo><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>κ</mi><mi>c</mi></msub><mi>c</mi><mo>)</mo></math>
     <div class="why">Novelty ν is 1 at first use against an unwarned, unprotected defender and 0 for an ordinary attack. It decays with time at rate λ, and is cut further by warning and countermeasures, with strengths κ<sub>w</sub> and κ<sub>c</sub>.</div>
   </div>
+  <figure data-fig="novelty"></figure>
   <h3>4.2 Two ways novelty helps the attacker</h3>
   <div class="eq">
-    <math display="block"><msub><mi>D</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>φ</mi><mn>0</mn></msub><mi>ν</mi><mspace width="2em"/><msub><mi>β</mi><mi>d</mi></msub><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>(</mo><mn>1</mn><mo>−</mo><mi>ψ</mi><mi>ν</mi><mo>)</mo></math>
+    <math display="block"><msub class="kd"><mi>D</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>φ</mi><mn>0</mn></msub><mi class="kn">ν</mi><mspace width="2em"/><msub class="kd"><mi>β</mi><mi>d</mi></msub><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>(</mo><mn>1</mn><mo>−</mo><mi>ψ</mi><mi class="kn">ν</mi><mo>)</mo></math>
     <div class="why"><strong>Shock:</strong> a fraction φ<sub>0</sub>ν of the defenders is out of action before the fight starts. <strong>Panic:</strong> the defenders' breaking point β<sub>d</sub> drops, so they give way after smaller losses. These are the only two places the method enters the model.</div>
   </div>
+  <figure data-fig="shock"></figure>
   <h3>4.3 The fight itself</h3>
   <div class="eq">
-    <math display="block"><mfrac><mrow><mi>d</mi><mi>A</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mi>b</mi><mi>D</mi><mspace width="2em"/><mfrac><mrow><mi>d</mi><mi>D</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mi>a</mi><mi>A</mi><mspace width="2em"/><msub><mi>A</mi><mn>0</mn></msub><mo>=</mo><mi>r</mi></math>
+    <math display="block"><mfrac><mrow><mi>d</mi><mi class="ka">A</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mi>b</mi><mi class="kd">D</mi><mspace width="2em"/><mfrac><mrow><mi>d</mi><mi class="kd">D</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mi>a</mi><mi class="ka">A</mi><mspace width="2em"/><msub><mi class="ka">A</mi><mn>0</mn></msub><mo>=</mo><mi>r</mi></math>
     <div class="why">Lanchester's square law (<a href="sources.html#lanchester">Lanchester 1916</a>): each side loses strength in proportion to the other side's strength. Defender effectiveness b is set higher than attacker effectiveness a, which is the trench-war defender's advantage. Both vary at random from one engagement to the next.</div>
   </div>
+  <figure data-fig="fight"></figure>
   <h3>4.4 How the fight ends, and how far the attacker gets</h3>
   <div class="eq">
-    <math display="block"><mtext>break if </mtext><mn>1</mn><mo>−</mo><mi>D</mi><mo>≥</mo><msub><mi>β</mi><mi>d</mi></msub><mspace width="2em"/><mtext>culminate if </mtext><mfrac><mrow><mi>r</mi><mo>−</mo><mi>A</mi></mrow><mi>r</mi></mfrac><mo>≥</mo><msub><mi>β</mi><mi>a</mi></msub></math>
-    <math display="block"><mi>d</mi><mo>=</mo><mrow><mo>{</mo><mtable columnalign="left"><mtr><mtd><mo>min</mo><mo>(</mo><mi>L</mi><mo>,</mo><mspace width="0.2em"/><msub><mi>d</mi><mtext>break</mtext></msub><mo>+</mo><msub><mi>v</mi><mn>0</mn></msub><mi>ρ</mi><mi>T</mi><mo>)</mo></mtd><mtd><mtext>if the line broke</mtext></mtd></mtr><mtr><mtd><msub><mi>d</mi><mtext>creep</mtext></msub><mo>·</mo><mo>min</mo><mo>(</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>D</mi></mrow><msub><mi>β</mi><mi>d</mi></msub></mfrac><mo>,</mo><mn>1</mn><mo>)</mo></mtd><mtd><mtext>if it held</mtext></mtd></mtr></mtable></mrow></math>
+    <math display="block"><mtext>break if </mtext><mn>1</mn><mo>−</mo><mi class="kd">D</mi><mo>≥</mo><msub class="kd"><mi>β</mi><mi>d</mi></msub><mspace width="2em"/><mtext>culminate if </mtext><mfrac><mrow><mi>r</mi><mo>−</mo><mi class="ka">A</mi></mrow><mi>r</mi></mfrac><mo>≥</mo><msub><mi>β</mi><mi>a</mi></msub></math>
+    <math display="block"><mi>d</mi><mo>=</mo><mrow><mo>{</mo><mtable columnalign="left"><mtr><mtd><mo>min</mo><mo>(</mo><mi>L</mi><mo>,</mo><mspace width="0.2em"/><msub><mi>d</mi><mtext>break</mtext></msub><mo>+</mo><msub><mi>v</mi><mn>0</mn></msub><mi>ρ</mi><mi>T</mi><mo>)</mo></mtd><mtd><mtext>if the line broke</mtext></mtd></mtr><mtr><mtd><msub><mi>d</mi><mtext>creep</mtext></msub><mo>·</mo><mo>min</mo><mo>(</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi class="kd">D</mi></mrow><msub class="kd"><mi>β</mi><mi>d</mi></msub></mfrac><mo>,</mo><mn>1</mn><mo>)</mo></mtd><mtd><mtext>if it held</mtext></mtd></mtr></mtable></mrow></math>
     <math display="block"><mi>E</mi><mo>=</mo><mi>B</mi><mo>∧</mo><mo>(</mo><mi>d</mi><mo>≥</mo><msub><mi>d</mi><mtext>zone</mtext></msub><mo>)</mo></math>
     <div class="why">The defender breaks once losses pass the breaking point; the attacker stops once its own losses pass its limit. After a break, the attacker pushes on at a speed set by its reserves until the defender's reserves close the gap after a random time T, but never beyond its objective. If the line held, it gains only a little ground. A break counts as exploited when the advance clears the whole defended zone.</div>
   </div>
+  <figure data-fig="outcome"></figure>
   <p>The key design choice: with ν = 0 the model is an ordinary attrition fight. Every effect of a new method has to pass through shock and panic, so the model cannot credit the method with anything the ordinary fight already explains.</p>
 </section>
 
@@ -131,6 +137,7 @@ footer{border-top:1px solid var(--rule);padding-top:20px;font-size:14.5px;color:
     <math display="block"><mi>Δ</mi><mo>(</mo><mi>τ</mi><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>B</mi><mo>∣</mo><mi>n</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>τ</mi><mo>)</mo><mo>−</mo><mi>P</mi><mo>(</mo><mi>B</mi><mo>∣</mo><mi>n</mi><mo>=</mo><mn>0</mn><mo>)</mo><mspace width="2em"/><mtext>window </mtext><msup><mi>τ</mi><mo>*</mo></msup><mo>:</mo><mspace width="0.4em"/><mi>Δ</mi><mo>(</mo><msup><mi>τ</mi><mo>*</mo></msup><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>Δ</mi><mo>(</mo><mn>0</mn><mo>)</mo></math>
     <div class="why">Both chances are computed for one stated reference attack (force ratio, warning, countermeasures, reserves, objective). A window belongs to a method in a stated setting.</div>
   </div>
+  <figure data-fig="window"></figure>
   <p>The window is reported, not λ, for a reason. At first use the effect is often so large that the line breaks whatever its exact size. The data then cannot tell "a large effect that fades fast" from "a moderate effect that fades slowly". They can tell when the effect stops mattering, and that is what the window measures. In tests on simulated data with known parameters, the window was recovered closely; λ was not.</p>
 </section>
 
@@ -160,3 +167,4 @@ footer{border-top:1px solid var(--rule);padding-top:20px;font-size:14.5px;color:
   The work followed this chain: collect passages, code the situation and then the outcome, fill gaps only from stated evidence, freeze the rows, fit, and test against the rule. The test failed, so no window is reported as a finding. The scenario explorer runs the same equations in the browser.
 </footer>
 </main>
+<script src="thread.js"></script>
