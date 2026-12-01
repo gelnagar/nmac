@@ -643,3 +643,7 @@ Plan: the lean product brief (private doc). Goal: one pass/stop run of the pre-r
 - NMAC sub-site (user: reachable under Projects, 2026-11-30): new hub out/index.html; tools/build_site.py wraps
   fragment pages and adds a nav bar at deploy (pages.yml). Website Projects card points to /nmac/ on branch
   nmac-subsite in personal-site. Not committed or pushed (ask first).
+- Sub-site and Projects link published and checked live (2026-11-30; nmac cd579a9, website 99c8817).
+- Window mismatch (explorer 5.1 vs recorded 4.6) is Monte Carlo noise: 20 seeds at n=600 give 4.2-5.3, n=20000
+  about 4.8. Explorer now uses the same 3000 draws for both arms (4.8) and states the recorded 4.6; result page
+  says so; stale explorer hints and the series map's PL5 line replaced. Verdict unaffected. Not committed (ask).
