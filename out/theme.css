@@ -240,3 +240,33 @@ a.card:hover { background: var(--accent-soft) !important; }
 #nmac-bar nav a[aria-current] { border-bottom: 2px solid var(--ink); }
 #nmac-bar .util { margin-left: auto; padding-right: 0; }
 @media (max-width: 720px) { #nmac-bar .grp { border-left: 0; padding: 0 10px; } #nmac-bar .util { margin-left: 0; } #nmac-bar nav { justify-content: center; } }
+
+/* ---- the table of symbols (thread.js, .tpar): a page from an old textbook that has had coffee set down on it.
+   Cream stock browned at the edges, a double rule, bookish serif, hairline rows; two cup rings and a few spots. ---- */
+html:root { --tb-paper: #f1e5c6; --tb-edge: rgba(122, 82, 28, .34); --tb-ink: #2a2118; --tb-ring: rgba(112, 66, 18, .30); --tb-wash: rgba(128, 80, 24, .09); --tb-blend: multiply; }
+@media (prefers-color-scheme: dark) { html:root:not([data-theme="light"]) { --tb-paper: #272014; --tb-edge: rgba(0, 0, 0, .6); --tb-ink: #eadfc2; --tb-ring: rgba(214, 160, 78, .22); --tb-wash: rgba(214, 160, 78, .06); --tb-blend: normal; } }
+html:root[data-theme="dark"] { --tb-paper: #272014; --tb-edge: rgba(0, 0, 0, .6); --tb-ink: #eadfc2; --tb-ring: rgba(214, 160, 78, .22); --tb-wash: rgba(214, 160, 78, .06); --tb-blend: normal; }
+.tpar { position: relative; overflow: hidden; color: var(--tb-ink); background: var(--grain), var(--tb-paper);
+  border: 1px solid var(--tb-ink); outline: 1px solid var(--tb-ink); outline-offset: -6px;
+  box-shadow: inset 0 0 70px var(--tb-edge), inset 0 0 14px var(--tb-edge);
+  padding: clamp(22px, 4vw, 40px) clamp(18px, 4.5vw, 46px) clamp(26px, 4vw, 40px); margin: 10px 0;
+  font-family: "Bookman Old Style", "Century Schoolbook", "Palatino Linotype", Georgia, serif; }
+.tpar::before { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: var(--tb-blend); background:
+  radial-gradient(circle at calc(100% - 92px) 96px, var(--tb-wash) 0 62px, var(--tb-ring) 64px 68px, var(--tb-wash) 70px 73px, transparent 76px),
+  radial-gradient(circle at 54px calc(100% - 150px), transparent 0 84px, var(--tb-ring) 86px 89px, var(--tb-wash) 91px 95px, transparent 98px),
+  radial-gradient(circle at calc(100% - 196px) 148px, var(--tb-ring) 0 4px, transparent 6px),
+  radial-gradient(circle at calc(100% - 214px) 60px, var(--tb-ring) 0 2.5px, transparent 4px),
+  radial-gradient(circle at 168px calc(100% - 210px), var(--tb-ring) 0 3px, transparent 5px),
+  radial-gradient(ellipse 150px 90px at 38% 46%, var(--tb-wash), transparent 70%); }
+.tpar > * { position: relative; }
+.tpar h3 { font: 400 clamp(19px, 2.6vw, 24px)/1.2 "Bookman Old Style", "Century Schoolbook", Georgia, serif !important; font-variant: small-caps; letter-spacing: .1em !important; text-transform: none !important; text-align: center; color: var(--tb-ink) !important; margin: 0 !important; }
+.tpar h3::before { content: "TABLE OF SYMBOLS"; display: block; font: 700 10.5px/1 "Century Schoolbook", Georgia, serif; letter-spacing: .32em; margin-bottom: 8px; }
+.tpar h3::after { content: ""; display: block; width: 120px; margin: 12px auto 2px; border-top: 3px double var(--tb-ink); }
+.tpar .tpn { font-size: 16px; line-height: 1.5; text-align: justify; hyphens: auto; max-width: none; }
+.tpar .tpn b:first-child { font-variant: small-caps; letter-spacing: .04em; font-size: 1.06em; }
+.tpar .tp { border-top: 0; border-bottom: 1px dotted var(--tb-ink); }
+.tpar .tp > b { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-size: 22px; }
+.tpar .tp .v { font-style: italic; }
+.tpar .tp .v i { font-style: normal; font-variant: small-caps; text-transform: none; letter-spacing: .08em; font-size: 12.5px; opacity: .85; }
+.tpar::after { content: "\2767"; display: block; text-align: center; font-size: 20px; margin-top: 18px; position: relative; }
+@media print { .tpar { box-shadow: none; } .tpar::before { display: none; } }

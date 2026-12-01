@@ -710,3 +710,5 @@ Plan: the lean product brief (private doc). Goal: one pass/stop run of the pre-r
 - Title now "The Leman" (user typed "They Leman"; read as "The Leman", flagged to the user). Not committed (ask).
 
 - 1 Dec 2026: the model in pictures. tools/thread/ builds out/thread.js (the one simulator plus the fitted values) and draws a figure under each equation on logic.html (novelty, shock and panic, the fight, the advance, the two windows), with one attack followed through all of them (logic.html?row=<case id>#model). The overview shows the two-window figure in the finding and a four-step chain (map, record, model, test). Map cards link each tested formation to the model and the explorer (explorer/?row=<case id>); explorer labels carry the equation symbols.
+
+- 1 Dec 2026: a table of symbols on logic.html#params (drawn by out/thread.js from the fitted values): every input, fitted number and fixed constant in plain words, with both versions side by side. In the newspaper theme it is styled as a coffee-stained page of an old textbook (out/theme.css, .tpar).

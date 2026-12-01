@@ -56,7 +56,7 @@ footer{border-top:1px solid var(--rule);padding-top:20px;font-size:14.5px;color:
 <header>
   <div class="eyebrow">NMAC · Model logic</div>
   <h1>How long does a new method of attack keep working?</h1>
-  <p class="lede">Every step below serves that question: what is measured, how the model turns measurements into predictions, how it is fitted and tested, and the rule that decides whether the answer stands. <a href="#model">The model in pictures</a> starts at step 4.</p>
+  <p class="lede">Every step below serves that question: what is measured, how the model turns measurements into predictions, how it is fitted and tested, and the rule that decides whether the answer stands. <a href="#model">The model in pictures</a> starts at step 4, and <a href="#params">every letter is explained in plain words</a> in step 5.</p>
 </header>
 
 <section>
@@ -123,6 +123,7 @@ footer{border-top:1px solid var(--rule);padding-top:20px;font-size:14.5px;color:
 <section>
   <h2><span class="n">5</span>Fitting: which values best reproduce history</h2>
   <p>Five parameters are fitted, θ = (λ, φ<sub>0</sub>, ψ, κ<sub>w</sub>, κ<sub>c</sub>). The rest (combat effectiveness, breaking points, speeds and distances) are fixed by assumption and checked by sensitivity runs instead, because the rows are too few to estimate them.</p>
+  <div data-params id="params"></div>
   <div class="eq">
     <math display="block"><mi>ℓ</mi><mo>=</mo><msup><mrow><mo>(</mo><msub><mover><mi>p</mi><mo>^</mo></mover><mi>B</mi></msub><mo>−</mo><mi>B</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><msub><mover><mi>p</mi><mo>^</mo></mover><mi>E</mi></msub><mo>−</mo><mi>E</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mover><mrow><mo>log</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>d</mi><mo>)</mo></mrow><mo>^</mo></mover><mo>−</mo><mo>log</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>d</mi><mo>)</mo><mo>)</mo></mrow><mn>2</mn></msup></math>
     <math display="block"><mover><mi>θ</mi><mo>^</mo></mover><mo>=</mo><munder><mo>arg min</mo><mi>θ</mi></munder><munder><mo>∑</mo><mtext>rows</mtext></munder><mi>ℓ</mi></math>

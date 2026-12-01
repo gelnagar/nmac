@@ -41,6 +41,15 @@ figure.tf figcaption b{font-weight:700}
 .tctl .key{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px}
 .tctl .key i{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:6px;background:currentColor}
 .tctl .links{grid-column:1/-1;font-size:13.5px}
+.tpar{display:grid;gap:0}
+.tpar h3{margin:0 0 6px}
+.tpar .tpn{margin:18px 0 8px;max-width:65ch;text-indent:0;text-align:left;font-size:16px}
+.tpar .tp{display:grid;grid-template-columns:4.4em minmax(0,1.5fr) minmax(0,1fr);gap:4px 16px;align-items:baseline;padding:9px 0;border-top:1px solid currentColor;font-size:15.5px;line-height:1.4}
+.tpar .tp>b{font-size:20px;font-style:italic;font-weight:700}
+.tpar .tp>b sub{font-size:.62em}
+.tpar .tp .v{display:grid;gap:3px;font-size:14.5px}
+.tpar .tp .v i{font-style:normal;font-weight:700;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;display:block;opacity:.75}
+@media (max-width:620px){.tpar .tp{grid-template-columns:3.4em minmax(0,1fr)}.tpar .tp .v{grid-column:2}}
 `;
 document.head.insertAdjacentHTML("beforeend", `<style>${css}</style>`);
 
@@ -165,6 +174,40 @@ const FIG = {
   },
 };
 
+// Every letter in plain words: what is read from the history, what is fitted, what is fixed in advance.
+function params(el) {
+  const A = M.fits.fixed, B = M.fits.fitted, half = p => (Math.log(2) / p.lam).toFixed(0), sb = (s, k) => `${s}<sub>${k}</sub>`;
+  const row = (sym, cls, name, what, val) => `<div class="tp"><b class="${cls}">${sym}</b><div><strong>${name}.</strong> ${what}</div><div class="v">${val}</div></div>`;
+  const two = (a, b) => `<span><i>Fixed version</i> ${a}</span><span><i>Fitted version</i> ${b}</span>`;
+  const brk = p => pct(F.beta0 * (1 - p.psi));
+  el.classList.add("tpar");
+  el.innerHTML = `<h3>Every letter, in plain words</h3>
+  <p class="tpn"><b>1. Read from the history, one set per attack.</b> These describe the situation. Nothing here is estimated.</p>`
+    + row("n", "kn", "New method", "Was a new method used?", "yes or no")
+    + row("τ", "kn", "Months since first use", "How long the enemy has had to learn about the method.", "0 at first use")
+    + row("w", "kn", "Warning", "Did the defenders know it was coming?", "0 (none) to 3 (believed and acted on)")
+    + row("c", "kn", "Countermeasures", "Did they have protection, such as respirators?", "0 (none) to 3 (issued and trained)")
+    + row("r", "ka", "Force ratio", "Attackers for every defender at the point of attack.", "2 means two to one")
+    + row("ρ", "ka", "Reserves", "Fresh troops close enough to follow up a break.", "0 (none) to 3 (massed)")
+    + row("L", "", "Objective", "How far the attack was ordered to go.", "kilometres")
+    + `<p class="tpn"><b>2. Fitted to the 18 records: five numbers.</b> These are what the model learns. The two versions of the model give them different values.</p>`
+    + row("λ", "kn", "Fading", "How fast the surprise wears off with time alone.", two(`half gone after ${half(A)} months`, `half gone after ${half(B)} months`))
+    + row(sb("φ", 0), "kn", "Shock", "The share of defenders put out of action when a method is first used on an unwarned enemy.", two((A.phi0 * 100).toFixed(1) + "%", (B.phi0 * 100).toFixed(1) + "%"))
+    + row("ψ", "kn", "Panic", `How much sooner the rest give way. Ordinarily they break after losing ${pct(F.beta0)}.`, two(`at first use they break after losing ${brk(A)}`, `at first use they break after losing ${brk(B)}`))
+    + row(sb("κ", "w"), "kn", "Effect of warning", "How much of the method's effect a fully warned defender cancels.", two(pct(A.kappa_w), pct(B.kappa_w)))
+    + row(sb("κ", "c"), "kn", "Effect of countermeasures", "How much full, trained protection cancels.", two(pct(A.kappa_c) + ", set in advance", pct(B.kappa_c) + ", learned from the records"))
+    + `<p class="tpn">The last line is the whole difference between the two versions. Set that one number in advance and the surprise fades within months. Let the records choose it and warning and protection do nearly all the work, so time alone hardly matters. Both versions fit the 18 records.</p>
+  <p class="tpn"><b>3. Fixed in advance, the same for every attack.</b> Eighteen records are too few to estimate these, so they are assumptions.</p>`
+    + row("a, b", "", "Fighting power", "How hard each man hits. Defenders are in trenches.", `one defender counts for ${(F.b0 / F.a0).toFixed(0)} attackers`)
+    + row(sb("β", 0), "kd", "Defenders' breaking point", "The losses at which an ordinary defence gives way.", pct(F.beta0) + " lost")
+    + row(sb("β", "a"), "ka", "Attackers' limit", "The losses at which an attack is called off.", pct(F.beta_a) + " lost")
+    + row(sb("d", "break"), "", "Ground won by a break", "The advance that comes with breaking the line.", F.d_break + " km")
+    + row(sb("v", 0), "", "Follow-up", "Further ground gained after a break. It depends on the reserves.", `about ${F.v0} km more with massed reserves, none without`)
+    + row(sb("d", "creep"), "", "Ground won without a break", "The most an attack gains when the line holds.", F.d_creep + " km")
+    + row(sb("d", "zone"), "", "Depth of the defences", "An advance past this counts as exploited.", F.d_zone + " km")
+    + row("luck", "", "Chance", "No two fights go alike, so each attack is run thousands of times with different luck.", `fighting power varies by about ${pct(F.sigma_ab)}`);
+}
+
 function render() {
   document.querySelectorAll("figure[data-fig]").forEach(f => {
     const fn = FIG[f.dataset.fig]; if (!fn) return;
@@ -205,6 +248,7 @@ function start() {
   let id = ""; try { id = new URLSearchParams(location.search).get("row") || ""; } catch (e) {}
   load(id);
   document.querySelectorAll("[data-thread-controls]").forEach(buildControls);
+  document.querySelectorAll("[data-params]").forEach(params);
   render();
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
