@@ -37,11 +37,11 @@
    "page_title": "Loos Attack Map",
    "basis": "attacker",
    "rows_heading": "Divisions, north to south",
-   "lede": "The first British cloud-gas attack. Six divisions went over at 06:30. The map shows the start line at zero hour and the line each division held that night. Drag the slider to watch the ground taken.",
+   "lede": "The first British cloud-gas attack. Six divisions went over at 06:30. The map shows the start line at zero hour and the line each division held that night. The slider shows the ground taken.",
    "keyframes": [
     {
      "label": "06:30, zero hour",
-     "short": "06:30 \u00b7 Zero hour",
+     "short": "06:30 · Zero hour",
      "source": "Sketch 19"
     },
     {
@@ -137,16 +137,16 @@
       ]
      ]
     ],
-    "source": "BOH 1915 vol. II, Sketch 19 (archive.org scan)"
+    "source": "Edmonds 1928, Sketch 19 (archive.org scan)"
    },
-   "interpolated_note": "Only two moments are known: zero hour and night. Anything between them is a straight blend of the two, drawn so the change is easy to see. It is not a record of where anyone was at noon.",
+   "interpolated_note": "Only two moments are known: zero hour and night. Anything between them is a drawn transition; no positions are known in between.",
    "method": [
-    "The start line was traced on Sketch 19 (dispositions at zero hour). The night line comes from the beaded \"British line at night\" on Sketch 29, read division by division. Both sketches are in the British official history, 1915 vol. II."
+    "The start line was traced on Sketch 19 (dispositions at zero hour). The night line comes from the beaded \"British line at night\" on Sketch 29, read division by division. Both sketches are in Edmonds 1928."
    ],
    "accuracy": [
     "Sketch 19 is pinned to 7 villages. The pins miss by 113-415 m, mostly because a village's map point is its town hall, not the middle of its outline. That error moves the whole map; it does not change distances.",
     "Sketch 29 is matched to Sketch 19 at 29 of 30 points, median miss 2.3 px (about 11 m). Depths are measured between the two, so they carry this smaller error.",
-    "One pixel on the plate is about 5.0 m. Line placement by eye adds roughly 50-100 m."
+    "One pixel on the plate is about 5.0 m. Line placement by eye adds 50-100 m."
    ]
   }
  },
@@ -563,7 +563,7 @@
     "side": "british",
     "time": "1915-09-25T06:30",
     "label": "British front line at zero",
-    "source": "boh-ii sketch 19",
+    "source": "Edmonds 1928, Sketch 19",
     "method": "traced",
     "confidence": 0.8
    }
@@ -699,7 +699,7 @@
     "kind": "sector_start",
     "case_id": "loos15-0925-d02",
     "time": "1915-09-25T06:30",
-    "source": "boh-ii sketch 19",
+    "source": "Edmonds 1928, Sketch 19",
     "method": "traced",
     "confidence": 0.8,
     "short": "2nd"
@@ -836,10 +836,10 @@
     "kind": "sector_night",
     "case_id": "loos15-0925-d02",
     "time": "1915-09-25T19:00",
-    "source": "boh-ii sketch 29",
+    "source": "Edmonds 1928, Sketch 29",
     "method": "beads",
     "confidence": 0.6,
-    "note": "No gain: night line is the start line (sketch shows no beads forward of it)."
+    "note": "No gain: night line is the start line (Sketch 29 shows nothing forward of it)."
    }
   },
   {
@@ -868,7 +868,7 @@
    "properties": {
     "kind": "objective",
     "case_id": "loos15-0925-d02",
-    "note": "5th Bde: Canteleux and Chapelle St Roch; 6th and 19th Bdes: the railway between Haisnes and the canal (boh-ii-p251-253).",
+    "note": "5th Brigade: Canteleux and Chapelle St Roch; 6th and 19th Brigades: the railway between Haisnes and the canal (boh-ii-p251-253).",
     "label": "2nd Div. objective",
     "method": "placed",
     "confidence": 0.6
@@ -941,7 +941,7 @@
     "kind": "sector_start",
     "case_id": "loos15-0925-d09",
     "time": "1915-09-25T06:30",
-    "source": "boh-ii sketch 19",
+    "source": "Edmonds 1928, Sketch 19",
     "method": "traced",
     "confidence": 0.8,
     "short": "9th"
@@ -994,10 +994,10 @@
     "kind": "sector_night",
     "case_id": "loos15-0925-d09",
     "time": "1915-09-25T19:00",
-    "source": "boh-ii sketch 29",
+    "source": "Edmonds 1928, Sketch 29",
     "method": "beads",
     "confidence": 0.6,
-    "note": "28th Brigade half on the start line; 26th Brigade at Fosse 8 and the Dump. Beads in Pekin Trench near Haisnes (parties) left out."
+    "note": "28th Brigade half on the start line; 26th Brigade at Fosse 8 and the Dump. Isolated parties in Pekin Trench near Haisnes omitted."
    }
   },
   {
@@ -1022,8 +1022,8 @@
    "properties": {
     "kind": "objective",
     "case_id": "loos15-0925-d09",
-    "note": "As 7th: through Douvrin to the Haute Deule canal (boh-ii p. 19040 in OCR text).",
-    "label": "Haute De\u00fble canal (9th, 7th)",
+    "note": "As 7th Division: through Douvrin to the Haute Deule canal.",
+    "label": "Haute Deûle canal (9th, 7th)",
     "method": "placed",
     "confidence": 0.6
    }
@@ -1095,7 +1095,7 @@
     "kind": "sector_start",
     "case_id": "loos15-0925-d07",
     "time": "1915-09-25T06:30",
-    "source": "boh-ii sketch 19",
+    "source": "Edmonds 1928, Sketch 19",
     "method": "traced",
     "confidence": 0.8,
     "short": "7th"
@@ -1140,7 +1140,7 @@
     "kind": "sector_night",
     "case_id": "loos15-0925-d07",
     "time": "1915-09-25T19:00",
-    "source": "boh-ii sketch 29",
+    "source": "Edmonds 1928, Sketch 29",
     "method": "beads",
     "confidence": 0.6,
     "note": "Quarries and the trench west of Cite St Elie."
@@ -1169,7 +1169,7 @@
     "kind": "objective",
     "case_id": "loos15-0925-d07",
     "note": "Haute Deule canal, Bauvin - Meurchin - Pont-a-Vendin (I Corps orders).",
-    "label": "Haute De\u00fble canal (9th, 7th)",
+    "label": "Haute Deûle canal (9th, 7th)",
     "method": "placed",
     "confidence": 0.6
    }
@@ -1253,7 +1253,7 @@
     "kind": "sector_start",
     "case_id": "loos15-0925-d01",
     "time": "1915-09-25T06:30",
-    "source": "boh-ii sketch 19",
+    "source": "Edmonds 1928, Sketch 19",
     "method": "traced",
     "confidence": 0.8,
     "short": "1st"
@@ -1298,7 +1298,7 @@
     "kind": "sector_night",
     "case_id": "loos15-0925-d01",
     "time": "1915-09-25T19:00",
-    "source": "boh-ii sketch 29",
+    "source": "Edmonds 1928, Sketch 29",
     "method": "beads",
     "confidence": 0.6,
     "note": "1st Brigade near the Lens road north of Puits 13bis; 2nd Brigade held up at Lone Tree."
@@ -1399,7 +1399,7 @@
     "kind": "sector_start",
     "case_id": "loos15-0925-d15",
     "time": "1915-09-25T06:30",
-    "source": "boh-ii sketch 19",
+    "source": "Edmonds 1928, Sketch 19",
     "method": "traced",
     "confidence": 0.8,
     "short": "15th"
@@ -1444,7 +1444,7 @@
     "kind": "sector_night",
     "case_id": "loos15-0925-d15",
     "time": "1915-09-25T19:00",
-    "source": "boh-ii sketch 29",
+    "source": "Edmonds 1928, Sketch 29",
     "method": "beads",
     "confidence": 0.6,
     "note": "Chalk Pit Wood, Hill 70 west slope and redoubt. Beads east of Hill 70 (strongpoints III-V) left out as forward parties."
@@ -1497,7 +1497,7 @@
     "kind": "sector_start",
     "case_id": "loos15-0925-d47",
     "time": "1915-09-25T06:30",
-    "source": "boh-ii sketch 19",
+    "source": "Edmonds 1928, Sketch 19",
     "method": "traced",
     "confidence": 0.8,
     "short": "47th"
@@ -1538,7 +1538,7 @@
     "kind": "sector_night",
     "case_id": "loos15-0925-d47",
     "time": "1915-09-25T19:00",
-    "source": "boh-ii sketch 29",
+    "source": "Edmonds 1928, Sketch 29",
     "method": "beads",
     "confidence": 0.6,
     "note": "Old German front line, the Loos road, and the Double Crassier flank."

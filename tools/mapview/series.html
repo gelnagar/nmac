@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NMAC Front Maps</title>
+<title>NMAC · Front maps</title>
 <style>
 /* Layout: two tabs. Series = one ground (Ypres salient) with a step strip and a ground-lost chart beside it.
    Attack = a picker over the per-attack pages, shown in a frame. */
@@ -59,7 +59,7 @@ svg#map { display: block; width: 100%; aspect-ratio: 1 / 1.05; background: var(-
 .place circle { fill: var(--ink); }
 .place text, .rowlab { font-family: var(--f-display); font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--panel); stroke-linejoin: round; }
 .rowlab { fill: var(--brit); }
-.scale line { stroke: var(--ink); stroke-width: 2; } .scale text { fill: var(--ink); font-family: var(--f-data); }
+.scale line { stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; } .scale text { fill: var(--ink); font-family: var(--f-data); }
 
 .strip { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--rule); }
 #play { width: 64px; }
@@ -106,11 +106,10 @@ iframe#frame { width: 100%; height: 1500px; border: 1px solid var(--rule); borde
 
 <div class="wrap">
   <header>
-    <div class="eyebrow">NMAC · Front maps · prototype</div>
-    <h1>How fast does a new method wear off?</h1>
+    <div class="eyebrow">NMAC · Front maps</div>
+    <h1>Gas at Ypres, 1915: ground lost by attack</h1>
     <p class="lede">The German gas attacks at Ypres in 1915, one after another on the same ground. Each step shows the
-      line before the attack and the next line the British history draws after it, with the ground lost shaded. The
-      chart compares that map depth with the depth the coders read from the text.</p>
+      line before the attack and the next line in the British official history, with the ground lost shaded. The chart compares the depth measured on the map with the depth coded from the text.</p>
   </header>
 
   <div class="tabs" role="tablist">
@@ -124,13 +123,14 @@ iframe#frame { width: 100%; height: 1500px; border: 1px solid var(--rule); borde
         <svg id="map" role="img" aria-label="Ypres salient, front lines per attack"></svg>
         <div class="counter" aria-live="polite">
           <div class="ttl" id="c-title"></div>
-          <div><div class="big" id="c-use"></div><div class="lab">uses of gas so far</div></div>
+          <div><div class="big" id="c-use"></div><div class="lab">gas uses to date</div></div>
           <div><div class="big" id="c-months"></div><div class="lab">months since first use</div></div>
-          <div><div class="big" id="c-lost"></div><div class="lab">ground lost on the map (mean)</div></div>
+          <div><div class="big" id="c-lost"></div><div class="lab">mean ground lost (map)</div></div>
         </div>
         <div class="strip">
           <button id="play" aria-label="Play the series">Play</button>
           <div class="stepbtns" id="steps" role="group" aria-label="Attacks"></div>
+          <label style="display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);cursor:pointer"><input type="checkbox" id="t-traced"> Traced lines only</label>
         </div>
         <div class="legend">
           <span><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" class="before"/></svg>Line before</span>
@@ -144,8 +144,7 @@ iframe#frame { width: 100%; height: 1500px; border: 1px solid var(--rule); borde
           <h2>Ground lost per attack</h2>
           <div class="key"><span><i style="background:var(--map)"></i>Map</span><span><i style="background:var(--coded)"></i>Coded</span></div>
           <svg id="chart" viewBox="0 0 340 190" role="img" aria-label="Ground lost per attack, map and coded"></svg>
-          <p>Map: width-weighted mean over the rows. Coded: mean over the rows that have a coded depth. 8 May had no gas
-            (the control).</p>
+          <p>Map: width-weighted mean over formations. Coded: mean over formations with a coded depth. 8 May: no gas (control).</p>
         </div>
         <div class="panel" id="detail"></div>
       </aside>
@@ -163,17 +162,16 @@ iframe#frame { width: 100%; height: 1500px; border: 1px solid var(--rule); borde
 
   <div class="notes">
     <div><h2>What this shows</h2>
-      <p>Ground lost falls from about 3 km at the first gas attack to almost nothing by the fourth, as the defenders get
-        respirators and learn the drill. The page shows that trend directly, without a fitted model.</p>
+      <p>Measured on the sketch, ground lost fell from 3.4 km at the first gas attack (22 April) to 0.1 km at the third (1 May); it was 0.5 km at the fourth (24 May). The page shows that pattern without a model, and does not test why it happened.</p>
       <p>No effective-window figure is shown here. The model failed its pre-registered test, so none is reported as a finding. <a href="pass-result.html">Read the result</a>.</p></div>
     <div><h2>Read with care</h2>
-      <p>Sketch B dates its lines by day, not by attack. Where the next line is days later (24 April to 30 April; 8 May
+      <p>Sketch B dates its lines by day, not by attack. Where the next line is days later (24 April to 30 April; 1 May to 4 May; 8 May
         to 13 May), the map depth includes the fighting in between, so it is an upper bound.</p>
-      <p>Map values are candidates only. They are not applied to the coded data.</p>
-      <p>While a line moves it wobbles slightly. The wobble is added for effect, and the positions in between are not known. The lines are also smoothly joined where neighbouring formations' lines overlap or stop short, and where they meet the unmoved front. Those joins are not historical; measurements use the traced lines.</p></div>
+      <p>Map measures are shown beside the coded values and are not used in them.</p>
+      <p>Moving lines carry a slight decorative wobble and are joined smoothly where neighbouring formations overlap, stop short or meet the static front. Neither is historical: positions between dated lines are unknown, and all measurements use the traced lines. Tick “Traced lines only” to see the lines as traced.</p></div>
     <div><h2>Source</h2>
-      <p>History of the Great War, Military Operations, France and Belgium 1915, vol. I, Sketch B (archive.org scan),
-        aligned to OSM village points. Row lines and measures as on each attack page.</p></div>
+      <p>Edmonds and Wynne 1927, Sketch B (<a href="sources.html#boh-i">sources</a>),
+        aligned to present-day village positions. Lines and measures as on each attack page.</p></div>
   </div>
 </div>
 
@@ -234,9 +232,11 @@ function vnoise(x, y) {
   const fx = s(x - i), fy = s(y - j);
   return 2 * mix(mix(hash(i, j), hash(i + 1, j), fx), mix(hash(i, j + 1), hash(i + 1, j + 1), fx), fy) - 1;
 }
+// "Traced lines only" (switch, or #traced in the address) turns off the wobble and the display joins.
+let TRACED = location.hash === "#traced";
 const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function wobble(t, k, seed, beats) {
-  if (STILL || t <= 0 || t >= 1) return t;
+  if (STILL || TRACED || t <= 0 || t >= 1) return t;
   const w = JITTER * Math.sin(Math.PI * t) * vnoise(k / 6 + seed * 37.3, t * beats);
   return Math.min(1, Math.max(0, t + w));
 }
@@ -274,6 +274,7 @@ function joinPlan(S, E) {
   return { cut, linked, tie };
 }
 function joined(lines, S, plan, T, flank, E, snap) {
+  if (TRACED) return lines;
   const n = lines[0].length - 1, W = Math.round(n * 0.35);
   const L = lines.map((c, j) => {
     const lo = T * plan.cut[j][0], hi = 1 - T * (1 - plan.cut[j][1]);
@@ -345,7 +346,7 @@ function detail(i) {
   const warn = span > 2 ? `<div class="warn">The next line Sketch B draws is ${esc(a.label.replace(/^New line on /, "").replace(/^Final line /, "the final line "))}, ${Math.round(span)} days after this attack. Map depth includes the fighting in between, so it is an upper bound.</div>` : "";
   $("detail").innerHTML = `<h2>${esc(s.title)}</h2>
     <p>${s.gas ? `Gas use ${s.use}, ${s.months.toFixed(1)} months after the first.` : "Control: an attack without gas."}
-      Before: ${esc(b.label.toLowerCase())}. After: ${esc(a.label.toLowerCase())}.</p>
+      Before: ${esc(b.label.charAt(0).toLowerCase() + b.label.slice(1))}. After: ${esc(a.label.charAt(0).toLowerCase() + a.label.slice(1))}.</p>
     <table class="rows"><tr><th>Row (defenders)</th><th class="n">Map km</th><th class="n">Coded km</th></tr>${rows}</table>
     ${warn}
     <button class="open" id="open">Open attack view</button>`;
@@ -428,4 +429,7 @@ $("tab-s").onclick = () => tab("s");
 $("tab-a").onclick = () => tab("a");
 
 show(0, 1);
+const trBox = document.getElementById("t-traced");
+trBox.checked = TRACED;
+trBox.addEventListener("change", e => { TRACED = e.target.checked; show(cur, t); });
 </script>

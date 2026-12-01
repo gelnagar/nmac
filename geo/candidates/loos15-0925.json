@@ -36,11 +36,11 @@
       "page_title": "Loos Attack Map",
       "basis": "attacker",
       "rows_heading": "Divisions, north to south",
-      "lede": "The first British cloud-gas attack. Six divisions went over at 06:30. The map shows the start line at zero hour and the line each division held that night. Drag the slider to watch the ground taken.",
+      "lede": "The first British cloud-gas attack. Six divisions went over at 06:30. The map shows the start line at zero hour and the line each division held that night. The slider shows the ground taken.",
       "keyframes": [
         {
           "label": "06:30, zero hour",
-          "short": "06:30 \u00b7 Zero hour",
+          "short": "06:30 · Zero hour",
           "source": "Sketch 19"
         },
         {
@@ -136,16 +136,16 @@
             ]
           ]
         ],
-        "source": "BOH 1915 vol. II, Sketch 19 (archive.org scan)"
+        "source": "Edmonds 1928, Sketch 19 (archive.org scan)"
       },
-      "interpolated_note": "Only two moments are known: zero hour and night. Anything between them is a straight blend of the two, drawn so the change is easy to see. It is not a record of where anyone was at noon.",
+      "interpolated_note": "Only two moments are known: zero hour and night. Anything between them is a drawn transition; no positions are known in between.",
       "method": [
-        "The start line was traced on Sketch 19 (dispositions at zero hour). The night line comes from the beaded \"British line at night\" on Sketch 29, read division by division. Both sketches are in the British official history, 1915 vol. II."
+        "The start line was traced on Sketch 19 (dispositions at zero hour). The night line comes from the beaded \"British line at night\" on Sketch 29, read division by division. Both sketches are in Edmonds 1928."
       ],
       "accuracy": [
         "Sketch 19 is pinned to 7 villages. The pins miss by 113-415 m, mostly because a village's map point is its town hall, not the middle of its outline. That error moves the whole map; it does not change distances.",
         "Sketch 29 is matched to Sketch 19 at 29 of 30 points, median miss 2.3 px (about 11 m). Depths are measured between the two, so they carry this smaller error.",
-        "One pixel on the plate is about 5.0 m. Line placement by eye adds roughly 50-100 m."
+        "One pixel on the plate is about 5.0 m. Line placement by eye adds 50-100 m."
       ]
     }
   },
@@ -161,8 +161,8 @@
       "ordered_km": 2.161,
       "ordered_min_km": 1.05,
       "ordered_max_km": 3.182,
-      "night_note": "No gain: night line is the start line (sketch shows no beads forward of it).",
-      "objective_note": "5th Bde: Canteleux and Chapelle St Roch; 6th and 19th Bdes: the railway between Haisnes and the canal (boh-ii-p251-253)."
+      "night_note": "No gain: night line is the start line (Sketch 29 shows nothing forward of it).",
+      "objective_note": "5th Brigade: Canteleux and Chapelle St Roch; 6th and 19th Brigades: the railway between Haisnes and the canal (boh-ii-p251-253)."
     },
     "loos15-0925-d09": {
       "width_km": 1.313,
@@ -175,8 +175,8 @@
       "ordered_km": 8.508,
       "ordered_min_km": 8.256,
       "ordered_max_km": 8.726,
-      "night_note": "28th Brigade half on the start line; 26th Brigade at Fosse 8 and the Dump. Beads in Pekin Trench near Haisnes (parties) left out.",
-      "objective_note": "As 7th: through Douvrin to the Haute Deule canal (boh-ii p. 19040 in OCR text)."
+      "night_note": "28th Brigade half on the start line; 26th Brigade at Fosse 8 and the Dump. Isolated parties in Pekin Trench near Haisnes omitted.",
+      "objective_note": "As 7th Division: through Douvrin to the Haute Deule canal."
     },
     "loos15-0925-d07": {
       "width_km": 1.351,

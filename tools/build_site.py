@@ -2,9 +2,9 @@
 
   python tools/build_site.py _site
 
-Copies out/, gives the fragment pages a proper document head, and adds a small bar to every page except the
-home page, linking back to the NMAC home and to the projects list it is reached from. Source files in out/
-are not changed. The bar hides itself when a page is shown inside another page (the series map's attack view).
+Copies out/ and gives every page the same frame: a bar linking the NMAC pages and the projects list it is reached
+from, and a footer with version, author and citation. Source files in out/
+are not changed. The frame hides itself when a page is shown inside another page (the series map's attack view).
 """
 from __future__ import annotations
 
@@ -14,9 +14,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HEAD = ('<!doctype html><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
-        '<style>body{margin:0;font:14px system-ui}</style>\n')
+
+
+FOOT_STYLE = ("position:relative;z-index:20;margin:32px 0 0;padding:14px 16px;border-top:1.5px solid currentColor;"
+              "font:12px/1.5 ui-monospace,Consolas,monospace;opacity:.8")
 
 
 def bar(up: str) -> str:
@@ -27,33 +28,44 @@ def bar(up: str) -> str:
             'box-shadow:0 0 0 100vmax #0c0e11;clip-path:inset(0 -100vmax);'
             'font:500 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase">'
             + "".join(f'<a href="{href}" style="color:#fff">{text}</a>' for href, text in (
-                (up or "./", "NMAC home"), (up + "explorer/", "Model"), (up + "nmac-map.html", "Maps"),
-                (up + "pass-result.html", "Result"), ("/#projects", "All projects")))
-            + '</nav>\n<script>if(window.self!==window.top)document.getElementById("nmac-bar").remove()</script>\n')
+                (up or "./", "NMAC home"), (up + "board.html", "Counterfactual board"), (up + "explorer/", "Model"),
+                (up + "nmac-map.html", "Maps"), (up + "pass-result.html", "Result"), (up + "sources.html", "Sources"),
+                ("/#projects", "All projects")))
+            + '</nav>\n')
 
 
-def with_bar(page: str, up: str) -> str:
-    # After the opening <body> if there is one; otherwise before the first element that is page content.
+def footer(up: str) -> str:
+    return (f'\n<footer id="nmac-foot" style="{FOOT_STYLE}">NMAC version 0.2 · Gordon Elnagar · 30 November 2026 · '
+            f'<a href="{up or "./"}#cite">How to cite</a> · <a href="{up}sources.html#limits">Limits of the source</a> · '
+            '<a href="https://github.com/gelnagar/nmac">GitHub</a> · MIT licence</footer>\n'
+            # inside another page (the series map's attack view) the frame shows neither bar nor footer
+            '<script>if(window.self!==window.top){for(const id of ["nmac-bar","nmac-foot"])'
+            'document.getElementById(id)?.remove()}</script>\n')
+
+
+def with_frame(page: str, up: str) -> str:
+    """One frame on every page: the bar after <body> (or before the first content element), the footer at the end."""
     m = re.search(r"<body[^>]*>", page) or re.search(r"(?=<(?:div|main|header|section)\b)", page)
     if not m:
         raise ValueError("no place found for the site bar")
-    return page[:m.end()] + bar(up) + page[m.end():]
+    page = page[:m.end()] + bar(up) + page[m.end():]
+    end = page.rfind("</body>")
+    return page[:end] + footer(up) + page[end:] if end >= 0 else page + footer(up)
 
 
 def main(dest: Path) -> None:
     if dest.exists():
         shutil.rmtree(dest)
-    shutil.copytree(ROOT / "out", dest, ignore=shutil.ignore_patterns("_*", "preview.html", "*.log"))
+    shutil.copytree(ROOT / "out", dest, ignore=shutil.ignore_patterns("_*", "preview.html", "*.log", "map-plan.html"))
     for p in sorted(dest.rglob("*.html")):
         rel = p.relative_to(dest)
         page = p.read_text(encoding="utf-8")
-        if rel.as_posix() != "index.html":
-            page = with_bar(page, "../" * (len(rel.parts) - 1))
         if not page.lstrip().lower().startswith("<!doctype"):
-            page = HEAD + page
+            raise ValueError(f"{rel}: every page must be a complete document")
+        page = with_frame(page, "../" * (len(rel.parts) - 1))
         p.write_text(page, encoding="utf-8")
     (dest / ".nojekyll").touch()
-    for name in ("pass-test.json", "pl4-leak-v2.json"):
+    for name in ("pass-test.json", "pl4-leak-v2.json", "sensitivity.json"):
         assert (dest / name).exists(), name
     print(f"site written to {dest}: {len(list(dest.rglob('*.html')))} pages")
 

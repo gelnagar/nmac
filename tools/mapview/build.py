@@ -19,6 +19,7 @@ import argparse
 import base64
 import io
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -199,8 +200,11 @@ def main():
                         low_cover=LOW_COVER, low_conf=LOW_CONF),
     )
     html = (HERE / "template.html").read_text(encoding="utf-8")
-    html = html.replace("<title>Attack Map</title>", f"<title>{view.get('page_title') or view['title'].split(',')[0] + ' Attack Map'}</title>")
-    html = html.replace("/*DATA*/null", json.dumps(bundle, separators=(",", ":")))
+    from citations import display
+    name = view.get("page_title") or view["title"].split(",")[0] + " Attack Map"
+    html = re.sub(r"<title>[^<]*</title>", lambda _m: f"<title>NMAC · {name}</title>", html, count=1)
+    html = html.replace('<a href="sources.html">', f'<a href="sources.html#{a.attack}">', 1)
+    html = html.replace("/*DATA*/null", display(json.dumps(bundle, separators=(",", ":"))))
     dest = ROOT / "out" / f"{a.attack}-map.html"
     dest.write_text(html, encoding="utf-8")
     print(dest.name, f"{len(html) / 1024:.0f} KB, {len(rows)} rows")

@@ -12,7 +12,7 @@
    "keyframes": [
     {
      "label": "05:40, start of the bombardment",
-     "short": "05:40 \u00b7 Zero",
+     "short": "05:40 · Zero",
      "source": "Sketch 3 (front line, arrows)"
     },
     {
@@ -141,7 +141,7 @@
       ]
      ]
     ],
-    "source": "BOH 1915 vol. II, Sketch 3 (archive.org scan)"
+    "source": "Edmonds 1928, Sketch 3 (archive.org scan)"
    },
    "interpolated_note": "No line for the end of the day is drawn, so the start line is shown at both ends of the slider.",
    "method": [
@@ -149,7 +149,7 @@
     "The plate marks each attack by an arrow only, so frontages are not measured. Each row's start line is the coded frontage laid on the traced front line, centred on the arrow. Ordered depth is measured from that placed line to the stretch of first objective its arrow points at."
    ],
    "accuracy": [
-    "Sketch 3 is schematic. It is pinned to 10 villages (residuals 47-390 m). At about 9.5 m per pixel, its heavy lines are some 100 m thick, so take distances to about \u00b1150 m. Lorgies was left out of the fit: the plate puts it 1.3 km from where it is.",
+    "Sketch 3 is schematic. It is pinned to 10 villages (residuals 47-390 m). At 9.5 m per pixel its heavy lines are about 100 m thick, so distances carry about ±150 m of error. Lorgies was left out of the fit: the plate places it 1.3 km from its true position.",
     "The coded ordered depth for the 1st and Meerut Divisions is to the Haute Deule canal (the final objective), not to the first objective drawn here."
    ]
   },
@@ -279,7 +279,7 @@
     "side": "british",
     "time": "1915-05-09T05:40",
     "label": "British front line",
-    "source": "boh-ii sketch 3",
+    "source": "Edmonds 1928, Sketch 3",
     "method": "traced",
     "confidence": 0.4
    }
@@ -396,7 +396,7 @@
     "side": "british",
     "time": "1915-05-09T05:40",
     "label": "British front line",
-    "source": "boh-ii sketch 3",
+    "source": "Edmonds 1928, Sketch 3",
     "method": "traced",
     "confidence": 0.4
    }
@@ -534,7 +534,7 @@
     "short": "8th",
     "note": "Northern attack at Rouges Bancs (IV Corps)",
     "time": "1915-05-09T05:40",
-    "source": "boh-ii sketch 3",
+    "source": "Edmonds 1928, Sketch 3",
     "method": "placed (coded width on traced line)",
     "confidence": 0.3
    }
@@ -575,7 +575,7 @@
     "case_id": "artois15-0509-d08",
     "label": "First objective",
     "note": "First objective, Sketch 3",
-    "source": "boh-ii sketch 3",
+    "source": "Edmonds 1928, Sketch 3",
     "method": "dash-dot points",
     "confidence": 0.4
    }
@@ -713,7 +713,7 @@
     "short": "Meerut",
     "note": "Southern attack, Indian Corps, at Rue du Bois",
     "time": "1915-05-09T05:40",
-    "source": "boh-ii sketch 3",
+    "source": "Edmonds 1928, Sketch 3",
     "method": "placed (coded width on traced line)",
     "confidence": 0.3
    }
@@ -750,7 +750,7 @@
     "case_id": "artois15-0509-dme",
     "label": "First objective",
     "note": "First objective, Sketch 3",
-    "source": "boh-ii sketch 3",
+    "source": "Edmonds 1928, Sketch 3",
     "method": "dash-dot points",
     "confidence": 0.4
    }
@@ -888,7 +888,7 @@
     "short": "1st",
     "note": "Southern attack, I Corps, right of the Meerut Division",
     "time": "1915-05-09T05:40",
-    "source": "boh-ii sketch 3",
+    "source": "Edmonds 1928, Sketch 3",
     "method": "placed (coded width on traced line)",
     "confidence": 0.3
    }
@@ -925,7 +925,7 @@
     "case_id": "artois15-0509-d01",
     "label": "First objective",
     "note": "First objective, Sketch 3",
-    "source": "boh-ii sketch 3",
+    "source": "Edmonds 1928, Sketch 3",
     "method": "dash-dot points",
     "confidence": 0.4
    }

@@ -1,5 +1,7 @@
 # NMAC architecture (Stage 1)
 
+> Design record, written before the pilots. The pilot 2 test (28 November 2026) failed, so no effective window is reported as a finding; see `out/pass-result.html`.
+
 NMAC = Novel-Method Analysis Capability. This file is the source of truth for
 module boundaries and invariants. The PRD says *what* and *why*; this says *how*.
 If code and this file disagree, fix one of them in the same change.

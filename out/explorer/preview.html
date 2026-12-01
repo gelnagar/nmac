@@ -1,6 +1,11 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>body{margin:0;font:14px system-ui}</style><title>NMAC Scenario Explorer</title>
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>body{margin:0;font:14px system-ui}</style><!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NMAC · Scenario explorer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
+body{margin:0}
 /* Layout: controls column beside a results column; the months curve is the centrepiece. Pilot-report palette. */
 :root{--bg:#eceee9;--panel:#f7f8f5;--ink:#1c2320;--muted:#5a645d;--rule:#c6ccc4;--bad:#b0261d;--warn:#9a6a00;--ok:#2e6a3a;--novel:#2f5d7c;--ctrl:#8a6d3b;--band:rgba(47,93,124,.16);
 --display:"Arial Narrow","Roboto Condensed",sans-serif;--body:system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -44,14 +49,14 @@ tr.pick{cursor:pointer} tr.pick:hover{background:var(--bg)}
 <div class="w">
 <div style="display:grid;gap:8px">
 <h1>Scenario explorer: what the model expects from a new-method attack</h1>
-<p class="lede">Set up an attack and the fitted model runs it a few thousand times in your browser. It returns the chance the defender's line breaks, the chance the attacker exploits into open country, and how far the attacker gets. The curve shows how fast the method's advantage fades with time since its first use.</p>
+<p class="lede">Set up an attack and the fitted model simulates it several thousand times in the browser. It returns the chance the defender's line breaks, the chance the attacker exploits into open country, and how far the attacker gets. The curve shows how fast the method's advantage fades with time since its first use.</p>
 </div>
-<div class="warnbar"><b>Read this first.</b> This model failed its pre-registered test (28 November 2026: STOP). It is fitted to 18 rows from 6 campaigns of 1915–16, 15 with a new method and 3 ordinary attacks. The two fits below disagree about how long a method keeps working (4.6 months against 24 or more), and the coding was not blind. Its answers show what the model believes, not what will happen. Switch between the fits to see the disagreement.</div>
+<div class="warnbar"><b>Status.</b> This model failed its pre-registered test (28 November 2026: STOP). It is fitted to 18 rows from 6 campaigns of 1915–16, 15 with a new method and 3 ordinary attacks. The two fits below disagree about how long a method keeps working (4.6 months against 24 or more), and the coding was not blind. Outputs show what the model implies, not forecasts.</div>
 
 <div class="grid">
 <div class="panel" id="controls">
 <div class="ctl"><label for="preset">Start from a historical row</label>
-<select id="preset"><option value="">Reference attack (the window's default)</option></select>
+<select id="preset"><option value="">Reference attack (default)</option></select>
 <div class="hint" id="presetHint"></div></div>
 
 <div class="ctl"><label>Method</label>
@@ -59,11 +64,11 @@ tr.pick{cursor:pointer} tr.pick:hover{background:var(--bg)}
 
 <div class="ctl"><label for="tau">Months since the method's first use <output id="tauO"></output></label>
 <input type="range" id="tau" min="0" max="24" step="0.1">
-<div class="hint">0 = first use anywhere in the war.</div></div>
+<div class="hint">0 = first use in the war.</div></div>
 
 <div class="ctl"><label for="fr">Force ratio, attacker to defender <output id="frO"></output></label>
 <input type="range" id="fr" min="-0.7" max="1.6" step="0.01">
-<div class="hint">Infantry at the point of attack. Without help the attacker needs about 1.7 to win.</div></div>
+<div class="hint">Infantry at the point of attack. With no new method, the attacker needs about 1.7 to win.</div></div>
 
 <div class="ctl"><label>Defender's warning of the method</label>
 <div class="seg" id="warning"></div><div class="hint" id="warningH"></div></div>
@@ -79,7 +84,7 @@ tr.pick{cursor:pointer} tr.pick:hover{background:var(--bg)}
 <div class="hint">How far the attacker plans to go. Exploitation means passing 8 km, the depth of the defended zone.</div></div>
 
 <div class="ctl"><label>Model fit</label>
-<div class="seg" id="fit"><button type="button" data-v="fixed" aria-pressed="true">Erosion fixed</button><button type="button" data-v="fitted" aria-pressed="false">Erosion fitted</button></div>
+<div class="seg" id="fit"><button type="button" data-v="fixed" aria-pressed="true">Countermeasures fixed</button><button type="button" data-v="fitted" aria-pressed="false">All five fitted</button></div>
 <div class="hint" id="fitH"></div></div>
 </div>
 
@@ -92,18 +97,18 @@ tr.pick{cursor:pointer} tr.pick:hover{background:var(--bg)}
 </div>
 <div class="chart"><h2>Chance the line breaks, by months since first use</h2>
 <div id="curve"></div>
-<div class="legend"><span><i style="background:var(--novel)"></i>with the method</span><span><i style="background:var(--ctrl)"></i>same attack, no new method</span><span id="bandL"><i style="background:var(--band);height:9px"></i>10th–90th percentile over 60 bootstrap refits</span><span><i style="background:var(--ink);width:2px;height:10px"></i>your scenario</span></div>
+<div class="legend"><span><i style="background:var(--novel)"></i>with the method</span><span><i style="background:var(--ctrl)"></i>same attack, no new method</span><span id="bandL"><i style="background:var(--band);height:9px"></i>10th–90th percentile over 60 bootstrap refits</span><span><i style="background:var(--ink);width:2px;height:10px"></i>this scenario</span></div>
 <p class="sm" id="winTxt"></p></div>
-<div class="chart"><h2>Where the attacker ends up</h2><div id="hist"></div><p class="sm">Share of simulated runs by distance advanced (km). Runs past the dashed line count as exploited.</p></div>
+<div class="chart"><h2>Distance advanced</h2><div id="hist"></div><p class="sm">Share of simulated runs by distance advanced (km). Runs past the dashed line count as exploited.</p></div>
 <p class="note" id="explain"></p>
 </div>
 </div>
 
 <h2>Historical rows the model was fitted to</h2>
-<p class="sm">Click a row to load it into the explorer. "Model" is the erosion-fixed fit's own prediction for that row.</p>
+<p class="sm">Click a row to load it into the explorer. "Model" is the countermeasures-fixed fit's own prediction for that row.</p>
 <div class="tw"><table id="cases"><thead><tr><th>Row</th><th>Date</th><th>Method</th><th class="n">Months</th><th class="n">Force ratio</th><th class="n">Broke</th><th class="n">Model P(break)</th><th class="n">Depth km</th><th class="n">Model depth</th></tr></thead><tbody></tbody></table></div>
 <p class="sm" id="portcheck"></p>
-<p class="sm">Model: Lanchester square-law attrition plus a novelty term that decays with time since first use and is eroded by warning and countermeasures (ARCHITECTURE.md §4). Stage 1 constants are fixed by assumption. Exported by tools/explorer_export.py from the pilot-2 fit on the 18 frozen rows.</p>
+<p class="sm">Model: Lanchester square-law attrition (<a href="../sources.html#lanchester">Lanchester 1916</a>) plus a novelty term that decays with time since first use and is eroded by warning and countermeasures. Constants the rows are too few to fit are set by assumption. Fitted to 18 case records frozen before testing, coded from the British official history (<a href="../sources.html">sources</a>).</p>
 </div>
 <script>
 const M = {
@@ -1160,7 +1165,8 @@ const ANCH = {
  reserves:["None","Small or distant","Meaningful, not massed","Massed to exploit"]};
 const S = {novel:1,tau:0,fr:1.5,warning:0,counter:0,reserves:1,od:8,fit:"fixed"};
 
-// --- simulator, a direct port of src/nmac/sim.py --------------------------
+// NMAC simulator for the browser: a direct port of src/nmac/sim.py.
+// One copy, inlined by tools/explorer/build.py and tools/board/build.py at the /*SIM*/ marker.
 function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
 function normals(r){let u=0;while(u===0)u=r();const v=r();const m=Math.sqrt(-2*Math.log(u));return [m*Math.cos(2*Math.PI*v),m*Math.sin(2*Math.PI*v)];}
 function novelty(p,x){return x.novel*Math.exp(-p.lam*x.tau)*(1-p.kappa_w*x.warning)*(1-p.kappa_c*x.counter);}
@@ -1188,6 +1194,7 @@ function stats(p,x,n){let b=0,e=0;const ds=new Float64Array(n);for(let i=0;i<n;i
 function pBreak(p,x,n){let b=0;for(let i=0;i<n;i++)b+=run(p,x,DRAWS[i]).broke;return b/n;}
 
 function inputs(o={}){const s={...S,...o};return {novel:s.novel,tau:s.tau,warning:s.warning/3,counter:s.counter/3,fr:s.fr,reserves:s.reserves/3,od:s.od};}
+
 
 // --- controls ---------------------------------------------------------------
 const $=id=>document.getElementById(id);
@@ -1256,7 +1263,7 @@ function update(){
  if(e0>=0.02){for(let i=1;i<TAUS.length;i++){if(nov[i]-ctl[i]<=e0/2){const y0=nov[i-1]-ctl[i-1],y1=nov[i]-ctl[i];win=TAUS[i-1]+(y0-e0/2)/Math.max(y0-y1,1e-9);break;}}if(win===null)win=Infinity;}
  // A coarse grid misses windows under a month; refine there.
  if(win!==null&&win<=1){for(let t=0;t<=1.0001;t+=0.02){if(pBreak(p,inputs({novel:1,tau:t}),NWIN)-ctl[0]<=e0/2){win=t;break;}}}
- $("winTxt").textContent=e0<0.02?"At these settings the method adds almost nothing even at first use, so there is no window to measure."
+ $("winTxt").textContent=e0<0.02?"At these settings the method adds almost nothing even at first use; no window can be measured."
   :win===Infinity?`At these settings the method adds ${pct(e0)} to the chance of a break at first use, and that has not halved by 24 months.`
   :`At these settings the method adds ${pct(e0)} to the chance of a break at first use. That advantage halves after about ${win<1?(win*30).toFixed(0)+" days":win.toFixed(1)+" months"}: the effective window for this scenario.`;
  const rec=M.fits.fixed_window_months;
@@ -1288,7 +1295,7 @@ M.cases.forEach((c,i)=>{
 function load(i){
  if(i===""){Object.assign(S,{novel:1,tau:0,fr:M.reference.force_ratio,warning:0,counter:0,reserves:1,od:M.reference.objective_depth_km});$("presetHint").textContent="Force ratio 1.5, no warning or countermeasures, a third of reserves, 8 km objective.";}
  else{const c=M.cases[i],f=c.features;Object.assign(S,{novel:f.method==="none"?0:1,tau:+f.months_since_first_use,fr:+f.force_ratio,warning:+f.warning,counter:+f.countermeasures,reserves:+f.reserves_in_reach,od:Math.max(0.5,+f.objective_depth_km)});
-  $("presetHint").textContent=`What happened: line ${c.observed.broke?"broke":"held"}, ${c.observed.exploited?"exploited, ":""}advance ${c.observed.depth_km.toFixed(2)} km.`;}
+  $("presetHint").textContent=`Historical: line  ${c.observed.broke?"broke":"held"}, ${c.observed.exploited?"exploited, ":""}advance ${c.observed.depth_km.toFixed(2)} km.`;}
  $("preset").value=i;sync();update();
 }
 $("preset").addEventListener("change",e=>load(e.target.value));
@@ -1297,6 +1304,6 @@ tb.addEventListener("keydown",e=>{if(e.key==="Enter"){const tr=e.target.closest(
 
 // Port check against the Python simulator's predictions.
 (function(){const rows=M.checks.map(c=>{const i=c.input;const x={novel:1,tau:i.months_since_first_use,warning:i.warning/3,counter:i.countermeasures/3,fr:i.force_ratio,reserves:i.reserves_in_reach/3,od:i.objective_depth_km};const r=stats(M.fits.fixed,x,4000);return Math.abs(r.pb-c.python.p_broke[0]);});
- $("portcheck").textContent=`Check against the Python model: on ${rows.length} set scenarios the browser's P(break) differs from Python's by at most ${(Math.max(...rows)*100).toFixed(1)} points (sampling noise is about 1–2 points).`;})();
+ $("portcheck").textContent=`Validation: on ${rows.length} fixed scenarios, P(break) here differs from the Python reference implementation by at most ${(Math.max(...rows)*100).toFixed(1)} points (sampling noise is about 1–2 points).`;})();
 load("");
 </script>

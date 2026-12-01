@@ -13,12 +13,12 @@
     {
      "label": "Line on 22 April (before the gas)",
      "short": "22 Apr",
-     "source": "BOH 1915 vol. I, Sketch B"
+     "source": "Edmonds and Wynne 1927, Sketch B"
     },
     {
      "label": "New line on 23 April",
      "short": "23 Apr",
-     "source": "BOH 1915 vol. I, Sketch B"
+     "source": "Edmonds and Wynne 1927, Sketch B"
     }
    ],
    "underlay": {
@@ -196,9 +196,9 @@
       ]
      ]
     ],
-    "source": "BOH 1915 vol. I, Sketch B (archive.org scan)"
+    "source": "Edmonds and Wynne 1927, Sketch B (archive.org scan)"
    },
-   "interpolated_note": "Only the dated lines on Sketch B are known. Anything between them is a straight blend, drawn so the change is easy to see.",
+   "interpolated_note": "Only the dated lines on Sketch B are known. Anything between them is a drawn transition; no positions are known in between.",
    "method": [
     "Both lines are traced from Sketch B, \"Ypres, 1915: the stages of the battle\", which draws the Allied line on six dates by dash pattern. Which pattern is which line was read from close-ups and checked against the narrative.",
     "Rows are cut from the earlier line at points given in the sources; the later line is cut to match by nearest points. Depth here is ground lost, measured back toward Ypres."
@@ -461,7 +461,7 @@
     "side": "allied",
     "time": "1915-04-22",
     "label": "Line on 22 April (before the gas)",
-    "source": "boh-i sketch B",
+    "source": "Edmonds and Wynne 1927, Sketch B",
     "method": "traced",
     "confidence": 0.7
    }
@@ -610,10 +610,10 @@
     "case_id": "ypres15-0422-f87",
     "short": "87th Fr.",
     "time": "1915-04-22",
-    "source": "boh-i sketch B",
+    "source": "Edmonds and Wynne 1927, Sketch B",
     "method": "traced",
     "confidence": 0.7,
-    "note": "French front 5 miles; 87th Division the left two-thirds, to the canal at Steenstraat (source geography)"
+    "note": "French front 5 miles; 87th Division the left two-thirds, to the canal at Steenstraat"
    }
   },
   {
@@ -875,7 +875,7 @@
     "kind": "sector_night",
     "case_id": "ypres15-0422-f87",
     "time": "1915-04-23",
-    "source": "boh-i sketch B",
+    "source": "Edmonds and Wynne 1927, Sketch B",
     "method": "traced",
     "confidence": 0.5,
     "note": "New line on 23 April (Sketch B); depth is measured back toward Ypres to the first crossing of that line."
@@ -981,7 +981,7 @@
     "case_id": "ypres15-0422-f45",
     "short": "45th Fr.",
     "time": "1915-04-22",
-    "source": "boh-i sketch B",
+    "source": "Edmonds and Wynne 1927, Sketch B",
     "method": "traced",
     "confidence": 0.7,
     "note": "45th Division the right third, about Langemarck"
@@ -1138,7 +1138,7 @@
     "kind": "sector_night",
     "case_id": "ypres15-0422-f45",
     "time": "1915-04-23",
-    "source": "boh-i sketch B",
+    "source": "Edmonds and Wynne 1927, Sketch B",
     "method": "traced",
     "confidence": 0.5,
     "note": "New line on 23 April (Sketch B); depth is measured back toward Ypres to the first crossing of that line."

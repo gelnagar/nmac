@@ -45,7 +45,7 @@ UNMAPPED_TITLE = {"loos15-1013": "Hohenzollern Redoubt, 13 October 1915",
 UNMAPPED = {"loos15-1013": "Not drawn: on the 13 Oct plate the night positions, the battalion bars and "
                            "the trenches merge at this scan's resolution.",
             "loos15-1013q": "Not drawn: same plate as 13 Oct.",
-            "hulluch16-0427": "No map: the 1916 volume is not downloaded."}
+            "hulluch16-0427": "No map has been drawn for this attack."}
 
 
 def _load(p):
@@ -155,7 +155,8 @@ def main():
         places=[dict(name=n, xy=km(g)) for n, g in places_ll],
         steps=steps, attacks=attacks)
     html = (HERE / "series.html").read_text(encoding="utf-8")
-    html = html.replace("/*DATA*/null", json.dumps(bundle, separators=(",", ":")))
+    from citations import display
+    html = html.replace("/*DATA*/null", display(json.dumps(bundle, separators=(",", ":"))))
     dest = ROOT / "out" / "nmac-map.html"
     dest.write_text(html, encoding="utf-8")
     print(dest.name, f"{len(html) / 1024:.0f} KB")

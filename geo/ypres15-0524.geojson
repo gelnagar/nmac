@@ -13,12 +13,12 @@
     {
      "label": "New line on 13 May",
      "short": "13 May",
-     "source": "BOH 1915 vol. I, Sketch B"
+     "source": "Edmonds and Wynne 1927, Sketch B"
     },
     {
      "label": "Final line (after 25 May)",
      "short": "Final line",
-     "source": "BOH 1915 vol. I, Sketch B"
+     "source": "Edmonds and Wynne 1927, Sketch B"
     }
    ],
    "underlay": {
@@ -196,9 +196,9 @@
       ]
      ]
     ],
-    "source": "BOH 1915 vol. I, Sketch B (archive.org scan)"
+    "source": "Edmonds and Wynne 1927, Sketch B (archive.org scan)"
    },
-   "interpolated_note": "Only the dated lines on Sketch B are known. Anything between them is a straight blend, drawn so the change is easy to see.",
+   "interpolated_note": "Only the dated lines on Sketch B are known. Anything between them is a drawn transition; no positions are known in between.",
    "method": [
     "Both lines are traced from Sketch B, \"Ypres, 1915: the stages of the battle\", which draws the Allied line on six dates by dash pattern. Which pattern is which line was read from close-ups and checked against the narrative.",
     "Rows are cut from the earlier line at points given in the sources; the later line is cut to match by nearest points. Depth here is ground lost, measured back toward Ypres."
@@ -549,7 +549,7 @@
     "side": "allied",
     "time": "1915-05-13",
     "label": "New line on 13 May",
-    "source": "boh-i sketch B",
+    "source": "Edmonds and Wynne 1927, Sketch B",
     "method": "traced",
     "confidence": 0.5
    }
@@ -726,7 +726,7 @@
     "case_id": "ypres15-0524-d04",
     "short": "4th",
     "time": "1915-05-13",
-    "source": "boh-i sketch B",
+    "source": "Edmonds and Wynne 1927, Sketch B",
     "method": "traced",
     "confidence": 0.5,
     "note": "10th Brigade covering Wieltje up to Mouse Trap Farm; gas front began just short of Turco Farm"
@@ -1067,7 +1067,7 @@
     "kind": "sector_night",
     "case_id": "ypres15-0524-d04",
     "time": "final",
-    "source": "boh-i sketch B",
+    "source": "Edmonds and Wynne 1927, Sketch B",
     "method": "traced",
     "confidence": 0.5,
     "note": "Final line (after 25 May) (Sketch B); depth is measured back toward Ypres to the first crossing of that line."
@@ -1145,7 +1145,7 @@
     "case_id": "ypres15-0524-d28",
     "short": "28th",
     "time": "1915-05-13",
-    "source": "boh-i sketch B",
+    "source": "Edmonds and Wynne 1927, Sketch B",
     "method": "traced",
     "confidence": 0.5,
     "note": "85th Brigade across the railway and the Zonnebeke road"
@@ -1234,7 +1234,7 @@
     "kind": "sector_night",
     "case_id": "ypres15-0524-d28",
     "time": "final",
-    "source": "boh-i sketch B",
+    "source": "Edmonds and Wynne 1927, Sketch B",
     "method": "traced",
     "confidence": 0.5,
     "note": "Final line (after 25 May) (Sketch B); depth is measured back toward Ypres to the first crossing of that line."
@@ -1344,7 +1344,7 @@
     "case_id": "ypres15-0524-cav1",
     "short": "1st Cav",
     "time": "1915-05-13",
-    "source": "boh-i sketch B",
+    "source": "Edmonds and Wynne 1927, Sketch B",
     "method": "traced",
     "confidence": 0.5,
     "note": "1st Cavalry Division astride the Menin Road east of Hooge"
@@ -1457,7 +1457,7 @@
     "kind": "sector_night",
     "case_id": "ypres15-0524-cav1",
     "time": "final",
-    "source": "boh-i sketch B",
+    "source": "Edmonds and Wynne 1927, Sketch B",
     "method": "traced",
     "confidence": 0.5,
     "note": "Final line (after 25 May) (Sketch B); depth is measured back toward Ypres to the first crossing of that line."

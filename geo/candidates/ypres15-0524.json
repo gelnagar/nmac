@@ -12,12 +12,12 @@
         {
           "label": "New line on 13 May",
           "short": "13 May",
-          "source": "BOH 1915 vol. I, Sketch B"
+          "source": "Edmonds and Wynne 1927, Sketch B"
         },
         {
           "label": "Final line (after 25 May)",
           "short": "Final line",
-          "source": "BOH 1915 vol. I, Sketch B"
+          "source": "Edmonds and Wynne 1927, Sketch B"
         }
       ],
       "underlay": {
@@ -195,9 +195,9 @@
             ]
           ]
         ],
-        "source": "BOH 1915 vol. I, Sketch B (archive.org scan)"
+        "source": "Edmonds and Wynne 1927, Sketch B (archive.org scan)"
       },
-      "interpolated_note": "Only the dated lines on Sketch B are known. Anything between them is a straight blend, drawn so the change is easy to see.",
+      "interpolated_note": "Only the dated lines on Sketch B are known. Anything between them is a drawn transition; no positions are known in between.",
       "method": [
         "Both lines are traced from Sketch B, \"Ypres, 1915: the stages of the battle\", which draws the Allied line on six dates by dash pattern. Which pattern is which line was read from close-ups and checked against the narrative.",
         "Rows are cut from the earlier line at points given in the sources; the later line is cut to match by nearest points. Depth here is ground lost, measured back toward Ypres."

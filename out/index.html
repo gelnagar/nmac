@@ -15,8 +15,10 @@ h2{margin:0;font-size:20px}
 p{margin:0;max-width:68ch}
 .eyebrow{font:500 12px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 header,section{display:grid;gap:12px}
-.result{background:var(--warnbg);border:1.5px solid var(--warn);padding:16px 20px;display:grid;gap:6px}
-.result strong{color:var(--warn)}
+.result{background:var(--panel);border:1.5px solid var(--rule);border-left:6px solid var(--ink);padding:16px 20px;display:grid;gap:8px}
+.result .label{font:500 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.result p.claim{font-size:19px;line-height:1.35;font-weight:600;text-wrap:balance}
+.cite{font:13px/1.5 ui-monospace,Consolas,monospace;background:var(--panel);border:1px solid var(--rule);padding:10px 12px;max-width:68ch;overflow-wrap:anywhere}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 a.card{display:grid;gap:6px;align-content:start;background:var(--panel);border:1.5px solid var(--rule);box-shadow:3px 3px 0 var(--rule);padding:16px;color:var(--ink);text-decoration:none}
 a.card:hover{outline:2px solid var(--focus);outline-offset:-2px}
@@ -31,25 +33,28 @@ ol,ul{margin:0;padding-left:1.25em;display:grid;gap:6px;max-width:68ch}
 <body>
 <main>
 <header>
-  <div class="eyebrow">NMAC · Novel-Method Analysis Capability · Pilot</div>
+  <div class="eyebrow">NMAC · Novel-Method Analysis Capability</div>
   <h1>How fast does a new method of attack wear off?</h1>
-  <p>A new method, such as cloud gas in 1915, works unusually well at first, and then the defenders adapt. NMAC turns the British Official History into sourced case records and fits a small trench-combat model to ask how many months the advantage lasts.</p>
+  <p>A new method, such as cloud gas in 1915, works unusually well at first, and then the defenders adapt (<a href="sources.html#boh-i">Edmonds and Wynne 1927, pp. 214–217</a>; <a href="sources.html#boh-ii">Edmonds 1928, pp. 151–159</a>). NMAC turns the British Official History (<a href="sources.html">three volumes</a>) into sourced case records and fits a small trench-combat model to ask how many months the advantage lasts.</p>
 </header>
 
 <div class="result">
-  <p><strong>Result so far: these records cannot say.</strong> The model failed the test written down before it was fitted. One version says the advantage halves after 4.6 months, the other that it takes 24 months or more.</p>
-  <p><a href="pass-result.html">Read the test and its limits</a></p>
+  <div class="label">Finding</div>
+  <p class="claim">The British official history cannot fix how long a new method's advantage lasted.</p>
+  <p>Two versions of the model, differing in one assumption about countermeasures, both fit the records. In one the advantage halves after 4.6 months; in the other it lasts 24 months or more. Counting Loos as one battle instead of seven rows moves the estimate to about a week. The test that decides this was written down before the model was fitted.</p>
+  <p><a href="pass-result.html">The test, the numbers and the checks</a></p>
 </div>
 
 <section>
   <h2>The model</h2>
   <ol>
     <li>A method's novelty fades with the months since first use, and warnings and countermeasures cut it further.</li>
-    <li>What novelty remains takes some defenders out at the start and makes the rest break sooner.</li>
+    <li>Remaining novelty removes some defenders at the outset and makes the rest break sooner.</li>
     <li>The two sides then fight under Lanchester's square law, with the defender stronger man for man.</li>
     <li>The outcome is whether the line breaks and how far the attack gets. Five numbers are fitted to history.</li>
   </ol>
   <div class="cards">
+    <a class="card" href="board.html"><b>Counterfactual board</b><span>Simulate gas on a mapped 1915 front, formation by formation, against the same attack without it. Exploratory.</span></a>
     <a class="card" href="explorer/"><b>Try the model</b><span>Set up an attack and watch the chance of a break change, under either fit.</span></a>
     <a class="card" href="logic.html"><b>Equations and logic</b><span>The whole chain of reasoning on one page.</span></a>
     <a class="card" href="pass-result.html"><b>The test result</b><span>Both pass conditions, with the numbers and what they do not show.</span></a>
@@ -60,27 +65,38 @@ ol,ul{margin:0;padding-left:1.25em;display:grid;gap:6px;max-width:68ch}
   <h2>The maps</h2>
   <div class="cards">
     <a class="card" href="nmac-map.html"><b>Ypres gas series</b><span>Five attacks on the same ground, April and May 1915.</span></a>
-    <a class="card" href="nchap15-0310-map.html"><b>Neuve Chapelle</b><span>10 March 1915.</span></a>
-    <a class="card" href="ypres15-0422-map.html"><b>Ypres</b><span>22 April 1915, the first cloud-gas attack.</span></a>
-    <a class="card" href="ypres15-0424-map.html"><b>St. Julien</b><span>24 April 1915.</span></a>
-    <a class="card" href="ypres15-0501-map.html"><b>Hill 60</b><span>1 May 1915.</span></a>
-    <a class="card" href="ypres15-0508-map.html"><b>Frezenberg</b><span>8 May 1915.</span></a>
-    <a class="card" href="artois15-0509-map.html"><b>Aubers Ridge</b><span>9 May 1915.</span></a>
-    <a class="card" href="ypres15-0524-map.html"><b>Bellewaarde</b><span>24 May 1915.</span></a>
-    <a class="card" href="loos15-0925-map.html"><b>Loos</b><span>25 September 1915.</span></a>
+    <a class="card" href="nchap15-0310-map.html"><b>Neuve Chapelle</b><span>10 March 1915. Edmonds and Wynne 1927, Sketch 4.</span></a>
+    <a class="card" href="ypres15-0422-map.html"><b>Ypres</b><span>22 April 1915, the first cloud-gas attack. Edmonds and Wynne 1927, Sketch B.</span></a>
+    <a class="card" href="ypres15-0424-map.html"><b>St. Julien</b><span>24 April 1915. Edmonds and Wynne 1927, Sketch B.</span></a>
+    <a class="card" href="ypres15-0501-map.html"><b>Hill 60</b><span>1 May 1915. Edmonds and Wynne 1927, Sketch B.</span></a>
+    <a class="card" href="ypres15-0508-map.html"><b>Frezenberg</b><span>8 May 1915. Edmonds and Wynne 1927, Sketch B.</span></a>
+    <a class="card" href="artois15-0509-map.html"><b>Aubers Ridge</b><span>9 May 1915. Edmonds 1928, Sketch 3.</span></a>
+    <a class="card" href="ypres15-0524-map.html"><b>Bellewaarde</b><span>24 May 1915. Edmonds and Wynne 1927, Sketch B.</span></a>
+    <a class="card" href="loos15-0925-map.html"><b>Loos</b><span>25 September 1915. Edmonds 1928, Sketches 19 and 29.</span></a>
   </div>
-  <p>Moving lines are smoothed and wobble slightly for effect. Measurements use the traced lines.</p>
+  <p>Moving lines are smoothed and wobble slightly, for display only. Measurements use the traced lines.</p>
 </section>
 
 <section>
-  <h2>Data, code and earlier work</h2>
+  <h2>Limits of the source</h2>
+  <p>Every record comes from one national account, the British official history (1927–32). French and German official histories and modern scholarship are not yet used, and 16 of the 18 tested rows are British attacks. <a href="sources.html#limits">What this rules out</a>.</p>
+</section>
+
+<section>
+  <h2>Data and code</h2>
   <ul>
     <li><a href="https://github.com/gelnagar/nmac">Code, sources and case records on GitHub</a></li>
-    <li><a href="pl4-leak-v2.json">Leak check, pilot 2 (data file)</a>: coders named the battle from masked text in all 18 attacks, so the coding was not blind.</li>
-    <li><a href="pass-test.json">Test output (data file)</a></li>
-    <li><a href="pilot.html">Pilot 1 report</a> and <a href="pl4-leak.html">pilot 1 leak check</a>, both superseded.</li>
-    <li><a href="map-plan.html">Plan for the maps</a></li>
+    <li><a href="sources.html">Sources and page references</a></li>
+    <li><a href="pass-test.json">Test output</a> and <a href="sensitivity.json">Loos check</a> (data files)</li>
+    <li><a href="pl4-leak-v2.json">Leak check</a> (data file): coders named the battle from masked text in all 18 attacks. The coding was not blind.</li>
+    <li><a href="archive.html">Archive</a>: the first pilot and its leak check.</li>
   </ul>
+</section>
+
+<section id="cite">
+  <h2>About and citation</h2>
+  <p>Built by Gordon Elnagar. Version 0.2, 30 November 2026. Code under the MIT licence; the official histories are UK Crown publications whose copyright has expired.</p>
+  <p class="cite">Elnagar, G. (2026). <i>NMAC: Novel-Method Analysis Capability</i>, version 0.2 [software and data]. https://github.com/gelnagar/nmac</p>
 </section>
 </main>
 </body>

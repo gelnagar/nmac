@@ -1,6 +1,11 @@
-<title>NMAC Pilot 2 Result</title>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NMAC · Test result</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
+body{margin:0}
 /* Layout: one reading column, same family as the logic page. Verdict first, then the two conditions as evidence, then what follows. */
 :root{
   --bg:#f5f6f3; --surface:#ffffff; --fg:#1d2321; --muted:#5b6560; --rule:#d5dad4;
@@ -54,9 +59,9 @@ code{font-family:var(--mono);font-size:.88em}
 
 <main>
 <header>
-  <div class="eyebrow">NMAC · Pilot 2 · pre-registered test · 28 November 2026</div>
+  <div class="eyebrow">NMAC · Pre-registered test · 28 November 2026</div>
   <h1>The effective window cannot be estimated from these sources</h1>
-  <p class="lede">We asked how long a new method of attack keeps its advantage on the Western Front. The test we set before fitting the second pilot says the answer is not recoverable from the British official history as coded.</p>
+  <p class="lede">How long does a new method of attack keep its advantage on the Western Front? The test set before fitting says the answer is not recoverable from the British official history as coded (<a href="sources.html#boh-i">Edmonds and Wynne 1927</a>; <a href="sources.html#boh-ii">Edmonds 1928</a>; <a href="sources.html#boh-iii">Edmonds 1932</a>).</p>
 </header>
 
 <div class="verdict">
@@ -75,7 +80,7 @@ code{font-family:var(--mono);font-size:.88em}
 
 <section>
   <h2>(a) Prediction on campaigns the model never saw</h2>
-  <p>Each campaign was held out in turn, the model fitted on the rest, and scored on the one it missed. Lower loss is better.</p>
+  <p>Whole campaigns were held out, in five groups (one group holds two campaigns). The model was fitted on the rest and scored on the group it had not seen. Lower loss is better.</p>
   <figure>
     <div class="chart">
     <svg viewBox="0 0 680 262" role="img" aria-label="Cross-validated loss by model, lower is better">
@@ -122,7 +127,7 @@ code{font-family:var(--mono);font-size:.88em}
       </g>
     </svg>
     </div>
-    <figcaption>18 rows, 6 campaigns, 5 folds. The whiskers overlap almost entirely: on this many campaigns, most of these models cannot be told apart.</figcaption>
+    <figcaption>18 rows, six campaigns, five folds. The error bars overlap almost entirely: on this many campaigns, most of these models cannot be told apart.</figcaption>
   </figure>
   <div class="tbl"><table>
     <thead><tr><th>Version</th><th>Gain over force ratio</th><th>One standard error</th><th>Condition (a)</th></tr></thead>
@@ -131,12 +136,12 @@ code{font-family:var(--mono);font-size:.88em}
       <tr><td>Countermeasures fitted</td><td class="num">0.156</td><td class="num">0.083</td><td><span class="pill pass">holds</span></td></tr>
     </tbody>
   </table></div>
-  <p class="note">The gain is measured campaign by campaign, paired against force ratio on the same held-out campaign.</p>
+  <p class="note">The gain is the average, over the five held-out groups, of the difference from force ratio on the same group. Each group counts equally, so it differs from the gap between the averages in the chart.</p>
 </section>
 
 <section>
   <h2>(b) The window under each assumption</h2>
-  <p>The window is how many months after first use it takes for a new method's extra chance of breaking the line to fall to half, for a standard attack: 1.5 to 1 in strength, no warning, no countermeasures, a third of reserves in reach, an 8 km objective.</p>
+  <p>The window is the number of months after first use until a new method's extra chance of breaking the line falls to half. Reference attack: 1.5 to 1 in strength, no warning, no countermeasures, a third of reserves in reach, an 8 km objective.</p>
   <figure>
     <div class="chart">
     <svg viewBox="0 0 680 150" role="img" aria-label="Window in months under the two assumptions">
@@ -160,37 +165,43 @@ code{font-family:var(--mono);font-size:.88em}
       <text class="val" x="520" y="84">24 or more</text>
     </svg>
     </div>
-    <figcaption>The fitted window reached the edge of the range the model checks, so 24 months is a floor. The two versions differ by a factor of about 5; the test allowed 2. The 4.6 is the figure the test recorded. Repeating the calculation with other random draws gives 4.2 to 5.3 months, and with many more draws about 4.8. The verdict is the same across that range.</figcaption>
+    <figcaption>The fitted window reached the edge of the range the model checks, so 24 months is a floor. The two versions differ by a factor of about 5; the test allowed 2. The test recorded 4.6 months. Repeating the calculation with other random draws gives 4.2 to 5.3 months, and with many more draws about 4.8. The verdict is the same across that range.</figcaption>
   </figure>
-  <p>One version says the advantage is mostly gone within a season. The other says it lasts beyond two years, with warnings and respirators doing most of the work of wearing it down. Both fit the rows. Pilot 1 found the same split; doubling the case base and adding controls did not close it.</p>
+  <p>One version says the advantage halves within five months. The other says it lasts beyond two years, with warnings and respirators doing most of the work of wearing it down. Both fit the rows. The first pilot found the same split; doubling the case base and adding controls did not close it.</p>
 </section>
 
 <section>
   <h2>What this result does and does not say</h2>
   <ul>
-    <li>It does not say new methods had no effect. The fitted model's gain over force ratio points to some signal in the mechanism. One version of two, on five folds, is not enough to stand on.</li>
+    <li>It does not say new methods had no effect. The fitted model's gain over force ratio suggests some real effect, but one version of two, on five folds, cannot establish it.</li>
     <li>It does say the length of the advantage is not identified by these rows. The answer is set by an assumption, not by the record.</li>
-    <li>More modelling will not fix this. Only more evidence, or better evidence, could.</li>
+    <li>More modelling will not fix this; only more or better evidence can.</li>
   </ul>
+</section>
+
+<section id="loos">
+  <h2>Check after the test: Loos counted as one case</h2>
+  <p>Not part of the pre-registered rule. The fit was repeated seven times, each time keeping one Loos row and dropping the other six (12 rows each). In six runs both versions put the window under a month (0.18 to 0.24 months, about a week). In the seventh, the fitted version returned 24 months or more. Moving Loos from seven rows to one moves the window from 4.6 months to about a week: the estimate rests on how one battle is weighted. This supports the STOP verdict. <a href="sensitivity.json">Check output</a> · <a href="https://github.com/gelnagar/nmac/blob/main/tools/sensitivity.py">code</a>.</p>
 </section>
 
 <section>
   <h2>Limits that apply to every number here</h2>
   <ul>
-    <li><strong>The coding was not blind.</strong> Fresh coders named the battle from the masked text in all 18 attacks and guessed whether the line held in 17 of 18 rows. The features that define each case also identify it, so hindsight may have entered the situation codings.</li>
-    <li><strong>Thin and uneven.</strong> 18 rows, 3 of them controls; 7 rows come from one battle, Loos (six from 25 September 1915, one from 13 October).</li>
-    <li><strong>One source.</strong> Every row rests on the British official history.</li>
+    <li><strong>The coding was not blind.</strong> Fresh coders named the battle from the masked text in all 18 attacks and correctly guessed whether the line held in 17 of 18 rows. The features that define each case also identify it, so hindsight may have entered the situation codings.</li>
+    <li><strong>Thin and uneven.</strong> 18 rows, 3 of them controls; 7 rows come from one battle, Loos (six from 25 September 1915, one from 13 October). Five folds over six campaigns is a very small test; more campaigns, not more rows from the same ones, would tighten it most.</li>
+    <li><strong>One source.</strong> Every row rests on the British official history; see <a href="sources.html#limits">limits of the source</a>.</li>
+    <li><strong>Mostly British attacks.</strong> 16 of 18 rows are British attacks. The two German gas rows are the French divisions of 22 April 1915.</li>
     <li><strong>Coding not repeated.</strong> The second, independent coding of every row has not been run, so agreement between coders is unmeasured.</li>
   </ul>
 </section>
 
 <section>
   <h2>What would change the answer</h2>
-  <p>A new attempt would need evidence the model cannot already know: German regimental histories and the French and Canadian official accounts for independent outcomes, and many more ordinary attacks as controls. Both need sources that are not on disk. Whether to go further is a decision on scope, not on method.</p>
+  <p>A new attempt would need evidence the model cannot already know: German regimental histories and the French and Canadian official accounts for independent outcomes, and many more ordinary attacks as controls. Both need sources the project does not yet hold. Whether to go further is a decision on scope, not on method.</p>
 </section>
 
 <footer>
-  <span>Rule and code: <code>tools/pass_test.py</code> · result: <code>out/pass-test.json</code> · frozen rows: <code>data/frozen/pilot2.json</code> · leak check: <code>out/pl4-leak-v2.json</code></span>
+  <span><a href="https://github.com/gelnagar/nmac/blob/main/tools/pass_test.py">Test rule and code</a> · <a href="pass-test.json">test output</a> · <a href="https://github.com/gelnagar/nmac/blob/main/data/frozen/pilot2.json">frozen rows</a> · <a href="pl4-leak-v2.json">leak check</a> · <a href="sources.html">sources</a></span>
   <span>Loss per row = Brier score for the break + Brier score for exploitation + squared log error of depth.</span>
 </footer>
 </main>

@@ -1,6 +1,11 @@
-<title>NMAC Model Logic</title>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NMAC · Model logic</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
+body{margin:0}
 /* Layout: one reading column; the argument runs top to bottom, each step a numbered section because the order is the logic. Equations sit in ruled blocks. */
 :root{
   --bg:#f5f6f3; --surface:#ffffff; --fg:#1d2321; --muted:#5b6560; --rule:#d5dad4;
@@ -49,15 +54,15 @@ footer{border-top:1px solid var(--rule);padding-top:20px;font-size:14.5px;color:
 
 <main>
 <header>
-  <div class="eyebrow">NMAC · how the work fits together</div>
+  <div class="eyebrow">NMAC · Model logic</div>
   <h1>How long does a new method of attack keep working?</h1>
-  <p class="lede">Every step below serves that one question: what we measure, how the model turns measurements into predictions, how it is fitted and tested, and the rule that decides whether the answer can be trusted.</p>
+  <p class="lede">Every step below serves that question: what is measured, how the model turns measurements into predictions, how it is fitted and tested, and the rule that decides whether the answer stands.</p>
 </header>
 
 <section>
   <h2><span class="n">1</span>The question, made precise</h2>
-  <p>A new method (gas, flame, a new artillery or infantry technique) gives the attacker an edge the first time it is used. Defenders then learn: they are warned, they issue countermeasures, they gain experience. The edge fades. We want the time it takes to fade.</p>
-  <p>"Fades" needs a definition we can compute. We use the extra chance that the defender's line breaks because the method was used, compared with the same attack made without it. The <em>effective window</em> is how many months after the method's first use that extra chance takes to fall to half of what it was at first use (section 6).</p>
+  <p>A new method (gas, flame, a new artillery or infantry technique) gives the attacker an edge the first time it is used. Defenders then learn: they are warned, they issue countermeasures, they gain experience. The edge fades. The question is how fast.</p>
+  <p>The measure is the extra chance that the defender's line breaks because the method was used, compared with the same attack made without it. The <em>effective window</em> is how many months after the method's first use that extra chance takes to fall to half of what it was at first use (section 6).</p>
 </section>
 
 <section>
@@ -76,10 +81,10 @@ footer{border-top:1px solid var(--rule);padding-top:20px;font-size:14.5px;color:
 </section>
 
 <section>
-  <h2><span class="n">3</span>Measurement: reading the history without hindsight</h2>
-  <p>The inputs come from the text of official histories. The danger is hindsight: a reader who knows an attack succeeded will tend to code the situation as favourable. The coding process is built to block that.</p>
-  <div class="flow"><span>source passages</span><i>→</i><span>mask names and dates</span><i>→</i><span>blind coding of the situation</span><i>→</i><span>then the outcome</span><i>→</i><span>human values override</span><i>→</i><span>assembled rows</span></div>
-  <p>The situation is coded from passages with places, units, people and dates masked, by a coder that has seen nothing else. Outcomes are coded only after that. Every value must quote the passage it rests on. A value the text does not state is left empty, not guessed. A value set by a person, from a map or a decision, always outranks a model's coding. Only complete rows enter the fit.</p>
+  <h2><span class="n">3</span>Measurement: reading the history with less hindsight</h2>
+  <p>The inputs come from the text of official histories (<a href="sources.html#boh-i">Edmonds and Wynne 1927</a>; <a href="sources.html#boh-ii">Edmonds 1928</a>; <a href="sources.html#boh-iii">Edmonds 1932</a>). The danger is hindsight: a reader who knows an attack succeeded will tend to code the situation as favourable. The coding process is built to limit that.</p>
+  <div class="flow"><span>source passages</span><i>→</i><span>mask names and dates</span><i>→</i><span>situation coding</span><i>→</i><span>then the outcome</span><i>→</i><span>human values override</span><i>→</i><span>assembled rows</span></div>
+  <p>The situation is coded first, from passages with places, units, people and dates masked. Outcomes are coded only after that. A later check showed that masking did not hide the battles, so this coding cannot be called blind (<a href="pass-result.html">result and limits</a>). Every value must quote the passage it rests on. A value the text does not state is left empty, not guessed. A value set by a person, from a map or a decision, always outranks a model's coding. Only complete rows enter the fit.</p>
 </section>
 
 <section>
@@ -97,7 +102,7 @@ footer{border-top:1px solid var(--rule);padding-top:20px;font-size:14.5px;color:
   <h3>4.3 The fight itself</h3>
   <div class="eq">
     <math display="block"><mfrac><mrow><mi>d</mi><mi>A</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mi>b</mi><mi>D</mi><mspace width="2em"/><mfrac><mrow><mi>d</mi><mi>D</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mi>a</mi><mi>A</mi><mspace width="2em"/><msub><mi>A</mi><mn>0</mn></msub><mo>=</mo><mi>r</mi></math>
-    <div class="why">Lanchester's square law: each side loses strength in proportion to the other side's strength. Defender effectiveness b is set higher than attacker effectiveness a, which is the trench-war defender's advantage. Both vary at random from one engagement to the next.</div>
+    <div class="why">Lanchester's square law (<a href="sources.html#lanchester">Lanchester 1916</a>): each side loses strength in proportion to the other side's strength. Defender effectiveness b is set higher than attacker effectiveness a, which is the trench-war defender's advantage. Both vary at random from one engagement to the next.</div>
   </div>
   <h3>4.4 How the fight ends, and how far the attacker gets</h3>
   <div class="eq">
@@ -106,12 +111,12 @@ footer{border-top:1px solid var(--rule);padding-top:20px;font-size:14.5px;color:
     <math display="block"><mi>E</mi><mo>=</mo><mi>B</mi><mo>∧</mo><mo>(</mo><mi>d</mi><mo>≥</mo><msub><mi>d</mi><mtext>zone</mtext></msub><mo>)</mo></math>
     <div class="why">The defender breaks once losses pass the breaking point; the attacker stops once its own losses pass its limit. After a break, the attacker pushes on at a speed set by its reserves until the defender's reserves close the gap after a random time T, but never beyond its objective. If the line held, it gains only a little ground. A break counts as exploited when the advance clears the whole defended zone.</div>
   </div>
-  <p>The design choice that matters: with ν = 0 the model is an ordinary attrition fight. Every effect of a new method has to pass through shock and panic, so the model cannot credit the method with anything the ordinary fight already explains.</p>
+  <p>The key design choice: with ν = 0 the model is an ordinary attrition fight. Every effect of a new method has to pass through shock and panic, so the model cannot credit the method with anything the ordinary fight already explains.</p>
 </section>
 
 <section>
   <h2><span class="n">5</span>Fitting: which values best reproduce history</h2>
-  <p>Five parameters are fitted, θ = (λ, φ<sub>0</sub>, ψ, κ<sub>w</sub>, κ<sub>c</sub>). The rest (combat effectiveness, breaking points, speeds and distances) are fixed by assumption and checked by sensitivity runs instead, because the rows are too few to learn them too.</p>
+  <p>Five parameters are fitted, θ = (λ, φ<sub>0</sub>, ψ, κ<sub>w</sub>, κ<sub>c</sub>). The rest (combat effectiveness, breaking points, speeds and distances) are fixed by assumption and checked by sensitivity runs instead, because the rows are too few to estimate them.</p>
   <div class="eq">
     <math display="block"><mi>ℓ</mi><mo>=</mo><msup><mrow><mo>(</mo><msub><mover><mi>p</mi><mo>^</mo></mover><mi>B</mi></msub><mo>−</mo><mi>B</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><msub><mover><mi>p</mi><mo>^</mo></mover><mi>E</mi></msub><mo>−</mo><mi>E</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mover><mrow><mo>log</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>d</mi><mo>)</mo></mrow><mo>^</mo></mover><mo>−</mo><mo>log</mo><mo>(</mo><mn>1</mn><mo>+</mo><mi>d</mi><mo>)</mo><mo>)</mo></mrow><mn>2</mn></msup></math>
     <math display="block"><mover><mi>θ</mi><mo>^</mo></mover><mo>=</mo><munder><mo>arg min</mo><mi>θ</mi></munder><munder><mo>∑</mo><mtext>rows</mtext></munder><mi>ℓ</mi></math>
@@ -121,23 +126,23 @@ footer{border-top:1px solid var(--rule);padding-top:20px;font-size:14.5px;color:
 </section>
 
 <section>
-  <h2><span class="n">6</span>The answer we report: the effective window</h2>
+  <h2><span class="n">6</span>The reported quantity: the effective window</h2>
   <div class="eq">
     <math display="block"><mi>Δ</mi><mo>(</mo><mi>τ</mi><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>B</mi><mo>∣</mo><mi>n</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>τ</mi><mo>)</mo><mo>−</mo><mi>P</mi><mo>(</mo><mi>B</mi><mo>∣</mo><mi>n</mi><mo>=</mo><mn>0</mn><mo>)</mo><mspace width="2em"/><mtext>window </mtext><msup><mi>τ</mi><mo>*</mo></msup><mo>:</mo><mspace width="0.4em"/><mi>Δ</mi><mo>(</mo><msup><mi>τ</mi><mo>*</mo></msup><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>Δ</mi><mo>(</mo><mn>0</mn><mo>)</mo></math>
-    <div class="why">Both chances are computed for one stated reference attack (force ratio, warning, countermeasures, reserves, objective). A window always belongs to a method in a setting, so the setting is always stated with it.</div>
+    <div class="why">Both chances are computed for one stated reference attack (force ratio, warning, countermeasures, reserves, objective). A window belongs to a method in a stated setting.</div>
   </div>
-  <p>We report the window, not λ, for a reason. At first use the effect is often so large that the line breaks whatever its exact size. The data then cannot tell "a large effect that fades fast" from "a moderate effect that fades slowly". They can tell when the effect stops mattering, and that is what the window measures. In tests on made-up data where the true answer is known, the window was recovered closely while λ was not.</p>
+  <p>The window is reported, not λ, for a reason. At first use the effect is often so large that the line breaks whatever its exact size. The data then cannot tell "a large effect that fades fast" from "a moderate effect that fades slowly". They can tell when the effect stops mattering, and that is what the window measures. In tests on simulated data with known parameters, the window was recovered closely; λ was not.</p>
 </section>
 
 <section>
-  <h2><span class="n">7</span>Testing: does the model know anything?</h2>
+  <h2><span class="n">7</span>Testing out of sample</h2>
   <p>A model that fits its own data well proves little. Each model is fitted with whole campaigns held out, then scored on the held-out campaign, and this is repeated for every campaign. Whole campaigns are held out because attacks within a campaign share ground, enemy and commanders; holding out single rows would leak that shared information into the test.</p>
   <p>The simulation is compared on that score against simpler rivals: the overall base rate, force ratio alone, a logistic regression and nearest-neighbour matching. If the simulation cannot beat force ratio alone, the novelty machinery is adding nothing. Uncertainty in the window comes from refitting on campaigns drawn at random with replacement.</p>
 </section>
 
 <section>
   <h2><span class="n">8</span>Why controls and neighbours matter</h2>
-  <p>With only novel rows, every success could be put down to the method, because nothing shows how the same attack would have gone without it. Controls pin down the ordinary fight: with ν = 0, only force ratio, reserves and depth are at work. Neighbours are the closest thing to a true comparison: the same day, the same enemy, the same artillery plan, with only the method missing. The difference between novel rows and these rows is what identifies shock and panic, and therefore the window.</p>
+  <p>With only novel rows, every success could be put down to the method, because nothing shows how the same attack would have gone without it. Controls pin down the ordinary fight: with ν = 0, only force ratio, reserves and depth are at work. Neighbours are the nearest thing to a controlled comparison: the same day, the same enemy, the same artillery plan, with only the method missing. The difference between novel rows and these rows is what identifies shock and panic, and therefore the window.</p>
 </section>
 
 <section>
@@ -148,10 +153,10 @@ footer{border-top:1px solid var(--rule);padding-top:20px;font-size:14.5px;color:
     <p>(b) the window with countermeasure erosion fixed and the window with it fitted agree within a factor of two.</p>
     <p>Otherwise the recommendation is <span class="stop">STOP</span> for the window question.</p>
   </div>
-  <p>Part (a) asks whether the model predicts better than the obvious alternative. Part (b) asks whether the answer survives the assumption we are least sure of. If the window depends on how countermeasures are treated, the data cannot settle the question, and more modelling will not fix that; only more or better data can. The rule is run once, on a set of rows frozen in advance, so the result cannot be steered by when we choose to look.</p>
+  <p>Part (a) asks whether the model predicts better than the obvious alternative. Part (b) asks whether the answer survives the weakest assumption. If the window depends on how countermeasures are treated, the data cannot settle the question, and more modelling will not fix that; only more or better data can. The rule is run once, on a set of rows frozen in advance, so the result cannot be steered after the fact.</p>
 </section>
 
 <footer>
-  The order of work follows from this chain: draft passages, code blind, fill gaps only from stated evidence, freeze the rows, fit, test against the rule, then report the window with its setting and its uncertainty. The scenario explorer runs the same equations in the browser.
+  The work followed this chain: collect passages, code the situation and then the outcome, fill gaps only from stated evidence, freeze the rows, fit, and test against the rule. The test failed, so no window is reported as a finding. The scenario explorer runs the same equations in the browser.
 </footer>
 </main>

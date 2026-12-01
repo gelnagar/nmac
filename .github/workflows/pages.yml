@@ -1,10 +1,10 @@
 name: Publish maps
 
-# Publishes the out/ folder (maps and charts) to GitHub Pages on every push to main.
+# Tests, then publishes the out/ folder to GitHub Pages on every push to main.
 on:
   push:
     branches: [main]
-    paths: ['out/**', 'tools/build_site.py', '.github/workflows/pages.yml']
+    paths: ['out/**', 'src/**', 'tests/**', 'tools/build_site.py', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -24,6 +24,12 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Install
+        run: pip install "numpy>=2" "pydantic>=2.6" "scipy>=1.11" "scikit-learn>=1.4"
+      - name: Test (the site is not published if any test fails)
+        run: for t in tests/test_*.py; do PYTHONPATH=src python "$t" || exit 1; done
       - name: Prepare site
         run: python3 tools/build_site.py _site
       - uses: actions/configure-pages@v5

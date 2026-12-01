@@ -1,6 +1,11 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NMAC Pilot Report</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
+body{margin:0}
 /* Layout: one reading column; measures table, two fit panels, then the decision. Same palette as the PL4 page. */
 :root{--bg:#eceee9;--panel:#f7f8f5;--ink:#1c2320;--muted:#5a645d;--rule:#c6ccc4;--bad:#b0261d;--warn:#9a6a00;--ok:#2e6a3a;--bar:#7d8a80;--sim:#2f5d7c;
 --display:"Arial Narrow","Roboto Condensed",sans-serif;--body:system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -28,9 +33,10 @@ ul{margin:0;padding-left:18px;display:grid;gap:4px} li{max-width:72ch}
 .dec{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--warn);border-radius:4px;padding:14px 16px;display:grid;gap:10px}
 </style>
 <link rel="stylesheet" href="theme.css">
+<div id="superseded" style="margin:0 0 20px;padding:12px 16px;border:2px solid #9a4a1e;background:#f6e9e0;color:#3a1c0b;font:15px/1.5 system-ui"><b>Superseded.</b> This is the pilot 1 report of 18 November 2026. It is kept as a record. For the current result, read <a href="pass-result.html" style="color:#0b46ff">the current test result</a>. Index: <a href="archive.html" style="color:#0b46ff">archive</a>.</div>
 <div class="w">
 <div style="display:grid;gap:8px"><h1>NMAC pilot: the pipeline works, the data cannot yet answer the question</h1>
-<p class="lede">Pilot of 1915–16 gas and novel-method attacks on the Western Front: 11 attacks split into 26 sector rows, coded by blind Opus workers from masked passages, then fitted (PL5, 18 Nov 2026). Rules P20–P25 apply. Every model number below comes from leave-campaigns-out cross-validation.</p></div>
+<p class="lede">Pilot of 1915–16 gas and novel-method attacks on the Western Front: 11 attacks split into 26 sector rows, coded by model-based coders from masked passages, then fitted (PL5, 18 Nov 2026). Rules P20–P25 apply. Every model number below comes from leave-campaigns-out cross-validation.</p></div>
 
 <h2>Measures against the pilot's worry lines</h2>
 <div class="tw"><table>
@@ -41,7 +47,7 @@ ul{margin:0;padding-left:18px;display:grid;gap:4px} li{max-width:72ch}
 <tr><td>Agreement</td><td>Not measured. No second (v1b) coding was run.</td><td>kappa under 0.6</td><td><span class="pill warn">not run</span></td></tr>
 <tr><td>Leakage</td><td>11 of 11 attacks named from masked passages (PL4). Masking is now tightened; the features themselves still identify the battles.</td><td>over a third</td><td><span class="pill bad">fails</span></td></tr>
 <tr><td>Sector support</td><td>21 of 25 sector rows have a local value in their sources (84%)</td><td>under half</td><td><span class="pill ok">passes</span></td></tr>
-<tr><td>Clock fields</td><td>Where the AI gave a value it matched gold in 12 of 14 cases; it left 8 blank. Wrong: Loos 25 Sep months 3.0 vs 5.1; Aubers series 2 vs 1.</td><td>expected to fail; confirms P1</td><td><span class="pill ok">P1 confirmed</span></td></tr>
+<tr><td>Clock fields</td><td>Where the coder gave a value it matched the hand-coded reference in 12 of 14 cases; it left 8 blank. Wrong: Loos 25 Sep months 3.0 vs 5.1; Aubers series 2 vs 1.</td><td>expected to fail; confirms P1</td><td><span class="pill ok">P1 confirmed</span></td></tr>
 <tr><td>Delivery</td><td>Gas or method failed to arrive (score 0–1) in 3 of 20 annotated rows. Kept out of the model.</td><td>none set</td><td><span class="pill warn">note</span></td></tr>
 <tr><td>Assembly</td><td>14 of 26 rows complete; 12 incomplete (missing a pre field or an outcome)</td><td>none set</td><td><span class="pill warn">thin</span></td></tr>
 </table></div>
@@ -65,15 +71,15 @@ ul{margin:0;padding-left:18px;display:grid;gap:4px} li{max-width:72ch}
 <li>Tiny sample: 14 rows from 4 campaigns. Ypres 1915 dominates.</li>
 <li>Coders recognised every battle (PL4), so recognition may tilt their confidence. Quotes are still required for every value, so it cannot invent evidence.</li>
 <li>Depth was coded as deepest advance before prompt v4 (mean over the frontage), so observed depths read high.</li>
-<li>Loos d02's objective (12.9 km) quotes the breadth of a plain. It is flagged and awaits your call.</li>
+<li>Loos d02's objective (12.9 km) quotes the breadth of a plain. It is flagged for review.</li>
 </ul>
 
 <div class="dec"><h2>Recommendation: change, then re-run the pilot</h2>
-<p>Do not scale to 100+ rows on this design. The coding pipeline holds up: quotes check, sector splits are supported, and the clock rule P1 is right. What fails is the data's power to answer the question. Proposed changes, each needing your approval:</p>
+<p>Do not scale to 100+ rows on this design. The coding pipeline holds up: quotes check, sector splits are supported, and the clock rule P1 is right. What fails is the data's power to answer the question. Proposed changes:</p>
 <ul>
 <li><b>Add control attacks</b> (conventional attacks in the same sectors and months) so the method effect can be measured at all.</li>
 <li><b>Widen campaigns</b> beyond 1915 British gas: tanks 1916–18, infiltration 1917–18, French and German sources. More campaigns is what shrinks the cross-validation error.</li>
-<li><b>Drop casualty ratio</b> as a field and route objective depth and reserves through maps or gold (P22), since the text rarely states them.</li>
+<li><b>Drop casualty ratio</b> as a field and route objective depth and reserves through maps or hand coding (P22), since the text rarely states them.</li>
 <li><b>Cut effort</b>: tooling to find and trim passages, so a row costs under 45 minutes.</li>
 <li><b>Run the second coding</b> (v1b) to measure agreement before any scale-up.</li>
 <li><b>Accept the leakage limit</b> and document it, or test on lesser-known actions where recognition is weaker.</li>
@@ -81,20 +87,20 @@ ul{margin:0;padding-left:18px;display:grid;gap:4px} li{max-width:72ch}
 <p class="sm"><b>Decided 18 Nov 2026: change, as drafted.</b></p></div>
 
 <h2>Pilot 2 plan: draft rules P26–P31</h2>
-<p class="lede">Drafted on Opus and provisional until you approve them. Everything below uses the three official-history volumes already on disk, so it needs no downloads.</p>
+<p class="lede">Draft rules for the second pilot. All draw on the three official-history volumes.</p>
 <div class="tw"><table>
 <tr><th>Rule</th><th>What changes</th><th>Why</th></tr>
 <tr><td>P26 Controls</td><td>Code ordinary attacks (no new method), each matched to the nearest new-method attack by the same army within 90 days. Candidates: Festubert 15 May 1915, Givenchy 15 Jun, Bellewaarde 16 Jun, Hooge 9 Aug 1915, and the 1 July 1916 sectors beside the Carnoy flame projector.</td><td>Without controls the fit cannot separate the method's effect from the base rate of breaking in.</td></tr>
-<tr><td>P27 Flame campaign</td><td>Add flamethrowers as a new campaign: Hooge 30 Jul 1915 (first use against the British) and the 1916 uses in the volume on disk. Mines are left out, since mining was not new in 1915.</td><td>More campaigns is what shrinks the cross-validation error.</td></tr>
+<tr><td>P27 Flame campaign</td><td>Add flamethrowers as a new campaign: Hooge 30 Jul 1915 (first use against the British) and the 1916 uses in the 1916 volume. Mines are left out, since mining was not new in 1915.</td><td>More campaigns is what shrinks the cross-validation error.</td></tr>
 <tr><td>P28 Casualty ratio</td><td>No longer coded. Existing codings stay in the cache and are ignored.</td><td>96% low confidence, and the model never used it.</td></tr>
 <tr><td>P29 Depth and reserves</td><td>Coders return blank with a reason when the text doesn't state these. The value comes from a map plate (P22) or a hand-checked value instead.</td><td>The text rarely states them.</td></tr>
 <tr><td>P30 Passage finder</td><td>A tool searches the on-disk text by date window and place names and drafts the passage files for trimming. Effort is timed per row.</td><td>Target 45 minutes per row, down from 1–1.5 h.</td></tr>
-<tr><td>P31 Second coding</td><td>A fresh worker codes every row again; agreement (weighted kappa) is measured per field. Runs only when you say so.</td><td>Agreement is the one measure not yet run.</td></tr>
+<tr><td>P31 Second coding</td><td>A fresh worker codes every row again; agreement (weighted kappa) is measured per field. Not yet run.</td><td>Agreement is the one measure not yet run.</td></tr>
 </table></div>
 <div class="dec" style="border-left-color:var(--sim)"><h2>Set before any fit</h2>
 <p>Pilot 2 passes only if both hold: the sim beats force ratio alone by more than one standard error, and the two erosion assumptions give windows within a factor of 2 of each other. If either fails, the recommendation is to stop pursuing the window question.</p>
-<p class="sm">Not included: tanks (official history 1916 vol. II) and infiltration tactics (1917–18) need new sources. They are added only if you say so, as OCR text with no PDF kept.</p></div>
-<p class="sm">Raw numbers: out/pl5.json. Leak check: out/pl4-leak.json.</p>
+<p class="sm">Not included: tanks (official history 1916 vol. II) and infiltration tactics (1917–18) need new sources. They are outside this pilot.</p></div>
+<p class="sm">Data: <a href="pl5.json">pilot results</a>, <a href="pl4-leak.json">leak check</a>.</p>
 </div>
 <script>
 const D={b1:[["Base rate",.877,.256],["Force ratio only",.728,.16],["Logistic",.758,.296],["Nearest neighbours",.984,.167],["Sim, erosion fixed",.726,.205,1],["Sim, erosion fitted",.728,.213,1]],

@@ -1,4 +1,4 @@
-# NMAC: Novel-Method Analysis Capability (Stage 1 prototype)
+# NMAC: Novel-Method Analysis Capability (developer notes)
 
 Run every command below from the repository root (the folder above `docs/`).
 
@@ -97,5 +97,5 @@ python -m nmac.cli brief --demo --demo-sectors 3 --demo-n 300
 ## Tests
 
 ```bash
-python tests/test_sim.py && python tests/test_core.py && python tests/test_pipeline.py
+for t in tests/test_*.py; do python "$t" || break; done
 ```

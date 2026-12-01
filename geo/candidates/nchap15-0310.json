@@ -11,7 +11,7 @@
       "keyframes": [
         {
           "label": "07:30, start of the bombardment",
-          "short": "07:30 \u00b7 Zero",
+          "short": "07:30 · Zero",
           "source": "Sketch 4 (old front line)"
         },
         {
@@ -74,15 +74,15 @@
             ]
           ]
         ],
-        "source": "BOH 1915 vol. I, Sketch 4 (archive.org scan)"
+        "source": "Edmonds and Wynne 1927, Sketch 4 (archive.org scan)"
       },
-      "interpolated_note": "Only the old front line and the nightfall line are known. Anything between them is a straight blend, drawn so the change is easy to see.",
+      "interpolated_note": "Only the old front line and the nightfall line are known. Anything between them is a drawn transition; no positions are known in between.",
       "method": [
-        "Both lines come from Sketch 4, which draws the old British front line (dashed) and the line held at nightfall (large dots) on one plate. The dots were found automatically and checked by eye; the start line was snapped between waypoints on the dashed line.",
+        "Both lines come from Sketch 4, which draws the old British front line (dashed) and the line held at nightfall (large dots) on one plate. The dots were found automatically and checked by eye; the start line was fitted between points on the dashed line.",
         "The division boundary is read from the unit names beside the dots."
       ],
       "accuracy": [
-        "Sketch 4 is pinned to only 4 points (residuals 60-103 m), so the absolute position is a weak fit. Distances are measured on the one plate.",
+        "Sketch 4 is pinned to only 4 points (residuals 60-103 m), so the absolute position is a weak fit. Distances are measured on a single plate.",
         "The plate's scale bar gives about 2.3 m per pixel; line placement adds 20-50 m."
       ]
     },

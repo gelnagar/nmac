@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NMAC Sources</title>
+<style>
+:root{--bg:#f3f5f8;--panel:#fff;--ink:#0c0e11;--muted:#4d5560;--rule:#0c0e11;--focus:#0b46ff;--warn:#8a3b0c;--warnbg:#fbeee4}
+@media (prefers-color-scheme: dark){:root{--bg:#101318;--panel:#181c23;--ink:#e8ebf0;--muted:#9aa3b0;--rule:#3a4250;--focus:#7d9bff;--warn:#f0a878;--warnbg:#2c2018;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif}
+main{max-width:62rem;margin:0 auto;padding:32px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px));display:grid;gap:32px}
+h1{margin:0;font-size:clamp(28px,5vw,44px);line-height:1.1;text-wrap:balance}
+h2{margin:0;font-size:20px}
+p{margin:0;max-width:68ch}
+.eyebrow{font:500 12px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+header,section{display:grid;gap:12px}
+.result{background:var(--panel);border:1.5px solid var(--rule);border-left:6px solid var(--ink);padding:16px 20px;display:grid;gap:8px}
+.result .label{font:500 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.result p.claim{font-size:19px;line-height:1.35;font-weight:600;text-wrap:balance}
+.cite{font:13px/1.5 ui-monospace,Consolas,monospace;background:var(--panel);border:1px solid var(--rule);padding:10px 12px;max-width:68ch;overflow-wrap:anywhere}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+a.card{display:grid;gap:6px;align-content:start;background:var(--panel);border:1.5px solid var(--rule);box-shadow:3px 3px 0 var(--rule);padding:16px;color:var(--ink);text-decoration:none}
+a.card:hover{outline:2px solid var(--focus);outline-offset:-2px}
+a.card b{color:var(--focus)}
+a.card span{font-size:14.5px;color:var(--muted)}
+a{color:var(--focus)}
+a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+ol,ul{margin:0;padding-left:1.25em;display:grid;gap:6px;max-width:68ch}
+</style>
+<style>table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}.tw{overflow-x:auto}:target{background:var(--warnbg)}ul.works{list-style:none;padding:0}</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">NMAC · Sources</div>
+  <h1>Sources and page references</h1>
+  <p>Pages cite works by author and year, for example (Edmonds 1928, pp. 151–159). Page numbers are printed page numbers. The three official histories are UK Crown publications whose copyright has expired.</p>
+</header>
+<section>
+  <h2>Works cited</h2>
+  <ul class="works"><li id="boh-i"><b>Edmonds and Wynne 1927.</b> J. E. Edmonds and G. C. Wynne, <cite>Military Operations, France and Belgium, 1915</cite>, vol. I (1927). <a href="https://archive.org/details/in.ernet.dli.2015.210675">Scan at archive.org</a>.</li><li id="boh-ii"><b>Edmonds 1928.</b> J. E. Edmonds, <cite>Military Operations, France and Belgium, 1915</cite>, vol. II (1928). <a href="https://archive.org/details/in.ernet.dli.2015.210676">Scan at archive.org</a>.</li><li id="boh-iii"><b>Edmonds 1932.</b> J. E. Edmonds, <cite>Military Operations, France and Belgium, 1916</cite>, vol. I (1932). <a href="https://archive.org/details/in.ernet.dli.2015.210679">Scan at archive.org</a>.</li><li id="lanchester"><b>Lanchester 1916.</b> F. W. Lanchester, <cite>Aircraft in Warfare: The Dawn of the Fourth Arm</cite> (London: Constable, 1916). Source of the square law used in the combat model.</li></ul>
+</section>
+<section id="limits">
+  <h2>Limits of the source</h2>
+  <ul>
+    <li><strong>One national account.</strong> Every record rests on the British official history, written by the army's own historical section from its war diaries in 1927–32. It is treated here as a source with a point of view, not as a neutral record.</li>
+    <li><strong>French divisions seen from outside.</strong> The first gas attack, 22 April 1915, fell on the French 45th and 87th Divisions. Those two rows are coded from the British account; the French official history (<cite>Les armées françaises dans la Grande Guerre</cite>) has not been used.</li>
+    <li><strong>No German source.</strong> German intentions, reserves and objectives are as the British history reports or infers them. The Reichsarchiv history (<cite>Der Weltkrieg 1914 bis 1918</cite>) has not been used. Read those fields as British estimates.</li>
+    <li><strong>Mostly British attacks.</strong> 16 of the 18 tested rows are British attacks; only the two French-held rows of 22 April are German gas attacks. Comparing the two sides needs more German attacks.</li>
+    <li><strong>Ground as the only outcome.</strong> Success is scored as ground taken and whether the line broke. Attacks with limited aims, and casualties, are not scored.</li>
+    <li><strong>Coarse countermeasures.</strong> Defences are scored 0–3. The real sequence (improvised pads, then respirators, then gas helmets) is not dated from issue orders.</li>
+  </ul>
+  <p>Each of these needs sources the project does not hold yet. Modern work for the next stage, not yet consulted: L. F. Haber, <cite>The Poisonous Cloud: Chemical Warfare in the First World War</cite> (Oxford, 1986); Albert Palazzo, <cite>Seeking Victory on the Western Front: The British Army and Chemical Warfare in World War I</cite> (Nebraska, 2000); Nick Lloyd, <cite>Loos 1915</cite> (Tempus, 2006).</p>
+</section>
+
+<section>
+  <h2>Pages used for each attack</h2>
+  <div class="tw"><table><thead><tr><th>Attack</th><th>Passages read</th><th></th></tr></thead><tbody>
+  <tr id="nchap15-0310"><td>Neuve Chapelle, 10 March 1915</td><td><a href="#boh-i">Edmonds and Wynne 1927</a>, pp. 77–114</td><td><a href="nchap15-0310-map.html">map</a></td></tr><tr id="ypres15-0422"><td>Ypres, 22 April 1915</td><td><a href="#boh-i">Edmonds and Wynne 1927</a>, pp. 163–192</td><td><a href="ypres15-0422-map.html">map</a></td></tr><tr id="ypres15-0424"><td>St. Julien, 24 April 1915</td><td><a href="#boh-i">Edmonds and Wynne 1927</a>, pp. 214–238</td><td><a href="ypres15-0424-map.html">map</a></td></tr><tr id="ypres15-0501"><td>Hill 60, 1 May 1915</td><td><a href="#boh-i">Edmonds and Wynne 1927</a>, pp. 288–300</td><td><a href="ypres15-0501-map.html">map</a></td></tr><tr id="ypres15-0508"><td>Frezenberg, 8 May 1915</td><td><a href="#boh-i">Edmonds and Wynne 1927</a>, pp. 310–325</td><td><a href="ypres15-0508-map.html">map</a></td></tr><tr id="artois15-0509"><td>Aubers Ridge, 9 May 1915</td><td><a href="#boh-ii">Edmonds 1928</a>, pp. 4–31; pp. 35–39</td><td><a href="artois15-0509-map.html">map</a></td></tr><tr id="festubert15-0515"><td>Festubert, 15 May 1915</td><td><a href="#boh-ii">Edmonds 1928</a>, pp. 49–57</td><td></td></tr><tr id="ypres15-0524"><td>Bellewaarde, 24 May 1915</td><td><a href="#boh-i">Edmonds and Wynne 1927</a>, pp. 339–349</td><td><a href="ypres15-0524-map.html">map</a></td></tr><tr id="givenchy15-0615"><td>Givenchy, 15 June 1915</td><td><a href="#boh-ii">Edmonds 1928</a>, pp. 92–95</td><td></td></tr><tr id="bellewaarde15-0616"><td>Bellewaarde, 16 June 1915</td><td><a href="#boh-ii">Edmonds 1928</a>, pp. 98–102</td><td></td></tr><tr id="hooge15-0730"><td>Hooge, 30 July 1915</td><td><a href="#boh-ii">Edmonds 1928</a>, pp. 103–105</td><td></td></tr><tr id="hooge15-0809"><td>Hooge, 9 August 1915</td><td><a href="#boh-ii">Edmonds 1928</a>, pp. 106–109</td><td></td></tr><tr id="loos15-0925"><td>Loos, 25 September 1915</td><td><a href="#boh-ii">Edmonds 1928</a>, pp. 139–265</td><td><a href="loos15-0925-map.html">map</a></td></tr><tr id="loos15-1013"><td>Hohenzollern Redoubt, 13 October 1915</td><td><a href="#boh-ii">Edmonds 1928</a>, p. 376; pp. 378–388</td><td></td></tr><tr id="loos15-1013q"><td>Quarries, 13 October 1915</td><td><a href="#boh-ii">Edmonds 1928</a>, p. 376; pp. 380–383</td><td></td></tr><tr id="hulluch16-0427"><td>Hulluch, 27 April 1916</td><td><a href="#boh-iii">Edmonds 1932</a>, pp. 193–197</td><td></td></tr><tr id="somme16-0701q"><td>Montauban, 1 July 1916</td><td><a href="#boh-iii">Edmonds 1932</a>, pp. 321–328; pp. 334–335</td><td></td></tr><tr id="somme16-0701"><td>Carnoy, 1 July 1916</td><td><a href="#boh-iii">Edmonds 1932</a>, pp. 321–333; pp. 338–340</td><td></td></tr>
+  </tbody></table></div>
+  <p>Each coded value also stores the exact quotation it rests on, in the <a href="https://github.com/gelnagar/nmac/tree/main/cache/accepted">coded records on GitHub</a>.</p>
+</section>
+</main>
+</body>
+</html>

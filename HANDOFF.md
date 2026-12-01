@@ -647,3 +647,22 @@ Plan: the lean product brief (private doc). Goal: one pass/stop run of the pre-r
 - Window mismatch (explorer 5.1 vs recorded 4.6) is Monte Carlo noise: 20 seeds at n=600 give 4.2-5.3, n=20000
   about 4.8. Explorer now uses the same 3000 draws for both arms (4.8) and states the recorded 4.6; result page
   says so; stale explorer hints and the series map's PL5 line replaced. Verdict unaffected. Not committed (ask).
+- Those fixes published and checked live (2026-11-30, nmac d25af57).
+- Copy-edit pass 2 (user: Haiku swarm for wordy, hedged or unprofessional text, 2026-11-30): 8 read-only Haiku
+  reviewers; findings checked against the real files (extraction artefacts dropped). Applied by
+  tools/polish_pages.py (run after tidy_pages.py; reports unmatched pairs): first person and chat-style wording
+  removed (pilot.html "Drafted on Opus...", "awaits your call", "on disk"), titles in "NMAC · X" form, "Pilot 2"
+  labels dropped from the home and result pages, series-map heading and labels, map flag text, Loos/Aubers/
+  Neuve Chapelle notes; sources page attack names no longer repeat the date. Tests 7/8/11/8. Not committed (ask).
+- Review fixes (user: "implement his fixes and then implement all the rest", 2026-11-30). Patch scripts retired:
+  tidy_pages.py and polish_pages.py deleted; their map wording moved into geo/*.geojson and geo/candidates/*.json,
+  record-code labels and citations applied at build by citations.display(); tools/build_all.py rebuilds every page.
+  Simulator now one file, tools/sim.js, inlined by the explorer and board builds. Board renamed "Counterfactual
+  board"; sketches ship as out/board/*.jpg (page 4.3 MB -> 64 KB). Maps: "Traced lines only" switch (#traced).
+  Every page is a complete document; build_site adds one bar and a footer (version, author, cite) to all pages.
+  Home: finding stated as the result, limits section, citation; archive.html holds the pilot 1 pages. Sources page:
+  "Limits of the source" (#limits) with further reading marked not yet consulted. Result page: post-hoc Loos check
+  (tools/sensitivity.py -> out/sensitivity.json: window 0.18-0.24 months in 6 of 7 runs, fitted 24+ in one),
+  fold caveat, attacker split (16 of 18 rows British attacks). CI runs all tests before deploying. CITATION.cff,
+  version 0.2.0, tests/test_site.py. Deferred, needs sources not held: French and German official histories,
+  modern scholarship, objective-based scoring and casualties, dated countermeasure issue. Not committed (ask).

@@ -1,0 +1,79 @@
+{
+ "note": "  python tools/sensitivity.py      -> out/sensitivity.json  Seven of the 18 frozen rows come from Loos (six from 25 September, one from 13 October). Here the fit is repeated seven times, each time keeping one Loos row and dropping the other six, so Loos weighs as one case. The same two fits as the pass test are reported (countermeasure erosion fixed and fitted), with the same reference attack and the same condition (b): the two windows must agree within a factor of 2.",
+ "loos_rows": [
+  "loos15-0925-d01",
+  "loos15-0925-d02",
+  "loos15-0925-d07",
+  "loos15-0925-d09",
+  "loos15-0925-d15",
+  "loos15-0925-d47",
+  "loos15-1013-d01"
+ ],
+ "runs": [
+  {
+   "kept": "loos15-0925-d01",
+   "rows": 12,
+   "fixed": 0.24,
+   "fitted": 0.18,
+   "ratio": 1.33,
+   "agree": true
+  },
+  {
+   "kept": "loos15-0925-d02",
+   "rows": 12,
+   "fixed": 0.24,
+   "fitted": 0.18,
+   "ratio": 1.33,
+   "agree": true
+  },
+  {
+   "kept": "loos15-0925-d07",
+   "rows": 12,
+   "fixed": 0.24,
+   "fitted": 0.18,
+   "ratio": 1.33,
+   "agree": true
+  },
+  {
+   "kept": "loos15-0925-d09",
+   "rows": 12,
+   "fixed": 0.24,
+   "fitted": 0.18,
+   "ratio": 1.33,
+   "agree": true
+  },
+  {
+   "kept": "loos15-0925-d15",
+   "rows": 12,
+   "fixed": 0.24,
+   "fitted": 0.18,
+   "ratio": 1.33,
+   "agree": true
+  },
+  {
+   "kept": "loos15-0925-d47",
+   "rows": 12,
+   "fixed": 0.24,
+   "fitted": 24.0,
+   "ratio": 100.0,
+   "agree": false
+  },
+  {
+   "kept": "loos15-1013-d01",
+   "rows": 12,
+   "fixed": 0.24,
+   "fitted": 0.19,
+   "ratio": 1.26,
+   "agree": true
+  }
+ ],
+ "agree": 6,
+ "attacker_rows": {
+  "German": 2,
+  "British": 16
+ },
+ "german_rows": [
+  "ypres15-0422-f45",
+  "ypres15-0422-f87"
+ ]
+}

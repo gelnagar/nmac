@@ -2,7 +2,7 @@
 
 When an army first uses a new method of attack, such as cloud gas, the flame projector or a new artillery technique, it often gets results out of all proportion to its strength. Then the other side adapts. Warnings go round, respirators and drills arrive, and soldiers learn what to expect. The question this project asks is simple to state and hard to answer: **how long does that advantage last, and what wears it down fastest?**
 
-NMAC (Novel-Method Analysis Capability) is a framework for answering that question from the historical record. It turns narrative accounts of individual attacks into structured, sourced case records. It then fits a small model of trench combat to those records and reports one number with its uncertainty: the *effective window*, the time it takes for a new method's advantage to halve.
+NMAC (Novel-Method Analysis Capability) is a framework for answering that question from the historical record. It turns narrative accounts of individual attacks into structured, sourced case records. It then fits a small model of trench combat to those records and was designed to report one number with its uncertainty: the *effective window*, the time it takes for a new method's advantage to halve.
 
 The pilot uses the British Official History of the Western Front, 1915 and 1916, and focuses on the first gas attacks and their aftermath.
 
@@ -17,7 +17,7 @@ The pilot uses the British Official History of the Western Front, 1915 and 1916,
 3. [What a case is](#3-what-a-case-is)
 4. [The case base so far](#4-the-case-base-so-far)
 5. [The model, in plain terms](#5-the-model-in-plain-terms)
-6. [The answer we report](#6-the-answer-we-report)
+6. [The effective window](#6-the-effective-window)
 7. [The test and its result](#7-the-test-and-its-result)
 8. [Limits a historian should weigh](#8-limits-a-historian-should-weigh)
 9. [Repository map and running it](#9-repository-map-and-running-it)
@@ -94,7 +94,7 @@ How much of either is left depends on how much **novelty** remains. Novelty is f
 
 Because the method can act only through those two channels, the model cannot credit it with a success that the ordinary fight already explains, such as an attack that simply had the numbers. Five quantities are estimated from the historical rows: the fade rate, the strength of shock and panic, and how much warning and countermeasures each cut novelty. Everything else is set by stated assumption and tested by varying it. [`ARCHITECTURE.md`](ARCHITECTURE.md) gives the equations and design decisions in full, and [`out/logic.html`](out/logic.html) sets out the whole chain of reasoning on one page.
 
-## 6. The answer we report
+## 6. The effective window
 
 <p align="center"><img src="docs/img/window.svg" alt="Chart: the extra chance of a break falls with months since first use, under two versions of the model" width="100%"></p>
 
@@ -123,6 +123,8 @@ If either fails, the recommendation is to **stop** asking this question of these
 | Held-out loss, countermeasures fixed (0.673) against force ratio only (0.695) | gain 0.037, standard error 0.177 | no |
 | Held-out loss, countermeasures fitted (0.576) against force ratio only (0.695) | gain 0.156, standard error 0.083 | yes |
 | Windows agree within a factor of 2 (4.6 against 24 or more months) | factor of about 5 | no |
+
+The gain is the average over five held-out groups of campaigns, each counted equally, so it differs from the gap between the two losses shown. Both conditions had to hold.
 
 **Verdict: STOP.** The fitted version's gain suggests the mechanism may carry some signal, but one version of two, on five folds, is not enough to stand on. The rule and code are in [`tools/pass_test.py`](tools/pass_test.py), the numbers in [`out/pass-test.json`](out/pass-test.json), and the frozen rows in [`data/frozen/pilot2.json`](data/frozen/pilot2.json).
 
@@ -154,7 +156,14 @@ The code requires Python 3.11 or later, with numpy, scipy, scikit-learn and pyda
 ```bash
 pip install numpy scipy scikit-learn pydantic
 export PYTHONPATH=src
-python tests/test_sim.py && python tests/test_core.py && python tests/test_pipeline.py && python tests/test_geo.py
+for t in tests/test_*.py; do python "$t" || break; done
+```
+
+To rebuild every page in `out/` from its sources (map data, case records and templates; nothing edits a built page afterwards), and to run the post-hoc Loos check:
+
+```bash
+python tools/build_all.py
+python tools/sensitivity.py
 ```
 
 To redraw the figures in this README from the current data:

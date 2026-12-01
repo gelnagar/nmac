@@ -3,6 +3,7 @@ from pathlib import Path
 R = Path(__file__).resolve().parents[2]
 t = (Path(__file__).parent / "template.html").read_text(encoding="utf-8")
 m = (R / "out" / "explorer" / "model.json").read_text(encoding="utf-8")
+t = t.replace("/*SIM*/", (R / "tools" / "sim.js").read_text(encoding="utf-8"))
 (R / "out" / "explorer" / "index.html").write_text(t.replace("/*MODEL*/null", m), encoding="utf-8")
 print("out/explorer/index.html", len(t) + len(m), "bytes")
 # Local preview copy with the skeleton the Artifact host adds at publish time.

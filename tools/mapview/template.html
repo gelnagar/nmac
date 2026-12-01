@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Attack Map</title>
+<title>NMAC · Attack map</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: a sketch-map table. Map on the left with its time control, the divisions' ledger on the right; method notes below. */
@@ -70,14 +70,14 @@ svg#map.dragging { cursor: grabbing; }
 g.row { cursor: pointer; transition: opacity .2s; }
 g.row.dim { opacity: .3; }
 g.row.sel .now { stroke-width: 4.5; }
-.scale line { stroke: var(--ink); stroke-width: 2; }
+.scale line { stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .scale text { fill: var(--ink); font-family: var(--f-data); }
 .halo { stroke: var(--panel); }
 
 .timebar { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: center; padding: 10px 12px 12px; border-top: 1px solid var(--rule); }
 #play { width: 64px; }
 input[type=range] { width: 100%; accent-color: var(--brit); margin: 0; }
-.ticks { grid-column: 2; display: flex; justify-content: space-between; font: 500 12px/1.2 var(--f-data); color: var(--muted); }
+.ticks { grid-column: 2; display: flex; justify-content: space-between; gap: 12px; font: 500 12px/1.2 var(--f-data); color: var(--muted); }
 .ticks span:last-child { text-align: right; }
 .status { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; font-size: 13px; }
 .status b { font: 600 18px/1 var(--f-display); letter-spacing: .02em; }
@@ -125,7 +125,7 @@ summary { cursor: pointer; color: var(--muted); font-weight: 500; }
 
 <div class="wrap">
   <header>
-    <div class="eyebrow">NMAC · Attack view · prototype</div>
+    <div class="eyebrow">NMAC · Attack view</div>
     <h1 id="h1"></h1>
     <p class="lede" id="lede"></p>
   </header>
@@ -139,6 +139,7 @@ summary { cursor: pointer; color: var(--muted); font-weight: 500; }
         </div>
         <label class="tog"><input type="checkbox" id="t-under" checked> Sketch underlay</label>
         <label class="tog"><input type="checkbox" id="t-start" checked> Start line</label>
+        <label class="tog"><input type="checkbox" id="t-traced"> Traced lines only</label>
       </div>
       <svg id="map" role="img" aria-label="Map of the front before and after the attack"></svg>
       <div class="timebar">
@@ -151,7 +152,7 @@ summary { cursor: pointer; color: var(--muted); font-weight: 500; }
         <span><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="5 3"/></svg><span id="lg-start"></span></span>
         <span><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="var(--muted)" stroke-width="3"/></svg>Line at the time shown</span>
         <span><svg width="18" height="12"><rect width="18" height="12" fill="var(--muted)" opacity=".35"/></svg><span id="lg-gain"></span></span>
-        <span>Colour shows the division, as on its card</span>
+        <span>Colour identifies the division</span>
         <span><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="var(--obj)" stroke-width="2.2" stroke-dasharray="2 4" stroke-linecap="round"/></svg>Ordered objective</span>
       </div>
     </section>
@@ -165,8 +166,8 @@ summary { cursor: pointer; color: var(--muted); font-weight: 500; }
   <section class="notes">
     <div>
       <h2>How the lines were drawn</h2>
-      <div id="method"></div>
-      <p>While a line moves it wobbles slightly. The wobble is added for effect, and the positions in between are not known. The lines are also smoothly joined where neighbouring formations' lines overlap or stop short, and where they meet the unmoved front. Those joins are not historical; measurements use the traced lines.</p>
+      <div id="method"></div><p><a href="sources.html">Sources and page references</a></p>
+      <p>Moving lines carry a slight decorative wobble and are joined smoothly where neighbouring formations overlap, stop short or meet the static front. Neither is historical: positions between dated lines are unknown, and all measurements use the traced lines. Tick “Traced lines only” to see the lines as traced.</p>
     </div>
     <div>
       <h2>Accuracy</h2>
@@ -174,9 +175,9 @@ summary { cursor: pointer; color: var(--muted); font-weight: 500; }
     </div>
     <div>
       <h2>What the flags mean</h2>
-      <p>Map measures sit beside the coded values; nothing on this page changes the coded data. A flag marks a gap worth a ruling.</p>
+      <p>Map measures are shown beside the coded values and do not alter them. A flag marks a discrepancy to check.</p>
       <ul id="thr"></ul>
-      <p>Quotes are from the masked text the coder read, so names show as placeholders such as DIVISION_2.</p>
+      <p>Quotations are from the masked text given to the coder, so names appear as placeholders (DIVISION_2).</p>
     </div>
   </section>
 </div>
@@ -243,9 +244,11 @@ function vnoise(x, y) {
   const fx = s(x - i), fy = s(y - j);
   return 2 * mix(mix(hash(i, j), hash(i + 1, j), fx), mix(hash(i, j + 1), hash(i + 1, j + 1), fx), fy) - 1;
 }
+// "Traced lines only" (switch, or #traced in the address) turns off the wobble and the display joins.
+let TRACED = location.hash === "#traced";
 const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function wobble(t, k, seed, beats) {
-  if (STILL || t <= 0 || t >= 1) return t;
+  if (STILL || TRACED || t <= 0 || t >= 1) return t;
   const w = JITTER * Math.sin(Math.PI * t) * vnoise(k / 6 + seed * 37.3, t * beats);
   return Math.min(1, Math.max(0, t + w));
 }
@@ -327,6 +330,7 @@ function joinPlan(S, E) {
   return { cut, linked, tie };
 }
 function joined(lines, S, plan, T, flank) {
+  if (TRACED) return lines;
   const n = lines[0].length - 1, W = Math.round(n * 0.35);
   const L = lines.map((c, j) => {
     const lo = T * plan.cut[j][0], hi = 1 - T * (1 - plan.cut[j][1]);
@@ -506,7 +510,7 @@ D.rows.forEach((r, idx) => {
   div.className = "card"; div.tabIndex = 0; div.style.setProperty("--c", colOf(idx)); div.setAttribute("role", "button"); div.setAttribute("aria-label", r.name + ": show on map");
   div.innerHTML = `
     <div class="card-h"><h3><span class="sw" aria-hidden="true"></span>${esc(r.name)}</h3><div class="chips">${yn(c.broke, "Broke")}${yn(c.exploited, "Exploited")}</div></div>
-    ${r.status === "incomplete" ? `<div class="notasm">Not assembled: this row is incomplete under rule P20. Coded values below come straight from the accepted codings${r.missing.length ? `; none coded for ${r.missing.join(", ")}` : ""}.</div>` : ""}
+    ${r.status === "incomplete" ? `<div class="notasm">This formation's record is incomplete: some values are missing from the sources. Coded values below come straight from the accepted codings${r.missing.length ? `; none coded for ${r.missing.join(", ")}` : ""}.</div>` : ""}
     <table class="cmp"><thead><tr><th>km</th><th class="n">Map</th><th class="n">Coded</th></tr></thead><tbody>
       ${row("Width of front", fmt(m.width_km), fmt((c.width || {}).value), "width")}
       ${row(DEF ? "Ground lost" : "Depth gained", fmt(m.depth_km), fmt((c.depth || {}).value), "depth")}
@@ -547,14 +551,17 @@ document.getElementById("method").innerHTML = (D.view.method || []).concat(D.vie
   .map(s => `<p>${esc(s)}</p>`).join("");
 document.getElementById("thr").innerHTML = [
   `Depth: map and coded differ by ${th.depth_gap_km} km or more.`,
-  `Width: they differ by more than ${th.width_gap * 100}%.`,
-  `Ordered depth: they differ by more than ${th.ordered_gap * 100}%.`,
-  `Partial depth: the night line meets less than ${th.low_cover * 100}% of the start line, so the mean is over part of the front.`,
-  `Low confidence: the coder gave a value below ${th.low_conf}.`,
+  `Width: map and coded differ by more than ${th.width_gap * 100}%.`,
+  `Ordered depth: map and coded differ by more than ${th.ordered_gap * 100}%.`,
+  `Partial depth: the later line covers less than ${th.low_cover * 100}% of the start line; the mean is over part of the front.`,
+  `Low confidence: coder confidence below ${th.low_conf}.`,
 ].map(s => `<li>${s}</li>`).join("");
 
 // ---- go
 draw();
 vb = fitAspect(VIEWS.battle); applyView();
 new ResizeObserver(() => applyView()).observe(svg);
+const trBox = document.getElementById("t-traced");
+trBox.checked = TRACED;
+trBox.addEventListener("change", e => { TRACED = e.target.checked; draw(); });
 </script>

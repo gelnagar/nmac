@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NMAC · Counterfactual board</title>
+<style>
+:root{--bg:#eef0f3;--panel:#fff;--ink:#0c0e11;--muted:#4d5560;--rule:#c4c9d1;--focus:#0b46ff;--atk:#c4472b;--def:#2457a6;--land:#e9e4d3;--warn:#8a3b0c;--warnbg:#fbeee4}
+@media (prefers-color-scheme: dark){:root{--bg:#101318;--panel:#181c23;--ink:#e8ebf0;--muted:#9aa3b0;--rule:#333b47;--focus:#7d9bff;--atk:#e0684a;--def:#6f9be8;--land:#cfc9b6;--warn:#f0a878;--warnbg:#2c2018;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,"Segoe UI",system-ui,sans-serif}
+.w{max-width:1500px;margin:0 auto;padding:16px;display:grid;gap:12px}
+h1{margin:0;font-size:clamp(24px,3.5vw,34px);line-height:1.1}
+h2{margin:0;font-size:16px}
+p{margin:0}
+.warn{background:var(--warnbg);border:1.5px solid var(--warn);padding:10px 14px;max-width:110ch}
+.warn b{color:var(--warn)}
+.fronts{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:13px;background:var(--panel);color:var(--ink);border:1.5px solid var(--rule);padding:6px 10px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--focus);border-color:var(--focus);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:12px;align-items:start}
+@media (max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1.5px solid var(--rule);padding:12px;display:grid;gap:10px;min-width:0}
+.mapbox{background:var(--panel);border:1.5px solid var(--rule);min-width:0}
+svg#map{display:block;width:100%;height:min(72vh,760px);background:var(--land);touch-action:none;cursor:grab}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 10px;border-top:1.5px solid var(--rule)}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
+.key i{display:inline-block;width:22px;border-top:3px solid;margin-right:5px;vertical-align:middle}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctl{display:grid;gap:4px}
+.ctl>span{display:flex;justify-content:space-between;font-weight:600;font-size:13px}
+input[type=range]{width:100%}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.big div{border:1.5px solid var(--rule);padding:8px}
+.big span{display:block;font-size:11.5px;color:var(--muted)}
+.big b{font-size:22px;font-variant-numeric:tabular-nums}
+.big small{display:block;font-size:11.5px;color:var(--muted)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{font-size:11.5px;color:var(--muted)}
+tr.pick{cursor:pointer} tr.sel{background:color-mix(in srgb,var(--focus) 14%,transparent)}
+.note{font-size:12.5px;color:var(--muted)}
+.tag{font-size:11.5px;border:1px solid var(--rule);padding:1px 6px;color:var(--muted)}
+.counter{cursor:pointer}
+</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="w">
+<h1>Counterfactual board: gas on a mapped front</h1>
+<div class="warn"><b>Exploratory, not a finding.</b> The model failed its pre-registered test. The two fits can disagree sharply, so both are shown. The model estimates only how often a line breaks and how far an attack gets; the shape and direction of the drawn advance are illustrative. It treats every new method alike, so "gas" here means "a new method". Front lines and sketches: Edmonds and Wynne 1927; Edmonds 1928 (<a href="sources.html">sources</a>).</div>
+<div class="fronts" id="fronts" role="group" aria-label="Choose a front"></div>
+<div class="layout">
+<div class="mapbox">
+<svg id="map" role="img" aria-label="Front line map with formations"></svg>
+<div class="bar">
+<button type="button" id="play">Simulate</button>
+<button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zfit">Fit</button>
+<label><input type="checkbox" id="under" checked> Period sketch</label>
+<label><input type="checkbox" id="hist" checked> Historical outcome</label>
+</div>
+<div class="bar key">
+<span><i style="border-color:var(--ink)"></i>Front before</span>
+<span><i style="border-color:var(--atk)"></i>Model median advance</span>
+<span><i style="border-color:var(--atk);border-top-width:9px;opacity:.28"></i>10th–90th percentile</span>
+<span><i style="border-color:var(--def);border-top-style:dashed"></i>Same attack, no gas</span>
+<span id="histKey"><i style="border-color:var(--ink);border-top-style:dotted"></i>Historical line after</span>
+<span>Drag to pan; Ctrl+scroll to zoom. Click a formation to select its sector.</span>
+</div>
+</div>
+
+<div style="display:grid;gap:12px;min-width:0">
+<div class="panel">
+<div class="row" style="justify-content:space-between"><h2 id="secName">Sector</h2><span class="tag" id="coded"></span></div>
+<div class="big">
+<div><span>Line breaks</span><b id="kB">–</b><small id="kBd"></small></div>
+<div><span>Breakthrough past 8 km</span><b id="kE">–</b><small id="kEd"></small></div>
+<div><span>Advance, median</span><b id="kD">–</b><small id="kDd"></small></div>
+</div>
+<p class="note" id="both"></p>
+<p class="note" id="actual"></p>
+</div>
+<div class="panel">
+<div class="row"><h2 style="margin-right:auto">Orders</h2>
+<span class="row" role="group" aria-label="Apply changes to"><button type="button" id="sOne" aria-pressed="false">This sector</button><button type="button" id="sAll" aria-pressed="true">Whole front</button></span></div>
+<div class="row" role="group" aria-label="Weapon"><button type="button" data-k="novel" data-v="1">Gas attack</button><button type="button" data-k="novel" data-v="0">No gas</button></div>
+<label class="ctl"><span>Months since gas first used <output id="o-tau"></output></span><input type="range" id="r-tau" min="0" max="24" step="0.1"></label>
+<div class="ctl"><span>Defender's warning</span><div class="row" id="g-warning"></div></div>
+<div class="ctl"><span>Defender's countermeasures</span><div class="row" id="g-counter"></div></div>
+<div class="ctl"><span>Attacker reserves to exploit</span><div class="row" id="g-reserves"></div></div>
+<label class="ctl"><span>Strength, attacker to defender <output id="o-fr"></output></span><input type="range" id="r-fr" min="-0.7" max="1.6" step="0.01"></label>
+<label class="ctl"><span>Objective depth <output id="o-od"></output></span><input type="range" id="r-od" min="0.5" max="15" step="0.1"></label>
+<div class="row" role="group" aria-label="Model fit"><button type="button" data-fit="fixed">Countermeasures fixed</button><button type="button" data-fit="fitted">All five fitted</button></div>
+<div class="row"><button type="button" id="reset">Reset to historical</button></div>
+<p class="note">Scale 0–3: none, weak, partial, full.</p>
+</div>
+</div>
+</div>
+<div class="panel"><h2>Every sector on this front</h2><div class="tw"><table id="tbl"><thead><tr><th>Formation</th><th>Role</th><th>Orders</th><th>Break, fixed</th><th>Break, fitted</th><th>Without gas</th><th>Median advance</th><th>History</th></tr></thead><tbody></tbody></table></div></div>
+</div>
+<script>
+const B = /*BOARD*/null;
+const F = B.fixed;
+/*SIM*/
+const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
+const el = (n, a = {}, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const N = 80, NRUN = 3000;
+const clone = o => ({ ...o });
+let fi = Math.max(0, B.fronts.findIndex(f => f.id === location.hash.slice(1))), si = 0, whole = true, fit = "fixed", orders = [], res = [], prog = 1, raf = 0, vb = null;
+const front = () => B.fronts[fi];
+
+function resample(xy, n) {
+  const d = [0]; for (let i = 1; i < xy.length; i++) d.push(d[i - 1] + Math.hypot(xy[i][0] - xy[i - 1][0], xy[i][1] - xy[i - 1][1]));
+  const L = d[d.length - 1], out = [];
+  for (let k = 0; k < n; k++) { const t = L * k / (n - 1); let i = 1; while (i < d.length - 1 && d[i] < t) i++;
+    const u = (t - d[i - 1]) / ((d[i] - d[i - 1]) || 1); out.push([xy[i - 1][0] + u * (xy[i][0] - xy[i - 1][0]), xy[i - 1][1] + u * (xy[i][1] - xy[i - 1][1])]); }
+  return out;
+}
+const smooth = f => f <= 0 ? 0 : f >= 1 ? 1 : f * f * (3 - 2 * f);
+const path = xy => "M" + xy.map(p => p[0].toFixed(3) + " " + p[1].toFixed(3)).join("L");
+const pct = v => Math.round(v * 100) + "%";
+
+// The advance of depth[j] km along each sector's direction, eased into its neighbours, and back to the
+// unmoved front at the outer ends so that it reads as one line.
+function advanced(depth, share = 1) {
+  const R = front().sectors, S = R.map(r => resample(r.start, N));
+  const vec = R.map((r, j) => [r.dir[0] * depth[j] * share, r.dir[1] * depth[j] * share]);
+  const touch = j => j >= 0 && j + 1 < R.length && Math.hypot(S[j][N - 1][0] - S[j + 1][0][0], S[j][N - 1][1] - S[j + 1][0][1]) < 0.06;
+  const mid = (a, b) => [(vec[a][0] + vec[b][0]) / 2, (vec[a][1] + vec[b][1]) / 2];
+  return S.map((line, j) => {
+    const left = touch(j - 1) ? mid(j - 1, j) : [0, 0], right = touch(j) ? mid(j, j + 1) : [0, 0];
+    // the further a line moves, the less of the old trench shape it keeps
+    const even = Math.min(1, depth[j] * share / 1.5);
+    const calm = line.map((p, k) => {
+      const part = line.slice(Math.max(0, k - 9), Math.min(N, k + 10)), reach = Math.min(k, N - 1 - k), t = Math.min(1, reach / 9) * even;
+      const ax = part.reduce((s, q) => s + q[0], 0) / part.length, ay = part.reduce((s, q) => s + q[1], 0) / part.length;
+      return [p[0] + t * (ax - p[0]), p[1] + t * (ay - p[1])];
+    });
+    return calm.map((p, k) => {
+      const wl = smooth(k / (0.28 * (N - 1))), wr = smooth((N - 1 - k) / (0.28 * (N - 1)));
+      const end = k < N / 2 ? left : right, w = k < N / 2 ? wl : wr;
+      return [p[0] + end[0] + w * (vec[j][0] - end[0]), p[1] + end[1] + w * (vec[j][1] - end[1])];
+    });
+  });
+}
+
+function compute() {
+  res = orders.map(o => {
+    const x = inputs(o), x0 = inputs({ ...o, novel: 0 }), out = {};
+    for (const k of ["fixed", "fitted"]) out[k] = { with: stats(M.fits[k], x, NRUN), without: stats(M.fits[k], x0, NRUN) };
+    return out;
+  });
+}
+
+// ---------- map
+function bounds() {
+  const pts = front().sectors.flatMap(r => [...r.start, ...(r.night || []), ...resample(r.start, 12).map(p => [p[0] + r.dir[0] * 4.5, p[1] + r.dir[1] * 4.5]), ...resample(r.start, 12).map(p => [p[0] - r.dir[0] * 1.6, p[1] - r.dir[1] * 1.6])]);
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), pad = 0.5;
+  return { x: Math.min(...xs) - pad, y: Math.min(...ys) - pad, w: Math.max(...xs) - Math.min(...xs) + 2 * pad, h: Math.max(...ys) - Math.min(...ys) + 2 * pad };
+}
+function fitView() {
+  const b = bounds(), svg = $("map"), ar = svg.clientWidth / Math.max(1, svg.clientHeight);
+  let { w, h } = b; const cx = b.x + w / 2, cy = b.y + h / 2;
+  if (w / h > ar) h = w / ar; else w = h * ar;
+  vb = { x: cx - w / 2, y: cy - h / 2, w, h };
+}
+function draw() {
+  const svg = $("map"), f = front(), u = vb.w / Math.max(1, svg.clientWidth);
+  svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  svg.replaceChildren();
+  const line = (xy, a, p = svg) => el("path", { d: path(xy), fill: "none", "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round", "stroke-linecap": "round", ...a }, p);
+  if ($("under").checked) { const im = B.images[f.image]; el("image", { href: im.href, width: im.w, height: im.h, transform: `matrix(${im.matrix.join(" ")})`, preserveAspectRatio: "none", opacity: .55 }, svg); }
+  const med = res.map(r => r[fit].with.d50), lo = res.map(r => r[fit].with.d10), hi = res.map(r => r[fit].with.d90), none = res.map(r => r[fit].without.d50);
+  const share = smooth(prog);
+  const Lo = advanced(lo, share), Hi = advanced(hi, share), Med = advanced(med, share), None = advanced(none, share);
+  Hi.forEach((h, j) => el("path", { d: path(Lo[j]) + "L" + h.slice().reverse().map(p => p[0].toFixed(3) + " " + p[1].toFixed(3)).join("L") + "Z", fill: "var(--atk)", opacity: .2 }, svg));
+  if (f.frontline) line(f.frontline, { stroke: "#15171a", "stroke-width": 1.5, opacity: .45 });
+  f.sectors.forEach((r, j) => {
+    line(r.start, { stroke: "#15171a", "stroke-width": j === si ? 5 : 3 });
+    if ($("hist").checked && r.night) line(r.night, { stroke: "#15171a", "stroke-width": 2.5, "stroke-dasharray": "1 6" });
+    line(None[j], { stroke: "var(--def)", "stroke-width": 2, "stroke-dasharray": "7 5" });
+    line(Med[j], { stroke: "#fff", "stroke-width": j === si ? 8 : 6, opacity: .8 });
+    line(Med[j], { stroke: "var(--atk)", "stroke-width": j === si ? 5 : 3 });
+  });
+  for (const p of f.places) {
+    if (p.xy[0] < vb.x || p.xy[0] > vb.x + vb.w || p.xy[1] < vb.y || p.xy[1] > vb.y + vb.h) continue;
+    el("circle", { cx: p.xy[0], cy: p.xy[1], r: 2.6 * u, fill: "#15171a" }, svg);
+    const t = el("text", { x: p.xy[0] + 5 * u, y: p.xy[1] + 4 * u, "font-size": 11.5 * u, fill: "#15171a", stroke: "#fff", "stroke-width": 3 * u, "paint-order": "stroke" }, svg); t.textContent = p.name;
+  }
+  // formation counters: named formation on its own side of the line, the opposing side unnamed
+  f.sectors.forEach((r, j) => {
+    const m = resample(r.start, 3)[1], defender = r.role === "defender";
+    const put = (sign, name, role, sub) => {
+      const x = m[0] + sign * r.dir[0] * 48 * u, y = m[1] + sign * r.dir[1] * 48 * u;
+      const g = el("g", { class: "counter", transform: `translate(${x} ${y}) scale(${u})`, tabindex: 0, role: "button", "aria-label": `${name}, ${role}` }, svg);
+      const c = role === "attacker" ? "var(--atk)" : "var(--def)";
+      el("rect", { x: -33, y: -22, width: 66, height: 44, fill: c, stroke: j === si ? "#ffd400" : "#fff", "stroke-width": j === si ? 3.5 : 1.5 }, g);
+      el("rect", { x: -13, y: -18, width: 26, height: 16, fill: "none", stroke: "#fff", "stroke-width": 1.4 }, g);
+      el("path", { d: "M-13 -18L13 -2M13 -18L-13 -2", stroke: "#fff", "stroke-width": 1.4 }, g);
+      const t = el("text", { x: 0, y: 9, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: "#fff" }, g); t.textContent = name;
+      const s = el("text", { x: 0, y: 19, "text-anchor": "middle", "font-size": 8.5, fill: "#fff" }, g); s.textContent = sub;
+      g.onclick = () => select(j); g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(j); } };
+    };
+    // the defender's rear lies in the direction of the advance
+    put(defender ? 1 : -1, r.short, r.role, orders[j].novel ? "break " + pct(res[j][fit].with.pb) : "no gas " + pct(res[j][fit].with.pb));
+    put(defender ? -1 : 1, "German", defender ? "attacker" : "defender", defender ? "attack" : "defence");
+  });
+  const km = vb.w > 12 ? 2 : 1, x = vb.x + 14 * u, y = vb.y + vb.h - 14 * u;
+  line([[x, y], [x + km, y]], { stroke: "#15171a", "stroke-width": 4 });
+  const t = el("text", { x: x + km + 6 * u, y: y + 4 * u, "font-size": 12 * u, fill: "#15171a", stroke: "#fff", "stroke-width": 3 * u, "paint-order": "stroke" }, svg); t.textContent = km + " km   N ↑";
+}
+
+// ---------- panels
+function panel() {
+  const f = front(), r = f.sectors[si], o = orders[si], a = res[si][fit], other = fit === "fixed" ? "fitted" : "fixed", b = res[si][other];
+  $("secName").textContent = r.name;
+  $("coded").textContent = r.coded ? "history coded from sources" : "not coded: default orders";
+  $("kB").textContent = pct(a.with.pb); $("kBd").textContent = o.novel ? pct(a.without.pb) + " without gas" : "ordinary attack";
+  $("kE").textContent = pct(a.with.pe); $("kEd").textContent = o.novel ? pct(a.without.pe) + " without gas" : "";
+  $("kD").textContent = a.with.d50.toFixed(1) + " km"; $("kDd").textContent = `10–90%: ${a.with.d10.toFixed(1)}–${a.with.d90.toFixed(1)}`;
+  const gain = x => Math.round((x.with.pb - x.without.pb) * 100);
+  $("both").textContent = o.novel
+    ? `Counterfactual: gas changes the chance of a break by ${gain(res[si].fixed)} points with countermeasures fixed and ${gain(res[si].fitted)} with all five fitted.`
+    : `Ordinary attack: chance of a break ${pct(res[si].fixed.with.pb)} with countermeasures fixed and ${pct(res[si].fitted.with.pb)} with all five fitted.`;
+  $("actual").textContent = r.history;
+  for (const k of ["tau", "fr", "od"]) { const v = o[k]; $("r-" + k).value = k === "fr" ? Math.log10(v) : v; }
+  $("o-tau").textContent = o.tau.toFixed(1); $("o-fr").textContent = o.fr.toFixed(2); $("o-od").textContent = o.od.toFixed(1) + " km";
+  $("r-tau").disabled = !o.novel;
+  for (const k of ["warning", "counter", "reserves"]) $("g-" + k).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.v === o[k])));
+  document.querySelectorAll('[data-k="novel"]').forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.v === o.novel)));
+  document.querySelectorAll("[data-fit]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.fit === fit)));
+  $("sOne").setAttribute("aria-pressed", String(!whole)); $("sAll").setAttribute("aria-pressed", String(whole));
+  $("histKey").hidden = !f.sectors.some(s => s.night);
+  const tb = $("tbl").tBodies[0]; tb.replaceChildren();
+  f.sectors.forEach((s, j) => {
+    const tr = tb.insertRow(); tr.className = "pick" + (j === si ? " sel" : ""); tr.tabIndex = 0;
+    const q = orders[j];
+    [s.name, s.role, q.novel ? `gas, month ${q.tau.toFixed(1)}` : "no gas", pct(res[j].fixed.with.pb), pct(res[j].fitted.with.pb),
+     `${pct(res[j].fixed.without.pb)} / ${pct(res[j].fitted.without.pb)}`, res[j][fit].with.d50.toFixed(1) + " km", s.short_history]
+      .forEach(v => tr.insertCell().textContent = v);
+    tr.onclick = () => select(j); tr.onkeydown = e => { if (e.key === "Enter") select(j); };
+  });
+}
+function render() { panel(); draw(); }
+function select(j) { si = j; render(); }
+function change(k, v) { orders.forEach((o, j) => { if (whole || j === si) o[k] = v; }); compute(); render(); }
+function load(i) {
+  cancelAnimationFrame(raf); fi = i; si = 0; prog = 1;
+  orders = front().sectors.map(r => clone(r.orders)); compute(); fitView(); render();
+  document.querySelectorAll("#fronts button").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+}
+B.fronts.forEach((f, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = f.title; b.onclick = () => { history.replaceState(null, "", "#" + f.id); load(i); }; $("fronts").appendChild(b); });
+for (const k of ["warning", "counter", "reserves"]) for (let v = 0; v <= 3; v++) { const b = document.createElement("button"); b.type = "button"; b.dataset.v = v; b.textContent = v; b.onclick = () => change(k, v); $("g-" + k).appendChild(b); }
+document.querySelectorAll('[data-k="novel"]').forEach(b => b.onclick = () => change("novel", +b.dataset.v));
+document.querySelectorAll("[data-fit]").forEach(b => b.onclick = () => { fit = b.dataset.fit; render(); });
+$("r-tau").onchange = e => change("tau", +e.target.value);
+$("r-fr").onchange = e => change("fr", +Math.pow(10, +e.target.value).toFixed(2));
+$("r-od").onchange = e => change("od", +e.target.value);
+$("sOne").onclick = () => { whole = false; render(); }; $("sAll").onclick = () => { whole = true; render(); };
+$("reset").onclick = () => load(fi);
+$("under").onchange = draw; $("hist").onchange = draw;
+$("play").onclick = () => {
+  cancelAnimationFrame(raf);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { prog = 1; draw(); return; }
+  const t0 = performance.now(); const tick = now => { prog = Math.min(1, (now - t0) / 2600); draw(); if (prog < 1) raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick);
+};
+const zoom = (k, cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2) => { vb = { x: cx - (cx - vb.x) * k, y: cy - (cy - vb.y) * k, w: vb.w * k, h: vb.h * k }; draw(); };
+$("zin").onclick = () => zoom(0.75); $("zout").onclick = () => zoom(1.33); $("zfit").onclick = () => { fitView(); draw(); };
+const at = e => { const r = $("map").getBoundingClientRect(); return [vb.x + (e.clientX - r.left) / r.width * vb.w, vb.y + (e.clientY - r.top) / r.height * vb.h]; };
+$("map").addEventListener("wheel", e => { if (!e.ctrlKey && !e.shiftKey) return; e.preventDefault(); zoom(e.deltaY > 0 ? 1.15 : 0.87, ...at(e)); }, { passive: false });
+let drag = null;
+$("map").addEventListener("pointerdown", e => { if (e.target.closest(".counter")) return; drag = [e.clientX, e.clientY, vb.x, vb.y]; $("map").setPointerCapture(e.pointerId); });
+$("map").addEventListener("pointermove", e => { if (!drag) return; const k = vb.w / $("map").clientWidth; vb.x = drag[2] - (e.clientX - drag[0]) * k; vb.y = drag[3] - (e.clientY - drag[1]) * k; draw(); });
+$("map").addEventListener("pointerup", () => drag = null);
+addEventListener("resize", () => { fitView(); draw(); });
+load(fi);
+</script>
+</body>
+</html>

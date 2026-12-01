@@ -1,4 +1,4 @@
-# Pilot: source inventory (scouted 2026-11-15, not yet downloaded)
+# Pilot: source inventory (scouted 2026-11-15; the three British volumes were later used)
 
 Input for choosing the ~10 pilot attacks. Nothing here has been fetched or
 read in full; availability is from catalogue listings. Downloading any of
