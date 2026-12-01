@@ -1,40 +1,179 @@
-/* Shared look for every NMAC page: matches gordonelnagar.dev.
-   Inter (self-hosted, SIL OFL; see fonts/LICENSE-Inter.txt), square corners, ink rules, hard shadows, cobalt accent.
-   Linked after each page's own <style>, so it wins on equal specificity. Map data colours are left alone. */
-@font-face { font-family: "Inter"; src: url("fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+/* Shared look for every NMAC page: a 1917 war-map plate.
+   Light: newsprint. Aged paper, ink rules, a serif headline face, typewriter labels, map inks (carmine, Prussian blue).
+   Dark: the same sheet read in a dugout by lamplight. Warm dark ground, amber glow from above, cream ink.
+   Linked after each page's own <style>. Every colour a page uses is set here for both modes, so pages agree.
+   System typefaces only: nothing is fetched. */
 
-:root {
-  --f-display: "Inter", "Segoe UI", system-ui, sans-serif;
-  --f-body: "Inter", "Segoe UI", system-ui, sans-serif;
-  --f-data: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
-  --bg: #eef0f3; --panel: #ffffff; --ink: #0c0e11; --muted: #4d5560; --rule: #0c0e11; --focus: #0b46ff; --coded: #0b46ff;
-  --sh: 3px 3px 0 var(--ink);
+html:root {
+  --f-display: "Bodoni MT", "Bodoni 72", Didot, "Century Schoolbook", "Bookman Old Style", Georgia, "Times New Roman", serif;
+  --f-body: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --f-data: "Courier Prime", "Courier New", Courier, ui-monospace, monospace;
+  --display: var(--f-display); --body: var(--f-body); --mono: var(--f-data);
+
+  --bg: #e4d9be; --panel: #efe7d1; --surface: #efe7d1;
+  --ink: #1b1813; --fg: #1b1813; --muted: #5a5142; --rule: #3a3328;
+  --focus: #1f4260; --accent: #55562a; --accent-soft: #dad3b0;
+  --warn: #7f4510; --warnbg: #e8d6b3; --stop: #8f2a1c; --stop-soft: #ead2c0;
+  --flag: #7a4a08; --flag-bg: #e8d6b3;
+  --bad: #8f2a1c; --ok: #3d5c31; --fix: #3d5c31; --bar: #a89d80;
+  --sim: #1f4260; --novel: #1f4260; --ctrl: #7a5a22; --band: rgba(31, 66, 96, .17);
+  --atk: #a3301f; --def: #24476b; --land: #dccfae;
+  --brit: #a3301f; --brit-soft: rgba(163, 48, 31, .24); --brit-faint: rgba(163, 48, 31, .09);
+  --lost: rgba(163, 48, 31, .30); --old: #7d735d; --map: #a3301f; --coded: #1f4260; --obj: #3d5c31;
+  --under-op: .62; --under-filter: sepia(.55) contrast(1.06);
+  /* one ink per division, north to south, as on a printed plate */
+  --c0: #a3301f; --c1: #24476b; --c2: #a8660f; --c3: #5a3f78; --c4: #2c6657; --c5: #963d66;
+  --sh: none;
+  --mast: #1b1813; --mast-ink: #efe7d1;
+  --glow: none;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .2  0 0 0 0 .16  0 0 0 0 .1  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --rule: #3a4250; --focus: #7d9bff; --coded: #7d9bff; --sh: 3px 3px 0 #000; } }
-:root[data-theme="dark"] { --rule: #3a4250; --focus: #7d9bff; --coded: #7d9bff; --sh: 3px 3px 0 #000; }
+@media (prefers-color-scheme: dark) { html:root:not([data-theme="light"]) {
+  --bg: #15120c; --panel: #201a11; --surface: #201a11;
+  --ink: #eadfc2; --fg: #eadfc2; --muted: #a59876; --rule: #5a4c33;
+  --focus: #e3b55c; --accent: #c2b56b; --accent-soft: #2b2615;
+  --warn: #e3a659; --warnbg: #2f2412; --stop: #e57f61; --stop-soft: #34201a;
+  --flag: #e7b05a; --flag-bg: #33291a;
+  --bad: #e57f61; --ok: #a3c184; --fix: #a3c184; --bar: #5d5338;
+  --sim: #93b6d0; --novel: #93b6d0; --ctrl: #d3ad6c; --band: rgba(147, 182, 208, .18);
+  --atk: #e46d4f; --def: #82a8d1; --land: #c9bd9b;
+  --brit: #e87a62; --brit-soft: rgba(232, 122, 98, .28); --brit-faint: rgba(232, 122, 98, .1);
+  --lost: rgba(232, 122, 98, .32); --old: #7f755d; --map: #e87a62; --coded: #93b6d0; --obj: #a3c184;
+  --under-op: .36; --under-filter: invert(1) sepia(.7) saturate(1.3);
+  --c0: #ee8571; --c1: #86b1dc; --c2: #e5a653; --c3: #b59ee0; --c4: #6ec6ae; --c5: #e08fb6; --gain-op: .3;
+  --mast: #0c0a06; --mast-ink: #e3b55c;
+  --glow: radial-gradient(1100px 620px at 50% -140px, rgba(227, 181, 92, .20), rgba(227, 181, 92, .06) 45%, transparent 72%);
+  color-scheme: dark;
+} }
+html:root[data-theme="dark"] {
+  --bg: #15120c; --panel: #201a11; --surface: #201a11;
+  --ink: #eadfc2; --fg: #eadfc2; --muted: #a59876; --rule: #5a4c33;
+  --focus: #e3b55c; --accent: #c2b56b; --accent-soft: #2b2615;
+  --warn: #e3a659; --warnbg: #2f2412; --stop: #e57f61; --stop-soft: #34201a;
+  --flag: #e7b05a; --flag-bg: #33291a;
+  --bad: #e57f61; --ok: #a3c184; --fix: #a3c184; --bar: #5d5338;
+  --sim: #93b6d0; --novel: #93b6d0; --ctrl: #d3ad6c; --band: rgba(147, 182, 208, .18);
+  --atk: #e46d4f; --def: #82a8d1; --land: #c9bd9b;
+  --brit: #e87a62; --brit-soft: rgba(232, 122, 98, .28); --brit-faint: rgba(232, 122, 98, .1);
+  --lost: rgba(232, 122, 98, .32); --old: #7f755d; --map: #e87a62; --coded: #93b6d0; --obj: #a3c184;
+  --under-op: .36; --under-filter: invert(1) sepia(.7) saturate(1.3);
+  --c0: #ee8571; --c1: #86b1dc; --c2: #e5a653; --c3: #b59ee0; --c4: #6ec6ae; --c5: #e08fb6; --gain-op: .3;
+  --mast: #0c0a06; --mast-ink: #e3b55c;
+  --glow: radial-gradient(1100px 620px at 50% -140px, rgba(227, 181, 92, .20), rgba(227, 181, 92, .06) 45%, transparent 72%);
+  color-scheme: dark;
+}
 
 * { border-radius: 0 !important; }
 html { scroll-behavior: auto; }
 *, *::before, *::after { transition: none !important; }
-body { font-feature-settings: "cv11", "ss01"; background: var(--bg); }
-@media (prefers-color-scheme: light) { body { background: radial-gradient(1200px 600px at 85% -10%, #e3e9ff 0, transparent 60%), radial-gradient(900px 500px at -10% 110%, #e9ecf2 0, transparent 60%), #f3f5f8; } }
 
-/* headings: Inter, tight, Gotham-like uppercase eyebrows */
-h1 { font-family: var(--f-display); font-weight: 700; letter-spacing: -.015em; }
-h2, h3, .panel h2, .aside-h h2, .card-h h3, .notes h2 { font-family: var(--f-display); letter-spacing: -.005em; }
-.eyebrow { font: 500 11px/1 var(--f-data); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-.counter .big, .status b { font-family: var(--f-display); letter-spacing: -.01em; }
+/* ---- Conventions borrowed from a real page: The New Orleans Bee, 7 April 1917 (public domain scan,
+   Wikimedia Commons, "New Orleans Bee 1917 04 07 frontpage.png"). Heavy condensed-gothic nameplate between two
+   boxed "ears"; a folio line under a thick-and-thin rule; banner heads in condensed gothic capitals, centred;
+   bold serif decks closed by short "jim dashes"; justified Century-style body; thin column rules, not boxes. ---- */
+html:root {
+  --f-gothic: Haettenschweiler, Impact, "Franklin Gothic Condensed", "Arial Narrow", sans-serif;      /* banner heads, nameplate */
+  --f-gothic-light: "Franklin Gothic Medium Cond", "Arial Narrow", "Roboto Condensed", sans-serif;      /* secondary heads */
+  --f-deck: "Bookman Old Style", "Century Schoolbook", Georgia, serif;                                  /* decks */
+  --f-body: "Century Schoolbook", Century, "Palatino Linotype", Georgia, serif;
+  --f-black: "Old English Text MT", "Goudy Text MT", "Lucida Blackletter", Georgia, serif;
+  --display: var(--f-gothic); --body: var(--f-body);
+  --age: rgba(96, 62, 16, .30); --fox: rgba(120, 78, 24, .10); --blend: multiply;
+}
+@media (prefers-color-scheme: dark) { html:root:not([data-theme="light"]) { --age: rgba(0, 0, 0, .78); --fox: rgba(0, 0, 0, 0); --blend: normal; } }
+html:root[data-theme="dark"] { --age: rgba(0, 0, 0, .78); --fox: rgba(0, 0, 0, 0); --blend: normal; }
 
-/* boxes: ink outline and a hard offset shadow */
-.box, .panel, .mapbox, .card, iframe#frame { border: 1.5px solid var(--rule) !important; box-shadow: var(--sh); }
-.card:hover { outline: 2px solid var(--focus); outline-offset: -2px; }
+/* the sheet: paper grain; in the dark, lamplight from above */
+html body {
+  font-family: var(--f-body); color: var(--ink);
+  background: var(--glow), var(--grain), var(--bg);
+  background-attachment: fixed, scroll, scroll;
+}
+/* age: browned edges, a few foxing spots and one fold down the middle. Drawn over the page, never in the way. */
+html body::after {
+  content: ""; position: fixed; inset: 0; z-index: 40; pointer-events: none; mix-blend-mode: var(--blend);
+  box-shadow: inset 0 0 150px var(--age), inset 0 0 26px var(--age);
+  background:
+    radial-gradient(90px 70px at 8% 22%, var(--fox), transparent 70%),
+    radial-gradient(140px 110px at 93% 64%, var(--fox), transparent 70%),
+    radial-gradient(60px 60px at 71% 9%, var(--fox), transparent 70%),
+    radial-gradient(110px 80px at 22% 88%, var(--fox), transparent 70%),
+    linear-gradient(90deg, transparent calc(50% - 1px), var(--fox) 50%, transparent calc(50% + 2px));
+}
+html.framed body::after { display: none; }
+@media print { html body::after { display: none; } html body { background: #fff; } }
 
-/* controls: square, mono, uppercase */
-button, .btn, .pick select { font-family: var(--f-data); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; border: 1.5px solid var(--rule); background: var(--panel); }
-button:hover, .btn:hover { background: #dfe6ff; color: var(--ink); }
-button[aria-pressed="true"], button.on, button.active, .stepbtns button[aria-current], .stepbtns button.on { background: var(--focus); color: #fff; border-color: var(--focus); }
-.tabs button { font: 500 12px/1 var(--f-data); letter-spacing: .12em; text-transform: uppercase; border: 1.5px solid transparent; border-bottom: none; }
-.tabs button[aria-selected="true"], .tabs button.on, .tabs button.active { background: var(--panel); color: var(--ink); border-color: var(--rule); box-shadow: inset 0 3px 0 var(--focus); }
-.pill, .chip { font-family: var(--f-data); border: 1px solid var(--rule); }
-.warn { border-left: 3px solid var(--flag); }
-a { color: var(--focus); }
+/* banner head: condensed gothic capitals, centred; the ink spreads a little */
+h1 { font-family: var(--f-gothic); font-weight: 400; text-transform: uppercase; letter-spacing: .012em; line-height: 1.02;
+  text-align: center; text-wrap: balance; text-shadow: 0 0 .6px currentColor; }
+/* secondary heads: lighter condensed gothic capitals */
+h2, h3, .panel h2, .aside-h h2, .card-h h3, .notes h2 { font-family: var(--f-gothic-light); font-weight: 700; text-transform: uppercase; letter-spacing: .035em; }
+/* the head block: tracked small capitals, banner, bold serif deck, then a jim dash */
+header { text-align: center; justify-items: center; align-items: center; border-bottom: 0 !important; padding-bottom: 0 !important; }
+header::after { content: ""; display: block; width: 84px; height: 0; border-top: 1.5px solid var(--ink); margin: 14px auto 0; }
+.eyebrow, .result .label { font: 700 11px/1.3 var(--f-body); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
+header .lede, header > p { font-family: var(--f-deck); font-weight: 700; text-align: center; margin-left: auto; margin-right: auto; max-width: 62ch; }
+/* body copy: justified, hyphenated, as set in columns */
+main section > p, main li, .notes p { text-align: justify; hyphens: auto; }
+/* figures stay in the bold serif: the gothic is too narrow to read at this size */
+.counter .big, .status b, .kpi b, .big { font-family: var(--f-deck); font-weight: 700; letter-spacing: 0; }
+code, .cite, .val, .lbl, .num, output, td.n { font-family: var(--f-data); }
+
+/* plates: an ink line, no shadow; the map carries a second neatline */
+.box, .panel, iframe#frame { border: 1px solid var(--rule) !important; box-shadow: none !important; background-color: var(--panel); }
+.mapbox { border: 1px solid var(--rule) !important; box-shadow: none !important; outline: 1px solid var(--rule); outline-offset: 3px; background-color: var(--panel); }
+/* the index: columns parted by thin rules, each with a crossline head and a dash */
+.cards { gap: 18px 0 !important; }
+a.card { border: 0 !important; border-left: 1px solid var(--rule) !important; box-shadow: none !important; background: transparent !important; padding: 2px 16px 6px !important; text-align: center; }
+a.card b { color: var(--ink) !important; font-family: var(--f-gothic-light); font-size: 17px; text-transform: uppercase; letter-spacing: .04em; }
+a.card b::after { content: ""; display: block; width: 34px; border-top: 1px solid var(--ink); margin: 7px auto 2px; }
+a.card span { font-family: var(--f-body); color: var(--ink) !important; }
+a.card:hover { outline: 0 !important; background: var(--accent-soft) !important; }
+.result { border: 0 !important; border-top: 3px solid var(--ink) !important; border-bottom: 1px solid var(--ink) !important; background: transparent !important; text-align: center; justify-items: center; }
+.result p { margin-left: auto; margin-right: auto; }
+.result p.claim { font-family: var(--f-deck); }
+table { border-collapse: collapse; }
+th { font-family: var(--f-body); text-transform: uppercase; letter-spacing: .1em; font-size: .76em; }
+
+/* controls: small serif capitals; a pressed key is inked in */
+button, .btn, .pick select, select {
+  font-family: var(--f-body); font-weight: 700; font-size: 11.5px; letter-spacing: .09em; text-transform: uppercase;
+  border: 1px solid var(--rule); background: var(--panel); color: var(--ink);
+}
+button:hover, .btn:hover { background: var(--accent-soft); color: var(--ink); }
+button[aria-pressed="true"], button.on, button.active, .stepbtns button[aria-current], .stepbtns button.on {
+  background: var(--ink); color: var(--bg); border-color: var(--ink);
+}
+.tabs button { font: 700 12px/1 var(--f-body); letter-spacing: .16em; text-transform: uppercase; border: 1px solid transparent; border-bottom: none; background: transparent; }
+.tabs button[aria-selected="true"], .tabs button.on, .tabs button.active { background: var(--panel); color: var(--ink); border-color: var(--rule); box-shadow: inset 0 3px 0 var(--ink); }
+input[type="range"], input[type="checkbox"] { accent-color: var(--stop); }
+.pill, .chip, .tag { font-family: var(--f-body); font-weight: 700; border: 1px solid currentColor; text-transform: uppercase; letter-spacing: .08em; }
+.warn, .warnbar { border: 0 !important; border-top: 3px solid var(--ink) !important; border-bottom: 1px solid var(--ink) !important; background: transparent !important; color: var(--ink); }
+a { color: var(--focus); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* the verdict is stamped on the page */
+.verdict .word { font-family: var(--f-gothic); font-weight: 400; letter-spacing: .14em; color: var(--stop);
+  border: 3px double var(--stop); padding: 4px 12px; transform: rotate(-3deg); display: inline-block; }
+
+/* masthead: ears, nameplate, folio line, section index */
+#nmac-bar { display: grid; gap: 6px; padding: 14px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); margin: 0 auto 22px; max-width: 1180px; color: var(--ink); }
+#nmac-bar a { color: var(--ink); text-decoration: none; }
+#nmac-bar .top { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 18px; }
+#nmac-bar .ear { border: 1px solid var(--ink); border-radius: 7px !important; padding: 7px 10px; font: 700 11px/1.45 var(--f-body); max-width: 230px; text-align: left; }
+#nmac-bar .ear:last-child { justify-self: end; }
+#nmac-bar .plate { display: grid; justify-items: center; }
+#nmac-bar .plate small { font: 400 17px/1 var(--f-black); letter-spacing: .01em; }
+#nmac-bar .plate b { font: 400 clamp(54px, 9vw, 92px)/.86 var(--f-gothic); letter-spacing: .02em; text-transform: uppercase; text-shadow: 0 0 .8px currentColor; }
+#nmac-bar .folio { display: flex; justify-content: space-between; gap: 12px; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink);
+  padding: 4px 0 3px; font: 700 10.5px/1.3 var(--f-body); letter-spacing: .14em; text-transform: uppercase; position: relative; }
+#nmac-bar .folio::before { content: ""; position: absolute; left: 0; right: 0; top: 2px; border-top: 1px solid var(--ink); }
+#nmac-bar nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; font: 700 11.5px/1.5 var(--f-gothic-light); letter-spacing: .12em; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding: 2px 0 6px; }
+#nmac-bar nav a:hover { text-decoration: underline; }
+@media (max-width: 720px) { #nmac-bar .ear { display: none; } #nmac-bar .top { grid-template-columns: minmax(0, 1fr); } #nmac-bar .folio span:first-child, #nmac-bar .folio span:last-child { display: none; } #nmac-bar .folio { justify-content: center; } }
+#nmac-foot { border-top: 3px solid var(--ink) !important; font: 700 10.5px/1.6 var(--f-body) !important; letter-spacing: .1em; text-transform: uppercase; text-align: center; color: var(--ink); opacity: 1 !important; max-width: 1180px; margin-left: auto !important; margin-right: auto !important; }
+/* inside pages carry a small nameplate and no ears, so maps and tools start higher */
+#nmac-bar.inner { padding-top: 8px; margin-bottom: 14px; gap: 4px; }
+#nmac-bar.inner .ear, #nmac-bar.inner .plate small { display: none; }
+#nmac-bar.inner .top { grid-template-columns: minmax(0, 1fr); }
+#nmac-bar.inner .plate b { font-size: 38px; }

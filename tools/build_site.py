@@ -16,39 +16,41 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-FOOT_STYLE = ("position:relative;z-index:20;margin:32px 0 0;padding:14px 16px;border-top:1.5px solid currentColor;"
-              "font:12px/1.5 ui-monospace,Consolas,monospace;opacity:.8")
+FOOT_STYLE = "position:relative;z-index:20;margin:32px 0 0;padding:14px 16px"
+SECTIONS = (("board.html", "Counterfactual board"), ("explorer/", "Model"), ("nmac-map.html", "Maps"),
+            ("pass-result.html", "Result"), ("sources.html", "Sources"))
 
 
-def bar(up: str) -> str:
+def bar(up: str, home: bool = False) -> str:
+    """The masthead, laid out as on a 1917 front page: two ears, the nameplate, a folio line, the section index.
+    Styled in out/theme.css (#nmac-bar)."""
+    links = "".join(f'<a href="{up}{href}">{text}</a>' for href, text in SECTIONS)
     return ('\n<style>body:has(#nmac-bar){padding-top:0!important}</style>'
-            '<nav id="nmac-bar" aria-label="NMAC" style="position:relative;z-index:20;display:flex;flex-wrap:wrap;'
-            'gap:6px 18px;padding:10px 16px;margin:0 0 20px;background:#0c0e11;'
-            # the shadow carries the colour to both screen edges on pages whose body has side padding
-            'box-shadow:0 0 0 100vmax #0c0e11;clip-path:inset(0 -100vmax);'
-            'font:500 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase">'
-            + "".join(f'<a href="{href}" style="color:#fff">{text}</a>' for href, text in (
-                (up or "./", "NMAC home"), (up + "board.html", "Counterfactual board"), (up + "explorer/", "Model"),
-                (up + "nmac-map.html", "Maps"), (up + "pass-result.html", "Result"), (up + "sources.html", "Sources"),
-                ("/#projects", "All projects")))
-            + '</nav>\n')
+            '<div id="nmac-bar"' + ('' if home else ' class="inner"') + '><div class="top">'
+            '<div class="ear">A model of how long a new method of attack keeps its advantage. Western Front, 1915–16.</div>'
+            f'<a class="plate" href="{up or "./"}" aria-label="NMAC home"><small>Novel-Method Analysis Capability</small><b>NMAC</b></a>'
+            '<div class="ear">Result: the sources cannot fix the answer. The test was set before the model was fitted.</div>'
+            '</div><div class="folio"><span>Version 0.2</span><span>gordonelnagar.dev/nmac, 30 November 2026.</span>'
+            '<span>18 case records</span></div>'
+            f'<nav aria-label="NMAC"><a href="{up or "./"}">Front page</a>{links}<a href="/#projects">All projects</a></nav>'
+            '</div>\n')
 
 
 def footer(up: str) -> str:
     return (f'\n<footer id="nmac-foot" style="{FOOT_STYLE}">NMAC version 0.2 · Gordon Elnagar · 30 November 2026 · '
             f'<a href="{up or "./"}#cite">How to cite</a> · <a href="{up}sources.html#limits">Limits of the source</a> · '
             '<a href="https://github.com/gelnagar/nmac">GitHub</a> · MIT licence</footer>\n'
-            # inside another page (the series map's attack view) the frame shows neither bar nor footer
-            '<script>if(window.self!==window.top){for(const id of ["nmac-bar","nmac-foot"])'
-            'document.getElementById(id)?.remove()}</script>\n')
+            # inside another page (the series map's attack view) the frame shows neither masthead nor footer
+            '<script>if(window.self!==window.top){document.documentElement.classList.add("framed");'
+            'for(const id of ["nmac-bar","nmac-foot"])document.getElementById(id)?.remove()}</script>\n')
 
 
-def with_frame(page: str, up: str) -> str:
+def with_frame(page: str, up: str, home: bool = False) -> str:
     """One frame on every page: the bar after <body> (or before the first content element), the footer at the end."""
     m = re.search(r"<body[^>]*>", page) or re.search(r"(?=<(?:div|main|header|section)\b)", page)
     if not m:
         raise ValueError("no place found for the site bar")
-    page = page[:m.end()] + bar(up) + page[m.end():]
+    page = page[:m.end()] + bar(up, home) + page[m.end():]
     end = page.rfind("</body>")
     return page[:end] + footer(up) + page[end:] if end >= 0 else page + footer(up)
 
@@ -62,7 +64,7 @@ def main(dest: Path) -> None:
         page = p.read_text(encoding="utf-8")
         if not page.lstrip().lower().startswith("<!doctype"):
             raise ValueError(f"{rel}: every page must be a complete document")
-        page = with_frame(page, "../" * (len(rel.parts) - 1))
+        page = with_frame(page, "../" * (len(rel.parts) - 1), rel.as_posix() == "index.html")
         p.write_text(page, encoding="utf-8")
     (dest / ".nojekyll").touch()
     for name in ("pass-test.json", "pl4-leak-v2.json", "sensitivity.json"):

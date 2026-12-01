@@ -666,3 +666,13 @@ Plan: the lean product brief (private doc). Goal: one pass/stop run of the pre-r
   fold caveat, attacker split (16 of 18 rows British attacks). CI runs all tests before deploying. CITATION.cff,
   version 0.2.0, tests/test_site.py. Deferred, needs sources not held: French and German official histories,
   modern scholarship, objective-based scoring and casualties, dated countermeasure issue. Not committed (ask).
+- Theme (user: "1917 newspaper war maps and bunker lighter look", 2026-11-30): out/theme.css rewritten. Light =
+  newsprint (aged paper with grain, serif headlines, typewriter labels, carmine and Prussian-blue map inks, double
+  rules, stamped STOP). Dark = the same sheet by dugout lamplight (warm dark ground, amber glow from above). Sets
+  every page's colour tokens for both modes; system typefaces only, nothing fetched. Not committed (ask).
+- Theme, second pass (user: "find actual newspapers from that era and literally borrow that aesthetic", "vintagey
+  feel", 2026-11-30). Reference studied: The New Orleans Bee front page, 7 April 1917 (public-domain scan on
+  Wikimedia Commons; loc.gov was behind a human check). Borrowed: gothic nameplate with two ears, folio line under a
+  thick-and-thin rule, centred gothic-capital banner heads, bold serif decks with jim dashes, justified body, column
+  rules for the home index. build_site.bar() now emits that masthead (compact on inside pages). Ageing: browned
+  edges, foxing, one fold line (body::after, off in frames and print). System typefaces only. Not committed (ask).
