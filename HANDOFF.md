@@ -698,3 +698,13 @@ Plan: the lean product brief (private doc). Goal: one pass/stop run of the pre-r
   it off"): a "Plain view" button in the masthead disables out/theme.css so pages fall back to their own plain
   styles, with a plain dark bar; "Newspaper view" switches back. Remembered per browser (localStorage, guarded);
   applies to every page and to framed pages. In tools/build_site.py (PLAIN). Not committed (ask).
+- Published dc1221f (Plain view switch), 2026-12-01. Then: (1) navigation regrouped in reading order (user: fix
+  ordering, group, more professional, "where's the model?"): Overview | The model: How it works (logic.html),
+  Explorer, Counterfactuals | The evidence: Maps, Sources | Result | All projects, Plain view; current page
+  underlined (build_site INDEX/current). The equations page was not in the bar before. (2) Project title (user:
+  creative, concise, the overall title): "Fading Edge", subtitle "Applied Mathematical Lessons from World War One";
+  nameplate, footer, home <title>, citation, CITATION.cff, README heading. NMAC stays the name of the model and
+  repository. Home headline is the question again. Not committed (ask).
+- Title changed again at the user's request (maths, game theory and history, slightly epic): "The Attrition Game", same subtitle. Not committed (ask).
+- Title changed again (user: a famous Belgian general of the war): "Leman", for Lt-Gen. Gérard Leman (Liège 1914; a mathematician; forts fell to heavy siege artillery, a new method). Note on the home page, sourced to Britannica 12th ed. via Wikipedia. Not committed (ask).
+- Title now "The Leman" (user typed "They Leman"; read as "The Leman", flagged to the user). Not committed (ask).

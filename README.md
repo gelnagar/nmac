@@ -1,4 +1,4 @@
-# NMAC: how long does a new method of attack keep working?
+# The Leman (NMAC): how long does a new method of attack keep working?
 
 When an army first uses a new method of attack, such as cloud gas, the flame projector or a new artillery technique, it often gets results out of all proportion to its strength. Then the other side adapts. Warnings go round, respirators and drills arrive, and soldiers learn what to expect. The question this project asks is simple to state and hard to answer: **how long does that advantage last, and what wears it down fastest?**
 

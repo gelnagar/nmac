@@ -227,3 +227,16 @@ a.card:hover { background: var(--accent-soft) !important; }
 /* the switch that turns this look off (tools/build_site.py: "Plain view") */
 #nmac-style { font: inherit !important; letter-spacing: inherit; padding: 1px 8px; cursor: pointer; background: var(--ink); color: var(--bg); border: 1px solid var(--ink); }
 #nmac-style:hover { background: var(--bg); color: var(--ink); }
+
+/* ---- section index: grouped, in reading order, with the current page marked; and the project title as nameplate ---- */
+#nmac-bar .plate b { font-size: clamp(48px, 9vw, 96px); line-height: .86; letter-spacing: .03em; text-align: center; }
+#nmac-bar .plate small { font-size: clamp(13px, 1.7vw, 18px); text-align: center; }
+#nmac-bar.inner .plate b { font-size: clamp(22px, 3vw, 30px); }
+#nmac-bar nav { gap: 6px 0; align-items: baseline; font: 700 11.5px/1.5 var(--f-gothic-light); letter-spacing: .1em; }
+#nmac-bar .grp { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; padding: 0 18px; border-left: 1px solid var(--ink); }
+#nmac-bar .grp:first-child { border-left: 0; padding-left: 0; }
+#nmac-bar .grp i { font: italic 700 12px/1.5 var(--f-deck); letter-spacing: 0; text-transform: none; }
+#nmac-bar .grp i::after { content: ":"; }
+#nmac-bar nav a[aria-current] { border-bottom: 2px solid var(--ink); }
+#nmac-bar .util { margin-left: auto; padding-right: 0; }
+@media (max-width: 720px) { #nmac-bar .grp { border-left: 0; padding: 0 10px; } #nmac-bar .util { margin-left: 0; } #nmac-bar nav { justify-content: center; } }
