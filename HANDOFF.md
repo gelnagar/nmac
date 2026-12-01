@@ -688,3 +688,9 @@ Plan: the lean product brief (private doc). Goal: one pass/stop run of the pre-r
   wood desk, lamp, vignette and page ageing removed. Page is a plain warm white (#fbfaf6; #14120e at night); only
   the boxes carry the aged-paper look. Home headline is now "Applied Mathematical Lessons from World War One"
   (user's title); the old question opens the deck. Not committed (ask).
+- Published d2b27f5 (plain page, torn clippings, new title), 2026-11-30. Then (user shared a New York evening
+  paper's 6 April 1917 front page: "text needs to be like this... boxes also"): style only, the photo is a stock
+  image. Text: bold italic line over the banner, very large condensed banner on reading pages (smaller on maps and
+  tools), bold italic deck, indented justified copy, gothic crossline heads. Boxes: torn edges and heavy texture
+  dropped (tools/paper_css.py deleted); every box is one thin ink rule on faint-grain newsprint; ears carry a
+  reversed band; index cards are ruled boxes with a condensed head. All in out/theme.css. Not committed (ask).
