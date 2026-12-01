@@ -140,7 +140,7 @@ const FIG = {
     g += line(X(x.od), T - 6, X(x.od), H - B, "var(--ko)", 2, "3 4") + text(X(x.od) + (x.od > max * .7 ? -6 : 6), T - 10, `objective, ${x.od.toFixed(1)} km`, x.od > max * .7 ? "end" : "start", "", "var(--ko)");
     if (obs != null) g += `<path d="M${X(obs)},${H - B - 1} l-7,-14 h14z" fill="currentColor" stroke="var(--bg,#fff)" stroke-width="1.5"/>`;
     const cap = c ? `<b>Model: the line breaks in ${pct(r.pb)} of runs, with a typical advance of ${r.d50.toFixed(1)} km. History: the line ${c.observed.broke ? "broke" : "held"}, and the advance was ${obs.toFixed(2)} km</b> (black marker, measured on the map). The bars show how far the simulated attacks got.`
-      : `<b>The line breaks in ${pct(r.pb)} of runs, with a typical advance of ${r.d50.toFixed(1)} km.</b> The bars show how far the simulated attacks got. A break carries the attack forward until the defender's reserves close the gap, and never past the objective.`;
+      : `<b>The line breaks in ${pct(r.pb)} of runs, with a typical advance of ${r.d50.toFixed(1)} km.</b> The bars show how far the simulated attacks got. A break carries the attack forward until the defender's reserves close the gap. The advance is capped at the objective, and the model then adds some scatter, because depth is only roughly known.`;
     return [frame(W, H, g, "Distance advanced in simulated runs"), cap];
   },
   // The result in one picture: the advantage against time under the two fits, with the half-way point of each.
