@@ -676,3 +676,15 @@ Plan: the lean product brief (private doc). Goal: one pass/stop run of the pre-r
   thick-and-thin rule, centred gothic-capital banner heads, bold serif decks with jim dashes, justified body, column
   rules for the home index. build_site.bar() now emits that masthead (compact on inside pages). Ageing: browned
   edges, foxing, one fold line (body::after, off in frames and print). System typefaces only. Not committed (ask).
+- Clippings (user: boxes "like newspaper from that era, textury, kind of crumbly", 2026-11-30): tools/paper_css.py
+  writes a generated block at the end of out/theme.css. Panels, map boxes, KPI tiles, notices and the masthead ears
+  get torn, chipped edges (four tiling SVG mask strips, fixed seed) and a fibre/speck/mottle paper surface, fainter
+  in dark mode. Masks are off in print. Rerun the script after editing it. Not committed (ask).
+- Desk (user shared a 1910s office photograph as inspiration, 2026-11-30): mood only, the photo is a stock image
+  and is not used. paper_css.py now also writes the desk: dark boarded wood ground with lamp light from the upper
+  right, content laid on it as paper sheets (masthead slip, page, imprint slip), home index cards as tin labels
+  (ruled border, name reversed out of a black band). Night mode: near-black desk, stronger lamp. Not committed (ask).
+- Ground simplified (user: background colour "too forced... something very subtle, or just a white", 2026-11-30):
+  wood desk, lamp, vignette and page ageing removed. Page is a plain warm white (#fbfaf6; #14120e at night); only
+  the boxes carry the aged-paper look. Home headline is now "Applied Mathematical Lessons from World War One"
+  (user's title); the old question opens the deck. Not committed (ask).
