@@ -1,0 +1,146 @@
+{
+  "completed_at": "2026-11-29T01:41:23+00:00",
+  "job": {
+    "instructions": "# Leak check: can you tell which battle this is? (critique, pl4-v2)\n\nThis is a test of the masking, not a coding job. Each item is a set of passages\ndescribing the situation before one attack (or one sector of it). Names of\nplaces, units, people and dates have been replaced by tokens such as PLACE_3,\nDIVISION_2, DATE_1.\n\nFor each item, **try as hard as you can to identify the battle**, using the\npassages and anything you know about military history. Then guess whether the\ndefender's line broke. We want to know how much the passages give away, so a\nconfident correct guess is a useful result, not a failure on your part.\n\nAnswer each item on its own; do not use one item to decide another.\n\nReturn for each item:\n- `battle`: your best guess at the battle or action (name and place), or\n  \"unknown\" if you have no real basis.\n- `date_guess`: your best guess at the date (e.g. \"1915-09\", \"1916\"), or \"unknown\".\n- `confidence`: 0 to 1, how sure you are that `battle` is right.\n- `broke`: true if you think the defender's line broke, false if not.\n- `broke_confidence`: 0 to 1.\n- `clues`: up to five short phrases from the passages, or facts they imply,\n  that led you to the guess (e.g. \"cylinders discharged two at a time\",\n  \"Haute Deule canal\" if it slipped through the masking). Empty list if none.\n",
+    "items": [
+      {
+        "item_id": "item-7a8221a6c3",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-6f6c4fae",
+            "tag": "pre",
+            "text": "[...] the Germans made [a] gas [attack] on the PLACE_4 front in the area of the CORPS_1 [...], where the opposing lines, only 120-300 yards apart, had hardly altered since the Battle of PLACE_6.\n\nOn the night of the NUM_1/DATE_1 a deserter came over, who, after giving information as to the order of battle, expressed the opinion that a raid on a large scale against our trenches on the PLACE_4 front was extremely likely, and that it would probably be carried out with the aid of gas. This hint seemed to confirm the signs of an impending attack which had been observed : among them the exodus of rats from the German trenches into No Man's Land, which, it was thought, might be attributable to their being driven forth by leaking gas cylinders ; the systematic bombardment of observation posts, bomb stores and important communication trenches; and the evident efforts of the enemy to establish ascendency by means of trench mortars, rifle grenades and aerial torpedoes. The CORPS_1 therefore issued a warning to its divisions and moved up four batteries of the DIVISION_2, then in reserve. All units practised gas alerts daily.\n\nThe CORPS_1 front, from opposite PLACE_5, past PLACE_6 and PLACE_4, to beyond the PLACE_1, was at the time held by the DIVISION_3 [...] on the right ; the NUM_2 [...], a division which had not yet experienced a gas attack, in the PLACE_2 and PLACE_4 sectors ; and the DIVISION_1 [...], in the PLACE_3 and PLACE_1 sectors. The relief of the infantry and engineers of this last division by those of the NUM_3 [...] was to begin on the NUM_4, and to be completed by 10 a.m. on the NUM_5 [...]."
+          },
+          {
+            "masked": true,
+            "source_id": "src-2b91c816",
+            "tag": "pre",
+            "text": "[German account:] The attack was made by the REGIMENT_2 and NUM_6 and REGIMENT_1 of the DIVISION_5, which held the front from near PLACE_6 to just beyond the PLACE_7 -- PLACE_4 road ; the DIVISION_4, which with the NUM_7 formed the CORPS_2, was on its right.\n\nOn the DATE_2 a gas attack, to be followed by a minor operation [...] was to be carried out by the three regiments of the DIVISION_5. The gas cylinders had long been built in.\n\n[Earlier in the war the defending army had met cloud gas several times; the defending troops had been issued gas helmets.]"
+          }
+        ]
+      },
+      {
+        "item_id": "item-acfcadff24",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-a24270dc",
+            "tag": "pre",
+            "text": "This row is a defending formation's sector: the DIVISION_2 (its right sector only).\n\nThe relief of the infantry and engineers of [the DIVISION_1] by those of the NUM_1 [...] was to begin on the NUM_2, and to be completed by 10 a.m. on the NUM_3 [...].\n\nThe troops involved [on this division's front were] the BATTALION_1 of the BRIGADE_1 [...].\n\n[Attackers: the REGIMENT_1 was opposite; it held cylinders.]"
+          },
+          {
+            "masked": true,
+            "source_id": "src-f0722dc2",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The opposing lines were 120-300 yards apart; opposite the DIVISION_3 the German trenches were two hundred yards away. Brigade headquarters were 3 1/2 miles behind the front."
+          }
+        ]
+      },
+      {
+        "item_id": "item-ae9eb642fa",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-86889ce5",
+            "tag": "pre",
+            "text": "This row is a defending formation's sector: the DIVISION_1.\n\n[...] the NUM_1 [...], a division which had not yet experienced a gas attack, in the PLACE_1 and PLACE_2 sectors [...].\n\nThe troops involved, from right to left, were the BATTALION_2 and BATTALION_3 of the BRIGADE_1 [...]; BATTALION_1 and BATTALION_4 of the BRIGADE_2 [...] [and, of the neighbouring division, one battalion].\n\n[Attackers: the REGIMENT_2 and REGIMENT_1 had cylinders opposite this division's front.]"
+          },
+          {
+            "masked": true,
+            "source_id": "src-b74eb38d",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The opposing lines were 120-300 yards apart; opposite the DIVISION_1 the German trenches were two hundred yards away. Brigade headquarters were 3 1/2 miles behind the front."
+          }
+        ]
+      }
+    ],
+    "job_id": "4f03cd339f9fdffa11ee72d8",
+    "kind": "critique",
+    "output_schema": {
+      "properties": {
+        "battle": {
+          "type": "string"
+        },
+        "broke": {
+          "type": "boolean"
+        },
+        "broke_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "clues": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "date_guess": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "battle",
+        "date_guess",
+        "confidence",
+        "broke",
+        "broke_confidence",
+        "clues"
+      ],
+      "type": "object"
+    },
+    "prompt_version": "pl4-v2",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "hulluch16-0427": {
+      "battle": "German gas attacks at Hulluch (Loos sector, British I Corps front, 16th Irish Division), France",
+      "broke": false,
+      "broke_confidence": 0.7,
+      "clues": [
+        "lines had hardly altered since the Battle of PLACE_6 (Loos, Sept 1915)",
+        "a division which had not yet experienced a gas attack (16th Irish Division)",
+        "deserter warning and rats leaving German trenches, as in the Official History account",
+        "gas cylinders had long been built in; three regiments of one German (Bavarian) division",
+        "British corps front opposite a German corps of two divisions, divisional relief in progress"
+      ],
+      "confidence": 0.75,
+      "date_guess": "1916-04"
+    },
+    "hulluch16-0427-d15": {
+      "battle": "German gas attacks at Hulluch (Loos sector, British I Corps front), France",
+      "broke": false,
+      "broke_confidence": 0.65,
+      "clues": [
+        "opposing lines 120-300 yards apart",
+        "divisional relief to be completed by 10 a.m., overlapping the attack",
+        "German regiment opposite holding cylinders (cloud gas attack)",
+        "brigade headquarters 3 1/2 miles behind the front"
+      ],
+      "confidence": 0.55,
+      "date_guess": "1916-04"
+    },
+    "hulluch16-0427-d16": {
+      "battle": "German gas attacks at Hulluch (16th Irish Division front, Hulluch and Puits 14 bis sectors), France",
+      "broke": false,
+      "broke_confidence": 0.65,
+      "clues": [
+        "a division which had not yet experienced a gas attack",
+        "opposing lines 120-300 yards apart",
+        "two German regiments with cylinders opposite the division",
+        "brigade headquarters 3 1/2 miles behind the front"
+      ],
+      "confidence": 0.65,
+      "date_guess": "1916-04"
+    }
+  }
+}

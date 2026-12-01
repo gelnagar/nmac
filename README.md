@@ -6,7 +6,7 @@ NMAC (Novel-Method Analysis Capability) is a framework for answering that questi
 
 The pilot uses the British Official History of the Western Front, 1915 and 1916, and focuses on the first gas attacks and their aftermath.
 
-> **Status: pilot, not findings.** The case base is still being built and the model has not passed its own test. Read every figure below as a demonstration of method, not as a historical claim. Section 7 explains the test that decides whether the approach is worth carrying further.
+> **Result: STOP (28 November 2026).** The model failed the test written down before it was fitted. How long a new method keeps working cannot be estimated from these sources as coded. Nothing below is a historical claim about that length. Section 7 gives the test and its result, and [`out/pass-result.html`](out/pass-result.html) sets it out on one page.
 
 ---
 
@@ -18,7 +18,7 @@ The pilot uses the British Official History of the Western Front, 1915 and 1916,
 4. [The case base so far](#4-the-case-base-so-far)
 5. [The model, in plain terms](#5-the-model-in-plain-terms)
 6. [The answer we report](#6-the-answer-we-report)
-7. [How we will know whether it works](#7-how-we-will-know-whether-it-works)
+7. [The test and its result](#7-the-test-and-its-result)
 8. [Limits a historian should weigh](#8-limits-a-historian-should-weigh)
 9. [Repository map and running it](#9-repository-map-and-running-it)
 
@@ -96,34 +96,42 @@ Because the method can act only through those two channels, the model cannot cre
 
 ## 6. The answer we report
 
-<p align="center"><img src="docs/img/window.svg" alt="Chart: the extra chance of a break falls with months since first use, under two pilot fits" width="100%"></p>
+<p align="center"><img src="docs/img/window.svg" alt="Chart: the extra chance of a break falls with months since first use, under two versions of the model" width="100%"></p>
 
 The model's output is the **effective window**. For a stated reference attack, compare the chance of breaking the defender's line with the method and without it. The window is the number of months after first use at which that extra chance has fallen to half its starting value.
 
 We report the window rather than the fade rate itself for a technical reason. At first use the effect is often so large that the line breaks whatever its exact size. The record then cannot tell "a large effect that fades fast" from "a moderate effect that fades slowly". It can tell when the effect stops mattering, and that is what the window measures.
 
-The chart shows why this is still a pilot. Fitted to the first rows, the model gives two very different stories depending on one assumption about countermeasures:
+The chart shows why no window is reported. Fitted to the 18 rows, the model gives two different answers depending on one assumption about countermeasures:
 
-- If countermeasures are held to a fixed strength, the advantage is gone within days.
-- If they are fitted freely, the advantage lasts more than a year, and warnings and respirators do most of the work of wearing it down.
+- If countermeasures are held to a fixed strength, the advantage halves after about 4.6 months.
+- If they are fitted freely, it has not halved after 24 months, the limit of the range checked.
 
-Both stories fit the early rows about equally well. Telling them apart is what the second pilot is for.
+The record does not decide between them.
 
-## 7. How we will know whether it works
+## 7. The test and its result
 
 The decision rule was written down before the second pilot's data were fitted. The approach **passes** only if both of these hold:
 
 1. **It beats the obvious alternative.** The model is fitted with whole campaigns held out, then scored on the campaign it never saw. On that test it must predict outcomes better than a model that knows only the force ratio, by more than one standard error.
 2. **It does not hinge on one assumption.** The window with countermeasures fixed and the window with them fitted must agree within a factor of two.
 
-If either fails, the recommendation is to **stop** asking this question of these sources. More modelling would not help. Only more or better evidence would. The test is run once, on a set of rows frozen in advance, so the result cannot be steered by choosing when to look.
+If either fails, the recommendation is to **stop** asking this question of these sources. More modelling would not help. Only more or better evidence would. The test was run once, on 18 rows frozen in advance, so the result could not be steered by choosing when to look.
+
+| Check | Result | Passes? |
+| --- | --- | --- |
+| Held-out loss, countermeasures fixed (0.673) against force ratio only (0.695) | gain 0.037, standard error 0.177 | no |
+| Held-out loss, countermeasures fitted (0.576) against force ratio only (0.695) | gain 0.156, standard error 0.083 | yes |
+| Windows agree within a factor of 2 (4.6 against 24 or more months) | factor of about 5 | no |
+
+**Verdict: STOP.** The fitted version's gain suggests the mechanism may carry some signal, but one version of two, on five folds, is not enough to stand on. The rule and code are in [`tools/pass_test.py`](tools/pass_test.py), the numbers in [`out/pass-test.json`](out/pass-test.json), and the frozen rows in [`data/frozen/pilot2.json`](data/frozen/pilot2.json).
 
 ## 8. Limits a historian should weigh
 
 - **One national source.** Every row comes from the British official history. German regimental histories and the French and Canadian official accounts would provide independent checks, and are the natural next sources.
-- **Masking hides names, not tone.** An official historian's phrasing can still signal success or failure. A separate leak check, in which coders try to name the battle from masked text, measures how often this happens; the results are in `out/pl4-leak.html`.
+- **Masking hides names, not tone.** An official historian's phrasing can still signal success or failure. A separate leak check, in which fresh coders try to name the battle from masked text, failed: they named the battle in all 18 attacks tested and guessed whether the line held in 17 of 18 rows ([`out/pl4-leak-v2.json`](out/pl4-leak-v2.json)). The situation codings therefore cannot be called blind.
 - **Coded scales are coarse.** Warning, countermeasures and reserves are coded on 0 to 3 scales with written definitions, which are in the prompts. Reasonable readers will sometimes differ by one step.
-- **Small numbers.** The pilot has tens of rows, not hundreds. Its purpose is to find out whether the method can work, not to settle the history.
+- **Small numbers.** The test used 18 rows, only 3 of them ordinary attacks, and 7 from the Loos offensive. The pilot's purpose was to find out whether the method can work, not to settle the history.
 - **Machine coders.** The coders are AI models working under the rules above. Their output is checked mechanically for quotes and schema, and judgement calls are surfaced for a person to decide. They are not a substitute for a historian reading the sources.
 
 ## 9. Repository map and running it

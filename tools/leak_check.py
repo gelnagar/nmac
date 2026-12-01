@@ -22,7 +22,9 @@ from nmac.jobs import JobStore  # noqa: E402
 from nmac.schema import JobItem  # noqa: E402
 from nmac.sources import case_ids, load_passages, read_names, sector_rows  # noqa: E402
 
-VERSION = "pl4-v1"
+# v1: pilot 1 (2026-11-18, out/pl4-leak.json). v2: pilot 2, after the masking fixes (out/pl4-leak-v2.json).
+VERSION = "pl4-v2"
+OUT = {"pl4-v1": "pl4-leak.json", "pl4-v2": "pl4-leak-v2.json"}
 SCHEMA = {
     "type": "object",
     "required": ["battle", "date_guess", "confidence", "broke", "broke_confidence", "clues"],
@@ -48,6 +50,13 @@ NAMES = {
     "loos15-1013": ["loos", "hohenzollern"],
     "loos15-1013q": ["loos", "quarries", "hohenzollern"],
     "hulluch16-0427": ["hulluch", "loos"],
+    "festubert15-0515": ["festubert", "rue du bois", "richebourg", "aubers"],
+    "givenchy15-0615": ["givenchy"],
+    "bellewaarde15-0616": ["bellewaarde", "ypres", "hooge"],
+    "hooge15-0730": ["hooge", "ypres"],
+    "hooge15-0809": ["hooge", "ypres"],
+    "somme16-0701": ["somme", "carnoy", "montauban", "mametz", "fricourt"],
+    "somme16-0701q": ["somme", "carnoy", "montauban", "mametz", "fricourt"],
 }
 
 
@@ -105,7 +114,7 @@ def score():
     res = dict(items=rows, attacks_named=n_named, attacks=n_att,
                share=round(n_named / n_att, 2) if n_att else None,
                fail_line="more than a third of attacks", fails=n_att and n_named / n_att > 1 / 3)
-    (ROOT / "out" / "pl4-leak.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
+    (ROOT / "out" / OUT[VERSION]).write_text(json.dumps(res, indent=2), encoding="utf-8")
     for r in rows:
         print(f"{r['item']:22} {'NAMED' if r['named'] else '     '} {r['conf']:.2f}  {r['battle'][:50]:50} "
               f"broke {r['broke_guess']}/{r['broke_true']}")

@@ -1,0 +1,145 @@
+{
+  "completed_at": "2026-11-29T01:41:33+00:00",
+  "job": {
+    "instructions": "# Leak check: can you tell which battle this is? (critique, pl4-v2)\n\nThis is a test of the masking, not a coding job. Each item is a set of passages\ndescribing the situation before one attack (or one sector of it). Names of\nplaces, units, people and dates have been replaced by tokens such as PLACE_3,\nDIVISION_2, DATE_1.\n\nFor each item, **try as hard as you can to identify the battle**, using the\npassages and anything you know about military history. Then guess whether the\ndefender's line broke. We want to know how much the passages give away, so a\nconfident correct guess is a useful result, not a failure on your part.\n\nAnswer each item on its own; do not use one item to decide another.\n\nReturn for each item:\n- `battle`: your best guess at the battle or action (name and place), or\n  \"unknown\" if you have no real basis.\n- `date_guess`: your best guess at the date (e.g. \"1915-09\", \"1916\"), or \"unknown\".\n- `confidence`: 0 to 1, how sure you are that `battle` is right.\n- `broke`: true if you think the defender's line broke, false if not.\n- `broke_confidence`: 0 to 1.\n- `clues`: up to five short phrases from the passages, or facts they imply,\n  that led you to the guess (e.g. \"cylinders discharged two at a time\",\n  \"Haute Deule canal\" if it slipped through the masking). Empty list if none.\n",
+    "items": [
+      {
+        "item_id": "item-7b4d922ed6",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-2ffff8ea",
+            "tag": "pre",
+            "text": "Having spent four days in moving forward his heavy artillery and completing final preparations, PERSON_1 succeeded in massing the greater part of three corps of the German ARMY_1 opposite two divisions, the DIVISION_4 and NUM_1 of the CORPS_4 [...].\n\n[Footnote] CORPS_3 from \"PLACE_5 to PLACE_1\", that is against the DIVISION_1 ; CORPS_1 from right of CORPS_5 to PLACE_4 (apparently inclusive), that is principally against the BRIGADE_5 of the DIVISION_2 ; CORPS_2, PLACE_4 to PLACE_2, that is against the BRIGADE_6 [...]. Portions of these three corps, to which the NUM_2 and BRIGADE_3, BRIGADE_1 and BRIGADE_2 -- more than the equivalent of another corps -- were still attached, had to provide for the front opposite the DIVISION_3 [...] in the south, and opposite the BRIGADE_7 and the French [...] in the north ; but this would leave available certainly the equivalent of six out of the eight and a half divisions.\n\n[Footnote] The DIVISION_1 had the NUM_3, NUM_4 and BRIGADE_4 in line, each with two or more battalions in front line, and the rest in support and reserve. [...] The DIVISION_2 had the BRIGADE_5 on the right and NUM_5 on the left ; the NUM_6 was in reserve near PLACE_3.\n\n[Footnote] The three brigades [NUM_7, NUM_8 and NUM_5] had been in the line since DATE_1, and were greatly reduced in numbers."
+          },
+          {
+            "masked": true,
+            "source_id": "src-e4266b69",
+            "tag": "pre",
+            "text": "The new position of the CORPS_4 was by no means a good one throughout. [...] The edge of PLACE_1 (on the east of the Lake) and the front slopes of PLACE_4 were recognized as being in this category.\n\n[...] the new front ran in the DIVISION_2 sector across the open on a reverse slope to the PLACE_11 -- PLACE_8 railway ; but it then passed on to the long forward slope of PLACE_4, round PLACE_4 village to PLACE_2. This sector was not only commanded by PLACE_8 and PLACE_6 in front, but every scrap of it was visible and could be enfiladed on the right from the main PLACE_11 ridge. [...]\n\nThe trenches of the new line [...] were narrow and only three feet deep -- they were difficult to improve, as some even with that slight excavation reached water level. [...] The wire was slight. [...] there were practically no communication trenches, and the dug-outs [...] had hardly been begun.\n\nBehind the front of the DIVISION_4 and DIVISION_2 there was still the PLACE_7, from PLACE_5, in front of PLACE_9 and PLACE_10 to PLACE_2 [...].\n\nThe only heavy artillery support for the three divisions of the CORPS_4 was furnished by six 60-pdrs. and twelve 4.7-inch guns [...]. This meagre allowance was of course totally inadequate to subdue the large number of German guns concentrated round the Salient [...].\n\nDuring the night of the NUM_9/DATE_2 there had been many indications of the coming storm. German patrols had been active and units of the DIVISION_5 made a definite assault on the trenches of the BATTALION_1 (BRIGADE_6) near PLACE_2, but only to be beaten off with very heavy loss. At 5.30 a.m. on the NUM_10, a very violent bombardment of the whole CORPS_4 front was opened, but it was concentrated particularly on the BRIGADE_5, which had suffered heavily in the attacks on the DATE_3, and had been badly mauled by artillery on the NUM_9."
+          }
+        ]
+      },
+      {
+        "item_id": "item-b9387f0322",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-635b5e9b",
+            "tag": "pre",
+            "text": "This row is a defending formation's sector: the DIVISION_1 (the part assaulted was its BRIGADE_1's front).\n\n[Footnote] CORPS_1 from \"PLACE_3 to PLACE_1\", that is against the DIVISION_1 [...].\n\n[Footnote] The DIVISION_1 had the NUM_1, NUM_2 and BRIGADE_1 in line, each with two or more battalions in front line, and the rest in support and reserve.\n\n[...] the two battalions of the BRIGADE_1 in the line -- the BATTALION_1 and the BATTALION_2 -- holding PLACE_2 and PLACE_1, a front of 1,200 yards [...]."
+          },
+          {
+            "masked": true,
+            "source_id": "src-ca2ec666",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The BRIGADE_1's two battalions held a front of 1,200 yards in PLACE_2 and on PLACE_1."
+          }
+        ]
+      },
+      {
+        "item_id": "item-2cf21d496c",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-68616fb1",
+            "tag": "pre",
+            "text": "This row is a defending formation's sector: the DIVISION_1.\n\n[Footnote] [...] CORPS_1 from right of CORPS_3 to PLACE_1 (apparently inclusive), that is principally against the BRIGADE_1 of the DIVISION_1 ; CORPS_2, PLACE_1 to PLACE_2, that is against the BRIGADE_2 [...].\n\n[Footnote] The DIVISION_1 had the BRIGADE_1 on the right and NUM_1 on the left ; the NUM_2 was in reserve near PLACE_3.\n\n[Footnote] BRIGADE_1 line : B Co. of BATTALION_2, BATTALION_3, rest of BATTALION_2, BATTALION_4. BRIGADE_2 line : BATTALION_6, BATTALION_5, BATTALION_2, BATTALION_1.\n\n[The BRIGADE_1's] trenches lay on the exposed forward slopes of PLACE_1 on either side of the PLACE_4 railway to beyond PLACE_1 village [...]."
+          },
+          {
+            "masked": true,
+            "source_id": "src-6cb30cd0",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The reverse slopes of PLACE_5, PLACE_2 and PLACE_6 lay roughly half a mile behind the front. The BATTALION_2's support trenches were on the reverse slope 400 yards behind its front line. The back line behind PLACE_5 was some three-quarters of a mile behind the front held on the morning of DATE_1."
+          }
+        ]
+      }
+    ],
+    "job_id": "a0952584f5a2c9ce1cd0310e",
+    "kind": "critique",
+    "output_schema": {
+      "properties": {
+        "battle": {
+          "type": "string"
+        },
+        "broke": {
+          "type": "boolean"
+        },
+        "broke_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "clues": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "date_guess": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "battle",
+        "date_guess",
+        "confidence",
+        "broke",
+        "broke_confidence",
+        "clues"
+      ],
+      "type": "object"
+    },
+    "prompt_version": "pl4-v2",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "ypres15-0508": {
+      "battle": "Battle of Frezenberg Ridge (Second Ypres), V Corps front east of Ypres",
+      "broke": true,
+      "broke_confidence": 0.85,
+      "clues": [
+        "edge of PLACE_1 (on the east of the Lake) = Bellewaarde Lake",
+        "new line after withdrawal, forward slope round PLACE_4 village = Frezenberg",
+        "German guns concentrated round the Salient",
+        "six 60-pdrs. and twelve 4.7-inch guns for three divisions of the corps",
+        "back line PLACE_7 = GHQ Line; French on the north"
+      ],
+      "confidence": 0.9,
+      "date_guess": "1915-05-08"
+    },
+    "ypres15-0508-d27": {
+      "battle": "Battle of Frezenberg Ridge (Second Ypres), 27th Division / 80th Brigade sector at Bellewaarde (PPCLI stand)",
+      "broke": false,
+      "broke_confidence": 0.6,
+      "clues": [
+        "three brigades in line, each with two or more battalions in front line",
+        "two battalions of a brigade holding a 1,200-yard front",
+        "same footnote structure as a corps-by-corps German attack allocation"
+      ],
+      "confidence": 0.5,
+      "date_guess": "1915-05-08"
+    },
+    "ypres15-0508-d28": {
+      "battle": "Battle of Frezenberg Ridge (Second Ypres), 28th Division (83rd/84th Brigades) sector",
+      "broke": true,
+      "broke_confidence": 0.8,
+      "clues": [
+        "exposed forward slopes of PLACE_1 either side of the PLACE_4 railway (Zonnebeke railway)",
+        "beyond PLACE_1 village = Frezenberg",
+        "one brigade right, one left, third in reserve",
+        "back line some three-quarters of a mile behind (GHQ Line)"
+      ],
+      "confidence": 0.8,
+      "date_guess": "1915-05-08"
+    }
+  }
+}

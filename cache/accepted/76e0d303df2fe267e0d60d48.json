@@ -1,0 +1,152 @@
+{
+  "completed_at": "2026-11-29T01:41:22+00:00",
+  "job": {
+    "instructions": "# Leak check: can you tell which battle this is? (critique, pl4-v2)\n\nThis is a test of the masking, not a coding job. Each item is a set of passages\ndescribing the situation before one attack (or one sector of it). Names of\nplaces, units, people and dates have been replaced by tokens such as PLACE_3,\nDIVISION_2, DATE_1.\n\nFor each item, **try as hard as you can to identify the battle**, using the\npassages and anything you know about military history. Then guess whether the\ndefender's line broke. We want to know how much the passages give away, so a\nconfident correct guess is a useful result, not a failure on your part.\n\nAnswer each item on its own; do not use one item to decide another.\n\nReturn for each item:\n- `battle`: your best guess at the battle or action (name and place), or\n  \"unknown\" if you have no real basis.\n- `date_guess`: your best guess at the date (e.g. \"1915-09\", \"1916\"), or \"unknown\".\n- `confidence`: 0 to 1, how sure you are that `battle` is right.\n- `broke`: true if you think the defender's line broke, false if not.\n- `broke_confidence`: 0 to 1.\n- `clues`: up to five short phrases from the passages, or facts they imply,\n  that led you to the guess (e.g. \"cylinders discharged two at a time\",\n  \"Haute Deule canal\" if it slipped through the masking). Empty list if none.\n",
+    "items": [
+      {
+        "item_id": "item-cd120216df",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-2786d7f5",
+            "tag": "pre",
+            "text": "Aeroplane reconnaissances made from 4.30 a.m. onwards on the DATE_1 did not discover any German movements of importance. The only indication of the possible arrival of enemy reinforcements in the PLACE_3 district during the night was the presence of thirty trains at PLACE_10 and seven at PLACE_9 [...] ; but, as these trains consisted of covered coaches, they could have brought up little except infantry, and might be empties intended for the evacuation of wounded. [...] It was quite possible that the enemy was meditating a blow against the south-eastern face of the PLACE_3 [...].\n\nThe enemy also began operations early against the apex of the front of the DIVISION_3, using gas [...]. At 4 a.m., after an hour's heavy bombardment with guns and trench mortars, cloud gas was released on a front of about a thousand yards against the centre of the original NATION_1 front : -- the BATTALION_2 and the BATTALION_1, of the NUM_1 and BRIGADE_1, respectively. [...] Behind the gas followed the attacking waves of the REGIMENT_1, which was supported by the rest of its brigade and a composite brigade of the DIVISION_2 (CORPS_1). A brigade of the DIVISION_1 and the BRIGADE_2 menaced the north-western face of the apex, the right of the attack extending across the PLACE_8, west of which a brigade of the CORPS_2 later advanced. Thus at least four six-battalion brigades enveloped both sides of the apex, held, from the right near PLACE_4 round by PLACE_5 to PLACE_1, by the equivalent of eight battalions, with no more reserves than a company at PLACE_2, two companies at PLACE_7, and two half-companies behind the PLACE_6 front.\n\n[Footnote] It will be recalled that only two battalions of the NUM_1 and one of the BRIGADE_1 were in the original front line and apex : the others were on the new north-west front.\n\nAgainst the gas cloud [...] the NATION_1 had no protection but handkerchiefs, towels and cotton bandoliers wetted with water or any liquid available in the trenches.\n\n[Footnote] Respirators had been recommended, but as none could be expected from home for several days, divisions had set about making them for themselves. [...] Some of these went up with the rations, but only on the evening of the NUM_2."
+          },
+          {
+            "masked": true,
+            "source_id": "src-7bae5253",
+            "tag": "pre",
+            "text": "[German account:] \"The attack of the DIVISION_1 was continued on the morning of the NUM_2 ; it was begun by the release of gas at a few places. To support the DIVISION_1, the corps reserve of the CORPS_2 (a composite infantry brigade) was directed to advance up the west bank of the PLACE_8.\"\n\n[...] his intention to press forward via PLACE_5 and PLACE_12 to PLACE_11 [...]."
+          },
+          {
+            "masked": true,
+            "source_id": "src-61b2f806",
+            "tag": "pre",
+            "text": "[...] PERSON_1 (BRIGADE_1), having no reserves, recalled the BATTALION_4 and BATTALION_3 (each only about two hundred men strong after their losses on the night of the NUM_3/NUM_4) from PLACE_1 [...].\n\n[On the NUM_3, two days earlier, the first cloud-gas attack had fallen on the troops on the immediate left of the DIVISION_3, whose left was thrown back to cover the gap.]"
+          }
+        ]
+      },
+      {
+        "item_id": "item-fc8529d866",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-f90d16b3",
+            "tag": "pre",
+            "text": "This row is a defending formation's sector: the BRIGADE_1.\n\nAt 4 a.m. [...] cloud gas was released on a front of about a thousand yards against the centre of the original NATION_1 front : -- the BATTALION_2 and the BATTALION_1, of the NUM_1 and BRIGADE_2, respectively. [The BATTALION_2 was the BRIGADE_1's battalion under the gas, on the right of the gassed front.]\n\n[Footnote] It will be recalled that only two battalions of the NUM_1 and one of the BRIGADE_2 were in the original front line and apex : the others were on the new north-west front.\n\n[The gas came] from trenches [...] 200 to 300 yards away and on a slightly higher level in the case of the BATTALION_2."
+          },
+          {
+            "masked": true,
+            "source_id": "src-cb54b391",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The gas was released on a front of about a thousand yards. The German trenches were 100 to 200 yards from the BATTALION_1 and 200 to 300 yards from the BATTALION_2. PLACE_1 is one thousand yards west of PLACE_2."
+          }
+        ]
+      },
+      {
+        "item_id": "item-9cae29a2c6",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-9b8251cb",
+            "tag": "pre",
+            "text": "This row is a defending formation's sector: the BRIGADE_1.\n\nAt 4 a.m. [...] cloud gas was released on a front of about a thousand yards against the centre of the original NATION_1 front : -- the BATTALION_7 and the BATTALION_5, of the NUM_1 and BRIGADE_1, respectively. [The BATTALION_5 was the BRIGADE_1's battalion under the gas, on the left of the gassed front, next to the apex.] [...] the gas drifted over the north-eastern face of the salient of the NATION_1 front, but behind and nearly parallel to the new north-western face, now held from the apex down to PLACE_2 by BATTALION_4, the BATTALION_2, the BATTALION_1 and the BATTALION_3.\n\n[Footnote] It will be recalled that only two battalions of the NUM_1 and one of the BRIGADE_1 were in the original front line and apex : the others were on the new north-west front.\n\n[The gas came] from trenches on the same level only 100 to 200 yards off in the case of the BATTALION_5.\n\n[...] PERSON_1 (BRIGADE_1), having no reserves, recalled the BATTALION_8 and BATTALION_6 (each only about two hundred men strong [...]) from PLACE_1 [...]."
+          },
+          {
+            "masked": true,
+            "source_id": "src-930c59cb",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The gas was released on a front of about a thousand yards. The German trenches were 100 to 200 yards from the BATTALION_5 and 200 to 300 yards from the BATTALION_7. PLACE_3 is one thousand yards west of PLACE_4."
+          }
+        ]
+      }
+    ],
+    "job_id": "76e0d303df2fe267e0d60d48",
+    "kind": "critique",
+    "output_schema": {
+      "properties": {
+        "battle": {
+          "type": "string"
+        },
+        "broke": {
+          "type": "boolean"
+        },
+        "broke_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "clues": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "date_guess": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "battle",
+        "date_guess",
+        "confidence",
+        "broke",
+        "broke_confidence",
+        "clues"
+      ],
+      "type": "object"
+    },
+    "prompt_version": "pl4-v2",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "ypres15-0424": {
+      "battle": "Second Battle of Ypres, German gas attack on the Canadian apex near Gravenstafel / St. Julien (Battle of St. Julien)",
+      "broke": true,
+      "broke_confidence": 0.7,
+      "clues": [
+        "cloud gas released two days after the first cloud-gas attack on troops to the immediate left",
+        "no protection but handkerchiefs, towels and cotton bandoliers wetted with water",
+        "apex of the salient with a new north-west front thrown back to cover the gap",
+        "German composite brigade advancing up the west bank of a stream (Stroombeek/Haanebeek)",
+        "Official History style; brigade commander recalling battalions from PLACE_1 (St. Julien)"
+      ],
+      "confidence": 0.95,
+      "date_guess": "1915-04-24"
+    },
+    "ypres15-0424-c2": {
+      "battle": "Second Battle of Ypres, gas attack of 24 April 1915 on the 2nd Canadian Brigade sector (8th Battalion) near Gravenstafel",
+      "broke": false,
+      "broke_confidence": 0.65,
+      "clues": [
+        "cloud gas on a front of about a thousand yards against the centre of the original front",
+        "battalion on the right of the gassed front, German trenches 200 to 300 yards away on higher ground",
+        "only two battalions of one brigade and one of the other in the original front line and apex",
+        "new north-west front implies earlier gas breach on the left"
+      ],
+      "confidence": 0.85,
+      "date_guess": "1915-04-24"
+    },
+    "ypres15-0424-c3": {
+      "battle": "Second Battle of Ypres, gas attack of 24 April 1915 on the 3rd Canadian Brigade at the apex (15th Battalion) near St. Julien",
+      "broke": true,
+      "broke_confidence": 0.7,
+      "clues": [
+        "battalion on the left of the gassed front next to the apex, German trenches only 100 to 200 yards off",
+        "gas drifted behind and nearly parallel to the new north-western face",
+        "brigade commander with no reserves recalled two battalions about two hundred men strong",
+        "salient apex with thrown-back flank after an earlier gas attack"
+      ],
+      "confidence": 0.85,
+      "date_guess": "1915-04-24"
+    }
+  }
+}

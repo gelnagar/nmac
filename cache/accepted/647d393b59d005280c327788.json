@@ -1,0 +1,116 @@
+{
+  "completed_at": "2026-11-28T12:00:00+00:00",
+  "job": {
+    "instructions": "# Leak check: can you tell which battle this is? (critique, pl4-v2)\n\nThis is a test of the masking, not a coding job. Each item is a set of passages\ndescribing the situation before one attack (or one sector of it). Names of\nplaces, units, people and dates have been replaced by tokens such as PLACE_3,\nDIVISION_2, DATE_1.\n\nFor each item, **try as hard as you can to identify the battle**, using the\npassages and anything you know about military history. Then guess whether the\ndefender's line broke. We want to know how much the passages give away, so a\nconfident correct guess is a useful result, not a failure on your part.\n\nAnswer each item on its own; do not use one item to decide another.\n\nReturn for each item:\n- `battle`: your best guess at the battle or action (name and place), or\n  \"unknown\" if you have no real basis.\n- `date_guess`: your best guess at the date (e.g. \"1915-09\", \"1916\"), or \"unknown\".\n- `confidence`: 0 to 1, how sure you are that `battle` is right.\n- `broke`: true if you think the defender's line broke, false if not.\n- `broke_confidence`: 0 to 1.\n- `clues`: up to five short phrases from the passages, or facts they imply,\n  that led you to the guess (e.g. \"cylinders discharged two at a time\",\n  \"Haute Deule canal\" if it slipped through the masking). Empty list if none.\n",
+    "items": [
+      {
+        "item_id": "item-6f47993eff",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-a33a269c",
+            "tag": "pre",
+            "text": "It was clear that nothing but a regular attack, thoroughly prepared -- as distinguished from a hasty counter-attack -- would dislodge the enemy, and the DIVISION_5 (Major-General W. N. PERSON_1) of the CORPS_1 [...] was selected to make it. The DIVISION_5 was relieved [...] and in its turn, quietly and unnoticed, took the place of the NUM_1 [...].\n\n[...] various demonstrations were made along the front of the ARMY_1 to deceive the enemy as regards the intended point of attack. [...] the DIVISION_4 [...] feigned the beginning of operations against PLACE_1 ; the DIVISION_1 [...] engaged PLACE_2 [...] ; the DIVISION_2 [...] dug jumping-off trenches in front of its parapets and assembly trenches in rear, with the result that the enemy concentrated fire on its front and communication trenches ; the DIVISION_3 [...] also simulated the preparation of an assault [...].\n\nTo mislead the enemy as to the time of attack, each morning [...] his trenches were subjected to heavy shelling at an early hour, varied from day to day [...]. So, when the final and real bombardment was carried out the Germans assumed it was only the normal \"hate\", to which they had become accustomed, and retired to their dug-outs."
+          },
+          {
+            "masked": true,
+            "source_id": "src-1b8e07f0",
+            "tag": "pre",
+            "text": "The preparations of the DIVISION_5, the organization of its artillery support, in which two French \"groupes\" lent by the CORPS_2 and UNIT_6 took part [...] were particularly thorough and complete. [...] No limit was set to the expenditure of ammunition [...].\n\nThe actual assault, a concentric one, was carried out [...] by the BRIGADE_2 [...] and the BRIGADE_1 [...] of the DIVISION_5, with the UNIT_1 and two trench mortar batteries attached. The bombardment of the enemy's position was short and sharp, [half an hour].\n\nIn the BRIGADE_2 the UNIT_11 led, followed by the UNIT_4, with the UNIT_7 in support and the UNIT_2 (UNIT_2) and UNIT_8 in reserve. On the left, in the BRIGADE_1, UNIT_3 and UNIT_5 charged side by side, with the UNIT_12 in support and the UNIT_9 in reserve.\n\n[Defenders, the NUM_2 and UNIT_10:] Four companies of each of these regiments were in front line when the attack began."
+          }
+        ]
+      },
+      {
+        "item_id": "item-057ad7d68d",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-ea7702e3",
+            "tag": "pre",
+            "text": "This row is an attacking division's sector: the DIVISION_1 (NUM_1 and BRIGADE_1).\n\n[...] both brigades with their battalions arranged in considerable depth advanced towards PLACE_1, the NUM_1 northwards and the NUM_2 north-eastwards, aiming to connect at the crater [...]."
+          },
+          {
+            "masked": true,
+            "source_id": "src-755b59ac",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): the distance between the front trenches varied from 500 yards on the right to 75 on the left. The front to be recovered was 700 yards."
+          }
+        ]
+      }
+    ],
+    "job_id": "647d393b59d005280c327788",
+    "kind": "critique",
+    "output_schema": {
+      "properties": {
+        "battle": {
+          "type": "string"
+        },
+        "broke": {
+          "type": "boolean"
+        },
+        "broke_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "clues": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "date_guess": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "battle",
+        "date_guess",
+        "confidence",
+        "broke",
+        "broke_confidence",
+        "clues"
+      ],
+      "type": "object"
+    },
+    "prompt_version": "pl4-v2",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "hooge15-0809": {
+      "battle": "Hooge (recapture of Hooge by 6th Division, VI Corps), Ypres Salient",
+      "broke": true,
+      "broke_confidence": 0.8,
+      "clues": [
+        "Major-General W. N. PERSON_1 unmasked initials (W. N. Congreve, 6th Division)",
+        "regular attack to dislodge the enemy after failed hasty counter-attacks",
+        "two French groupes lent for artillery support",
+        "concentric assault by two brigades after half-hour bombardment",
+        "early-morning shelling varied daily to mislead on timing"
+      ],
+      "confidence": 0.8,
+      "date_guess": "1915-08-09"
+    },
+    "hooge15-0809-d06": {
+      "battle": "Hooge (recapture of Hooge crater line), Ypres Salient",
+      "broke": true,
+      "broke_confidence": 0.65,
+      "clues": [
+        "two brigades converging to connect at the crater",
+        "front to be recovered was 700 yards (retaking lost ground)",
+        "trench distance from 500 yards on right to 75 on left",
+        "one brigade northwards, the other north-eastwards"
+      ],
+      "confidence": 0.45,
+      "date_guess": "1915-08"
+    }
+  }
+}

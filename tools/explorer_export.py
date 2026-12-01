@@ -99,7 +99,8 @@ def main():
     (out / "model.json").write_text(json.dumps(dict(
         fixed={k: v for k, v in asdict(Fixed(n_steps=100)).items()}, fits=fits, boot=boot,
         reference=asdict(Reference()), cases=rows, checks=checks,
-        note="Primary fit, 14 complete rows, 4 campaigns, no controls (PL5)."), indent=1),
+        note=(f"Pilot 2 fit, {len(base)} rows, {len(camps)} campaigns, "
+              f"{sum(str(k) == 'control' for k in base.kinds)} controls. Pass test: STOP (out/pass-test.json).")), indent=1),
         encoding="utf-8")
     print("fits", fits, "boot", len(boot))
 

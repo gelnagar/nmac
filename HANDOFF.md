@@ -601,3 +601,36 @@ All accepted, none rejected.
   one of the 14 fitted rows: the PL5 fit and the explorer (model.json) are now stale; refit with
   pilot 2.
 Assemble: 14 written, 21 incomplete. Tests 7/8/11/8 pass.
+
+## Two-week plan started (2026-11-28)
+Plan: the lean product brief (private doc). Goal: one pass/stop run of the pre-registered test.
+- somme16-0701q-d30: front 1.37 km, objective 1.83 km (gold, from BOH iii p334-335). Complete.
+  Assemble: 17 complete. Tests pass.
+- Carnoy (somme16-0701-d18): the 18th Division frontage is not stated anywhere in BOH 1916 I.
+  Proposed to the user, not applied: width 1.21 km derived from the corps figure (60 heavy guns at
+  one per 47 yards = 2,820 yd, less the 30th Division's 1,500 yd); warning 0, countermeasures 0,
+  defender_experience 1 (the anchor excludes the defender's own use of flame). Without these Carnoy
+  stays out of the frozen set and the test has no flame row.
+- Carnoy values applied on the user's yes ("Apply all four", 2026-11-28): width 1.21 km @0.4 (derived),
+  warning 0, countermeasures 0, defender_experience 1 (gold somme16-0701 and somme16-0701-d18).
+- Pilot-2 test set frozen (user, "Freeze them", 2026-11-28): 18 rows in data/frozen/pilot2.json and
+  pilot/PILOT.md, with a sha256 of their case files. Next: leak check on pilot-2 masked text (ask first).
+- PL4 leak check re-run on pilot-2 text (user "Yes, run it", 2026-11-28): FAILS, 18/18 attacks and 53/53
+  items named; out/pl4-leak-v2.json, pilot/PILOT.md. Masking bug: initials left beside PERSON tokens (fix
+  later; the frozen rows are not re-coded). Next: pass test on the frozen 18 rows (user decision).
+- Pass test run once (user "Yes, run the test", 2026-11-28): STOP. (a) fails for fixed erosion (gain 0.037,
+  SE 0.177), holds for fitted (0.156, SE 0.083); (b) windows 4.6 vs 24.0+ months, ratio 5.2. out/pass-test.json.
+  Next in the plan: one-page result; then explorer and README figures.
+- One-page result written (user "Yes, write it", 2026-11-28): out/pass-result.html, published as a private
+  page [local copy in out/]. Brief item ticked. Left: explorer and README figures (refit), push; scope decision.
+- Refit started (user "to actually fit the model and do all of that", 2026-11-28). Done: sim.py divide-by-zero
+  guarded (tests pass 8/7/11/8); explorer_export note now states the pilot-2 fit. Left, in order:
+  1) PYTHONPATH=src python tools/explorer_export.py --boot 60  (check out/explorer/model.json fits)
+  2) python tools/explorer/build.py   3) python tools/readme_figures.py (window.svg captions still say
+  "it will change when pilot 2 is fitted": update to the STOP result)   4) README sections 6-7 and status:
+  state the STOP result, link out/pass-result.html   5) tests, secret scan, commit (noreply email), push.
+  6) tick brief item mggjy37jtt9.4317.
+- Refit and publish done (Sonnet, 2026-11-30): explorer_export (fits match the pass test: windows 4.59 and
+  24.0 censored), explorer rebuilt, window/casebase figures and README updated to STOP; Loos date wording
+  fixed on the result page; tests 8/7/11/8; secret scan clean; committed and pushed to the public repo.
+  One-page undergraduate explainer written as a private doc. Next: scope decision (user).

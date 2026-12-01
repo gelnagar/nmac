@@ -1,0 +1,27 @@
+{
+  "name": "pilot-2 test set",
+  "frozen_on": "2026-11-28",
+  "frozen_by": "user decision (\"Freeze them\")",
+  "rule": "The pre-registered pass test runs once on exactly these rows. Rows added or changed later are out of this test.",
+  "rows": [
+    "artois15-0509-d01",
+    "artois15-0509-d08",
+    "artois15-0509-dme",
+    "festubert15-0515-d02",
+    "festubert15-0515-dme",
+    "loos15-0925-d01",
+    "loos15-0925-d02",
+    "loos15-0925-d07",
+    "loos15-0925-d09",
+    "loos15-0925-d15",
+    "loos15-0925-d47",
+    "loos15-1013-d01",
+    "nchap15-0310-d08",
+    "nchap15-0310-dme",
+    "somme16-0701-d18",
+    "somme16-0701q-d30",
+    "ypres15-0422-f45",
+    "ypres15-0422-f87"
+  ],
+  "cases_sha256": "c4ef57595312866526c0e2fcb937f76c97de58015c07c3924dfb8fb5345d3851"
+}

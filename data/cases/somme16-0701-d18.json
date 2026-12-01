@@ -1,0 +1,209 @@
+{
+  "schema_version": "1",
+  "case_id": "somme16-0701-d18",
+  "name": "Carnoy 1 July 1916, 18th Division",
+  "date": "1916-07-01",
+  "campaign_id": "somme-1916",
+  "series_id": "flame-1916",
+  "attack_id": "somme16-0701",
+  "sector": "d18",
+  "kind": "novel",
+  "matched_to": null,
+  "row_basis": "attacker",
+  "neighbour_of": null,
+  "fame": 1,
+  "pre": {
+    "method": {
+      "value": "flame",
+      "quote": "which was to be cleared and occupied by a party from the BRIGADE_2, assisted by a large flame projector.",
+      "source_id": "src-567eb63e",
+      "confidence": 0.55,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v6"
+      },
+      "coded_at": "2026-11-19T03:13:39.214770Z"
+    },
+    "months_since_first_use": {
+      "value": 16.1,
+      "quote": "First flame-projector attack, German on the French at Malancourt 26 Feb 1915; this attack 1 Jul 1916: 491 days = 16.1 months. Clock from first use by anyone, as for gas. Confirmed by the user.",
+      "source_id": "timeline",
+      "confidence": 0.8,
+      "coder": {
+        "kind": "human",
+        "name": "user decision 2026-11-19",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-19T12:00:00Z"
+    },
+    "warning": {
+      "value": 0,
+      "quote": "The flame projector was in a fixed emplacement at the end of a Russian sap; fresh assembly trenches were avoided as likely to give warning. Nothing indicates the defender expected flame. Judgement, not quoted.",
+      "source_id": "boh-iii-p329",
+      "confidence": 0.6,
+      "coder": {
+        "kind": "human",
+        "name": "user decision 2026-11-28 (proposed by Claude)",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-28T12:00:00Z"
+    },
+    "countermeasures": {
+      "value": 0,
+      "quote": "No protection against flame was available to the defending troops. Judgement, not quoted.",
+      "source_id": "boh-iii-p329",
+      "confidence": 0.6,
+      "coder": {
+        "kind": "human",
+        "name": "user decision 2026-11-28 (proposed by Claude)",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-28T12:00:00Z"
+    },
+    "defender_experience": {
+      "value": 1,
+      "quote": "Defender had not faced British flame before (first British use, BOH iii p329 note); its own use of flame does not count under the anchor; had heard of it. Judgement.",
+      "source_id": "boh-iii-p329",
+      "confidence": 0.5,
+      "coder": {
+        "kind": "human",
+        "name": "user decision 2026-11-28 (proposed by Claude)",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-28T12:00:00Z"
+    },
+    "force_ratio": {
+      "value": 2.67,
+      "quote": "The German position was held by about 9 battalions of the NUM_1, NUM_2 Reserve and DIVISION_1.",
+      "source_id": "src-cc00660f",
+      "confidence": 0.45,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v6"
+      },
+      "coded_at": "2026-11-19T03:13:39.214770Z"
+    },
+    "front_width_km": {
+      "value": 1.21,
+      "quote": "Derived: XIII Corps had 60 heavy guns and howitzers, 'one heavy gun or howitzer for every 47 yards' = about 2,820 yd of corps front; less the 30th Division's stated 1,500 yd = about 1,320 yd = 1.21 km. Not stated in the text.",
+      "source_id": "boh-iii-p324",
+      "confidence": 0.4,
+      "coder": {
+        "kind": "human",
+        "name": "user decision 2026-11-28 (proposed by Claude)",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-28T12:00:00Z"
+    },
+    "terrain": {
+      "value": "fortified",
+      "quote": "The front system was strengthened by numerous strongpoints",
+      "source_id": "src-cc00660f",
+      "confidence": 0.7,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v6"
+      },
+      "coded_at": "2026-11-19T03:13:39.214770Z"
+    },
+    "reserves_in_reach": {
+      "value": 2,
+      "quote": "The DIVISION_5 was to be in corps reserve, assembling about PLACE_1 (2 miles behind the front)",
+      "source_id": "src-cc00660f",
+      "confidence": 0.5,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v6"
+      },
+      "coded_at": "2026-11-19T03:13:39.214770Z"
+    },
+    "objective_depth_km": {
+      "value": 1.82,
+      "quote": "The total advance was nearly two thousand yards.",
+      "source_id": "src-8fd13553",
+      "confidence": 0.7,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v6"
+      },
+      "coded_at": "2026-11-19T03:11:52.697898Z"
+    },
+    "series_position": {
+      "value": 1,
+      "quote": "First British use of a flame projector in an attack (BOH iii p329 footnote). Confirmed by the user.",
+      "source_id": "timeline",
+      "confidence": 0.8,
+      "coder": {
+        "kind": "human",
+        "name": "user decision 2026-11-19",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-19T12:00:00Z"
+    },
+    "source_quality": {
+      "value": 3,
+      "quote": "[The corps heavy artillery] gives one heavy gun or howitzer for every 47 yards ; with a field gun or howitzer to every 17 yards of front.",
+      "source_id": "src-cc00660f",
+      "confidence": 0.7,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v6"
+      },
+      "coded_at": "2026-11-19T03:13:39.214770Z"
+    }
+  },
+  "outcomes": {
+    "depth_km": {
+      "value": 1.82,
+      "quote": "the second objective, Montauban Alley, lay nearly two thousand yards from the start line; the third objective lay a short distance beyond it on the right and four hundred yards or more on the left.",
+      "source_id": "geo",
+      "confidence": 0.5,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v5"
+      },
+      "coded_at": "2026-11-19T03:15:10.641744Z"
+    },
+    "depth_km_range": [
+      1.82,
+      2.19
+    ],
+    "exploited": {
+      "value": false,
+      "quote": "Both Norfolks and Berkshire established advanced parties in the third objective, the advanced line overlooking Caterpillar Wood",
+      "source_id": "boh-iii-p338-340",
+      "confidence": 0.5,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v5"
+      },
+      "coded_at": "2026-11-19T03:15:10.641744Z"
+    },
+    "broke": {
+      "value": true,
+      "quote": "the whole alley, the second objective of the 18th Division, was in British possession.",
+      "source_id": "boh-iii-p338-340",
+      "confidence": 0.7,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v5"
+      },
+      "coded_at": "2026-11-19T03:15:10.641744Z"
+    },
+    "casualty_ratio": null,
+    "casualty_ratio_range": null
+  },
+  "what_is_new": "",
+  "location": null,
+  "front_before": null,
+  "front_after": null
+}

@@ -283,3 +283,52 @@ and a second coding. Rules P26-P31 below were drafted on Opus and approved by th
   the recommendation is STOP for the window question.
 - Not included: tanks (BOH 1916 II) and infiltration (1917-18 volumes) need
   downloads. Only on the user's say, text-only (OCR text, no PDF kept).
+
+## Pilot 2 test set frozen (2026-11-28)
+
+Frozen on the user's decision, before any pilot-2 fit. The pass test runs once on exactly these 18 rows (also in `data/frozen/pilot2.json`, with a hash of their assembled case files):
+
+- `artois15-0509-d01`
+- `artois15-0509-d08`
+- `artois15-0509-dme`
+- `festubert15-0515-d02`
+- `festubert15-0515-dme`
+- `loos15-0925-d01`
+- `loos15-0925-d02`
+- `loos15-0925-d07`
+- `loos15-0925-d09`
+- `loos15-0925-d15`
+- `loos15-0925-d47`
+- `loos15-1013-d01`
+- `nchap15-0310-d08`
+- `nchap15-0310-dme`
+- `somme16-0701-d18`
+- `somme16-0701q-d30`
+- `ypres15-0422-f45`
+- `ypres15-0422-f87`
+
+Case-file hash: `c4ef575953128665`. Known limits accepted at freezing: 3 controls of 18; 6 campaigns, 7 rows from Loos.
+
+## PL4 leak check, pilot 2 (2026-11-28): FAILS again
+
+Re-run after the pilot-1 masking fixes (prompt critique/pl4-v2, one fresh worker per attack, 18 attacks,
+53 items; result out/pl4-leak-v2.json). Battle named in 53 of 53 items and 18 of 18 attacks (median
+confidence 0.80); all 18 frozen rows named. Held/broke guessed right in 17 of 18 rows with a coded outcome.
+- Masking bug found: commanders' initials survive beside PERSON tokens ("H. E. PERSON_1", "Sir E. PERSON_1").
+- The rest is not maskable: the features themselves (first liquid fire on the British, first British night
+  attack, 35-minute bombardment, first cloud gas) and a model's general knowledge of these battles.
+Reading: masking cannot make these passages blind for a capable model. Situation codings may carry
+hindsight; the pass test reads them as they are, and this is reported as a limit, not fixed by re-coding.
+
+## Pilot 2 pass test (2026-11-28): STOP
+
+Run once on the 18 frozen rows (hash checked), tools/pass_test.py, rule fixed in that file before the run;
+result out/pass-test.json. 6 campaigns, 5 CV folds, 3 controls, 15 novel.
+- CV loss (lower is better): force ratio only 0.695 ±0.131; sim, erosion fixed 0.5: 0.673 ±0.236;
+  sim, erosion fitted 0.576 ±0.170; base rate 0.718; logistic 0.775; nearest neighbours 0.851.
+- (a) Paired gain over force ratio: fixed 0.037 (SE 0.177): fails. Fitted 0.156 (SE 0.083): holds.
+- (b) Window: fixed 4.6 months, fitted 24.0 months (censored at the horizon), ratio 5.2: fails.
+  Bootstrap (fixed) 10-90%: 0.1 to 13.6 months.
+Verdict under the pre-registered rule: STOP for the window question on these sources.
+The answer still turns on the countermeasure-erosion assumption, as in pilot 1. The fitted sim's CV gain
+is a pointer, not a pass: it is one of two versions, on 5 folds, with leaked situation codings (PL4).

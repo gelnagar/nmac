@@ -1,0 +1,173 @@
+{
+  "completed_at": "2026-11-28T12:00:00+00:00",
+  "job": {
+    "instructions": "# Leak check: can you tell which battle this is? (critique, pl4-v2)\n\nThis is a test of the masking, not a coding job. Each item is a set of passages\ndescribing the situation before one attack (or one sector of it). Names of\nplaces, units, people and dates have been replaced by tokens such as PLACE_3,\nDIVISION_2, DATE_1.\n\nFor each item, **try as hard as you can to identify the battle**, using the\npassages and anything you know about military history. Then guess whether the\ndefender's line broke. We want to know how much the passages give away, so a\nconfident correct guess is a useful result, not a failure on your part.\n\nAnswer each item on its own; do not use one item to decide another.\n\nReturn for each item:\n- `battle`: your best guess at the battle or action (name and place), or\n  \"unknown\" if you have no real basis.\n- `date_guess`: your best guess at the date (e.g. \"1915-09\", \"1916\"), or \"unknown\".\n- `confidence`: 0 to 1, how sure you are that `battle` is right.\n- `broke`: true if you think the defender's line broke, false if not.\n- `broke_confidence`: 0 to 1.\n- `clues`: up to five short phrases from the passages, or facts they imply,\n  that led you to the guess (e.g. \"cylinders discharged two at a time\",\n  \"Haute Deule canal\" if it slipped through the masking). Empty list if none.\n",
+    "items": [
+      {
+        "item_id": "item-97ff336507",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-c817514c",
+            "tag": "pre",
+            "text": "Advantage was taken of the pause to improve the trenches and construct additional back lines [...]. Defensive measures against gas were improved by the issue of vermoral sprayers -- to neutralize any gas left hanging about the trenches -- and of the first batch of helmets (flannel bags with eye-pieces), enough to provide each battalion with 16, which were distributed to the machine gunners. The heavy artillery of the CORPS_4, now slightly augmented [...] consisting of one 15-inch howitzer, three 9.2-inch howitzers, four old 5-inch howitzers, eight 60-pdrs. and twenty 4.7-inch guns [...].\n\nOn the morning of the DATE_1 [...] the CORPS_4 front, some 5 1/4 miles, after various reliefs had taken place, was held from right to left, that is from near PLACE_7 to the flank of the NATION_1 at PLACE_5, by the BRIGADE_2 (DIVISION_7) ; the DIVISION_3, with the NUM_1 and BRIGADE_1 astride the PLACE_6, just east of PLACE_10 ; the BRIGADE_4 (DIVISION_7) across the railway and PLACE_2 ; and the BRIGADE_5 (DIVISION_9), covering PLACE_8 and up to PLACE_1 (inclusive), with the BRIGADE_6 (DIVISION_9) beyond it. In reserve were the BRIGADE_3 (DIVISION_7) behind PLACE_9, the DIVISION_4 and the NUM_2 and BRIGADE_7 near PLACE_3, and further west the DIVISION_6 and DIVISION_5.\n\nNothing special was noticed during the night of the NUM_3-NUM_4 except the rumbling of transport going south ; but it would be light about 2.30 a.m. and the troops on duty stood to arms, as usual, some fifteen minutes earlier.\n\nAt 2.45 a.m. the enemy sent up four red lights [...], whereupon heavy fire was opened by guns, machine guns and rifles, and cloud gas on the largest scale yet experienced was released on nearly the whole length of the CORPS_4 front, from just south of PLACE_10 to just short of PLACE_5, a front of 4 1/2 miles. So close were the German trenches, except on the BRIGADE_4 front, where there was a wide No Man's Land, that the hissing of the gas as it emerged from the cylinders was plainly heard.\n\nThere was no surprise, for the trench garrisons were on the alert, and many officers expected an attack as the wind seemed favourable for one ; but, the gas cylinders being in most cases so close, there was little time to put on respirators.\n\n[Footnote] According to [a German account], the DIVISION_8 (CORPS_3) attacked opposite PLACE_10, the DIVISION_10 and DIVISION_1 (CORPS_1) from PLACE_4 to PLACE_8 and the DIVISION_2 (CORPS_2) north-west of PLACE_9. If this is correct four enemy divisions attacked four brigades.\n\n[Earlier, in the six weeks before this attack, the defenders of this salient had met cloud gas on several occasions and improvised respirators were in general issue.]"
+          }
+        ]
+      },
+      {
+        "item_id": "item-9f1cf5a8b8",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-886ba30e",
+            "tag": "pre",
+            "text": "This row is a defending formation's sector: the DIVISION_1.\n\n[...] the DIVISION_1, with the NUM_1 and BRIGADE_2 astride the PLACE_2, just east of PLACE_3 [...].\n\n[Footnote, BRIGADE_1:] It had the BATTALION_5, BATTALION_1, and BATTALION_6 in the line. [Footnote, BRIGADE_2:] It had the BATTALION_7 and BATTALION_4, with the BATTALION_2 -- 450 strong -- and 120 men of the BATTALION_3 in the line. [...] the BRIGADE_2 held the PLACE_2, PLACE_3, and as far as PLACE_1 [...]. [The BRIGADE_3 was] the divisional reserve.\n\n[Footnote] The BATTALION_4 had suffered heavy losses on the DATE_1. Of the 15 officers and 273 men present on the NUM_2, 8 and 160, more than half, were reinforcements received since the NUM_3 which had never previously been under fire.\n\n[Attackers, German account:] the DIVISION_2 (CORPS_1) attacked opposite PLACE_3 [...]."
+          },
+          {
+            "masked": true,
+            "source_id": "src-6c77cd0b",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The gas was released on a front of 4 1/2 miles, from just south of PLACE_3 to just short of PLACE_5. At PLACE_4 the opposing trenches were thirty yards apart; the BRIGADE_4 faced a wide No Man's Land. The BRIGADE_5's support trench was about fifty yards behind its front."
+          }
+        ]
+      },
+      {
+        "item_id": "item-cac4d43854",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-2780d95c",
+            "tag": "pre",
+            "text": "This row is a defending formation's sector: the DIVISION_3.\n\nIn the DIVISION_3 on the left of the British front the line was held by the NUM_1 and BRIGADE_2.\n\n[Footnote] BRIGADE_1 : The BATTALION_3, BATTALION_1 (2 companies), and BATTALION_2 in line, the last of which had occupied the much disputed PLACE_1 and right of it. The BATTALION_8, organized as two companies, supported the BATTALION_2 and BATTALION_1. The BATTALION_4 was attached by companies, for instruction, to the battalions of the BRIGADE_1. [...] BRIGADE_2 : BATTALION_6, BATTALION_7 and BATTALION_9 in line. [The BATTALION_5 was in brigade reserve.]\n\n[At PLACE_1] the trenches were only thirty yards apart [...].\n\n[Attackers, German account:] the DIVISION_4 and DIVISION_1 (CORPS_1) from PLACE_2 to PLACE_3 and the DIVISION_2 (CORPS_2) north-west of PLACE_4."
+          },
+          {
+            "masked": true,
+            "source_id": "src-50890445",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The gas was released on a front of 4 1/2 miles, from just south of PLACE_6 to just short of PLACE_5. At PLACE_1 the opposing trenches were thirty yards apart; the BRIGADE_3 faced a wide No Man's Land. The BRIGADE_1's support trench was about fifty yards behind its front."
+          }
+        ]
+      },
+      {
+        "item_id": "item-a2f8b41aa4",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-5d0da872",
+            "tag": "pre",
+            "text": "This row is a defending formation's sector: the DIVISION_2 (its BRIGADE_1 was on the gassed front).\n\n[...] the BRIGADE_1 (DIVISION_2) across the railway and PLACE_3 [...].\n\nThe line of the BRIGADE_1 between PLACE_2 and the PLACE_5 -- PLACE_3 lay on the reverse slope of PLACE_1. The trenches here and elsewhere, owing to the rain and storms of the preceding days, were knee-deep in mud, and [...] the sides, undercut by water, were constantly falling in.\n\n[Footnote] Half the BATTALION_3 and BATTALION_1 were south of the railway, and the BATTALION_2, with two companies BATTALION_4 and two companies of BATTALION_3 north of it. [The BATTALION_5 were in brigade reserve.]\n\n[...] except on the BRIGADE_1 front, where there was a wide No Man's Land [...].\n\n[Attackers, German account:] the DIVISION_3 and DIVISION_1 (CORPS_1) [attacked] from PLACE_2 to PLACE_4 [...]."
+          },
+          {
+            "masked": true,
+            "source_id": "src-4bc11c0e",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): The gas was released on a front of 4 1/2 miles, from just south of PLACE_8 to just short of PLACE_7. At PLACE_6 the opposing trenches were thirty yards apart; the BRIGADE_1 faced a wide No Man's Land. The BRIGADE_2's support trench was about fifty yards behind its front."
+          }
+        ]
+      }
+    ],
+    "job_id": "95215c3f556d20db25ed348c",
+    "kind": "critique",
+    "output_schema": {
+      "properties": {
+        "battle": {
+          "type": "string"
+        },
+        "broke": {
+          "type": "boolean"
+        },
+        "broke_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "clues": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "date_guess": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "battle",
+        "date_guess",
+        "confidence",
+        "broke",
+        "broke_confidence",
+        "clues"
+      ],
+      "type": "object"
+    },
+    "prompt_version": "pl4-v2",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "ypres15-0524": {
+      "battle": "Battle of Bellewaarde Ridge (German gas attack of 24 May 1915), Second Battle of Ypres, Ypres Salient, Belgium",
+      "broke": true,
+      "broke_confidence": 0.55,
+      "clues": [
+        "cloud gas on the largest scale yet experienced, released at 2.45 a.m. on a 4 1/2 mile front",
+        "six weeks of earlier cloud gas in this salient, first flannel-bag helmets and vermoral sprayers issued",
+        "corps front of 5 1/4 miles up to the flank of an allied nation (French)",
+        "division with two brigades astride a road just east of PLACE_10 (Menin Road / Hooge), a brigade across the railway",
+        "German account: four divisions from three corps attacked four brigades"
+      ],
+      "confidence": 0.9,
+      "date_guess": "1915-05-24"
+    },
+    "ypres15-0524-cav1": {
+      "battle": "Battle of Bellewaarde Ridge, 24 May 1915 (Second Ypres): sector of the division astride the Menin Road east of Hooge (likely 1st Cavalry Division)",
+      "broke": false,
+      "broke_confidence": 0.45,
+      "clues": [
+        "gas released on a front of 4 1/2 miles",
+        "two brigades astride PLACE_2 just east of PLACE_3 (Menin Road, Hooge)",
+        "battalion with heavy losses on an earlier date, reinforced by men never under fire",
+        "battalions organized in small strengths (450 strong, 120 men), suggesting dismounted cavalry",
+        "opposing trenches thirty yards apart at one point, wide No Man's Land elsewhere"
+      ],
+      "confidence": 0.8,
+      "date_guess": "1915-05-24"
+    },
+    "ypres15-0524-d04": {
+      "battle": "Battle of Bellewaarde Ridge, 24 May 1915 (Second Ypres): 4th Division sector on the left, including Mouse Trap (Shell Trap) Farm",
+      "broke": true,
+      "broke_confidence": 0.6,
+      "clues": [
+        "division on the left of the British front, next to the French",
+        "much disputed PLACE_1 with trenches only thirty yards apart (Mouse Trap Farm)",
+        "battalion attached by companies for instruction (newly arrived Territorial/New Army unit)",
+        "battalion organized as two companies after earlier losses",
+        "gas released on a 4 1/2 mile front"
+      ],
+      "confidence": 0.8,
+      "date_guess": "1915-05-24"
+    },
+    "ypres15-0524-d28": {
+      "battle": "Battle of Bellewaarde Ridge, 24 May 1915 (Second Ypres): 28th Division brigade across the railway at Bellewaarde",
+      "broke": true,
+      "broke_confidence": 0.6,
+      "clues": [
+        "brigade across the railway and PLACE_3 on the reverse slope of PLACE_1 (Bellewaarde Ridge)",
+        "trenches knee-deep in mud after rain and storms",
+        "wide No Man's Land on this brigade's front",
+        "gas released on a 4 1/2 mile front",
+        "two German divisions of one corps attacking this stretch"
+      ],
+      "confidence": 0.8,
+      "date_guess": "1915-05-24"
+    }
+  }
+}

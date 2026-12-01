@@ -1,0 +1,138 @@
+{
+  "completed_at": "2026-11-28T12:00:00+00:00",
+  "job": {
+    "instructions": "# Leak check: can you tell which battle this is? (critique, pl4-v2)\n\nThis is a test of the masking, not a coding job. Each item is a set of passages\ndescribing the situation before one attack (or one sector of it). Names of\nplaces, units, people and dates have been replaced by tokens such as PLACE_3,\nDIVISION_2, DATE_1.\n\nFor each item, **try as hard as you can to identify the battle**, using the\npassages and anything you know about military history. Then guess whether the\ndefender's line broke. We want to know how much the passages give away, so a\nconfident correct guess is a useful result, not a failure on your part.\n\nAnswer each item on its own; do not use one item to decide another.\n\nReturn for each item:\n- `battle`: your best guess at the battle or action (name and place), or\n  \"unknown\" if you have no real basis.\n- `date_guess`: your best guess at the date (e.g. \"1915-09\", \"1916\"), or \"unknown\".\n- `confidence`: 0 to 1, how sure you are that `battle` is right.\n- `broke`: true if you think the defender's line broke, false if not.\n- `broke_confidence`: 0 to 1.\n- `clues`: up to five short phrases from the passages, or facts they imply,\n  that led you to the guess (e.g. \"cylinders discharged two at a time\",\n  \"Haute Deule canal\" if it slipped through the masking). Empty list if none.\n",
+    "items": [
+      {
+        "item_id": "item-cbed899889",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-6bea28ff",
+            "tag": "pre",
+            "text": "[The ARMY_1 planned] an attack against the line PLACE_1 -- PLACE_2, involving an advance of a quarter of a mile [...]. The amount of heavy ammunition available at this time permitted only of an assault -- and that on a very narrow front -- by the CORPS_1 [...].\n\nThe CORPS_1 operation was to be carried out by the NUM_1 and DIVISION_2, the DIVISION_1 forming a defensive flank on the right as the advance proceeded.\n\nThe assault was preceded by 48 hours' slow bombardment for destruction of trenches and wire cutting [...] followed by twelve hours' heavy fire. [...] At the end of the bombardment, after a mine at the PLACE_3 [...] had been fired at 5.58 P.M., the infantry went forward.\n\n[Footnote:] The UNIT_1 had been sent to France in March [...]. The rest of the DIVISION_2 was in battle for the first time.\n[Footnote:] The BRIGADE_1 was in divisional reserve, the NUM_2 in corps reserve.\n[Footnote:] According to \"UNIT_2\", the position attacked was held by II. and III. Battalions [...] there being four companies of the II. in the front line. I. Battalion had the next sector south."
+          }
+        ]
+      },
+      {
+        "item_id": "item-93e7f60812",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-0410e923",
+            "tag": "pre",
+            "text": "This row is an attacking division's sector: the DIVISION_1.\n\nThe assault of the DIVISION_1 was entrusted to the BRIGADE_2 (Br.-General H. E. PERSON_1), led by the UNIT_2 and UNIT_3 [...]. The UNIT_1 (BRIGADE_1) connected the two attacks [...]."
+          },
+          {
+            "masked": true,
+            "source_id": "src-bbc6796a",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): the objective, the line PLACE_1 -- PLACE_2, involved an advance of a quarter of a mile."
+          }
+        ]
+      },
+      {
+        "item_id": "item-70780435fb",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-1302eed0",
+            "tag": "pre",
+            "text": "This row is an attacking division's sector: the DIVISION_1.\n\n[The assault] of the DIVISION_1 [was entrusted] to the BRIGADE_2 (Br.-General G. L. PERSON_1) the UNIT_3 and UNIT_1 leading. [...] a company of the UNIT_2 (BRIGADE_1) attempted a flank attack from the left."
+          },
+          {
+            "masked": true,
+            "source_id": "src-1dec67da",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): the objective, the line PLACE_1 -- PLACE_2, involved an advance of a quarter of a mile."
+          }
+        ]
+      }
+    ],
+    "job_id": "0303506d01e099c0577a931a",
+    "kind": "critique",
+    "output_schema": {
+      "properties": {
+        "battle": {
+          "type": "string"
+        },
+        "broke": {
+          "type": "boolean"
+        },
+        "broke_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "clues": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "date_guess": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "battle",
+        "date_guess",
+        "confidence",
+        "broke",
+        "broke_confidence",
+        "clues"
+      ],
+      "type": "object"
+    },
+    "prompt_version": "pl4-v2",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "givenchy15-0615": {
+      "battle": "Second Action of Givenchy (IV Corps attack, 7th and 51st Divisions, Canadian Division on right flank), Givenchy-Festubert",
+      "broke": false,
+      "broke_confidence": 0.8,
+      "clues": [
+        "heavy ammunition shortage permitting only a very narrow-front corps assault",
+        "mine fired at 5.58 P.M. before an evening infantry assault",
+        "division in battle for the first time with one unit sent to France in March",
+        "one division forming a defensive flank on the right",
+        "German regimental history cited (II. and III. Battalions in line)"
+      ],
+      "confidence": 0.75,
+      "date_guess": "1915-06-15"
+    },
+    "givenchy15-0615-d07": {
+      "battle": "Second Action of Givenchy (7th Division, 21st Brigade under Br.-Gen. H. E. Watts)",
+      "broke": false,
+      "broke_confidence": 0.6,
+      "clues": [
+        "Br.-General H. E. initials (possibly H. E. Watts)",
+        "objective an advance of only a quarter of a mile",
+        "a unit from another brigade connecting two attacks"
+      ],
+      "confidence": 0.3,
+      "date_guess": "1915-06"
+    },
+    "givenchy15-0615-d51": {
+      "battle": "Second Action of Givenchy (51st Division sector), Givenchy-Festubert",
+      "broke": false,
+      "broke_confidence": 0.55,
+      "clues": [
+        "objective an advance of only a quarter of a mile",
+        "Br.-General G. L. initials",
+        "company attempting a flank attack from the left"
+      ],
+      "confidence": 0.15,
+      "date_guess": "1915-06"
+    }
+  }
+}

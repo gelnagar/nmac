@@ -1,0 +1,144 @@
+{
+  "rule": "fixed in this file before the first run (2026-11-28):\n  (a) Each sim version (erosion fixed, erosion fitted) beats force ratio only in leave-campaigns-out CV:\n      mean per-campaign loss difference (force ratio minus sim) greater than one SE of that paired\n      difference across campaigns (folds, the independent units).\n  (b) The fixed-erosion and fitted-erosion windows agree within a factor of 2 (both finite).\n  PASS only if (a) and (b) both hold; otherwise STOP for the window question.",
+  "rows": [
+    "artois15-0509-d01",
+    "artois15-0509-d08",
+    "artois15-0509-dme",
+    "festubert15-0515-d02",
+    "festubert15-0515-dme",
+    "loos15-0925-d01",
+    "loos15-0925-d02",
+    "loos15-0925-d07",
+    "loos15-0925-d09",
+    "loos15-0925-d15",
+    "loos15-0925-d47",
+    "loos15-1013-d01",
+    "nchap15-0310-d08",
+    "nchap15-0310-dme",
+    "somme16-0701-d18",
+    "somme16-0701q-d30",
+    "ypres15-0422-f45",
+    "ypres15-0422-f87"
+  ],
+  "cases_sha256": "c4ef57595312866526c0e2fcb937f76c97de58015c07c3924dfb8fb5345d3851",
+  "condition_a": {
+    "Sim, erosion fixed 0.5": {
+      "diff": 0.037,
+      "se": 0.177,
+      "folds": 5,
+      "holds": false
+    },
+    "Sim, erosion fitted": {
+      "diff": 0.156,
+      "se": 0.083,
+      "folds": 5,
+      "holds": true
+    }
+  },
+  "condition_b": {
+    "fixed": 4.59,
+    "fitted": 24.0,
+    "ratio": 5.23,
+    "holds": false
+  },
+  "verdict": "STOP",
+  "report": {
+    "n": 18,
+    "campaigns": 6,
+    "attacks": 8,
+    "kinds": {
+      "control": 3,
+      "novel": 15
+    },
+    "cv": {
+      "Base rate": {
+        "loss": 0.718,
+        "se": 0.207,
+        "fame": {
+          "1": 0.443,
+          "2": 1.02,
+          "3": 0.707
+        }
+      },
+      "Force ratio only": {
+        "loss": 0.695,
+        "se": 0.131,
+        "fame": {
+          "1": 0.689,
+          "2": 0.705,
+          "3": 0.693
+        }
+      },
+      "Logistic": {
+        "loss": 0.775,
+        "se": 0.143,
+        "fame": {
+          "1": 0.825,
+          "2": 0.848,
+          "3": 0.725
+        }
+      },
+      "Nearest neighbours": {
+        "loss": 0.851,
+        "se": 0.226,
+        "fame": {
+          "1": 0.666,
+          "2": 1.434,
+          "3": 0.692
+        }
+      },
+      "Sim, erosion fixed 0.5": {
+        "loss": 0.673,
+        "se": 0.236,
+        "fame": {
+          "1": 0.401,
+          "2": 1.083,
+          "3": 0.619
+        }
+      },
+      "Sim, erosion fitted": {
+        "loss": 0.576,
+        "se": 0.17,
+        "fame": {
+          "1": 0.4,
+          "2": 0.662,
+          "3": 0.611
+        }
+      }
+    },
+    "window": {
+      "fixed": {
+        "months": 4.59,
+        "censored": false,
+        "excess_at_zero": 0.813
+      },
+      "fitted": {
+        "months": 24.0,
+        "censored": true,
+        "excess_at_zero": 0.938
+      },
+      "bootstrap": {
+        "n": 200,
+        "quantiles": {
+          "0.1": 0.11,
+          "0.9": 13.62
+        },
+        "n_boot": 200,
+        "share_no_effect": 0.055,
+        "share_at_horizon": 0.0582010582010582
+      }
+    },
+    "reference": {
+      "force_ratio": 1.5,
+      "warning": 0.0,
+      "counter": 0.0,
+      "reserves": 0.3333333333333333,
+      "objective_depth_km": 8.0
+    },
+    "observed": {
+      "broke": 12,
+      "exploited": 2,
+      "depth_median": 0.96
+    }
+  }
+}

@@ -46,7 +46,7 @@ tr.pick{cursor:pointer} tr.pick:hover{background:var(--bg)}
 <h1>Scenario explorer: what the model expects from a new-method attack</h1>
 <p class="lede">Set up an attack and the fitted model runs it a few thousand times in your browser. It returns the chance the defender's line breaks, the chance the attacker exploits into open country, and how far the attacker gets. The curve shows how fast the method's advantage fades with time since its first use.</p>
 </div>
-<div class="warnbar"><b>Read this first.</b> This model is fitted to 14 rows from 4 campaigns of 1915–16 gas and new-artillery attacks, with no control attacks. In testing it was no better than force ratio alone. Its answers show what the model believes, not what will happen. The two fits below disagree sharply about why the advantage fades, and you can switch between them.</div>
+<div class="warnbar"><b>Read this first.</b> This model failed its pre-registered test (28 November 2026: STOP). It is fitted to 18 rows from 6 campaigns of 1915–16, 15 with a new method and 3 ordinary attacks. The two fits below disagree about how long a method keeps working (4.6 months against 24 or more), and the coding was not blind. Its answers show what the model believes, not what will happen. Switch between the fits to see the disagreement.</div>
 
 <div class="grid">
 <div class="panel" id="controls">
@@ -103,7 +103,7 @@ tr.pick{cursor:pointer} tr.pick:hover{background:var(--bg)}
 <p class="sm">Click a row to load it into the explorer. "Model" is the erosion-fixed fit's own prediction for that row.</p>
 <div class="tw"><table id="cases"><thead><tr><th>Row</th><th>Date</th><th>Method</th><th class="n">Months</th><th class="n">Force ratio</th><th class="n">Broke</th><th class="n">Model P(break)</th><th class="n">Depth km</th><th class="n">Model depth</th></tr></thead><tbody></tbody></table></div>
 <p class="sm" id="portcheck"></p>
-<p class="sm">Model: Lanchester square-law attrition plus a novelty term that decays with time since first use and is eroded by warning and countermeasures (ARCHITECTURE.md §4). Stage 1 constants are fixed by assumption. Exported by tools/explorer_export.py from the PL5 primary fit.</p>
+<p class="sm">Model: Lanchester square-law attrition plus a novelty term that decays with time since first use and is eroded by warning and countermeasures (ARCHITECTURE.md §4). Stage 1 constants are fixed by assumption. Exported by tools/explorer_export.py from the pilot-2 fit on the 18 frozen rows.</p>
 </div>
 <script>
 const M = /*MODEL*/null;

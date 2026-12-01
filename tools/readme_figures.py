@@ -190,12 +190,12 @@ def window_fig():
     curves = {}
     for k in ("fixed", "fitted"):
         w = effective_window(Params(**m["fits"][k]), Reference(), n_rep=3000)
-        curves[k] = (w.taus, w.excess, w.months)
+        curves[k] = (w.taus, w.excess, w.months, w.censored)
     W, H = 980, 460
     n_rows = len(m["cases"])
-    b = DEFS + header(W, "The answer we report", "How fast the advantage fades, under the two pilot fits",
-                      f"Extra chance of breaking the line because the method was used. Pilot fit on {n_rows} rows; "
-                      "it will change when pilot 2 is fitted.")
+    b = DEFS + header(W, "The window", "How fast the advantage fades, under two versions of the model",
+                      f"Extra chance of breaking the line because the method was used. Fit on {n_rows} rows. "
+                      "The pre-registered test failed: STOP.")
     x0, x1, y0, y1 = 90, 690, 128, 360
     ymax = max(0.05, float(max(c[1].max() for c in curves.values())))
     ymax = (int(ymax * 10) + 1) / 10
@@ -210,10 +210,10 @@ def window_fig():
     b += (f'<text x="34" y="{(y0 + y1) / 2}" font-size="12" fill="{MUTED}" font-weight="500" text-anchor="middle" '
           f'transform="rotate(-90 34 {(y0 + y1) / 2})">extra chance of a break</text>')
     for k, col in (("fitted", BLUE), ("fixed", ORANGE)):
-        taus, ex, mo = curves[k]
+        taus, ex, mo, cens = curves[k]
         pts = " ".join(f"{X(a):.1f},{Y(max(e, 0)):.1f}" for a, e in zip(taus, ex))
         b += f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="2.4" stroke-linejoin="round"/>'
-        if mo == mo:  # not nan
+        if mo == mo and not cens:  # nan = no effect; censored = never halves
             half = 0.5 * float(ex[0])
             b += f'<line x1="{X(mo):.1f}" y1="{Y(half):.1f}" x2="{X(mo):.1f}" y2="{y1}" stroke="{col}" stroke-dasharray="3 3"/>'
             b += f'<circle cx="{X(mo):.1f}" cy="{Y(half):.1f}" r="4.5" fill="{BG}" stroke="{col}" stroke-width="2"/>'
@@ -228,15 +228,16 @@ def window_fig():
         yy = y0 + 62 + i * 82
         b += f'<rect x="{lx + 16}" y="{yy - 10}" width="14" height="4" rx="2" fill="{col}"/>'
         b += t(lx + 38, yy - 4, name, 13, TEXT, 600)
-        b += t(lx + 16, yy + 24, (f"{mo:.1f} months" if mo >= 1 else f"{mo * 30.4:.0f} days") if mo == mo else "no effect",
-               22, col, 600, font=MONO)
+        shown = ("no effect" if mo != mo else f"{mo:.0f}+ months" if curves[k][3]
+                 else f"{mo:.1f} months" if mo >= 1 else f"{mo * 30.4:.0f} days")
+        b += t(lx + 16, yy + 24, shown, 22, col, 600, font=MONO)
         b += t(lx + 16, yy + 44, note, 11.5, FAINT)
     b += t(lx + 16, y0 + 214, "Window = time for the extra", 11.5, MUTED)
     b += t(lx + 16, y0 + 232, "chance to halve.", 11.5, MUTED)
     b += t(28, H - 20, f"Reference attack: force ratio {Reference().force_ratio:g}, no warning, no countermeasures, "
-           f"reserves 1 of 3, objective {Reference().objective_depth_km:g} km. The two fits disagree; that is what pilot 2 tests.",
+           f"reserves 1 of 3, objective {Reference().objective_depth_km:g} km. The test allowed a factor of 2 between them.",
            12, FAINT)
-    return svg(W, H, b, "Effective window under the two pilot fits")
+    return svg(W, H, b, "Effective window under two versions of the model")
 
 
 # ------------------------------------------------------------------ casebase

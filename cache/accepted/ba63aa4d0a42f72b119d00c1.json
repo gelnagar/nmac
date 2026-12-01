@@ -1,0 +1,189 @@
+{
+  "completed_at": "2026-11-28T12:00:00+00:00",
+  "job": {
+    "instructions": "# Leak check: can you tell which battle this is? (critique, pl4-v2)\n\nThis is a test of the masking, not a coding job. Each item is a set of passages\ndescribing the situation before one attack (or one sector of it). Names of\nplaces, units, people and dates have been replaced by tokens such as PLACE_3,\nDIVISION_2, DATE_1.\n\nFor each item, **try as hard as you can to identify the battle**, using the\npassages and anything you know about military history. Then guess whether the\ndefender's line broke. We want to know how much the passages give away, so a\nconfident correct guess is a useful result, not a failure on your part.\n\nAnswer each item on its own; do not use one item to decide another.\n\nReturn for each item:\n- `battle`: your best guess at the battle or action (name and place), or\n  \"unknown\" if you have no real basis.\n- `date_guess`: your best guess at the date (e.g. \"1915-09\", \"1916\"), or \"unknown\".\n- `confidence`: 0 to 1, how sure you are that `battle` is right.\n- `broke`: true if you think the defender's line broke, false if not.\n- `broke_confidence`: 0 to 1.\n- `clues`: up to five short phrases from the passages, or facts they imply,\n  that led you to the guess (e.g. \"cylinders discharged two at a time\",\n  \"Haute Deule canal\" if it slipped through the masking). Empty list if none.\n",
+    "items": [
+      {
+        "item_id": "item-f4e6778ac8",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-5934bed4",
+            "tag": "pre",
+            "text": "The first phase of the offensive was to consist of a simultaneous assault against the German front defences by the CORPS_1, to be followed at once by a rapid advance in order to gain a footing on PLACE_3, three thousand yards beyond, before the Germans could re-establish their line. The CORPS_2 were to attack south of PLACE_2 side by side on a front of 2,400 yards between PLACE_1 and PLACE_2 (exclusive) [...]. The CORPS_3 was to attack north of PLACE_2 on a frontage of 1,600 yards astride the PLACE_9 -- PLACE_6 road towards PLACE_4 [...].\n\nThus the general idea for the first movement [...] was the forcing of a breach in the German defences at two points, 6,000 yards apart, followed by a convergent advance [...].\n\nThe second phase of the offensive was to be the continuation of the advance eastwards from PLACE_3 towards PLACE_8 and PLACE_11 and across the PLACE_7 -- PLACE_12 road, to the line PLACE_10 -- PLACE_13 in the valley of the PLACE_5.\n\nThe success of the offensive depended first and foremost on the capacity of the British artillery to break down the German front position and demoralize the defence, so as to prepare the way for the assaulting troops. The preliminary bombardment was to last forty minutes, of which the final ten minutes was to be intense."
+          },
+          {
+            "masked": true,
+            "source_id": "src-95b5c39d",
+            "tag": "pre",
+            "text": "The British commanders, on the other hand, with the experience of PLACE_2 behind them, decided to repeat the procedure adopted for the early stages of that battle. Partly by deliberate choice, and partly by force of circumstances owing to the shortage of heavy artillery and ammunition, they again arranged for a short and intense bombardment of only forty minutes, thereby hoping to retain for the infantry assault all the advantages of surprise.\n\nFor the subsequent advance no definite objective for each day was given [...]. The attacking divisions were ordered to press forward as rapidly as possible from objective to objective to the line of the PLACE_5 canal, beyond PLACE_3, a distance of six miles.\n\nThe duration and general procedure of the bombardment were little different to the arrangements made at PLACE_2. In spite of the doubled or trebled strength of the German defences, the weight of metal per yard of front to be used to demolish them was little, if any, greater."
+          },
+          {
+            "masked": true,
+            "source_id": "src-2c068827",
+            "tag": "pre",
+            "text": "[PERSON_1] informed PERSON_2 that he was prepared to employ ten divisions and about one hundred heavy and five hundred field guns in the operation, and that he would have in reserve five cavalry divisions.\n\n\"The CORPS_5, CORPS_4, DIVISION_3, DIVISION_2 (less one brigade R.F.A.) and DIVISION_1 will be in general reserve at the disposal of the Field-Marshal, Commanding-in-Chief, and will be ready to move at two hours' notice.\""
+          },
+          {
+            "masked": true,
+            "source_id": "src-d28b06a7",
+            "tag": "pre",
+            "text": "In spite of excellent ground observation over the British area from PLACE_3, the preparations and preliminaries seem to have escaped enemy notice until the DATE_1.\n\nBut the Germans had also learnt their lesson [...]. They began by increasing their trench garrison opposite the ARMY_1 front from two to three divisions ; and, according to their own account, during the eight weeks' respite given to them they devoted a prodigious amount of energy to strengthening their positions in every possible way.\n\nInstead of light field defences, there were now fortifications of a semi-permanent character which required heavy high-explosive shell to breach them. But the altered conditions, although suspected, were not fully known, despite incessant efforts to get full information of the enemy's defences by uninterrupted watching and great activity in scouting.\n\nBy this re-grouping, each regiment now held approximately 2,000 yards of front instead of 3,000 yards as prior to the battle of PLACE_2.\n\nThe only reserves of the German ARMY_2 behind the battle sector were two divisions, neither of which could be expected to reach PLACE_3 within twenty-four hours.\n\nAs regards the improvement of the defences, owing to the high water-level, which was only two to three feet below the surface, the front trenches themselves were necessarily shallow, and the chief protection therefore was given by the breastwork parapet and the breastwork parados. [...] The width of the parapet was doubled or trebled to measure fifteen to twenty feet across and heightened to six or seven feet. [...] The wire entanglement which in combination with the machine guns made the position so formidable, had been increased in breadth, and in many places remade with stouter wire."
+          }
+        ]
+      },
+      {
+        "item_id": "item-c246d59dff",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-359240fe",
+            "tag": "pre",
+            "text": "These reliefs enabled the CORPS_2 to assemble the DIVISION_2 in reserve behind the DIVISION_1, which was then concentrated in depth on its frontage of assault, 1,300 yards.\n\nOn the front of the DIVISION_1, considered as the main attacking force, there were to be, for example, 46 howitzers for demolishing the German front parapets and trenches on a frontage of fifteen hundred yards [...].\n\nKeeping the BRIGADE_1 in reserve, PERSON_1 had during the night brought the BRIGADE_2 into the assembly position behind breastworks, previously prepared, in rear of the front line.\n\n[...] No Man's Land -- here varying in width from five hundred yards on the right to a hundred on the left, and intersected by wide ditches full of water [...].\n\nThere appear to have been approximately 3 companies of the REGIMENT_1, 9 companies of REGIMENT_2, and 2 of the REGIMENT_3, of which 4 were in support, with 22 machine guns on the front of attack of the three brigades of the CORPS_1."
+          },
+          {
+            "masked": true,
+            "source_id": "src-860465c1",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): PLACE_1 lies three thousand yards beyond the German front defences. The line of the PLACE_2 canal, beyond PLACE_1, is a distance of six miles from the start."
+          }
+        ]
+      },
+      {
+        "item_id": "item-6f000b9e72",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-01318cc5",
+            "tag": "pre",
+            "text": "The DIVISION_3 was thus enabled to concentrate in depth on its assault frontage of 1,500 yards astride the PLACE_6 -- PLACE_4 road, whilst the mass of the DIVISION_2 was assembled in rear of the DIVISION_3.\n\nPERSON_1's plan was to attack with the DIVISION_3 towards PLACE_3 on a frontage of 1,400 yards astride the PLACE_6 -- PLACE_4 road. This brought him, as was known at the time, against the centre of the DIVISION_1, that is, the REGIMENT_1 and part of the REGIMENT_2. Assuming the offensive to be unexpected there would be some ten German companies (say 1,600 men) immediately available in the front and support trenches to withstand the assault of the two leading brigades (approximately 7,000 men) of the DIVISION_3.\n\nWhilst the DIVISION_3 advanced eastwards without delay, on PLACE_4, the DIVISION_2 was to follow close behind through the gap and thence, moving out right-handed, attack south-eastwards with PLACE_5 and PLACE_2 as first objectives. [...] the DIVISION_3 formed a defensive flank from PLACE_4 to PLACE_1 [...].\n\nEach German regiment had six companies in the front line and two in support, with the remaining four companies, 3,000 yards in rear in reserve [...]. Early in April fresh drafts had [...] brought the strength of each regiment to approximately 33 officers, 160 N.C.O.'s and 1,970 men.\n\n[...] two mine galleries, 285 and 830 feet long, respectively, had been driven [...] under No Man's Land, and two mines laid under the German front trench on the left sector of assault. A Bavarian account states that \"the British offensive came as a surprise on our front. No special preparations had been noticed, and even the presence of the mines driven under the front trenches of the regiment next to us had not been perceived.\"\n\n[...] the BRIGADE_2 [...] on the right, the BRIGADE_3 [...] on the left, each on a frontage of 700 yards. [...] The remaining four battalions of the BRIGADE_1 [...] were held in divisional reserve, but were to push through the NUM_1 and BRIGADE_3 directly the latter reached their first objectives.\n\n[...] No Man's Land, which, on the extreme right, was 330 yards wide, but for the greater part of the front averaged only a hundred yards."
+          },
+          {
+            "masked": true,
+            "source_id": "src-76b0e85f",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): PLACE_5 lies three thousand yards beyond the German front defences. The line of the PLACE_7 canal, beyond PLACE_5, is a distance of six miles from the start."
+          }
+        ]
+      },
+      {
+        "item_id": "item-3916b008b1",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-136a533a",
+            "tag": "pre",
+            "text": "In the CORPS_2, on the left of the CORPS_3, the DIVISION_1, which was to carry out the assault, was assembled in depth on a frontage of 800 yards, side by side with the DIVISION_3.\n\nThe German parapet on the 800-yards sector of assault, astride the PLACE_2 road, was to be demolished by 26 howitzers.\n\nThe assault was to be delivered by the DIVISION_1 [...] on an 800-yards front south of the PLACE_1 salient, the DIVISION_2 [...] holding the line on its left. The leading waves of the BRIGADE_2 [...], which had two battalions of the BRIGADE_3 with some trench mortars in rear of its left, moved forward at the same time as the BRIGADE_1 of the DIVISION_3.\n\nThere appear to have been approximately 3 companies of the REGIMENT_1, 9 companies of REGIMENT_2, and 2 of the REGIMENT_3, of which 4 were in support, with 22 machine guns on the front of attack of the three brigades of the CORPS_1."
+          },
+          {
+            "masked": true,
+            "source_id": "src-1b2e3be9",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): PLACE_3 lies three thousand yards beyond the German front defences. The line of the PLACE_4 canal, beyond PLACE_3, is a distance of six miles from the start."
+          }
+        ]
+      }
+    ],
+    "job_id": "ba63aa4d0a42f72b119d00c1",
+    "kind": "critique",
+    "output_schema": {
+      "properties": {
+        "battle": {
+          "type": "string"
+        },
+        "broke": {
+          "type": "boolean"
+        },
+        "broke_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "clues": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "date_guess": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "battle",
+        "date_guess",
+        "confidence",
+        "broke",
+        "broke_confidence",
+        "clues"
+      ],
+      "type": "object"
+    },
+    "prompt_version": "pl4-v2",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "artois15-0509": {
+      "battle": "Battle of Aubers Ridge (British First Army, south and north of Neuve Chapelle), Artois/French Flanders",
+      "broke": false,
+      "broke_confidence": 0.85,
+      "clues": [
+        "with the experience of PLACE_2 behind them (Neuve Chapelle)",
+        "breach at two points 6,000 yards apart, convergent advance onto a ridge 3,000 yards beyond",
+        "forty-minute bombardment, shortage of heavy artillery and ammunition",
+        "eight weeks' respite; breastworks because of high water-level",
+        "canal six miles beyond the ridge (Haute Deule)"
+      ],
+      "confidence": 0.9,
+      "date_guess": "1915-05-09"
+    },
+    "artois15-0509-d01": {
+      "battle": "Battle of Aubers Ridge, southern attack (I Corps, 1st Division, near Richebourg l'Avoue)",
+      "broke": false,
+      "broke_confidence": 0.8,
+      "clues": [
+        "assembly behind breastworks, No Man's Land intersected by wide water-filled ditches",
+        "howitzers to demolish German front parapets",
+        "ridge 3,000 yards beyond, canal six miles away",
+        "three brigades of the corps attacking on a narrow front"
+      ],
+      "confidence": 0.7,
+      "date_guess": "1915-05-09"
+    },
+    "artois15-0509-d08": {
+      "battle": "Battle of Aubers Ridge, northern attack (IV Corps, 8th Division at Rouges Bancs, astride the Fromelles-Aubers road)",
+      "broke": false,
+      "broke_confidence": 0.75,
+      "clues": [
+        "assault astride a road towards a village objective, defensive flank formed",
+        "two mines laid under the German front trench",
+        "Bavarian account: offensive came as a surprise",
+        "German regiments ~2,160 strength after April drafts",
+        "ridge 3,000 yards beyond, canal six miles"
+      ],
+      "confidence": 0.8,
+      "date_guess": "1915-05-09"
+    },
+    "artois15-0509-dme": {
+      "battle": "Battle of Aubers Ridge, southern attack (Indian Corps, Meerut Division, Rue du Bois sector)",
+      "broke": false,
+      "broke_confidence": 0.8,
+      "clues": [
+        "800-yard assault front south of a salient, beside another corps' division",
+        "German parapet to be demolished by 26 howitzers",
+        "22 machine guns on the front of three brigades",
+        "ridge 3,000 yards beyond, canal six miles"
+      ],
+      "confidence": 0.7,
+      "date_guess": "1915-05-09"
+    }
+  }
+}

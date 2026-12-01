@@ -1,0 +1,117 @@
+{
+  "completed_at": "2026-11-29T01:41:28+00:00",
+  "job": {
+    "instructions": "# Leak check: can you tell which battle this is? (critique, pl4-v2)\n\nThis is a test of the masking, not a coding job. Each item is a set of passages\ndescribing the situation before one attack (or one sector of it). Names of\nplaces, units, people and dates have been replaced by tokens such as PLACE_3,\nDIVISION_2, DATE_1.\n\nFor each item, **try as hard as you can to identify the battle**, using the\npassages and anything you know about military history. Then guess whether the\ndefender's line broke. We want to know how much the passages give away, so a\nconfident correct guess is a useful result, not a failure on your part.\n\nAnswer each item on its own; do not use one item to decide another.\n\nReturn for each item:\n- `battle`: your best guess at the battle or action (name and place), or\n  \"unknown\" if you have no real basis.\n- `date_guess`: your best guess at the date (e.g. \"1915-09\", \"1916\"), or \"unknown\".\n- `confidence`: 0 to 1, how sure you are that `battle` is right.\n- `broke`: true if you think the defender's line broke, false if not.\n- `broke_confidence`: 0 to 1.\n- `clues`: up to five short phrases from the passages, or facts they imply,\n  that led you to the guess (e.g. \"cylinders discharged two at a time\",\n  \"Haute Deule canal\" if it slipped through the masking). Empty list if none.\n",
+    "items": [
+      {
+        "item_id": "item-7c5cdf376b",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-cc00660f",
+            "tag": "pre",
+            "text": "The German position was held by about 9 battalions of the NUM_1, NUM_2 Reserve and DIVISION_1. The German defences consisted of a front position of several trenches, with a recently dug reserve line [...] 700 to 1,000 yards behind it. [...] The 2nd Position, some three thousand yards behind the first [...]. The 3rd Position was in course of construction. The front system was strengthened by numerous strongpoints [...].\n\n[Footnote:] The UNIT_1 (DIVISION_1) held from the PLACE_5 to the PLACE_2 -- PLACE_3 road, with the UNIT_5 (opposite the French) and UNIT_3 (DIVISION_4) in support ; and the UNIT_2 (DIVISION_2) from that road to PLACE_4 (inclusive). Attempts had been made on the night of the DATE_1/DATE_2 to relieve the NUM_3 by the UNIT_4 (DIVISION_4), but, on account of heavy fire, only 1 1/2 companies had got up to the line, the others remaining at PLACE_2.\n\nThe DIVISION_3 was to attack on the right, the NUM_4 on the left [...]. The DIVISION_5 was to be in corps reserve, assembling about PLACE_1 (2 miles behind the front) [...].\n\n[The corps heavy artillery] gives one heavy gun or howitzer for every 47 yards ; with a field gun or howitzer to every 17 yards of front. [It], combined with that of the CORPS_1 on the right, was greatly superior in numbers to the German in this sector, being nearly four to one [...].\n\nIt was decided not to attempt to cover the assault across No Man's Land by smoke [...]. Although the morning was fine, the low ground near PLACE_3, where the British and German front trenches lay, was at first hidden in mist, which cleared about 7 a.m."
+          },
+          {
+            "masked": true,
+            "source_id": "src-567eb63e",
+            "tag": "pre",
+            "text": "There had been mine fighting in May on the [sector] front, resulting in a mass of small craters which covered a width of about a hundred and fifty yards in No Man's Land close to the PLACE_3 -- PLACE_2 road. The Germans here had withdrawn from the front line after filling it with barbed wire and spiked stakes, and held the support line ; but they continued to occupy some of the craters, in which they had built dug-outs, with a few machine guns and snipers. The NUM_5 and BRIGADE_1 were to pass on either side of the crater zone, which was to be cleared and occupied by a party from the BRIGADE_2, assisted by a large flame projector.\n\n[Footnote:] This flame projector was under the direction of Major W. H. PERSON_1, R.E. [...]. The range of the flame was limited by its being in a fixed emplacement at the end of a Russian sap."
+          }
+        ]
+      },
+      {
+        "item_id": "item-066ac03f1c",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-8fd13553",
+            "tag": "pre",
+            "text": "This row is an attacking division's sector: the DIVISION_1.\n\nThe DIVISION_1, moving up the PLACE_5 and the southern slope of the PLACE_4, was to capture the first objective, PLACE_6 and PLACE_2, using its three brigades in line. These, continuing abreast, were all to go on to the second objective, PLACE_1 [...]. The total advance was nearly two thousand yards. The division was then, if possible, to push on to its third objective, a short distance only on the right but four hundred yards or more on the left [...].\n\nMajor-General PERSON_2 attacked with his three brigades in line, from right to left, the NUM_1, the NUM_2 and the NUM_3. Having been in the area since March, the units knew it well. There had been mine fighting in May on the PLACE_7 front, resulting in a mass of small craters which covered a width of about a hundred and fifty yards in No Man's Land close to the PLACE_7 -- PLACE_1 road. The Germans here had withdrawn from the front line after filling it with barbed wire and spiked stakes, and held the support line ; but they continued to occupy some of the craters, in which they had built dug-outs, with a few machine guns and snipers. The NUM_1 and BRIGADE_1 were to pass on either side of the crater zone, which was to be cleared and occupied by a party from the BRIGADE_2, assisted by a large flame projector.\n\n[Footnote:] This flame projector was under the direction of Major W. H. PERSON_1, R.E. [...]. The range of the flame was limited by its being in a fixed emplacement at the end of a Russian sap.\n\n[Footnote:] The DIVISION_1 [...] had not taken part in any previous battle.\n\nAt 7.27 a.m. two mines (one 5,000 lbs. and the other 500 lbs.), laid by the UNIT_1, were fired [...] under the enemy's parapet, at the salient PLACE_3 and at the western end of the enemy front to be attacked, in order to destroy flanking machine guns and blow in dug-outs. [...] the leading lines of the three brigades started forward from old trenches cleaned out for the purpose and from taped positions.\n\n[Footnote:] It was considered that freshly dug assembly trenches would probably give the enemy warning of the assault."
+          },
+          {
+            "masked": true,
+            "source_id": "src-a047b118",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): No Man's Land was only about two hundred yards wide. The German reserve line (first objective) lay 700 to 1,000 yards behind the front position; the total advance to the second objective was nearly two thousand yards."
+          }
+        ]
+      }
+    ],
+    "job_id": "7e12372e4ab47bf9257e83df",
+    "kind": "critique",
+    "output_schema": {
+      "properties": {
+        "battle": {
+          "type": "string"
+        },
+        "broke": {
+          "type": "boolean"
+        },
+        "broke_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "clues": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "date_guess": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "battle",
+        "date_guess",
+        "confidence",
+        "broke",
+        "broke_confidence",
+        "clues"
+      ],
+      "type": "object"
+    },
+    "prompt_version": "pl4-v2",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "somme16-0701": {
+      "battle": "First day of the Somme (Battle of Albert): XIII Corps attack on Montauban, 30th and 18th Divisions, with 9th Division in reserve",
+      "broke": true,
+      "broke_confidence": 0.85,
+      "clues": [
+        "British corps attacking with the French on its right flank (UNIT_5 'opposite the French')",
+        "mine-crater field from May fighting by the Carnoy-Montauban road, cleared with a flame projector from a Russian sap",
+        "three-position German defence with 3rd Position still under construction (Somme 1916)",
+        "artillery nearly four to one superior together with the corps on the right",
+        "morning fine but mist in the low ground, clearing about 7 a.m.; no smoke screen"
+      ],
+      "confidence": 0.85,
+      "date_guess": "1916-07-01"
+    },
+    "somme16-0701-d18": {
+      "battle": "18th (Eastern) Division at Carnoy, attacking towards Pommiers Redoubt and the Montauban ridge, first day of the Somme",
+      "broke": true,
+      "broke_confidence": 0.8,
+      "clues": [
+        "mines of 5,000 lbs and 500 lbs fired at 7.27 a.m. (Kasino Point mine)",
+        "craters from May mine fighting, cleared with a large flame projector at the end of a Russian sap",
+        "New Army division that had not taken part in any previous battle and had been in the area since March",
+        "three brigades in line with a two-thousand-yard advance to the second objective",
+        "No Man's Land about two hundred yards wide; assault from taped positions"
+      ],
+      "confidence": 0.85,
+      "date_guess": "1916-07-01"
+    }
+  }
+}

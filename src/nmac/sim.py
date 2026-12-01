@@ -163,7 +163,8 @@ def simulate(p: Params, x: Inputs, rng: np.random.Generator,
     gap_days = fixed.t_close * e_close
     depth_break = np.minimum(x.objective_depth_km,
                              fixed.d_break + fixed.v0 * x.reserves * gap_days)
-    depth_hold = fixed.d_creep * np.minimum(d_loss / beta_d, 1.0)
+    # beta_d <= 0 only when panic is total; such a row breaks at once, so depth_hold is unused there.
+    depth_hold = fixed.d_creep * np.minimum(d_loss / np.maximum(beta_d, 1e-9), 1.0)
     depth = np.where(broke, depth_break, depth_hold)
     exploited = broke & (depth >= fixed.d_zone)   # judged on true depth
     if obs_noise:

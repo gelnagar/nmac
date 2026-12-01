@@ -1,0 +1,111 @@
+{
+  "completed_at": "2026-11-29T01:41:34+00:00",
+  "job": {
+    "instructions": "# Leak check: can you tell which battle this is? (critique, pl4-v2)\n\nThis is a test of the masking, not a coding job. Each item is a set of passages\ndescribing the situation before one attack (or one sector of it). Names of\nplaces, units, people and dates have been replaced by tokens such as PLACE_3,\nDIVISION_2, DATE_1.\n\nFor each item, **try as hard as you can to identify the battle**, using the\npassages and anything you know about military history. Then guess whether the\ndefender's line broke. We want to know how much the passages give away, so a\nconfident correct guess is a useful result, not a failure on your part.\n\nAnswer each item on its own; do not use one item to decide another.\n\nReturn for each item:\n- `battle`: your best guess at the battle or action (name and place), or\n  \"unknown\" if you have no real basis.\n- `date_guess`: your best guess at the date (e.g. \"1915-09\", \"1916\"), or \"unknown\".\n- `confidence`: 0 to 1, how sure you are that `battle` is right.\n- `broke`: true if you think the defender's line broke, false if not.\n- `broke_confidence`: 0 to 1.\n- `clues`: up to five short phrases from the passages, or facts they imply,\n  that led you to the guess (e.g. \"cylinders discharged two at a time\",\n  \"Haute Deule canal\" if it slipped through the masking). Empty list if none.\n",
+    "items": [
+      {
+        "item_id": "item-84dcdc8ed8",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-50d1b5a4",
+            "tag": "pre",
+            "text": "The German position was held by about 9 battalions of the NUM_1, NUM_2 Reserve and DIVISION_1. The German defences consisted of a front position of several trenches, with a recently dug reserve line [...] 700 to 1,000 yards behind it. [...] The 2nd Position, some three thousand yards behind the first [...]. The 3rd Position was in course of construction. The front system was strengthened by numerous strongpoints [...].\n\n[Footnote:] The UNIT_1 (DIVISION_1) held from the PLACE_5 to the PLACE_2 -- PLACE_3 road, with the UNIT_5 (opposite the French) and UNIT_3 (DIVISION_4) in support ; and the UNIT_2 (DIVISION_2) from that road to PLACE_4 (inclusive). Attempts had been made on the night of the DATE_1/DATE_2 to relieve the NUM_3 by the UNIT_4 (DIVISION_4), but, on account of heavy fire, only 1 1/2 companies had got up to the line, the others remaining at PLACE_2.\n\nThe DIVISION_3 was to attack on the right, the NUM_4 on the left [...]. The DIVISION_5 was to be in corps reserve, assembling about PLACE_1 (2 miles behind the front) [...].\n\n[The corps heavy artillery] gives one heavy gun or howitzer for every 47 yards ; with a field gun or howitzer to every 17 yards of front. [It], combined with that of the CORPS_1 on the right, was greatly superior in numbers to the German in this sector, being nearly four to one [...].\n\nIt was decided not to attempt to cover the assault across No Man's Land by smoke [...]. Although the morning was fine, the low ground near PLACE_3, where the British and German front trenches lay, was at first hidden in mist, which cleared about 7 a.m."
+          }
+        ]
+      },
+      {
+        "item_id": "item-83cf6eb408",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-deddf4e8",
+            "tag": "pre",
+            "text": "This row is an attacking division's sector: the DIVISION_1.\n\n[As soon as the plan was settled,] the DIVISION_1 dug a new front trench, 150-200 yards nearer the enemy, with six communication trenches [...].\n\nThe two leading brigades of the DIVISION_1 were to capture the first objective, PLACE_4 -- PLACE_3, between PLACE_1 and PLACE_5, in two stages, by 8.28 a.m. [...] The third brigade, moving up PLACE_2, was then, at 9.30 a.m., to pass through the leading ones and capture PLACE_5, the second objective. [...]\n\nAt 7.22 a.m. there was a hurricane bombardment by six Stokes mortar batteries distributed on the divisional front at the end of special Russian saps, opened up during the previous night. At 7.30 a.m. through the mist and smoke the two leading battalions [...] advanced in quick time, with rifles slung, across No Man's Land -- which averaged 500 yards in width -- in extended lines of companies at 100 paces' distance.\n\n[Footnote:] Except these battalions, the units of the division had not taken part in any previous battle [...]."
+          },
+          {
+            "masked": true,
+            "source_id": "src-b50c92de",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): No Man's Land averaged 500 yards in width. The German reserve line (first objective) lay 700 to 1,000 yards behind the front position; PLACE_5, the second objective, beyond it."
+          }
+        ]
+      }
+    ],
+    "job_id": "6d6917a6cdd8b413fd488ac0",
+    "kind": "critique",
+    "output_schema": {
+      "properties": {
+        "battle": {
+          "type": "string"
+        },
+        "broke": {
+          "type": "boolean"
+        },
+        "broke_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "clues": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "date_guess": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "battle",
+        "date_guess",
+        "confidence",
+        "broke",
+        "broke_confidence",
+        "clues"
+      ],
+      "type": "object"
+    },
+    "prompt_version": "pl4-v2",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "somme16-0701q": {
+      "battle": "First day of the Somme, XIII Corps attack on Montauban (Maricourt-Montauban sector), France",
+      "broke": true,
+      "broke_confidence": 0.7,
+      "clues": [
+        "German unit 'opposite the French' implies British corps on the junction with the French",
+        "artillery density one heavy gun per 47 yards, nearly four to one superiority with the corps on the right",
+        "third German position still under construction",
+        "decided not to cover assault with smoke; morning mist cleared about 7 a.m.",
+        "two attacking divisions plus one division in corps reserve"
+      ],
+      "confidence": 0.6,
+      "date_guess": "1916-07-01"
+    },
+    "somme16-0701q-d30": {
+      "battle": "First day of the Somme, 30th Division attack on Montauban, France",
+      "broke": true,
+      "broke_confidence": 0.65,
+      "clues": [
+        "Stokes mortar hurricane bombardment at 7.22 a.m. from Russian saps, zero 7.30 a.m.",
+        "advance in extended lines through mist and smoke at 7.30 a.m. (1 July 1916 timetable)",
+        "division had not taken part in any previous battle except a few battalions (New Army division with regular battalions)",
+        "third brigade passing through at 9.30 a.m. to take a village as second objective",
+        "No Man's Land averaging 500 yards"
+      ],
+      "confidence": 0.45,
+      "date_guess": "1916-07-01"
+    }
+  }
+}

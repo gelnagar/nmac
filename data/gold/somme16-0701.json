@@ -21,6 +21,39 @@
         "name": "user decision 2026-11-19"
       },
       "coded_at": "2026-11-19T12:00:00Z"
+    },
+    "warning": {
+      "value": 0,
+      "quote": "The flame projector was in a fixed emplacement at the end of a Russian sap; fresh assembly trenches were avoided as likely to give warning. Nothing indicates the defender expected flame. Judgement, not quoted.",
+      "source_id": "boh-iii-p329",
+      "confidence": 0.6,
+      "coder": {
+        "kind": "human",
+        "name": "user decision 2026-11-28 (proposed by Claude)"
+      },
+      "coded_at": "2026-11-28T12:00:00Z"
+    },
+    "countermeasures": {
+      "value": 0,
+      "quote": "No protection against flame was available to the defending troops. Judgement, not quoted.",
+      "source_id": "boh-iii-p329",
+      "confidence": 0.6,
+      "coder": {
+        "kind": "human",
+        "name": "user decision 2026-11-28 (proposed by Claude)"
+      },
+      "coded_at": "2026-11-28T12:00:00Z"
+    },
+    "defender_experience": {
+      "value": 1,
+      "quote": "Defender had not faced British flame before (first British use, BOH iii p329 note); its own use of flame does not count under the anchor; had heard of it. Judgement.",
+      "source_id": "boh-iii-p329",
+      "confidence": 0.5,
+      "coder": {
+        "kind": "human",
+        "name": "user decision 2026-11-28 (proposed by Claude)"
+      },
+      "coded_at": "2026-11-28T12:00:00Z"
     }
   }
 }

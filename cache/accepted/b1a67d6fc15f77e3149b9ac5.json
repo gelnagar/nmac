@@ -1,0 +1,154 @@
+{
+  "completed_at": "2026-11-29T01:41:30+00:00",
+  "job": {
+    "instructions": "# Leak check: can you tell which battle this is? (critique, pl4-v2)\n\nThis is a test of the masking, not a coding job. Each item is a set of passages\ndescribing the situation before one attack (or one sector of it). Names of\nplaces, units, people and dates have been replaced by tokens such as PLACE_3,\nDIVISION_2, DATE_1.\n\nFor each item, **try as hard as you can to identify the battle**, using the\npassages and anything you know about military history. Then guess whether the\ndefender's line broke. We want to know how much the passages give away, so a\nconfident correct guess is a useful result, not a failure on your part.\n\nAnswer each item on its own; do not use one item to decide another.\n\nReturn for each item:\n- `battle`: your best guess at the battle or action (name and place), or\n  \"unknown\" if you have no real basis.\n- `date_guess`: your best guess at the date (e.g. \"1915-09\", \"1916\"), or \"unknown\".\n- `confidence`: 0 to 1, how sure you are that `battle` is right.\n- `broke`: true if you think the defender's line broke, false if not.\n- `broke_confidence`: 0 to 1.\n- `clues`: up to five short phrases from the passages, or facts they imply,\n  that led you to the guess (e.g. \"cylinders discharged two at a time\",\n  \"Haute Deule canal\" if it slipped through the masking). Empty list if none.\n",
+    "items": [
+      {
+        "item_id": "item-a263530f9a",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-7d5f50ef",
+            "tag": "pre",
+            "text": "The general idea for the infantry assault was similar to that of the DATE_1, though on a less ambitious scale. [...] whereas on that day the first common objective of the two attacks had been PLACE_3, entailing an advance of 3,000 yards, it was now to be the line of PLACE_2, the road from PLACE_6 to PLACE_4, roughly 1,000 yards ahead.\n\nMajor-General H. S. PERSON_1, commanding the DIVISION_2, proposed to carry out the assault by night, over the ground now so well known, in order to gain a footing in the first two lines of German trenches before dawn. [...]\n\nThe offensive was therefore to open with an assault under cover of darkness by two brigades of the DIVISION_2, the left supported by a brigade of the DIVISION_1, on a total frontage of 1,600 yards between PLACE_1 and PLACE_5, with the object of carrying the German front and support trenches. [...]\n\nA short and intense bombardment, followed by a breakthrough and an advance with unlimited objectives was thus abandoned, and replaced by the slow and deliberate [methods with limited objectives favoured by the French]."
+          },
+          {
+            "masked": true,
+            "source_id": "src-dd08ea02",
+            "tag": "pre",
+            "text": "The bombardment of the German defences on a frontage of 5,000 yards [...] was to begin on the morning of the DATE_2, and be continued without cessation throughout the NUM_1 and NUM_2. [...] a total of 433 guns and howitzers on the front of attack and co-operating on the flanks. [...] For the first time wire-cutting may be described as deliberate : every round fired on the first two days was observed, and the wire on the CORPS_1 front was effectively cut. [...] The bombardment of 36 hours originally intended was thus prolonged over a period of 60 hours.\n\nThe deliberateness of the artillery preparation [...] had necessarily discounted the factor of surprise. Nevertheless, it was hoped to obtain some of the advantages of an unexpected attack by misleading the enemy as to the hour of the assault. For this purpose feints were made during the NUM_2 and NUM_3."
+          },
+          {
+            "masked": true,
+            "source_id": "src-0cd5fadc",
+            "tag": "pre",
+            "text": "The total strength of the three brigades detailed for the first assault in this first British night attack of the war was about 10,000 infantry.\n\n[Footnote:] They were faced by the UNIT_1 which had two battalions in the front and support trenches, and the remaining battalion in reserve, making 2,200 men in all, with a large number of machine guns.\n\n[Footnote:] The disposition of the German CORPS_2 had not appreciably altered since the DATE_1 [...]. Each of these infantry regiments held its sector of front and support trenches with two battalions, the remaining battalion being in rest billets, two to three miles behind. The only other troops in this area were those in CORPS_2 reserve. [...] The German ARMY_1 had now no reserves opposite the British front."
+          }
+        ]
+      },
+      {
+        "item_id": "item-44d22e3cdd",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-b2bb5d4a",
+            "tag": "pre",
+            "text": "This row is an attacking division's sector: the DIVISION_1.\n\nThe assault of the DIVISION_1 (Major-General H. S. PERSON_3), on a similar frontage, 1,300 yards, to that of the NUM_1 Division on the DATE_1, was to be carried out by the NUM_2 (Br.-General R. PERSON_2) and NUM_3 (Br.-General A. A. PERSON_1) Brigades, with the BRIGADE_1 in support. [...] Each front line battalion had 3 platoons of its supporting battalion as a carrying party."
+          },
+          {
+            "masked": true,
+            "source_id": "src-be589360",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): the German front trench was three hundred yards from the British front breastwork. PLACE_1, the objective, was roughly 1,000 yards ahead."
+          }
+        ]
+      },
+      {
+        "item_id": "item-7e42d87619",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-f169ea9d",
+            "tag": "pre",
+            "text": "This row is an attacking division's sector: the DIVISION_1.\n\nThe DIVISION_1 (Lieut.-General Sir C. A. PERSON_2) was to assist by a simultaneous attack on a frontage of 400 yards on the immediate left of the BRIGADE_4, the BRIGADE_2 (Br.-General C. G. PERSON_1) in front line, the BRIGADE_3 in support, and the BRIGADE_1 (Br.-General W. M. PERSON_3) at PLACE_1 in reserve. [...] the DIVISION_1 was to advance and build up as rapidly as possible a left defensive flank along the line of the PLACE_2 -- PLACE_3 road."
+          },
+          {
+            "masked": true,
+            "source_id": "src-54d5a266",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): the German front trench was three hundred yards from the British front breastwork."
+          }
+        ]
+      }
+    ],
+    "job_id": "b1a67d6fc15f77e3149b9ac5",
+    "kind": "critique",
+    "output_schema": {
+      "properties": {
+        "battle": {
+          "type": "string"
+        },
+        "broke": {
+          "type": "boolean"
+        },
+        "broke_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "clues": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "date_guess": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "battle",
+        "date_guess",
+        "confidence",
+        "broke",
+        "broke_confidence",
+        "clues"
+      ],
+      "type": "object"
+    },
+    "prompt_version": "pl4-v2",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "festubert15-0515": {
+      "battle": "Battle of Festubert (night assault by British 2nd Division with Meerut Division, Richebourg l'Avoue - Festubert sector, French Flanders)",
+      "broke": false,
+      "broke_confidence": 0.6,
+      "clues": [
+        "first British night attack of the war",
+        "Major-General H. S. PERSON_1 commanding the DIVISION_2 (Horne, 2nd Division)",
+        "general idea similar to that of the DATE_1 (Aubers Ridge, 9 May)",
+        "bombardment prolonged from 36 to 60 hours, 433 guns",
+        "limited objectives favoured by the French replacing breakthrough"
+      ],
+      "confidence": 0.9,
+      "date_guess": "1915-05-15"
+    },
+    "festubert15-0515-d02": {
+      "battle": "Battle of Festubert, British 2nd Division sector (5th and 6th Brigades, 4th Guards Brigade in support)",
+      "broke": false,
+      "broke_confidence": 0.5,
+      "clues": [
+        "Major-General H. S. PERSON_3 (Horne)",
+        "frontage similar to that of the NUM_1 Division on the DATE_1 (1st Division, 9 May)",
+        "British front breastwork (Flanders lowland)",
+        "objective roughly 1,000 yards ahead",
+        "carrying parties of 3 platoons per battalion"
+      ],
+      "confidence": 0.8,
+      "date_guess": "1915-05-15"
+    },
+    "festubert15-0515-dme": {
+      "battle": "Battle of Festubert, Meerut Division sector (Garhwal Brigade in front line, left of 2nd Division)",
+      "broke": false,
+      "broke_confidence": 0.7,
+      "clues": [
+        "Lieut.-General Sir C. A. PERSON_2 (Anderson, Meerut Division)",
+        "Br.-General C. G. PERSON_1 (Blackader, Garhwal Brigade)",
+        "400 yards frontage on immediate left of BRIGADE_4",
+        "build a left defensive flank along a road",
+        "British front breastwork"
+      ],
+      "confidence": 0.75,
+      "date_guess": "1915-05-15"
+    }
+  }
+}

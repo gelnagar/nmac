@@ -1,0 +1,92 @@
+{
+  "completed_at": "2026-11-29T01:41:28+00:00",
+  "job": {
+    "instructions": "# Leak check: can you tell which battle this is? (critique, pl4-v2)\n\nThis is a test of the masking, not a coding job. Each item is a set of passages\ndescribing the situation before one attack (or one sector of it). Names of\nplaces, units, people and dates have been replaced by tokens such as PLACE_3,\nDIVISION_2, DATE_1.\n\nFor each item, **try as hard as you can to identify the battle**, using the\npassages and anything you know about military history. Then guess whether the\ndefender's line broke. We want to know how much the passages give away, so a\nconfident correct guess is a useful result, not a failure on your part.\n\nAnswer each item on its own; do not use one item to decide another.\n\nReturn for each item:\n- `battle`: your best guess at the battle or action (name and place), or\n  \"unknown\" if you have no real basis.\n- `date_guess`: your best guess at the date (e.g. \"1915-09\", \"1916\"), or \"unknown\".\n- `confidence`: 0 to 1, how sure you are that `battle` is right.\n- `broke`: true if you think the defender's line broke, false if not.\n- `broke_confidence`: 0 to 1.\n- `clues`: up to five short phrases from the passages, or facts they imply,\n  that led you to the guess (e.g. \"cylinders discharged two at a time\",\n  \"Haute Deule canal\" if it slipped through the masking). Empty list if none.\n",
+    "items": [
+      {
+        "item_id": "item-f537294a63",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-ff759887",
+            "tag": "pre",
+            "text": "[...] the attack of the ARMY_1 was begun at noon by a bombardment, carried out by fifty-four heavy howitzers, eighty-six field howitzers, 286 field guns and nineteen counter-batteries, and continued for two hours. [...] The CORPS_1 was to recover both PLACE_1 and PLACE_4.\n\nOn the front of the CORPS_1, the attack on PLACE_1 was delivered by two brigades of the DIVISION_1. On the right, the BRIGADE_1 -- leaving the BATTALION_1, its right battalion, in the line in PLACE_3 south of the PLACE_5 road -- was to make another effort to retake the lost sector of PLACE_3 north of the road, and also to establish itself in the easternmost corner of PLACE_1. On the left the BRIGADE_2 was to overrun PLACE_1, and consolidate a front from their eastern corner northwards to PLACE_2, gaining touch there with the DIVISION_2, attacking on its left. Here no gas had been installed, but smoke candles and smoke grenades were available and were used."
+          },
+          {
+            "masked": true,
+            "source_id": "src-9c33d52d",
+            "tag": "pre",
+            "text": "On the NUM_1, the German battle line was reorganized. The DIVISION_6 in front of PLACE_8, extended its right [...]. The DIVISION_5 took over from that road to PLACE_6, in the second position [...]. The DIVISION_3, greatly reduced in numbers as it had borne almost the entire weight of the British assault on the NUM_2, was now only responsible for the front from PLACE_6. to PLACE_1 (inclusive). From here northwards to the PLACE_7 canal the line continued to be held by the DIVISION_4 [...]."
+          },
+          {
+            "masked": true,
+            "source_id": "src-1c9d5807",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): On the right of the BRIGADE_1 there were one hundred and fifty yards of No Man's Land to cross, to a sector of PLACE_3 two hundred and fifty yards long. The left of the BRIGADE_1 had further to go, across the open south of PLACE_1. The BRIGADE_2 attacked PLACE_1 across open ground; no distance is stated."
+          }
+        ]
+      }
+    ],
+    "job_id": "8e10da173000c900417a808a",
+    "kind": "critique",
+    "output_schema": {
+      "properties": {
+        "battle": {
+          "type": "string"
+        },
+        "broke": {
+          "type": "boolean"
+        },
+        "broke_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "clues": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "date_guess": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "battle",
+        "date_guess",
+        "confidence",
+        "broke",
+        "broke_confidence",
+        "clues"
+      ],
+      "type": "object"
+    },
+    "prompt_version": "pl4-v2",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "loos15-1013q": {
+      "battle": "Battle of Loos, Action of the Hohenzollern Redoubt (XI Corps / 12th Division attack on the Quarries and Gun Trench, with 46th Division on the left), near Auchy-les-Mines / Hulluch",
+      "broke": false,
+      "broke_confidence": 0.8,
+      "clues": [
+        "German division that bore the British assault of the NUM_2 (25 September) now holding a reduced front; line north to PLACE_7 canal (La Bassee canal)",
+        "CORPS_1 to recover both PLACE_1 and PLACE_4 (the Quarries and Hohenzollern Redoubt)",
+        "lost sector of PLACE_3 north of the PLACE_5 road (Gun Trench, Vermelles-Hulluch road)",
+        "two-hour bombardment from noon; gas installed elsewhere but only smoke candles here",
+        "brigade to gain touch with DIVISION_2 attacking on its left (46th Division)"
+      ],
+      "confidence": 0.8,
+      "date_guess": "1915-10-13"
+    }
+  }
+}

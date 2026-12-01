@@ -1,0 +1,111 @@
+{
+  "completed_at": "2026-11-29T01:41:26+00:00",
+  "job": {
+    "instructions": "# Leak check: can you tell which battle this is? (critique, pl4-v2)\n\nThis is a test of the masking, not a coding job. Each item is a set of passages\ndescribing the situation before one attack (or one sector of it). Names of\nplaces, units, people and dates have been replaced by tokens such as PLACE_3,\nDIVISION_2, DATE_1.\n\nFor each item, **try as hard as you can to identify the battle**, using the\npassages and anything you know about military history. Then guess whether the\ndefender's line broke. We want to know how much the passages give away, so a\nconfident correct guess is a useful result, not a failure on your part.\n\nAnswer each item on its own; do not use one item to decide another.\n\nReturn for each item:\n- `battle`: your best guess at the battle or action (name and place), or\n  \"unknown\" if you have no real basis.\n- `date_guess`: your best guess at the date (e.g. \"1915-09\", \"1916\"), or \"unknown\".\n- `confidence`: 0 to 1, how sure you are that `battle` is right.\n- `broke`: true if you think the defender's line broke, false if not.\n- `broke_confidence`: 0 to 1.\n- `clues`: up to five short phrases from the passages, or facts they imply,\n  that led you to the guess (e.g. \"cylinders discharged two at a time\",\n  \"Haute Deule canal\" if it slipped through the masking). Empty list if none.\n",
+    "items": [
+      {
+        "item_id": "item-3a855f1310",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-01d16acb",
+            "tag": "pre",
+            "text": "From [the] ridge, situated on the eastern side of the lake, the enemy was able to overlook the greater part of the ground east of PLACE_4. A minor operation -- timed to coincide with and assist as a diversion the attacks at PLACE_2 -- was therefore planned by the CORPS_1 (Lieut.-General Sir E. PERSON_1). Its object was to improve the position by the capture of the ridge, which would deprive the enemy of observation, and at the same time straighten out the re-entrant in the British line between PLACE_3 and PLACE_1. General PERSON_2 (ARMY_1) attached UNIT_2, with a very limited allotment of ammunition, and UNIT_1 to the CORPS_1 for the attack.\n\n[Footnote: the guns, with total allotment of ammunition, were] 9.2-inch howitzers 8 (300 rounds); 6-inch guns 2 (100); 6-inch howitzers 8 (450); 60-pdrs. 8 (1,200); 4.7-inch 6 (2,000). The divisional artillery employed included: 5-inch howitzers 6 (500 rounds); 4.5-inch howitzers 12 (2,000); 18-pdrs. 66 (12,000); 2.75-inch 4 (400).\n\nThe wire, being hidden for the most part by the remains of trees, was impossible to reach and cut with shrapnel ; high explosive shell was therefore used and proved very effective [...]. Eight lines of jumping-off trenches, four behind the front trenches and four behind the support line were dug ; but, all the ground being under observation, they were discovered and ranged on by the enemy, and to save the troops from being heavily shelled whilst waiting for the assault it was decided to attack at dawn. [...] Reliance was placed on surprise as to time rather than deception as to the place of attack. Unfortunately the German observation posts on [the] ridge were too far away to be taken in the first rush ; they commanded all the ground over which the advance was made."
+          }
+        ]
+      },
+      {
+        "item_id": "item-31b95b44a0",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-3c11e7b6",
+            "tag": "pre",
+            "text": "This row is an attacking division's sector: the DIVISION_2.\n\nThe actual assault was entrusted to the NUM_1 and BRIGADE_2 of the DIVISION_2 (Major-General J. A. L. PERSON_1), which relieved the BRIGADE_3 in the line on the night of the NUM_2/NUM_3, and formed up in four lines undiscovered by the enemy. [...]\n\nThe attack was divided into three stages : the first objective was the German front line ; the second, the line of the road from PLACE_1 to [the] Farm ; and the final one the trench on the edge of the lake. [...]\n\n[Footnote:] the BRIGADE_4 had [...] 3,663 [men]. The BRIGADE_1 of the DIVISION_1, assembled south-east of PLACE_2, [was available to the CORPS_1]."
+          },
+          {
+            "masked": true,
+            "source_id": "src-d85b3218",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): on the front of attack the enemy's trenches were about fifty yards distant in the centre, and about two hundred on the flanks. The final objective, the trench on the edge of the lake, is not given a distance."
+          }
+        ]
+      }
+    ],
+    "job_id": "a7df52d39cbe0338a52aadcd",
+    "kind": "critique",
+    "output_schema": {
+      "properties": {
+        "battle": {
+          "type": "string"
+        },
+        "broke": {
+          "type": "boolean"
+        },
+        "broke_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "clues": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "date_guess": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "battle",
+        "date_guess",
+        "confidence",
+        "broke",
+        "broke_confidence",
+        "clues"
+      ],
+      "type": "object"
+    },
+    "prompt_version": "pl4-v2",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "bellewaarde15-0616": {
+      "battle": "Second attack on Bellewaarde (Bellewaarde Ridge, east of Ypres), V Corps subsidiary attack timed with Loos",
+      "broke": false,
+      "broke_confidence": 0.6,
+      "clues": [
+        "ridge situated on the eastern side of the lake (Bellewaarde Lake)",
+        "diversion timed with the attacks at PLACE_2 (Loos)",
+        "Lieut.-General Sir E. PERSON_1 commanding CORPS_1 (Allenby, V Corps)",
+        "re-entrant between PLACE_3 and PLACE_1 (Hooge / Railway Wood)",
+        "very limited allotment of ammunition, attack at dawn"
+      ],
+      "confidence": 0.8,
+      "date_guess": "1915-09-25"
+    },
+    "bellewaarde15-0616-d03": {
+      "battle": "Second attack on Bellewaarde (Bellewaarde Ridge, east of Ypres), 3rd Division sector",
+      "broke": false,
+      "broke_confidence": 0.55,
+      "clues": [
+        "Major-General J. A. L. PERSON_1 (Haldane, 3rd Division)",
+        "second objective road to [the] Farm (Bellewaarde Farm)",
+        "final objective trench on the edge of the lake",
+        "enemy trenches fifty yards distant in the centre",
+        "two brigades assault, a reserve brigade of another division available to the corps"
+      ],
+      "confidence": 0.8,
+      "date_guess": "1915-09-25"
+    }
+  }
+}

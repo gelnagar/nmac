@@ -1,0 +1,111 @@
+{
+  "completed_at": "2026-11-28T00:00:00+00:00",
+  "job": {
+    "instructions": "# Leak check: can you tell which battle this is? (critique, pl4-v2)\n\nThis is a test of the masking, not a coding job. Each item is a set of passages\ndescribing the situation before one attack (or one sector of it). Names of\nplaces, units, people and dates have been replaced by tokens such as PLACE_3,\nDIVISION_2, DATE_1.\n\nFor each item, **try as hard as you can to identify the battle**, using the\npassages and anything you know about military history. Then guess whether the\ndefender's line broke. We want to know how much the passages give away, so a\nconfident correct guess is a useful result, not a failure on your part.\n\nAnswer each item on its own; do not use one item to decide another.\n\nReturn for each item:\n- `battle`: your best guess at the battle or action (name and place), or\n  \"unknown\" if you have no real basis.\n- `date_guess`: your best guess at the date (e.g. \"1915-09\", \"1916\"), or \"unknown\".\n- `confidence`: 0 to 1, how sure you are that `battle` is right.\n- `broke`: true if you think the defender's line broke, false if not.\n- `broke_confidence`: 0 to 1.\n- `clues`: up to five short phrases from the passages, or facts they imply,\n  that led you to the guess (e.g. \"cylinders discharged two at a time\",\n  \"Haute Deule canal\" if it slipped through the masking). Empty list if none.\n",
+    "items": [
+      {
+        "item_id": "item-c4be1fdde9",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-9c752431",
+            "tag": "pre",
+            "text": "Rumours of German retaliation, by an attack along the PLACE_1, were current on the NUM_1, but it did not take place until the morning of the NUM_2, and then against the PLACE_2 sector, held by the BRIGADE_1 (Br.-General O. S. W. PERSON_1) of the DIVISION_1 (Major-General V. PERSON_2), which had taken over the sector a week before. [...] The sector had an evil reputation for being subject to incessant sniping and bombing, besides trench-mortaring and shell-fire ; but on the night of the NUM_3/NUM_2, when the two battalions took over from the very tired and worn UNIT_1 and UNIT_2, there was ominous silence. No notice was taken by the enemy of the noise inseparable from a relief, and even a few bombs thrown by the new comers into the German trenches -- in places only fifteen feet away -- provoked no reply. Half an hour before dawn the trench garrison stood to arms and there was still complete quiet. Then at 3.15 a.m., with dramatic suddenness came the carefully planned German stroke. The site of the stables of the chateau was blown up, whilst a sudden hissing sound was heard by the two companies of the UNIT_1 on either side of the crater, and a bright crimson glare over the crater turned the whole scene red. Jets of flame as if from a line of powerful fire-hoses, spraying fire instead of water, shot across the front trenches of the UNIT_1 and a thick black cloud formed. It was the first attack on the British with liquid fire.\n\n[Footnote:] The \"medium\" liquid fire projectors (Flammenwerfer) used on this occasion -- later there was a \"small\" and a \"large\" pattern -- were cylinders containing an inflammatory mixture under pressure, with flexible tube nozzles, carried, like a portable fire extinguisher, strapped to the back of a man. The mixture was ignited at the nozzle, and produced a spurt of flame and then opaque black smoke, the incendiary effect not extending more than twenty-five or thirty yards."
+          }
+        ]
+      },
+      {
+        "item_id": "item-3004764efc",
+        "passages": [
+          {
+            "masked": true,
+            "source_id": "src-d8736678",
+            "tag": "pre",
+            "text": "This row is a defending formation's sector: the BRIGADE_1.\n\nThe UNIT_1 (Lieut.-Colonel R. C. PERSON_1) held the front at the PLACE_2 crater, with the UNIT_2 (Lieut.-Colonel G. A. P. PERSON_2) on its right. The crater itself was untenable, owing to constant trench-mortaring and \"strafing\", and the trenches, dry but dilapidated beyond measure, ran up to the lip on either side, with no definite connexion round the crater.\n\n[Divisional reserve:] The third brigade of the DIVISION_1, then in rest billets west of PLACE_1 [...]."
+          },
+          {
+            "masked": true,
+            "source_id": "src-df5775af",
+            "tag": "pre",
+            "text": "Geography (distances as stated in the source): No Man's Land was some seventy to one hundred and fifty yards wide; the German trenches were in places only fifteen feet away. Three hundred yards of open ground lay between the front and support lines in PLACE_4 and PLACE_3."
+          }
+        ]
+      }
+    ],
+    "job_id": "aef3ffad2f92c80ada706e38",
+    "kind": "critique",
+    "output_schema": {
+      "properties": {
+        "battle": {
+          "type": "string"
+        },
+        "broke": {
+          "type": "boolean"
+        },
+        "broke_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "clues": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "date_guess": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "battle",
+        "date_guess",
+        "confidence",
+        "broke",
+        "broke_confidence",
+        "clues"
+      ],
+      "type": "object"
+    },
+    "prompt_version": "pl4-v2",
+    "schema_version": "1"
+  },
+  "model": "claude-opus-5-5",
+  "model_mismatch": false,
+  "outputs": {
+    "hooge15-0730": {
+      "battle": "German liquid-fire attack at Hooge (Ypres Salient), 41st Brigade, 14th (Light) Division",
+      "broke": true,
+      "broke_confidence": 0.85,
+      "clues": [
+        "It was the first attack on the British with liquid fire",
+        "stables of the chateau was blown up beside a crater",
+        "Br.-General O. S. W. PERSON_1 (initials fit Nugent) and Major-General V. PERSON_2 (Couper)",
+        "German retaliation after a recent British mine/crater action",
+        "German trenches in places only fifteen feet away"
+      ],
+      "confidence": 0.95,
+      "date_guess": "1915-07-30"
+    },
+    "hooge15-0730-b41": {
+      "battle": "German liquid-fire attack at Hooge crater (Ypres Salient), 41st Brigade, 14th (Light) Division",
+      "broke": true,
+      "broke_confidence": 0.7,
+      "clues": [
+        "front held at the PLACE_2 crater, crater itself untenable",
+        "Lieut.-Colonel R. C. PERSON_1 and Lieut.-Colonel G. A. P. PERSON_2 (initials fit Maclachlan and Rennie)",
+        "German trenches in places only fifteen feet away",
+        "Three hundred yards of open ground between front and support lines in two named places (woods behind Hooge)",
+        "No Man's Land seventy to one hundred and fifty yards wide"
+      ],
+      "confidence": 0.6,
+      "date_guess": "1915-07-30"
+    }
+  }
+}

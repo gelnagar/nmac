@@ -1,0 +1,15 @@
+{
+  "pre": {
+    "front_width_km": {
+      "value": 1.21,
+      "quote": "Derived: XIII Corps had 60 heavy guns and howitzers, 'one heavy gun or howitzer for every 47 yards' = about 2,820 yd of corps front; less the 30th Division's stated 1,500 yd = about 1,320 yd = 1.21 km. Not stated in the text.",
+      "source_id": "boh-iii-p324",
+      "confidence": 0.4,
+      "coder": {
+        "kind": "human",
+        "name": "user decision 2026-11-28 (proposed by Claude)"
+      },
+      "coded_at": "2026-11-28T12:00:00Z"
+    }
+  }
+}

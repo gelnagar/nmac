@@ -1,0 +1,26 @@
+{
+  "pre": {
+    "front_width_km": {
+      "value": 1.37,
+      "quote": "It had cleared the Germans off a frontage of fifteen hundred yards to a depth of two thousand yards [1,500 yd = 1.37 km]",
+      "source_id": "boh-iii-p334-335",
+      "confidence": 0.7,
+      "coder": {
+        "kind": "human",
+        "name": "user decision 2026-11-28 (read by Claude from the passage)"
+      },
+      "coded_at": "2026-11-28T12:00:00Z"
+    },
+    "objective_depth_km": {
+      "value": 1.83,
+      "quote": "[the division was] reaching and holding its second objective; It had cleared the Germans off a frontage of fifteen hundred yards to a depth of two thousand yards [2,000 yd = 1.83 km]",
+      "source_id": "boh-iii-p334-335",
+      "confidence": 0.65,
+      "coder": {
+        "kind": "human",
+        "name": "user decision 2026-11-28 (read by Claude from the passage)"
+      },
+      "coded_at": "2026-11-28T12:00:00Z"
+    }
+  }
+}

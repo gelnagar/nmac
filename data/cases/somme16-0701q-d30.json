@@ -1,0 +1,206 @@
+{
+  "schema_version": "1",
+  "case_id": "somme16-0701q-d30",
+  "name": "Montauban 1 July 1916, 30th Division",
+  "date": "1916-07-01",
+  "campaign_id": "somme-1916",
+  "series_id": null,
+  "attack_id": "somme16-0701q",
+  "sector": "d30",
+  "kind": "control",
+  "matched_to": null,
+  "row_basis": "attacker",
+  "neighbour_of": "somme16-0701",
+  "fame": 1,
+  "pre": {
+    "method": {
+      "value": "none",
+      "quote": "It was decided not to attempt to cover the assault across No Man's Land by smoke",
+      "source_id": "src-50d1b5a4",
+      "confidence": 0.55,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v6"
+      },
+      "coded_at": "2026-11-19T03:11:52.674564Z"
+    },
+    "months_since_first_use": {
+      "value": 0.0,
+      "quote": "Neighbour control (P17): no flame on this front; 0 by rule.",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-18T12:00:00Z"
+    },
+    "warning": {
+      "value": 0,
+      "quote": "It was decided not to attempt to cover the assault across No Man's Land by smoke",
+      "source_id": "src-50d1b5a4",
+      "confidence": 0.55,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v6"
+      },
+      "coded_at": "2026-11-19T03:11:52.674564Z"
+    },
+    "countermeasures": {
+      "value": 0,
+      "quote": "It was decided not to attempt to cover the assault across No Man's Land by smoke",
+      "source_id": "src-50d1b5a4",
+      "confidence": 0.55,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v6"
+      },
+      "coded_at": "2026-11-19T03:11:52.674564Z"
+    },
+    "defender_experience": {
+      "value": 0,
+      "quote": "It was decided not to attempt to cover the assault across No Man's Land by smoke",
+      "source_id": "src-50d1b5a4",
+      "confidence": 0.55,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v6"
+      },
+      "coded_at": "2026-11-19T03:11:52.674564Z"
+    },
+    "force_ratio": {
+      "value": 2.67,
+      "quote": "The German position was held by about 9 battalions of the NUM_1, NUM_2 Reserve and DIVISION_1.",
+      "source_id": "src-50d1b5a4",
+      "confidence": 0.45,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v6"
+      },
+      "coded_at": "2026-11-19T03:11:52.674564Z"
+    },
+    "front_width_km": {
+      "value": 1.37,
+      "quote": "It had cleared the Germans off a frontage of fifteen hundred yards to a depth of two thousand yards [1,500 yd = 1.37 km]",
+      "source_id": "boh-iii-p334-335",
+      "confidence": 0.7,
+      "coder": {
+        "kind": "human",
+        "name": "user decision 2026-11-28 (read by Claude from the passage)",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-28T12:00:00Z"
+    },
+    "terrain": {
+      "value": "fortified",
+      "quote": "The front system was strengthened by numerous strongpoints",
+      "source_id": "src-50d1b5a4",
+      "confidence": 0.7,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v6"
+      },
+      "coded_at": "2026-11-19T03:11:52.674564Z"
+    },
+    "reserves_in_reach": {
+      "value": 2,
+      "quote": "The DIVISION_5 was to be in corps reserve, assembling about PLACE_1 (2 miles behind the front)",
+      "source_id": "src-50d1b5a4",
+      "confidence": 0.5,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v6"
+      },
+      "coded_at": "2026-11-19T03:11:52.674564Z"
+    },
+    "objective_depth_km": {
+      "value": 1.83,
+      "quote": "[the division was] reaching and holding its second objective; It had cleared the Germans off a frontage of fifteen hundred yards to a depth of two thousand yards [2,000 yd = 1.83 km]",
+      "source_id": "boh-iii-p334-335",
+      "confidence": 0.65,
+      "coder": {
+        "kind": "human",
+        "name": "user decision 2026-11-28 (read by Claude from the passage)",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-28T12:00:00Z"
+    },
+    "series_position": {
+      "value": 1,
+      "quote": "Control: no new method; ordinary attack (P26).",
+      "source_id": "timeline",
+      "confidence": 0.95,
+      "coder": {
+        "kind": "human",
+        "name": "pilot-timeline",
+        "prompt_version": null
+      },
+      "coded_at": "2026-11-18T12:00:00Z"
+    },
+    "source_quality": {
+      "value": 3,
+      "quote": "[The corps heavy artillery] gives one heavy gun or howitzer for every 47 yards ; with a field gun or howitzer to every 17 yards of front.",
+      "source_id": "src-50d1b5a4",
+      "confidence": 0.7,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v6"
+      },
+      "coded_at": "2026-11-19T03:11:52.674564Z"
+    }
+  },
+  "outcomes": {
+    "depth_km": {
+      "value": 1.82,
+      "quote": "It had cleared the Germans off a frontage of fifteen hundred yards to a depth of two thousand yards",
+      "source_id": "boh-iii-p334-335",
+      "confidence": 0.75,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v5"
+      },
+      "coded_at": "2026-11-19T03:15:10.641744Z"
+    },
+    "depth_km_range": null,
+    "exploited": {
+      "value": false,
+      "quote": "But failure on other parts of the British battle line led to Major-General Shea being ordered to delay the initiation of the further phases",
+      "source_id": "boh-iii-p334-335",
+      "confidence": 0.45,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v5"
+      },
+      "coded_at": "2026-11-19T03:15:10.641744Z"
+    },
+    "broke": {
+      "value": true,
+      "quote": "Across Caterpillar Valley beyond could be seen several hundreds more [Germans] streaming northwards [...]. The last to leave were the German field artillerymen, driven from their guns in Caterpillar Valley",
+      "source_id": "boh-iii-p334-335",
+      "confidence": 0.85,
+      "coder": {
+        "kind": "model",
+        "name": "claude-opus-5-5",
+        "prompt_version": "v5"
+      },
+      "coded_at": "2026-11-19T03:15:10.641744Z"
+    },
+    "casualty_ratio": null,
+    "casualty_ratio_range": null
+  },
+  "what_is_new": "",
+  "location": null,
+  "front_before": null,
+  "front_after": null
+}
