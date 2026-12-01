@@ -166,6 +166,7 @@ summary { cursor: pointer; color: var(--muted); font-weight: 500; }
     <div>
       <h2>How the lines were drawn</h2>
       <div id="method"></div>
+      <p>While a line moves it wobbles slightly. The wobble is added for effect, and the positions in between are not known. The lines are also smoothly joined where neighbouring formations' lines overlap or stop short, and where they meet the unmoved front. Those joins are not historical; measurements use the traced lines.</p>
     </div>
     <div>
       <h2>Accuracy</h2>
@@ -233,6 +234,21 @@ function resample(xy, n) {
   return out;
 }
 const N = 90;
+// Cosmetic wobble while a line moves. It is not data: smooth value noise across neighbouring points and
+// over the movement, zero at both ends so the traced lines are drawn exactly, off for reduced motion.
+const JITTER = 0.02;
+const hash = (i, j) => { const s = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return s - Math.floor(s); };
+function vnoise(x, y) {
+  const i = Math.floor(x), j = Math.floor(y), s = f => f * f * (3 - 2 * f), mix = (a, b, f) => a + (b - a) * f;
+  const fx = s(x - i), fy = s(y - j);
+  return 2 * mix(mix(hash(i, j), hash(i + 1, j), fx), mix(hash(i, j + 1), hash(i + 1, j + 1), fx), fy) - 1;
+}
+const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function wobble(t, k, seed, beats) {
+  if (STILL || t <= 0 || t >= 1) return t;
+  const w = JITTER * Math.sin(Math.PI * t) * vnoise(k / 6 + seed * 37.3, t * beats);
+  return Math.min(1, Math.max(0, t + w));
+}
 
 // ---- layers
 const gUnder = el("g", { id: "under" }, svg);
@@ -289,12 +305,55 @@ if (D.front) el("path", { class: "start", d: curve(D.front.xy), "vector-effect":
 // At the two keyframes the drawn line is the traced line itself; in between,
 // each of N points moves straight from its start-line place to its night-line place.
 let T = 1;
-const KEY_END = rows.map(o => o.r.night ? o.r.night.xy : o.r.start.xy);
+// Display only, not history: make the formation lines one continuous front. Neighbours that touch at the start
+// stay touching: overlapping tails are trimmed and any gap is eased closed. Outer ends are eased back to the
+// unmoved front. Measurements and data still use the traced lines.
+const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+function joinPlan(S, E) {
+  const cut = S.map(() => [0, 1]), linked = S.map(() => false), n = S[0].length - 1, reach = Math.round(n * 0.4);
+  for (let j = 0; j + 1 < S.length; j++) {
+    if (dist(S[j][n], S[j + 1][0]) > 0.05) continue;
+    let best = Infinity, a = n, b = 0;
+    for (let x = n; x >= n - reach; x--) for (let y = 0; y <= reach; y++) {
+      const d = dist(E[j][x], E[j + 1][y]) + 0.0005 * (n - x + y);
+      if (d < best) { best = d; a = x; b = y; }
+    }
+    cut[j][1] = a / n; cut[j + 1][0] = b / n; linked[j] = true;
+  }
+  // an outer end is tied back to the unmoved front only if that does not fold the line back on itself
+  const m = Math.round(n * 0.2), folds = (tip, inner, to) => { const tx = tip[0] - inner[0], ty = tip[1] - inner[1], dx = to[0] - tip[0], dy = to[1] - tip[1];
+    return tx * dx + ty * dy < -0.2 * Math.hypot(tx, ty) * Math.hypot(dx, dy); };
+  const tie = E.map((e, j) => [!folds(e[0], e[m], S[j][0]), !folds(e[n], e[n - m], S[j][n])]);
+  return { cut, linked, tie };
+}
+function joined(lines, S, plan, T, flank) {
+  const n = lines[0].length - 1, W = Math.round(n * 0.35);
+  const L = lines.map((c, j) => {
+    const lo = T * plan.cut[j][0], hi = 1 - T * (1 - plan.cut[j][1]);
+    return c.map((_, k) => { const x = (lo + (hi - lo) * k / n) * n, i = Math.min(n - 1, Math.floor(x)), u = x - i;
+      return [c[i][0] + u * (c[i + 1][0] - c[i][0]), c[i][1] + u * (c[i + 1][1] - c[i][1])]; });
+  });
+  // move one end of line j to target, spreading the change smoothly over the W points nearest that end
+  const pull = (j, atEnd, target) => {
+    const tip = L[j][atEnd ? n : 0], dx = target[0] - tip[0], dy = target[1] - tip[1];
+    L[j] = L[j].map((p, k) => { const f = Math.max(0, 1 - (atEnd ? n - k : k) / W), w = f * f * (3 - 2 * f);
+      return [p[0] + w * dx, p[1] + w * dy]; });
+  };
+  const toward = (p, q) => [p[0] + flank * (q[0] - p[0]), p[1] + flank * (q[1] - p[1])];
+  L.forEach((_, j) => {
+    if (plan.linked[j]) { const a = L[j][n], b = L[j + 1][0], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; pull(j, true, m); pull(j + 1, false, m); }
+    else if (plan.tie[j][1]) pull(j, true, toward(L[j][n], S[j][n]));
+    if ((j === 0 || !plan.linked[j - 1]) && plan.tie[j][0]) pull(j, false, toward(L[j][0], S[j][0]));
+  });
+  return L;
+}
+const STARTS = rows.map(o => o.S), PLAN = joinPlan(STARTS, rows.map(o => o.Nt));
 function draw() {
+  const raw = rows.map((o, j) => o.S.map((p, i) => { const f = wobble(T, i, j, 30); return [p[0] + f * (o.Nt[i][0] - p[0]), p[1] + f * (o.Nt[i][1] - p[1])]; }));
+  const lines = joined(raw, STARTS, PLAN, T, 1);
   rows.forEach((o, j) => {
-    const cur = T === 1 ? KEY_END[j] : T === 0 ? o.r.start.xy
-      : o.S.map((p, i) => [p[0] + T * (o.Nt[i][0] - p[0]), p[1] + T * (o.Nt[i][1] - p[1])]);
-    const back = (T === 1 || T === 0) ? resample(cur, N) : cur;
+    const cur = T === 0 ? o.r.start.xy : lines[j];
+    const back = T === 0 ? resample(cur, N) : cur;
     o.now.setAttribute("d", curve(cur));
     o.g.firstChild.setAttribute("d", curve(cur));
     o.gain.setAttribute("d", curve(o.S) + "L" + P4(back[back.length - 1]) + segs(back.slice().reverse()) + "Z");

@@ -48,8 +48,8 @@ button:focus-visible, select:focus-visible { outline: 2px solid var(--focus); ou
 .box { background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
 svg#map { display: block; width: 100%; aspect-ratio: 1 / 1.05; background: var(--panel); }
 #under { opacity: var(--under-op); filter: var(--under-filter); }
-.oldline { fill: none; stroke: var(--old); stroke-width: 1.4; stroke-dasharray: 4 3; }
-.before { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 6 3; }
+.oldline { fill: none; stroke: var(--old); stroke-width: 1.4; }
+.before { fill: none; stroke: var(--ink); stroke-width: 2; }
 .after { fill: none; stroke: var(--brit); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
 .lost { fill: var(--brit); stroke: none; }
 .lostlayer { opacity: .3; }
@@ -169,7 +169,8 @@ iframe#frame { width: 100%; height: 1500px; border: 1px solid var(--rule); borde
     <div><h2>Read with care</h2>
       <p>Sketch B dates its lines by day, not by attack. Where the next line is days later (24 April to 30 April; 8 May
         to 13 May), the map depth includes the fighting in between, so it is an upper bound.</p>
-      <p>Map values are candidates only. They are not applied to the coded data.</p></div>
+      <p>Map values are candidates only. They are not applied to the coded data.</p>
+      <p>While a line moves it wobbles slightly. The wobble is added for effect, and the positions in between are not known. The lines are also smoothly joined where neighbouring formations' lines overlap or stop short, and where they meet the unmoved front. Those joins are not historical; measurements use the traced lines.</p></div>
     <div><h2>Source</h2>
       <p>History of the Great War, Military Operations, France and Belgium 1915, vol. I, Sketch B (archive.org scan),
         aligned to OSM village points. Row lines and measures as on each attack page.</p></div>
@@ -224,6 +225,21 @@ function resample(xy, n) {
 }
 const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 const N = 60;
+// Cosmetic wobble while a line moves. It is not data: smooth value noise across neighbouring points and
+// over the movement, zero at both ends so the traced lines are drawn exactly, off for reduced motion.
+const JITTER = 0.02;
+const hash = (i, j) => { const s = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return s - Math.floor(s); };
+function vnoise(x, y) {
+  const i = Math.floor(x), j = Math.floor(y), s = f => f * f * (3 - 2 * f), mix = (a, b, f) => a + (b - a) * f;
+  const fx = s(x - i), fy = s(y - j);
+  return 2 * mix(mix(hash(i, j), hash(i + 1, j), fx), mix(hash(i, j + 1), hash(i + 1, j + 1), fx), fy) - 1;
+}
+const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function wobble(t, k, seed, beats) {
+  if (STILL || t <= 0 || t >= 1) return t;
+  const w = JITTER * Math.sin(Math.PI * t) * vnoise(k / 6 + seed * 37.3, t * beats);
+  return Math.min(1, Math.max(0, t + w));
+}
 
 // ---------- state
 let cur = 0, t = 1, playing = false, raf = 0;
@@ -236,6 +252,53 @@ const stepBtns = D.steps.map((s, i) => {
   $("steps").appendChild(b); return b;
 });
 
+// Display only, not history: make the formation lines one continuous front. Neighbours that touch at the start
+// stay touching: overlapping tails are trimmed and any gap is eased closed. Outer ends are eased back to the
+// unmoved front. Measurements and data still use the traced lines.
+const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+function joinPlan(S, E) {
+  const cut = S.map(() => [0, 1]), linked = S.map(() => false), n = S[0].length - 1, reach = Math.round(n * 0.4);
+  for (let j = 0; j + 1 < S.length; j++) {
+    if (dist(S[j][n], S[j + 1][0]) > 0.05) continue;
+    let best = Infinity, a = n, b = 0;
+    for (let x = n; x >= n - reach; x--) for (let y = 0; y <= reach; y++) {
+      const d = dist(E[j][x], E[j + 1][y]) + 0.0005 * (n - x + y);
+      if (d < best) { best = d; a = x; b = y; }
+    }
+    cut[j][1] = a / n; cut[j + 1][0] = b / n; linked[j] = true;
+  }
+  // an outer end is tied back to the unmoved front only if that does not fold the line back on itself
+  const m = Math.round(n * 0.2), folds = (tip, inner, to) => { const tx = tip[0] - inner[0], ty = tip[1] - inner[1], dx = to[0] - tip[0], dy = to[1] - tip[1];
+    return tx * dx + ty * dy < -0.2 * Math.hypot(tx, ty) * Math.hypot(dx, dy); };
+  const tie = E.map((e, j) => [!folds(e[0], e[m], S[j][0]), !folds(e[n], e[n - m], S[j][n])]);
+  return { cut, linked, tie };
+}
+function joined(lines, S, plan, T, flank, E, snap) {
+  const n = lines[0].length - 1, W = Math.round(n * 0.35);
+  const L = lines.map((c, j) => {
+    const lo = T * plan.cut[j][0], hi = 1 - T * (1 - plan.cut[j][1]);
+    return c.map((_, k) => { const x = (lo + (hi - lo) * k / n) * n, i = Math.min(n - 1, Math.floor(x)), u = x - i;
+      return [c[i][0] + u * (c[i + 1][0] - c[i][0]), c[i][1] + u * (c[i + 1][1] - c[i][1])]; });
+  });
+  // move one end of line j to target, spreading the change smoothly over the W points nearest that end
+  const pull = (j, atEnd, target) => {
+    const tip = L[j][atEnd ? n : 0], dx = target[0] - tip[0], dy = target[1] - tip[1];
+    L[j] = L[j].map((p, k) => { const f = Math.max(0, 1 - (atEnd ? n - k : k) / W), w = f * f * (3 - 2 * f);
+      return [p[0] + w * dx, p[1] + w * dy]; });
+  };
+  const toward = (p, q) => [p[0] + flank * (q[0] - p[0]), p[1] + flank * (q[1] - p[1])];
+  L.forEach((_, j) => {
+    if (plan.linked[j]) { const a = L[j][n], b = L[j + 1][0], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; pull(j, true, m); pull(j + 1, false, m); }
+    else if (plan.tie[j][1]) pull(j, true, toward(L[j][n], S[j][n]));
+    if ((j === 0 || !plan.linked[j - 1]) && plan.tie[j][0]) pull(j, false, toward(L[j][0], S[j][0]));
+    // an end that cannot be tied back moves early to its place on the line after, so it does not hang in mid-air
+    const early = (k, atEnd) => pull(j, atEnd, [L[j][k][0] + snap * (E[j][k][0] - L[j][k][0]), L[j][k][1] + snap * (E[j][k][1] - L[j][k][1])]);
+    if (!plan.linked[j] && !plan.tie[j][1]) early(n, true);
+    if ((j === 0 || !plan.linked[j - 1]) && !plan.tie[j][0]) early(0, false);
+  });
+  return L;
+}
+
 function drawStep(i, tt) {
   const s = D.steps[i], e = ease(tt);
   gOld.replaceChildren(); gLost.replaceChildren(); gLines.replaceChildren(); gRows.replaceChildren();
@@ -244,9 +307,11 @@ function drawStep(i, tt) {
   el("polyline", {class: "before", points: pts(D.lines[s.before].xy), ...sw(2)}, gLines);
   const after = el("polyline", {class: "after", points: pts(D.lines[s.after].xy), ...sw(2.4)}, gLines);
   after.style.opacity = (0.15 + 0.85 * e).toFixed(3);
-  for (const r of s.rows) {
-    const a = resample(r.start, N), b = resample(r.night || r.start, N);
-    const m = a.map((p, k) => [p[0] + e * (b[k][0] - p[0]), p[1] + e * (b[k][1] - p[1])]);
+  const S = s.rows.map(r => resample(r.start, N)), E = s.rows.map(r => resample(r.night || r.start, N));
+  const raw = S.map((a, ri) => a.map((p, k) => { const f = wobble(e, k, i * 7 + ri, 16); return [p[0] + f * (E[ri][k][0] - p[0]), p[1] + f * (E[ri][k][1] - p[1])]; }));
+  // outer ends stay tied to the line before while moving, and settle on the traced line after at the end
+  for (const [ri, m] of joined(raw, S, joinPlan(S, E), e, 1 - Math.pow(Math.max(0, (e - 0.85) / 0.15), 2), E, Math.min(1, 3 * e)).entries()) {
+    const a = S[ri];
     el("polygon", {class: "lost", points: pts([...a, ...m.slice().reverse()])}, gLost);
     el("polyline", {class: "halo", points: pts(m), ...sw(5)}, gRows);
     el("polyline", {class: "rowline", points: pts(m), ...sw(3)}, gRows);

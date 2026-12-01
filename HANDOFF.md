@@ -634,3 +634,9 @@ Plan: the lean product brief (private doc). Goal: one pass/stop run of the pre-r
   24.0 censored), explorer rebuilt, window/casebase figures and README updated to STOP; Loos date wording
   fixed on the result page; tests 8/7/11/8; secret scan clean; committed and pushed to the public repo.
   One-page undergraduate explainer written as a private doc. Next: scope decision (user).
+- Map animation wobble (user request, 2026-11-30): slight cosmetic jitter on the moving line in
+  tools/mapview/{series,template}.html and the built out/*-map.html pages (patched in place, not rebuilt). Zero at
+  both ends, off for reduced motion, stated on the pages. NOT committed: push publishes to GitHub Pages (ask first).
+- Map lines joined for display (user: "smoothly connect them, even if that's inaccurate historically", 2026-11-30):
+  joinPlan/joined in both map templates and built pages; series reference lines now solid (dashes were in km
+  units). Pages say the joins are not historical; data and measurements unchanged. Not committed (ask first).
