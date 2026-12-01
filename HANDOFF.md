@@ -640,3 +640,6 @@ Plan: the lean product brief (private doc). Goal: one pass/stop run of the pre-r
 - Map lines joined for display (user: "smoothly connect them, even if that's inaccurate historically", 2026-11-30):
   joinPlan/joined in both map templates and built pages; series reference lines now solid (dashes were in km
   units). Pages say the joins are not historical; data and measurements unchanged. Not committed (ask first).
+- NMAC sub-site (user: reachable under Projects, 2026-11-30): new hub out/index.html; tools/build_site.py wraps
+  fragment pages and adds a nav bar at deploy (pages.yml). Website Projects card points to /nmac/ on branch
+  nmac-subsite in personal-site. Not committed or pushed (ask first).

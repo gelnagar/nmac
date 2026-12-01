@@ -4,7 +4,7 @@ name: Publish maps
 on:
   push:
     branches: [main]
-    paths: ['out/**', '.github/workflows/pages.yml']
+    paths: ['out/**', 'tools/build_site.py', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -25,10 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Prepare site
-        run: |
-          mkdir _site && cp -r out/. _site/
-          [ -f _site/index.html ] || cp _site/nmac-map.html _site/index.html
-          touch _site/.nojekyll
+        run: python3 tools/build_site.py _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
